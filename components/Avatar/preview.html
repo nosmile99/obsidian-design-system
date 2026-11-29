@@ -1,0 +1,15 @@
+<!-- @dsCard group="Display" height=80 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Avatar</title></head>
+<body>
+<div class="ds-stage" id="a"></div>
+<script>
+(function(){ var O=window.Obsidian, I=O.icon;
+var P=[['AU',42,'Aulia Rahma'],['BG',212,'Bagas Putra'],['CT',330,'Citra Lestari'],['DM',150,'Dimas Aryo'],['KM',48,'Kamu']];
+document.getElementById('a').innerHTML=P.map(function(p){return '<span class="avatar" style="--h:'+p[1]+'" title="'+p[2]+'">'+p[0]+'</span>'}).join('')+
+ '<span class="avatar" style="--h:212;width:28px;height:28px">BG</span><span class="t-owner"><span class="avatar" style="--h:330">CT</span><span class="t-name">Citra Lestari</span></span>';
+})();
+</script>
+</body>
+</html>

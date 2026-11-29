@@ -1,0 +1,46 @@
+<!-- @dsCard group="Display" height=520 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>EmptyState</title>
+<style>
+  .empty{display:grid;justify-items:center;text-align:center;padding:28px 20px;gap:8px;max-width:420px;margin:0 auto}
+  .empty-title{margin:0;font-family:var(--font-display);font-size:16px;font-weight:600;line-height:1.45;color:var(--text)}
+  .empty-body{margin:0;font-size:14px;line-height:1.45;color:var(--muted);max-width:380px}
+  .empty-action{margin-top:8px}
+  .empty-note{margin:8px 0 0;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface" style="padding:0">
+  <div class="empty">
+    <p class="empty-title">Belum ada kartu</p>
+    <p class="empty-body">Buat kartu pertama untuk memulai sprint ini.</p>
+    <button class="btn-2 empty-action" type="button">Tambah kartu</button>
+  </div>
+</div>
+<div class="v-obsidian-surface" style="padding:0">
+  <div class="empty" id="filtered">
+    <p class="empty-title">Tidak ada hasil</p>
+    <p class="empty-body">Ubah kata kunci atau reset filter untuk melihat semua kartu.</p>
+    <button class="btn-2 empty-action" type="button" id="reset">Reset filter</button>
+    <p class="empty-note" id="reset-note" hidden>Filter direset. Menampilkan semua kartu.</p>
+  </div>
+</div>
+<div class="v-obsidian-surface" style="padding:0">
+  <div class="empty">
+    <p class="empty-title">Belum ada aktivitas</p>
+    <p class="empty-body">Aktivitas kartu akan muncul di sini setelah ada perubahan.</p>
+  </div>
+</div>
+</div>
+<script>
+(function(){
+document.getElementById('reset').onclick=function(){
+  document.getElementById('reset-note').hidden=false;
+  this.disabled=true; this.textContent='Filter direset';
+};
+})();
+</script>
+</body>
+</html>

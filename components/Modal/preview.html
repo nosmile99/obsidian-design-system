@@ -1,0 +1,43 @@
+<!-- @dsCard group="Overlays" height=720 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Modal</title></head>
+<body>
+<div style="padding:16px"><div class="modal v-obsidian-surface is-open" role="dialog" aria-label="Integrasi gateway pembayaran QRIS" style="position:relative;width:min(640px,100%)">
+<div class="modal-scroll"><div class="modal-inner">
+ <div class="m-top"><div class="tags"><span class="tag tone-dev">Dev</span></div><button class="btn-2 icon-btn m-close" type="button" aria-label="Tutup" id="x"></button></div>
+ <h2 class="m-title" contenteditable="true" spellcheck="false" role="textbox" aria-label="Judul kartu">Integrasi gateway pembayaran QRIS</h2>
+ <div class="props" id="props"></div>
+ <div class="m-sec"><label class="m-lab" for="mDesc">Deskripsi</label><textarea id="mDesc" class="m-desc" placeholder="Tambahkan deskripsi">Menunggu sertifikat produksi dari vendor. Tanpa ini checkout belum bisa diuji end to end.</textarea></div>
+ <div class="m-sec" id="ck"><div class="ck-head"><span class="m-lab">Checklist</span><span class="ck-count"><span class="ml"><span class="ml-cur"></span></span></span></div><div class="ck-bar"><i></i></div><div class="ck-list"></div></div>
+ <div class="m-actions" id="acts"></div>
+</div></div></div></div>
+<script>
+(function(){ var O=window.Obsidian, I=O.icon;
+
+function ckList(root, items){
+  var list=root.querySelector('.ck-list'), ml=root.querySelector('.ck-count .ml'), bar=root.querySelector('.ck-bar i');
+  var refresh=function(a){ var n=items.length, d=items.filter(function(x){return x.d}).length; O.morph(ml, n? d+'/'+n : '0/0', a); bar.style.width=(n?d/n*100:0)+'%'; };
+  var row=function(it){ var r=O.el('div','ck'+(it.d?' is-done':'')); r.innerHTML='<button class="ck-box no-swell'+(it.d?' is-on':'')+'" type="button" role="checkbox" aria-checked="'+it.d+'" aria-label="Selesai">'+I('check')+'</button><span class="ck-t"></span><button class="ck-x" type="button" aria-label="Hapus item">'+I('x')+'</button>'; r.querySelector('.ck-t').textContent=it.t; r._it=it; return r; };
+  items.forEach(function(it){ list.appendChild(row(it)); }); refresh(false);
+  list.addEventListener('click',function(e){ var r=e.target.closest('.ck'); if(!r)return; var it=r._it;
+    if(e.target.closest('.ck-box')){ it.d=!it.d; r.classList.toggle('is-done',it.d); var b=r.querySelector('.ck-box'); b.classList.toggle('is-on',it.d); b.setAttribute('aria-checked',it.d); refresh(); }
+    else if(e.target.closest('.ck-x')){ items.splice(items.indexOf(it),1); var rc=r.getBoundingClientRect(), c=r.cloneNode(true); Object.assign(c.style,{position:'fixed',left:rc.left+'px',top:rc.top+'px',width:rc.width+'px',margin:'0',pointerEvents:'none'}); document.body.appendChild(c); O.vanish(c,{kind:'dl'}); var sn=O.snap([].filter.call(list.children,function(x){return x!==r})); r.remove(); var t=O.motion(); O.play(sn,{dur:t.dlDur,ease:t.dlEase}); refresh(); } });
+  var form=root.querySelector('.ck-add'); form && form.addEventListener('submit',function(e){ e.preventDefault(); var inp=form.querySelector('input'); var v=inp.value.trim(); if(!v)return; var it={t:v,d:false}; items.push(it); var r=row(it); list.appendChild(r); O.appear(r,{kind:'dl',glow:false}); inp.value=''; refresh(); });
+}
+document.getElementById('x').innerHTML=I('x');
+document.getElementById('props').innerHTML=
+ '<div class="prop"><span class="pk">'+I('status')+'Status</span><span class="pv"><span class="pill tone-blocked"><span class="dot"></span><span>Blocked</span></span></span></div>'+
+ '<div class="prop"><span class="pk">'+I('user')+'Pemilik</span><span class="pv"><span class="avatar" style="--h:212">BG</span>Bagas Putra</span></div>'+
+ '<div class="prop"><span class="pk">'+I('cal')+'Tenggat</span><span class="pv">10 Nov</span></div>'+
+ '<div class="prop"><span class="pk">'+I('tag')+'Label</span><span class="pv"><span class="tag tone-dev">Dev</span></span></div>';
+document.getElementById('acts').innerHTML='<span class="m-lab">Pindahkan ke</span>'+
+ [['backlog','Backlog'],['doing','In Progress'],['done','Done']].map(function(c){return '<button class="chip" type="button"><span class="dot tone-'+c[0]+'"></span>'+c[1]+'</button>'}).join('')+
+ '<span class="sp"></span><button class="btn-2 danger btn-sm" type="button">'+I('trash')+'Hapus</button>';
+ckList(document.getElementById('ck'),[{t:'Sandbox lolos',d:true},{t:'Sertifikat produksi',d:false},{t:'Uji refund',d:false}]);
+O.grow(document.getElementById('mDesc'));
+var t=O.motion(); [].forEach.call(document.querySelectorAll('.prop, .m-sec, .m-actions'),function(el,i){ O.appear(el,{delay:i*t.stagger*.5,glow:false}); });
+})();
+</script>
+</body>
+</html>

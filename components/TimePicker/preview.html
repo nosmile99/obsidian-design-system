@@ -1,0 +1,277 @@
+<!-- @dsCard group="Form" height=1020 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>TimePicker</title>
+<style>
+  .tp-pad{padding:20px}
+  .tp-pad + .tp-pad{margin-top:16px}
+  .tp-sec{display:grid;gap:10px}
+  .tp-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .tp-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  .tp-row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+  .field-label{display:block;font:700 12px/1.45 var(--font-body);letter-spacing:.02em;color:var(--muted,#9a9dab)}
+  .time-picker{display:grid;gap:6px}
+  .time-btn{display:inline-flex;align-items:center;height:38px;padding:0 12px;
+    border-radius:10px;border:1px solid var(--line-strong,#ffffff1a);background:var(--fill,#ffffff0a);
+    font:600 13px/1 var(--font-mono);color:var(--text,#f4f4f6);cursor:pointer;text-align:left}
+  .time-btn:hover{background:var(--fill-hover,#ffffff1a)}
+  .time-btn.is-empty{color:var(--faint,#8d909e);font-family:var(--font-body);font-weight:400}
+  .time-btn:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .time-btn.is-open{border-color:var(--focus-line,#e5c15880)}
+  .time-pop{width:232px;padding:12px}
+  .time-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .time-col-head{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;
+    color:var(--faint,#8d909e);padding:0 10px 6px}
+  .time-list{list-style:none;margin:0;padding:0;height:180px;overflow-y:auto;scrollbar-width:thin;
+    display:grid;grid-auto-rows:36px;gap:2px}
+  .time-opt{display:flex;align-items:center;justify-content:center;border-radius:10px;
+    border:1px solid transparent;font:600 13px/1 var(--font-mono);color:var(--text,#f4f4f6);cursor:pointer}
+  .time-opt:hover{background:var(--item-hover-fill,#e5c1580f);border-color:var(--item-hover-line,#e5c15866)}
+  .time-opt.is-selected{background:linear-gradient(135deg,var(--gold-light,#f0d27a),var(--gold-deep,#c99e32));color:var(--on-gold,#0d0e12);border-color:var(--gold-edge,#fff3c999)}
+  .time-opt:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .time-foot{display:flex;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line,#ffffff14)}
+  .btn-2{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 14px;
+    border-radius:10px;border:1px solid var(--amber-line,#fbbf244d);background:var(--fill,#ffffff0a);
+    font:600 12.5px/1 var(--font-body);color:var(--gold-pale,#fde68a);cursor:pointer}
+  .btn-2:hover{background:var(--fill-hover,#ffffff1a)}
+  .btn-sm{height:30px;padding:0 10px;font-size:12px}
+  .field-err-wrap{min-height:18px}
+  .field-err{font:600 12px/1.45 var(--font-body);color:var(--danger,#fca5a5)}
+  .time-picker.is-err .time-btn{border-color:var(--error-line,#f87171b3)}
+  .time-picker.is-disabled .time-btn{color:var(--muted,#9a9dab);cursor:not-allowed}
+  .time-picker.is-disabled .time-btn:hover{background:var(--fill,#ffffff0a)}
+  .tp-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .tp-status b{color:var(--text,#f4f4f6);font-weight:600}
+  @media (prefers-reduced-motion: reduce){
+    .time-opt{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface tp-pad">
+  <div class="tp-sec">
+    <span class="tp-cap">Jatuh tempo · jam</span>
+    <div class="tp-row">
+      <div class="time-picker" id="tp1">
+        <label class="field-label" id="tp1Lab">Jam selesai</label>
+        <button class="time-btn is-empty" id="tp1Btn" type="button" aria-haspopup="dialog" aria-expanded="true" aria-labelledby="tp1Lab tp1Btn"><span class="ml"><span class="ml-cur">Pilih jam</span></span></button>
+      </div>
+      <div class="menu time-pop v-obsidian-surface" role="dialog" aria-label="Pilih jam" style="position:relative" id="tp1Pop">
+        <div class="time-cols">
+          <div class="time-col">
+            <div class="time-col-head" id="tp1HHead">Jam</div>
+            <ul class="time-list" role="listbox" aria-labelledby="tp1HHead" id="tp1Hours"></ul>
+          </div>
+          <div class="time-col">
+            <div class="time-col-head" id="tp1MHead">Menit</div>
+            <ul class="time-list" role="listbox" aria-labelledby="tp1MHead" id="tp1Minutes"></ul>
+          </div>
+        </div>
+        <div class="time-foot">
+          <button class="btn-2 btn-sm" type="button" data-act="now">Sekarang</button>
+          <button class="btn-2 btn-sm" type="button" data-act="clear">Hapus</button>
+        </div>
+      </div>
+    </div>
+    <p class="tp-status" id="tp1Status" role="status">Belum ada jam dipilih.</p>
+  </div>
+  <p class="tp-note">Jam 00–23, menit tiap 5 menit. Klik menit memastikan jam dan menutup panel; klik jam saja tidak menutup. Panel ditampilkan terbuka agar terlihat; di pemakaian nyata pemicu membuka dan menutupnya.</p>
+</div>
+<div class="v-obsidian-surface tp-pad">
+  <div class="tp-sec">
+    <span class="tp-cap">Kasaran 15 menit</span>
+    <div class="tp-row">
+      <div class="time-picker" id="tp2">
+        <label class="field-label" id="tp2Lab">Jam mulai rapat</label>
+        <button class="time-btn" id="tp2Btn" type="button" aria-haspopup="dialog" aria-expanded="true" aria-labelledby="tp2Lab tp2Btn"><span class="ml"><span class="ml-cur">09:30</span></span></button>
+      </div>
+      <div class="menu time-pop v-obsidian-surface time-coarse" role="dialog" aria-label="Pilih jam" style="position:relative" id="tp2Pop">
+        <div class="time-cols">
+          <div class="time-col">
+            <div class="time-col-head" id="tp2HHead">Jam</div>
+            <ul class="time-list" role="listbox" aria-labelledby="tp2HHead" id="tp2Hours"></ul>
+          </div>
+          <div class="time-col">
+            <div class="time-col-head" id="tp2MHead">Menit</div>
+            <ul class="time-list" role="listbox" aria-labelledby="tp2MHead" id="tp2Minutes"></ul>
+          </div>
+        </div>
+        <div class="time-foot">
+          <button class="btn-2 btn-sm" type="button" data-act="now">Sekarang</button>
+          <button class="btn-2 btn-sm" type="button" data-act="clear">Hapus</button>
+        </div>
+      </div>
+    </div>
+    <p class="tp-status" id="tp2Status" role="status">Dipilih: <b>09:30</b></p>
+  </div>
+  <p class="tp-note">Varian kasar hanya menawarkan 00, 15, 30, 45 — untuk slot rapat, bukan untuk tenggat yang butuh menit pasti.</p>
+</div>
+<div class="v-obsidian-surface tp-pad">
+  <div class="tp-sec">
+    <span class="tp-cap">Galat · nonaktif</span>
+    <div class="tp-row">
+      <div class="time-picker is-err" id="tp3">
+        <label class="field-label" id="tp3Lab">Jam selesai</label>
+        <button class="time-btn" id="tp3Btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="tp3Lab tp3Btn"><span class="ml"><span class="ml-cur">14:00</span></span></button>
+        <div class="field-err-wrap"><span class="field-err">Jam selesai harus setelah jam mulai.</span></div>
+      </div>
+      <div class="time-picker is-disabled" id="tp4">
+        <label class="field-label" id="tp4Lab">Jam pengingat</label>
+        <button class="time-btn" id="tp4Btn" type="button" disabled aria-labelledby="tp4Lab tp4Btn"><span class="ml"><span class="ml-cur">08:00</span></span></button>
+        <div class="field-err-wrap"><span class="field-err" style="color:var(--faint,#8d909e);font-weight:400">Terkunci · butuh paket tim</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="tp-note">Galat memakai pola Input: garis merah di pemicu dan pesan di bawah, dalam bungkus tinggi tetap supaya formulir tidak melompat. Yang nonaktif tidak pernah membuka panel.</p>
+</div>
+</div>
+
+<script>
+(function(){
+  var O = window.Obsidian || null;
+  var pad = function(n){ return String(n).padStart(2, '0'); };
+  var fmt = function(v){ return v ? pad(v.h) + ':' + pad(v.m) : 'Pilih jam'; };
+
+  function init(root, opts){
+    var btn = root.querySelector('.time-btn');
+    var pop = document.getElementById(root.id + 'Pop');
+    var status = document.getElementById(root.id + 'Status');
+    var hoursUl = document.getElementById(root.id + 'Hours');
+    var minsUl = document.getElementById(root.id + 'Minutes');
+    var step = opts.step;
+    var value = opts.value || null;
+    var pending = value ? {h: value.h, m: value.m} : {h: 9, m: 0};
+    var hourVals = [], minVals = [], i;
+    for (i = 0; i < 24; i++) hourVals.push(i);
+    for (i = 0; i < 60; i += step) minVals.push(i);
+
+    function build(ul, vals, kind){
+      vals.forEach(function(v){
+        var li = document.createElement('li');
+        li.className = 'time-opt';
+        li.setAttribute('role', 'option');
+        li.tabIndex = -1;
+        li.textContent = pad(v);
+        li._v = v; li._kind = kind;
+        ul.appendChild(li);
+      });
+    }
+    build(hoursUl, hourVals, 'h');
+    build(minsUl, minVals, 'm');
+
+    function mark(ul, v){
+      ul.querySelectorAll('.time-opt').forEach(function(li){
+        var on = li._v === v;
+        li.classList.toggle('is-selected', on);
+        li.setAttribute('aria-selected', on ? 'true' : 'false');
+        li.tabIndex = on ? 0 : -1;
+      });
+    }
+    function render(scroll){
+      mark(hoursUl, pending.h);
+      mark(minsUl, pending.m);
+      if (scroll){
+        var hSel = hoursUl.querySelector('.is-selected');
+        var mSel = minsUl.querySelector('.is-selected');
+        if (hSel) hSel.scrollIntoView({block: 'nearest'});
+        if (mSel) mSel.scrollIntoView({block: 'nearest'});
+      }
+    }
+    function setBtn(){
+      btn.classList.toggle('is-empty', !value);
+      var label = fmt(value);
+      if (O && O.morph) O.morph(btn.querySelector('.ml'), label);
+      else btn.querySelector('.ml-cur').textContent = label;
+      if (status) status.innerHTML = value ? 'Dipilih: <b>' + label + '</b>' : 'Belum ada jam dipilih.';
+    }
+    function confirm(){
+      value = {h: pending.h, m: pending.m};
+      root.classList.remove('is-err');
+      setBtn();
+      btn.focus();
+    }
+    function focusOpt(kind, v){
+      var ul = kind === 'h' ? hoursUl : minsUl;
+      var li = ul.querySelectorAll('.time-opt')[kind === 'h' ? v : minVals.indexOf(v)];
+      if (li) li.focus();
+    }
+
+    pop.addEventListener('click', function(e){
+      var opt = e.target.closest('.time-opt');
+      var act = e.target.closest('[data-act]');
+      if (opt){
+        pending[opt._kind] = opt._v;
+        render(false);
+        if (opt._kind === 'm') confirm();
+        else focusOpt('h', pending.h);
+      } else if (act){
+        if (act.dataset.act === 'now'){
+          var now = new Date();
+          pending = {h: now.getHours(), m: Math.floor(now.getMinutes() / step) * step};
+          render(false);
+          confirm();
+        } else {
+          value = null;
+          pending = {h: 9, m: 0};
+          render(false);
+          setBtn();
+          btn.focus();
+        }
+      }
+    });
+
+    var typeBuf = '', typeTimer = null;
+    pop.addEventListener('keydown', function(e){
+      var opt = e.target.closest('.time-opt');
+      if (!opt) return;
+      var kind = opt._kind;
+      var vals = kind === 'h' ? hourVals : minVals;
+      var idx = vals.indexOf(opt._v);
+      var handled = true;
+      if (e.key === 'ArrowDown') idx = (idx + 1) % vals.length;
+      else if (e.key === 'ArrowUp') idx = (idx - 1 + vals.length) % vals.length;
+      else if (e.key === 'Home') idx = 0;
+      else if (e.key === 'End') idx = vals.length - 1;
+      else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+        var other = kind === 'h' ? 'm' : 'h';
+        focusOpt(other, pending[other]);
+        return;
+      }
+      else if (e.key === 'Enter'){ confirm(); return; }
+      else if (e.key === 'Escape'){ btn.focus(); return; }
+      else if (/^[0-9]$/.test(e.key)){
+        clearTimeout(typeTimer);
+        typeBuf += e.key;
+        typeTimer = setTimeout(function(){ typeBuf = ''; }, 800);
+        var n = parseInt(typeBuf, 10);
+        var hit = -1;
+        vals.forEach(function(v, j){ if (hit < 0 && String(v).padStart(2, '0').indexOf(typeBuf) === 0) hit = j; });
+        if (hit < 0 && typeBuf.length > 1){ typeBuf = e.key; n = parseInt(typeBuf, 10); }
+        vals.forEach(function(v, j){ if (hit < 0 && v === n) hit = j; });
+        if (hit < 0) return;
+        idx = hit;
+      }
+      else handled = false;
+      if (!handled) return;
+      e.preventDefault();
+      pending[kind] = vals[idx];
+      render(false);
+      focusOpt(kind, vals[idx]);
+    });
+
+    btn.addEventListener('click', function(){
+      render(true);
+      focusOpt('h', pending.h);
+    });
+
+    render(false);
+    setBtn();
+  }
+
+  init(document.getElementById('tp1'), {step: 5, value: null});
+  init(document.getElementById('tp2'), {step: 15, value: {h: 9, m: 30}});
+})();
+</script>
+</body>
+</html>

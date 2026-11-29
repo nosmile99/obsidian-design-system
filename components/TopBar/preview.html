@@ -1,0 +1,18 @@
+<!-- @dsCard group="Navigation" height=110 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Top bar</title></head>
+<body>
+<header class="topbar" style="position:relative">
+<div class="brand"><span class="logo font-display" aria-hidden="true">&#9670;</span><span class="brand-name font-display">Obsidian</span><span class="crumb font-mono-tech">/ sprint-14</span></div>
+<div class="seg" id="seg" role="tablist" aria-label="Tampilan"><span class="seg-lens" aria-hidden="true"></span>
+<button class="seg-btn is-selected" type="button" role="tab" aria-selected="true">Board</button><button class="seg-btn" type="button" role="tab" aria-selected="false">Tabel</button><button class="seg-btn" type="button" role="tab" aria-selected="false">Komponen</button>
+<div class="seg-ink" aria-hidden="true"><span class="seg-btn">Board</span><span class="seg-btn">Tabel</span><span class="seg-btn">Komponen</span></div></div>
+<div class="top-actions"><button class="v-obsidian-btn" id="add" type="button"></button></div></header>
+<script>
+(function(){ var O=window.Obsidian, I=O.icon;
+document.getElementById('add').innerHTML=I('plus')+'<span>Kartu baru</span>'; O.segmented(document.getElementById('seg'));
+})();
+</script>
+</body>
+</html>

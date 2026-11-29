@@ -1,0 +1,297 @@
+<!-- @dsCard group="Board" height=1280 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Calendar</title>
+<style>
+  .cl-pad{padding:20px}
+  .cl-pad + .cl-pad{margin-top:16px}
+  .cl-sec{display:grid;gap:14px}
+  .cl-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .cl-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  .btn-2{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 14px;
+    border-radius:10px;border:1px solid var(--amber-line,#fbbf244d);background:var(--fill,#ffffff0a);
+    font:600 12.5px/1 var(--font-body);color:var(--gold-pale,#fde68a);cursor:pointer}
+  .btn-2:hover{background:var(--fill-hover,#ffffff1a)}
+  .btn-2:disabled{opacity:.45;cursor:not-allowed}
+  .btn-2:disabled:hover{background:var(--fill,#ffffff0a)}
+  .btn-sm{height:30px;padding:0 10px;font-size:12px}
+  .icon-btn{width:30px;height:30px;padding:0}
+  .icon-btn svg{width:16px;height:16px}
+  .flip svg{transform:rotate(180deg)}
+  /* Calendar */
+  .calendar{display:grid;gap:12px}
+  .cal-view-head{display:flex;align-items:center;gap:8px}
+  .cal-view-title{font:600 16px/1.45 var(--font-display,"Space Grotesk",sans-serif);color:var(--text,#f4f4f6);margin:0;flex:1;min-width:0}
+  .cal-view-grid{width:100%;border-collapse:separate;border-spacing:6px;margin:0}
+  .cal-view-grid.is-anim{animation:cal-in var(--hb-dur,616ms) var(--hb-ease,cubic-bezier(.22,1.2,.36,1))}
+  @keyframes cal-in{from{opacity:0;transform:translateY(10px);filter:blur(12px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+  .cal-view-grid th{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e);padding:0 8px 2px;text-align:left}
+  .cal-view-grid td{padding:0;border:1px solid var(--line,#ffffff14);border-radius:12px;vertical-align:top}
+  .cal-view-grid td.is-out{padding:8px}
+  .cal-day{all:unset;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:84px;width:100%;padding:8px;box-sizing:border-box;cursor:pointer;border-radius:12px;
+    transition:background 161ms cubic-bezier(.25,1.08,.35,1)}
+  .cal-day:hover{background:var(--item-hover-fill,#e5c1580f)}
+  .cal-day:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .cal-num{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;
+    font:600 12px/1 var(--font-mono);color:var(--muted,#9a9dab);
+    transition:background 161ms cubic-bezier(.25,1.08,.35,1),color 161ms cubic-bezier(.25,1.08,.35,1),box-shadow 161ms cubic-bezier(.25,1.08,.35,1)}
+  .cal-day.is-today .cal-num{box-shadow:0 0 0 1px var(--focus-line,#e5c15880);color:var(--gold-pale,#fde68a)}
+  .cal-day.is-selected .cal-num{background:linear-gradient(135deg,var(--gold-light,#f0d27a),var(--gold-deep,#c99e32));color:var(--on-gold,#0d0e12)}
+  .cal-day.is-selected.is-today .cal-num{box-shadow:0 0 0 1px var(--focus-line,#e5c15880)}
+  td.is-out .cal-num{color:var(--faint,#8d909e)}
+  .cal-card{display:flex;align-items:center;gap:6px;min-width:0;width:100%}
+  .cal-dot{width:6px;height:6px;border-radius:50%;background:var(--tone,var(--status-backlog,#a1a8bb));flex:none}
+  .cal-card-t{font:600 12.5px/1.35 var(--font-body);color:var(--text,#f4f4f6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cal-more{font:400 11.5px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .cal-dots{display:flex;align-items:center;gap:4px;min-height:16px}
+  .cal-count{font:400 11.5px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  /* Compact */
+  .calendar-compact .cal-day{min-height:56px}
+  /* Day list */
+  .cal-day-list{display:grid;gap:8px;border-top:1px solid var(--line,#ffffff14);padding-top:12px}
+  .cal-list-row{all:unset;display:flex;align-items:center;gap:8px;cursor:pointer;border-radius:10px;padding:6px 8px;margin:0 -8px;box-sizing:border-box}
+  .cal-list-row:hover{background:var(--item-hover-fill,#e5c1580f)}
+  .cal-list-row:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .cal-list-t{font:600 13px/1.2 var(--font-body);color:var(--text,#f4f4f6);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cal-list-meta{font:400 11.5px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .cal-empty{font:400 12.5px/1.45 var(--font-body);color:var(--muted,#9a9dab);margin:0}
+  .cl-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:0;min-height:18px}
+  @media (prefers-reduced-motion: reduce){
+    .cal-view-grid.is-anim{animation:none}
+    .cal-day,.cal-num{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface cl-pad">
+  <div class="cl-sec">
+    <span class="cl-cap">Papan · menurut tenggat</span>
+    <div class="calendar">
+      <div class="cal-view-head">
+        <button class="btn-2 icon-btn flip" id="clPrev" type="button" aria-label="Bulan sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <h2 class="cal-view-title"><span class="ml" id="clTitle">November 2026</span></h2>
+        <button class="btn-2 btn-sm" id="clToday" type="button">Hari ini</button>
+        <button class="btn-2 icon-btn" id="clNext" type="button" aria-label="Bulan berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+      <table class="cal-view-grid" id="clGrid" aria-label="Kalender November 2026">
+        <thead><tr><th scope="col">Sen</th><th scope="col">Sel</th><th scope="col">Rab</th><th scope="col">Kam</th><th scope="col">Jum</th><th scope="col">Sab</th><th scope="col">Min</th></tr></thead>
+        <tbody id="clBody"></tbody>
+      </table>
+      <div class="cal-day-list" aria-live="polite">
+        <span class="cl-cap" id="clListHead">Kartu · 24 Nov 2026</span>
+        <div id="clListRows" role="list"></div>
+        <p class="cl-status" id="clStatus" role="status"></p>
+      </div>
+    </div>
+  </div>
+  <p class="cl-note">Satu bulan penuh sebagai tampilan: hari ini berbingkai emas pucat, hari terpilih berlingkaran emas, dan dua kartu pertama terlihat sebelum hitungan sisanya. Klik hari untuk melihat kartunya di bawah grid.</p>
+</div>
+<div class="v-obsidian-surface cl-pad">
+  <div class="cl-sec">
+    <span class="cl-cap">Panel sempit · ringkas</span>
+    <div class="calendar calendar-compact">
+      <div class="cal-view-head">
+        <h2 class="cal-view-title"><span class="ml" id="clTitleC">November 2026</span></h2>
+      </div>
+      <table class="cal-view-grid" id="clGridC" aria-label="Kalender ringkas November 2026">
+        <thead><tr><th scope="col">Sen</th><th scope="col">Sel</th><th scope="col">Rab</th><th scope="col">Kam</th><th scope="col">Jum</th><th scope="col">Sab</th><th scope="col">Min</th></tr></thead>
+        <tbody id="clBodyC"></tbody>
+      </table>
+    </div>
+  </div>
+  <p class="cl-note">Varian ringkas untuk panel sempit: hanya titik nada dan hitungan, tanpa judul. Bulan yang sama, mengikuti navigasi di atas.</p>
+</div>
+</div>
+
+<script>
+(function(){
+  var MONTHS = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  // Demo pins today to 24 Nov 2026, the day this preview was built.
+  var TODAY = '2026-11-24';
+  var TONE = {
+    backlog: 'var(--status-backlog,#a1a8bb)',
+    doing: 'var(--status-doing,#72abff)',
+    blocked: 'var(--status-blocked,#ff8282)',
+    done: 'var(--status-done,#34d399)'
+  };
+  var CARDS = {
+    '2026-11-02': [{t:'Migrasi database ke PostgreSQL 17', tone:'doing', label:'Dev'}],
+    '2026-11-04': [{t:'Integrasi gateway pembayaran QRIS', tone:'doing', label:'Dev'}],
+    '2026-11-06': [{t:'Audit akses admin', tone:'blocked', label:'Riset'}],
+    '2026-11-10': [{t:'Peluncuran Kasir Pro', tone:'backlog', label:'Konten'}, {t:'Perbaiki glyph ikon Board', tone:'doing', label:'Desain'}],
+    '2026-11-12': [{t:'Tinjau ulang EmptyState', tone:'done', label:'Desain'}, {t:'Rapat retrospektif', tone:'backlog', label:'Riset'}, {t:'Perbarui CHANGELOG', tone:'done', label:'Docs'}],
+    '2026-11-13': [{t:'Tutup Sprint 14', tone:'done', label:'Riset'}],
+    '2026-11-17': [{t:'Rencana Sprint 15', tone:'backlog', label:'Riset'}],
+    '2026-11-24': [{t:'Iterasi Kalender', tone:'doing', label:'Desain'}],
+    '2026-12-02': [{t:'Kickoff Sprint 15', tone:'backlog', label:'Riset'}]
+  };
+  var viewY = 2026, viewM = 10; // November 2026
+  var selected = TODAY;
+  var selectedC = TODAY;
+  var grid = document.getElementById('clGrid');
+  var body = document.getElementById('clBody');
+  var title = document.getElementById('clTitle');
+  var gridC = document.getElementById('clGridC');
+  var bodyC = document.getElementById('clBodyC');
+  var titleC = document.getElementById('clTitleC');
+  var listHead = document.getElementById('clListHead');
+  var listRows = document.getElementById('clListRows');
+  var status = document.getElementById('clStatus');
+
+  function iso(y, m, d){
+    return y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+  }
+  function parseKey(key){
+    var p = key.split('-');
+    return {y: +p[0], m: +p[1] - 1, d: +p[2]};
+  }
+  function shortDate(key){
+    var p = parseKey(key);
+    return p.d + ' ' + MONTHS[p.m].slice(0, 3) + ' ' + p.y;
+  }
+  function dot(tone){
+    var s = document.createElement('span');
+    s.className = 'cal-dot';
+    s.style.setProperty('--tone', TONE[tone]);
+    s.setAttribute('aria-hidden', 'true');
+    return s;
+  }
+
+  function renderGrid(tbody, compact, sel, onSelect){
+    tbody.innerHTML = '';
+    var first = new Date(viewY, viewM, 1);
+    var start = new Date(viewY, viewM, 1 - ((first.getDay() + 6) % 7));
+    for (var r = 0; r < 6; r++){
+      var tr = document.createElement('tr');
+      for (var c = 0; c < 7; c++){
+        var d = new Date(start);
+        d.setDate(start.getDate() + r * 7 + c);
+        var td = document.createElement('td');
+        if (d.getMonth() !== viewM){
+          td.className = 'is-out';
+          var out = document.createElement('span');
+          out.className = 'cal-num';
+          out.setAttribute('aria-hidden', 'true');
+          out.textContent = d.getDate();
+          td.appendChild(out);
+        } else {
+          (function(key, cards){
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'cal-day';
+            if (key === TODAY) btn.classList.add('is-today');
+            if (key === sel) btn.classList.add('is-selected');
+            btn.setAttribute('aria-label', shortDate(key) + ', ' + cards.length + (cards.length === 1 ? ' kartu' : ' kartu'));
+            if (key === TODAY) btn.setAttribute('aria-current', 'date');
+            if (key === sel) btn.setAttribute('aria-pressed', 'true');
+            var num = document.createElement('span');
+            num.className = 'cal-num';
+            num.setAttribute('aria-hidden', 'true');
+            num.textContent = parseKey(key).d;
+            btn.appendChild(num);
+            if (compact){
+              var dots = document.createElement('span');
+              dots.className = 'cal-dots';
+              dots.setAttribute('aria-hidden', 'true');
+              cards.slice(0, 3).forEach(function(card){ dots.appendChild(dot(card.tone)); });
+              if (cards.length > 3){
+                var more = document.createElement('span');
+                more.className = 'cal-count';
+                more.textContent = '+' + (cards.length - 3);
+                dots.appendChild(more);
+              }
+              btn.appendChild(dots);
+            } else {
+              cards.slice(0, 2).forEach(function(card){
+                var row = document.createElement('span');
+                row.className = 'cal-card';
+                row.setAttribute('aria-hidden', 'true');
+                row.appendChild(dot(card.tone));
+                var t = document.createElement('span');
+                t.className = 'cal-card-t';
+                t.textContent = card.t;
+                row.appendChild(t);
+                btn.appendChild(row);
+              });
+              if (cards.length > 2){
+                var m = document.createElement('span');
+                m.className = 'cal-more';
+                m.setAttribute('aria-hidden', 'true');
+                m.textContent = '+' + (cards.length - 2) + ' lagi';
+                btn.appendChild(m);
+              }
+            }
+            btn.addEventListener('click', function(){ onSelect(key); });
+            td.appendChild(btn);
+          })(iso(d.getFullYear(), d.getMonth(), d.getDate()), CARDS[iso(d.getFullYear(), d.getMonth(), d.getDate())] || []);
+        }
+        tr.appendChild(td);
+      }
+      tbody.appendChild(tr);
+    }
+  }
+
+  function renderList(){
+    var cards = CARDS[selected] || [];
+    listHead.textContent = 'Kartu · ' + shortDate(selected).toUpperCase().replace('NOVEMBER', 'NOV').replace('DESEMBER', 'DES');
+    listRows.innerHTML = '';
+    if (!cards.length){
+      var p = document.createElement('p');
+      p.className = 'cal-empty';
+      p.textContent = 'Belum ada kartu tanggal ini.';
+      listRows.appendChild(p);
+      return;
+    }
+    cards.forEach(function(card){
+      var row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'cal-list-row';
+      row.setAttribute('role', 'listitem');
+      row.appendChild(dot(card.tone));
+      var t = document.createElement('span');
+      t.className = 'cal-list-t';
+      t.textContent = card.t;
+      row.appendChild(t);
+      var meta = document.createElement('span');
+      meta.className = 'cal-list-meta';
+      meta.textContent = card.label;
+      row.appendChild(meta);
+      row.addEventListener('click', function(){
+        status.textContent = 'Membuka kartu: ' + card.t;
+      });
+      listRows.appendChild(row);
+    });
+  }
+
+  function render(animate){
+    title.textContent = MONTHS[viewM] + ' ' + viewY;
+    titleC.textContent = MONTHS[viewM] + ' ' + viewY;
+    grid.setAttribute('aria-label', 'Kalender ' + MONTHS[viewM] + ' ' + viewY);
+    gridC.setAttribute('aria-label', 'Kalender ringkas ' + MONTHS[viewM] + ' ' + viewY);
+    renderGrid(body, false, selected, function(key){ selected = key; render(false); });
+    renderGrid(bodyC, true, selectedC, function(key){ selectedC = key; render(false); });
+    renderList();
+    if (animate){
+      grid.classList.remove('is-anim');
+      void grid.offsetWidth;
+      grid.classList.add('is-anim');
+    }
+  }
+
+  function goMonth(delta){
+    viewM += delta;
+    if (viewM < 0){ viewM = 11; viewY--; }
+    if (viewM > 11){ viewM = 0; viewY++; }
+    render(true);
+  }
+  document.getElementById('clPrev').addEventListener('click', function(){ goMonth(-1); });
+  document.getElementById('clNext').addEventListener('click', function(){ goMonth(1); });
+  document.getElementById('clToday').addEventListener('click', function(){
+    viewY = 2026; viewM = 10; selected = TODAY; render(true);
+  });
+  render(false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!-- @dsCard group="Display" height=460 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Skeleton</title>
+<style>
+  .skel{background:var(--fill);animation:skel-pulse 1.6s ease-in-out infinite}
+  @keyframes skel-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+  @media (prefers-reduced-motion: reduce){.skel{animation:none}}
+  .skel-line{height:12px;border-radius:6px}
+  .skel-title{height:16px;border-radius:6px}
+  .skel-avatar{width:32px;height:32px;border-radius:999px;flex:none}
+  .skel-block{min-height:120px;border-radius:12px}
+  .skel-row{display:flex;gap:12px;align-items:center}
+  .skel-stack{flex:1;display:flex;flex-direction:column;gap:8px}
+  .skel-card{padding:12px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(180deg,var(--item-top),var(--item-bottom))}
+  .skel-card .skel-lines{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+  .skel-pad{padding:20px}
+  .skel-pad + .skel-pad{margin-top:16px}
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface skel-pad" aria-busy="true">
+  <div aria-hidden="true">
+    <div class="skel-row">
+      <i class="skel skel-avatar"></i>
+      <div class="skel-stack">
+        <i class="skel skel-title" style="width:45%"></i>
+        <i class="skel skel-line" style="width:70%"></i>
+      </div>
+    </div>
+    <div style="margin-top:16px;display:flex;flex-direction:column;gap:8px">
+      <i class="skel skel-line" style="width:100%"></i>
+      <i class="skel skel-line" style="width:100%"></i>
+      <i class="skel skel-line" style="width:65%"></i>
+    </div>
+  </div>
+</div>
+<div class="skel-card" aria-busy="true">
+  <div aria-hidden="true">
+    <div class="skel-row">
+      <i class="skel skel-avatar" style="width:28px;height:28px"></i>
+      <div class="skel-stack">
+        <i class="skel skel-title" style="width:55%"></i>
+      </div>
+    </div>
+    <div class="skel-lines">
+      <i class="skel skel-line" style="width:90%"></i>
+      <i class="skel skel-line" style="width:60%"></i>
+    </div>
+  </div>
+</div>
+<div class="v-obsidian-surface skel-pad" aria-busy="true">
+  <div aria-hidden="true" id="demo-skel">
+    <i class="skel skel-block" style="display:block;width:100%"></i>
+    <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+      <i class="skel skel-line" style="width:80%"></i>
+      <i class="skel skel-line" style="width:50%"></i>
+    </div>
+  </div>
+  <div id="demo-real" hidden>
+    <p class="type-block-title">Ringkasan sprint</p>
+    <p class="type-body" style="color:var(--muted);margin-top:8px">Konten dimuat. Skeleton diganti utuh, bukan diubah bentuknya.</p>
+  </div>
+  <button class="btn-2 btn-sm" type="button" id="demo-btn" style="margin-top:16px">Muat konten</button>
+</div>
+</div>
+<script>
+(function(){
+var btn=document.getElementById('demo-btn'), skel=document.getElementById('demo-skel'), real=document.getElementById('demo-real'), box=btn.parentElement;
+btn.onclick=function(){
+  var loading = !real.hidden;
+  real.hidden = loading; skel.hidden = !loading;
+  box.setAttribute('aria-busy', loading ? 'true' : 'false');
+  btn.textContent = loading ? 'Muat konten' : 'Tampilkan skeleton lagi';
+};
+})();
+</script>
+</body>
+</html>

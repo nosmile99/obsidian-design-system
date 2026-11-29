@@ -1,0 +1,47 @@
+<!-- @dsCard group="Board" height=440 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Board column</title></head>
+<body>
+<div class="ds-stage" style="align-items:flex-start"><section class="col v-obsidian-surface" id="col" style="width:290px">
+<header class="col-head"><span class="dot tone-doing"></span><h2 class="col-title">In Progress</h2>
+<span class="badge font-mono-tech count"><span class="roller" id="r"></span></span><span class="sp"></span>
+<button class="btn-2 col-add" type="button" aria-label="Tambah kartu di In Progress" id="cadd"></button></header>
+<div class="col-body" id="body"></div>
+<div class="col-foot" id="foot"><button class="add-card" type="button" id="add"></button>
+<form class="composer v-obsidian-item" id="f" hidden><label class="sr" for="ta">Judul kartu baru</label><textarea id="ta" rows="2" maxlength="120" placeholder="Judul kartu baru"></textarea>
+<div class="composer-row"><button class="v-obsidian-btn btn-sm" type="submit"><span class="ml"><span class="ml-cur">Tambah kartu</span></span></button><button class="btn-2 btn-sm" type="button" id="cancel">Batal</button></div></form></div>
+</section></div>
+<script>
+(function(){ var O=window.Obsidian, I=O.icon;
+
+var LT={Dev:'dev',Desain:'desain',Riset:'riset',Konten:'konten',Docs:'docs'};
+function card(c){ var el=O.el('article','card v-obsidian-item'); el.tabIndex=0;
+  var n=c.ck?c.ck.length:0, d=c.ck?c.ck.filter(Boolean).length:0;
+  el.innerHTML='<button class="grip no-swell" type="button" aria-label="Seret kartu" tabindex="-1">'+I('grip')+'</button>'+
+   '<div class="tags">'+(c.labels||[]).map(function(l){return '<span class="tag tone-'+LT[l]+'">'+l+'</span>'}).join('')+'</div>'+
+   '<h3 class="card-title"></h3>'+(n?'<div class="card-bar"><i style="width:'+(d/n*100)+'%"></i></div>':'')+
+   '<div class="card-meta">'+(c.due?'<span class="meta">'+I('cal')+'<span class="ml"><span class="ml-cur">'+c.due+'</span></span></span>':'')+
+   (n?'<span class="meta">'+I('checksq')+'<span>'+d+'/'+n+'</span></span>':'')+(c.cm?'<span class="meta">'+I('msg')+'<span>'+c.cm+'</span></span>':'')+
+   '<span class="sp"></span>'+(c.done?'':'<button class="btn-2 btn-move" type="button" aria-label="Pindahkan kartu"><span class="mv-t">Pindah</span>'+I('arrow')+'</button>')+
+   '<span class="avatar" style="--h:'+c.h+'">'+c.o+'</span></div>';
+  el.querySelector('.card-title').textContent=c.t; return el; }
+
+var body=document.getElementById('body'), r=O.Roller(document.getElementById('r')), f=document.getElementById('f'), add=document.getElementById('add'), ta=document.getElementById('ta');
+document.getElementById('cadd').innerHTML=I('plus'); add.innerHTML=I('plus')+'<span>Tambah kartu</span>';
+[{t:'Komponen kanban dan seret-lepas',labels:['Dev','Desain'],due:'8 Nov',o:'AU',h:42,ck:[1,1,0],cm:1},{t:'Tulis ulang copy halaman harga',labels:['Konten'],due:'9 Nov',o:'CT',h:330}].forEach(function(c){body.appendChild(card(c))});
+r.set(body.children.length);
+var open=function(){ O.vanish(add,{kind:'dl',remove:false,dir:0}).then(function(){ add.hidden=true; add.getAnimations().forEach(function(a){a.cancel()}); f.hidden=false; O.appear(f,{glow:false}); ta.focus(); }); };
+var close=function(){ O.vanish(f,{kind:'dl',remove:false,dir:0}).then(function(){ f.hidden=true; f.getAnimations().forEach(function(a){a.cancel()}); add.hidden=false; O.appear(add,{kind:'dl',glow:false}); }); };
+add.onclick=open; document.getElementById('cadd').onclick=open; document.getElementById('cancel').onclick=close;
+ta.addEventListener('keydown',function(e){ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault(); f.requestSubmit();} if(e.key==='Escape') close(); });
+f.addEventListener('submit',function(e){ e.preventDefault(); var v=ta.value.trim(); if(!v){ta.focus();return;}
+  var sn=O.snap(body.children); var el=card({t:v,o:'KM',h:48}); body.appendChild(el); O.play(sn); O.appear(el);
+  r.set(body.children.length); O.pop(document.querySelector('.count')); ta.value=''; O.grow(ta);
+  var sub=f.querySelector('.v-obsidian-btn'), t=O.motion(); sub.classList.add('is-confirmed'); O.morph(sub.querySelector('.ml'),'Ditambahkan');
+  clearTimeout(sub._t); sub._t=setTimeout(function(){ sub.classList.remove('is-confirmed'); O.morph(sub.querySelector('.ml'),'Tambah kartu'); },t.confirmHold);
+  O.toast('Kartu ditambahkan ke In Progress','var(--status-doing)'); });
+})();
+</script>
+</body>
+</html>

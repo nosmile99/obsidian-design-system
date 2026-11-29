@@ -1,0 +1,336 @@
+<!-- @dsCard group="Form" height=1280 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>DateRangePicker</title>
+<style>
+  .rp-pad{padding:20px}
+  .rp-pad + .rp-pad{margin-top:16px}
+  .rp-sec{display:grid;gap:10px}
+  .rp-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .rp-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  .rp-row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+  .field-label{display:block;font:700 12px/1.45 var(--font-body);letter-spacing:.02em;color:var(--muted,#9a9dab)}
+  .range-picker{display:grid;gap:6px}
+  .range-btn{display:inline-flex;align-items:center;gap:10px;height:38px;padding:0 12px;
+    border-radius:10px;border:1px solid var(--line-strong,#ffffff1a);background:var(--fill,#ffffff0a);
+    font:600 13px/1 var(--font-mono);color:var(--text,#f4f4f6);cursor:pointer;text-align:left;white-space:nowrap}
+  .range-btn:hover{background:var(--fill-hover,#ffffff1a)}
+  .range-btn:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .range-btn .ic{color:var(--muted,#9a9dab)}
+  .range-btn.is-empty{font-family:var(--font-body);font-weight:400}
+  .range-btn.is-empty .ml{color:var(--faint,#8d909e)}
+  .range-btn[aria-expanded="true"]{border-color:var(--focus-line,#e5c15880)}
+  .range-pop{width:604px;max-width:calc(100vw - 32px);padding:12px;gap:8px}
+  .range-head{display:flex;align-items:center;justify-content:space-between}
+  .range-nav{width:30px;height:30px;border-radius:10px}
+  .range-nav .flip{rotate:180deg}
+  .range-title{font-family:var(--font-display);font-weight:600;font-size:14px}
+  .range-months{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .range-dow{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;
+    font-family:var(--font-mono);font-size:10.5px;color:var(--faint,#8d909e);letter-spacing:.04em;margin-bottom:4px}
+  .range-body{position:relative;height:222px}
+  .range-grid{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(6,1fr);gap:2px;height:100%}
+  .range-old{position:absolute;inset:0}
+  .range-day{display:grid;place-items:center;padding:0;border:1px solid transparent;border-radius:10px;
+    background:none;font-size:13px;font-weight:600;color:var(--text,#f4f4f6)}
+  .range-day.is-out{color:var(--faint,#8d909e);font-weight:500}
+  .range-day:not(.is-start):not(.is-end):hover{background:color-mix(in srgb,#fff 8%,transparent)}
+  .range-day.is-today{border-color:var(--focus-line,#e5c15880);color:var(--gold-pale,#fde68a)}
+  .range-day.is-in-range,.range-day.is-preview{background:var(--item-hover-fill,#e5c1580f)}
+  .range-day.is-start,.range-day.is-end{background:linear-gradient(135deg,var(--gold-light,#f0d27a),var(--gold-deep,#c99e32));border-color:var(--gold-edge,#fff3c999);color:var(--on-gold,#0d0e12)}
+  .range-day:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .range-presets{display:flex;gap:8px}
+  .range-foot{display:flex;justify-content:space-between;align-items:center;margin-top:4px;padding-top:12px;border-top:1px solid var(--line,#ffffff14)}
+  .range-count{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .btn-2{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 14px;
+    border-radius:10px;border:1px solid var(--amber-line,#fbbf244d);background:var(--fill,#ffffff0a);
+    font:600 12.5px/1 var(--font-body);color:var(--gold-pale,#fde68a);cursor:pointer}
+  .btn-2:hover{background:var(--fill-hover,#ffffff1a)}
+  .btn-sm{height:30px;padding:0 10px;font-size:12px}
+  .field-err-wrap{min-height:18px}
+  .field-err{font:600 12px/1.45 var(--font-body);color:var(--danger,#fca5a5)}
+  .range-picker.is-err .range-btn{border-color:var(--error-line,#f87171b3);box-shadow:0 0 0 3px #f871711f}
+  .range-picker.is-disabled .range-btn{color:var(--muted,#9a9dab);cursor:not-allowed}
+  .range-picker.is-disabled .range-btn:hover{background:var(--fill,#ffffff0a)}
+  .rp-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .rp-status b{color:var(--text,#f4f4f6);font-weight:600}
+  @media (max-width:760px){
+    .range-months{grid-template-columns:1fr}
+    .range-pop{width:292px;max-height:calc(100dvh - 120px);overflow-y:auto}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .range-day{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface rp-pad">
+  <div class="rp-sec">
+    <span class="rp-cap">Sprint 14 · rentang sudah dipilih</span>
+    <div class="rp-row">
+      <div class="range-picker" id="rp1">
+        <label class="field-label" id="rp1Lab">Rentang sprint</label>
+        <button class="range-btn" id="rp1Btn" type="button" aria-haspopup="dialog" aria-expanded="true" aria-labelledby="rp1Lab rp1Btn"><span class="ml"><span class="ml-cur">2–13 Nov 2026</span></span></button>
+      </div>
+      <div class="menu range-pop v-obsidian-surface" role="dialog" aria-label="Pilih rentang tanggal" style="position:relative" id="rp1Pop">
+        <div class="range-head">
+          <button class="btn-2 icon-btn range-nav" type="button" data-nav="-1" aria-label="Bulan sebelumnya"></button>
+          <span class="range-title"><span class="ml"><span class="ml-cur"></span></span></span>
+          <button class="btn-2 icon-btn range-nav" type="button" data-nav="1" aria-label="Bulan berikutnya"></button>
+        </div>
+        <div class="range-months">
+          <div class="range-month"><div class="range-dow" aria-hidden="true"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div><div class="range-body"></div></div>
+          <div class="range-month"><div class="range-dow" aria-hidden="true"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div><div class="range-body"></div></div>
+        </div>
+        <div class="range-presets">
+          <button class="btn-2 btn-sm" type="button" data-preset="week">Minggu ini</button>
+          <button class="btn-2 btn-sm" type="button" data-preset="month">Bulan ini</button>
+        </div>
+        <div class="range-foot">
+          <button class="btn-2 btn-sm" type="button" data-act="clear">Hapus</button>
+          <span class="range-count" role="status">12 hari</span>
+        </div>
+      </div>
+    </div>
+    <p class="rp-status" id="rp1Status" role="status">Dipilih: <b>2–13 Nov 2026 · 12 hari</b></p>
+  </div>
+  <p class="rp-note">Dua bulan berdampingan supaya ujung rentang selalu terlihat; klik pertama menandai awal, klik kedua menandai akhir dan memastikan rentang. Panel ditampilkan terbuka agar terlihat; di pemakaian nyata pemicu membuka dan menutupnya.</p>
+</div>
+<div class="v-obsidian-surface rp-pad">
+  <div class="rp-sec">
+    <span class="rp-cap">Rentang lintas bulan · kosong</span>
+    <div class="rp-row">
+      <div class="range-picker" id="rp2">
+        <label class="field-label" id="rp2Lab">Rentang laporan</label>
+        <button class="range-btn is-empty" id="rp2Btn" type="button" aria-haspopup="dialog" aria-expanded="true" aria-labelledby="rp2Lab rp2Btn"><span class="ml"><span class="ml-cur">Pilih rentang</span></span></button>
+      </div>
+      <div class="menu range-pop v-obsidian-surface" role="dialog" aria-label="Pilih rentang tanggal" style="position:relative" id="rp2Pop">
+        <div class="range-head">
+          <button class="btn-2 icon-btn range-nav" type="button" data-nav="-1" aria-label="Bulan sebelumnya"></button>
+          <span class="range-title"><span class="ml"><span class="ml-cur"></span></span></span>
+          <button class="btn-2 icon-btn range-nav" type="button" data-nav="1" aria-label="Bulan berikutnya"></button>
+        </div>
+        <div class="range-months">
+          <div class="range-month"><div class="range-dow" aria-hidden="true"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div><div class="range-body"></div></div>
+          <div class="range-month"><div class="range-dow" aria-hidden="true"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div><div class="range-body"></div></div>
+        </div>
+        <div class="range-presets">
+          <button class="btn-2 btn-sm" type="button" data-preset="week">Minggu ini</button>
+          <button class="btn-2 btn-sm" type="button" data-preset="month">Bulan ini</button>
+        </div>
+        <div class="range-foot">
+          <button class="btn-2 btn-sm" type="button" data-act="clear">Hapus</button>
+          <span class="range-count" role="status">—</span>
+        </div>
+      </div>
+    </div>
+    <p class="rp-status" id="rp2Status" role="status">Belum ada rentang dipilih.</p>
+  </div>
+  <p class="rp-note">Arahkan kursor dari tanggal awal ke tanggal akhir untuk melihat pratinjau span sebelum klik kedua. Klik sebelum tanggal awal memulai ulang rentang dari hari itu.</p>
+</div>
+<div class="v-obsidian-surface rp-pad">
+  <div class="rp-sec">
+    <span class="rp-cap">Galat · nonaktif</span>
+    <div class="rp-row">
+      <div class="range-picker is-err" id="rp3">
+        <label class="field-label" id="rp3Lab">Tanggal akhir</label>
+        <button class="range-btn" id="rp3Btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="rp3Lab rp3Btn"><span class="ml"><span class="ml-cur">20–10 Nov 2026</span></span></button>
+        <div class="field-err-wrap"><span class="field-err">Tanggal akhir harus setelah tanggal mulai.</span></div>
+      </div>
+      <div class="range-picker is-disabled" id="rp4">
+        <label class="field-label" id="rp4Lab">Rentang sprint</label>
+        <button class="range-btn" id="rp4Btn" type="button" disabled aria-labelledby="rp4Lab rp4Btn"><span class="ml"><span class="ml-cur">8–19 Des 2026</span></span></button>
+        <div class="field-err-wrap"><span class="field-err" style="color:var(--faint,#8d909e);font-weight:400">Terkunci · butuh paket tim</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="rp-note">Galat memakai pola Input: garis merah di pemicu dan pesan di bawah, dalam bungkus tinggi tetap supaya formulir tidak melompat. Yang nonaktif tidak pernah membuka panel.</p>
+</div>
+</div>
+
+<script>
+(function(){
+  var O = window.Obsidian || null;
+  var MONTHS = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  var today = new Date(); today.setHours(0,0,0,0);
+  var atMidnight = function(d){ var c = new Date(d); c.setHours(0,0,0,0); return c; };
+  var key = function(d){ return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+  var short = function(d){ return d.toLocaleDateString('id-ID', {day: 'numeric', month: 'short'}); };
+  var long = function(d){ return d.toLocaleDateString('id-ID', {day: 'numeric', month: 'short', year: 'numeric'}); };
+  var fmtRange = function(s, e){
+    if (!s) return 'Pilih rentang';
+    if (!e) return long(s);
+    if (+s === +e) return long(s);
+    if (s.getMonth() === e.getMonth() && s.getFullYear() === e.getFullYear()) return s.getDate() + '–' + long(e);
+    if (s.getFullYear() === e.getFullYear()) return short(s) + '–' + long(e);
+    return long(s) + '–' + long(e);
+  };
+  var dayCount = function(s, e){ return Math.round((e - s) / 86400000) + 1; };
+
+  function init(rootId, opts){
+    var root = document.getElementById(rootId);
+    var btn = document.getElementById(rootId + 'Btn');
+    var pop = document.getElementById(rootId + 'Pop');
+    var status = document.getElementById(rootId + 'Status');
+    var title = pop.querySelector('.range-title .ml');
+    var count = pop.querySelector('.range-count');
+    var bodies = pop.querySelectorAll('.range-body');
+    var view = new Date(opts.view.getFullYear(), opts.view.getMonth(), 1);
+    var sel = opts.value ? {start: atMidnight(opts.value.start), end: atMidnight(opts.value.end)} : {start: null, end: null};
+    var navs = pop.querySelectorAll('.range-nav');
+    if (O && O.icon){ navs[0].innerHTML = O.icon('chev', 'flip'); navs[1].innerHTML = O.icon('chev'); }
+    if (O && O.icon && !btn.querySelector('.ic')){ btn.insertAdjacentHTML('afterbegin', O.icon('cal')); }
+
+    function titleText(){
+      var m1 = view, m2 = new Date(view.getFullYear(), view.getMonth() + 1, 1);
+      if (m1.getFullYear() === m2.getFullYear()) return MONTHS[m1.getMonth()] + ' – ' + MONTHS[m2.getMonth()] + ' ' + m1.getFullYear();
+      return MONTHS[m1.getMonth()] + ' ' + m1.getFullYear() + ' – ' + MONTHS[m2.getMonth()] + ' ' + m2.getFullYear();
+    }
+    function render(dir){
+      var months = [view, new Date(view.getFullYear(), view.getMonth() + 1, 1)];
+      var hadOld = !!bodies[0].querySelector('.range-grid');
+      if (O && O.morph) O.morph(title, titleText(), hadOld);
+      else title.querySelector('.ml-cur').textContent = titleText();
+      months.forEach(function(m, mi){
+        var first = new Date(m.getFullYear(), m.getMonth(), 1);
+        var start = new Date(first); start.setDate(1 - ((first.getDay() + 6) % 7));
+        var g = O ? O.el('div', 'range-grid') : document.createElement('div');
+        g.className = 'range-grid';
+        for (var i = 0; i < 42; i++){
+          var d = new Date(start); d.setDate(start.getDate() + i);
+          var b = O ? O.el('button', 'range-day no-swell', String(d.getDate())) : document.createElement('button');
+          b.className = 'range-day no-swell' + (d.getMonth() !== m.getMonth() ? ' is-out' : '') + (+d === +today ? ' is-today' : '');
+          b.type = 'button'; b._d = d; b.dataset.date = key(d);
+          b.setAttribute('aria-label', long(d));
+          g.appendChild(b);
+        }
+        var body = bodies[mi];
+        var old = body.querySelector('.range-grid');
+        if (old){
+          old.classList.add('range-old'); old.inert = true;
+          if (O && O.vanish) O.vanish(old, {kind: 'dl', dir: -dir * 14});
+          body.appendChild(g);
+          if (O && O.appear) O.appear(g, {kind: 'dl', glow: false});
+        } else body.appendChild(g);
+      });
+      mark();
+    }
+    function mark(){
+      pop.querySelectorAll('.range-day').forEach(function(b){
+        var d = b._d, on = false, cls = '';
+        var s = sel.start, e = sel.end;
+        if (s && e && +d > +s && +d < +e){ on = true; cls = 'is-in-range'; }
+        b.classList.toggle('is-in-range', on);
+        b.classList.toggle('is-start', !!s && +d === +s);
+        b.classList.toggle('is-end', !!e && +d === +e);
+        var state = '';
+        if (s && +d === +s) state = ', awal rentang';
+        else if (e && +d === +e) state = ', akhir rentang';
+        else if (on) state = ', dalam rentang';
+        b.setAttribute('aria-label', long(d) + state);
+      });
+    }
+    function preview(to){
+      pop.querySelectorAll('.range-day.is-preview').forEach(function(b){ b.classList.remove('is-preview'); });
+      if (!sel.start || sel.end || !to) return;
+      var lo = to < sel.start ? to : sel.start, hi = to < sel.start ? sel.start : to;
+      pop.querySelectorAll('.range-day').forEach(function(b){
+        if (+b._d > +lo && +b._d < +hi) b.classList.add('is-preview');
+      });
+    }
+    function setBtn(){
+      btn.classList.toggle('is-empty', !sel.start);
+      var label = fmtRange(sel.start, sel.end);
+      if (O && O.morph) O.morph(btn.querySelector('.ml'), label);
+      else btn.querySelector('.ml-cur').textContent = label;
+      if (status) status.innerHTML = sel.start
+        ? 'Dipilih: <b>' + label + (sel.end ? ' · ' + dayCount(sel.start, sel.end) + ' hari' : '') + '</b>'
+        : 'Belum ada rentang dipilih.';
+      if (count) count.textContent = !sel.start ? '—' : (!sel.end ? 'Pilih tanggal akhir.' : dayCount(sel.start, sel.end) + ' hari');
+    }
+    function confirm(){
+      root.classList.remove('is-err');
+      setBtn();
+      btn.setAttribute('aria-expanded', 'false');
+      btn.focus();
+    }
+    function pick(d){
+      d = atMidnight(d);
+      if (sel.start && sel.end){ sel = {start: d, end: null}; }
+      else if (!sel.start){ sel.start = d; }
+      else if (+d === +sel.start){ sel.start = null; }
+      else if (d < sel.start){ sel.start = d; }
+      else { sel.end = d; }
+      preview(null);
+      mark();
+      if (sel.start && sel.end) confirm();
+      else setBtn();
+    }
+    function focusDay(d){
+      var b = pop.querySelector('[data-date="' + key(atMidnight(d)) + '"]');
+      if (b) b.focus();
+    }
+
+    pop.addEventListener('click', function(e){
+      var n = e.target.closest('[data-nav]'), day = e.target.closest('.range-day'),
+          preset = e.target.closest('[data-preset]'), act = e.target.closest('[data-act]');
+      if (n){ view.setMonth(view.getMonth() + (+n.dataset.nav)); render(+n.dataset.nav); }
+      else if (day){ pick(day._d); }
+      else if (preset){
+        var s, en;
+        if (preset.dataset.preset === 'week'){
+          s = new Date(today); s.setDate(today.getDate() - ((today.getDay() + 6) % 7));
+          en = new Date(s); en.setDate(s.getDate() + 6);
+        } else {
+          s = new Date(today.getFullYear(), today.getMonth(), 1);
+          en = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+        }
+        sel = {start: s, end: en};
+        mark();
+        confirm();
+      }
+      else if (act){
+        sel = {start: null, end: null};
+        preview(null);
+        mark();
+        setBtn();
+      }
+    });
+    pop.addEventListener('mouseover', function(e){
+      var day = e.target.closest('.range-day');
+      preview(day ? day._d : null);
+    });
+    pop.addEventListener('mouseleave', function(){ preview(null); });
+    pop.addEventListener('keydown', function(e){
+      var day = e.target.closest('.range-day');
+      if (!day) return;
+      var d = day._d, handled = true;
+      if (e.key === 'ArrowRight') d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+      else if (e.key === 'ArrowLeft') d = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1);
+      else if (e.key === 'ArrowDown') d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 7);
+      else if (e.key === 'ArrowUp') d = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 7);
+      else if (e.key === 'Home') d = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7));
+      else if (e.key === 'End') d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + (6 - ((d.getDay() + 6) % 7)));
+      else if (e.key === 'Enter' || e.key === ' '){ pick(d); }
+      else if (e.key === 'Escape'){ btn.focus(); }
+      else handled = false;
+      if (!handled) return;
+      e.preventDefault();
+      if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Escape') focusDay(d);
+    });
+    btn.addEventListener('click', function(){
+      btn.setAttribute('aria-expanded', 'true');
+      focusDay(sel.start || today);
+    });
+
+    render(0);
+    setBtn();
+  }
+
+  init('rp1', {view: new Date(2026, 10, 1), value: {start: new Date(2026, 10, 2), end: new Date(2026, 10, 13)}});
+  init('rp2', {view: new Date(2026, 10, 1), value: null});
+})();
+</script>
+</body>
+</html>

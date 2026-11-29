@@ -1,0 +1,16 @@
+<!-- @dsCard group="Motion" height=140 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Roller</title></head>
+<body>
+<div class="ds-col"><span class="font-mono-tech" style="font-size:30px;font-weight:600;line-height:1.2"><span class="roller" id="r"></span></span>
+<div class="ds-stage" style="padding:0"><button class="btn-2 btn-sm" id="a">−1</button><button class="btn-2 btn-sm" id="b">+1</button><button class="btn-2 btn-sm" id="c">+10</button><button class="btn-2 btn-sm" id="d">+100</button></div></div>
+<script>
+(function(){ var O=window.Obsidian, I=O.icon;
+var n=7, el=document.getElementById('r'), r=O.Roller(el); r.set(n);
+var s=function(v){ n=Math.max(0,v); r.set(n); O.pop(el); };
+document.getElementById('a').onclick=function(){s(n-1)}; document.getElementById('b').onclick=function(){s(n+1)}; document.getElementById('c').onclick=function(){s(n+10)}; document.getElementById('d').onclick=function(){s(n+100)};
+})();
+</script>
+</body>
+</html>

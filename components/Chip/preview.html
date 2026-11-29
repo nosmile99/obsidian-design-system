@@ -1,0 +1,19 @@
+<!-- @dsCard group="Actions" height=120 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Chip</title></head>
+<body>
+<div class="ds-col"><div class="chips" id="chips" role="group" aria-label="Filter label"></div>
+<button class="btn-2 btn-sm" id="reset" type="button" hidden>Reset filter</button></div>
+<script>
+(function(){ var O=window.Obsidian, I=O.icon;
+var L=['Dev','Desain','Riset','Konten','Docs'], box=document.getElementById('chips'), reset=document.getElementById('reset'); reset._on=false;
+box.innerHTML=L.map(function(n,i){return '<button class="chip'+(i?'':' is-selected')+'" type="button" aria-pressed="'+(!i)+'"><span class="dot tone-'+n.toLowerCase()+'"></span>'+n+'</button>';}).join('');
+var sync=function(){ O.toggleShown(reset, !!box.querySelector('.is-selected')); };
+box.addEventListener('click',function(e){var b=e.target.closest('.chip'); if(!b)return; var on=!b.classList.contains('is-selected'); b.classList.toggle('is-selected',on); b.setAttribute('aria-pressed',on); sync();});
+reset.addEventListener('click',function(){ box.querySelectorAll('.chip').forEach(function(b){b.classList.remove('is-selected'); b.setAttribute('aria-pressed','false');}); sync(); });
+sync();
+})();
+</script>
+</body>
+</html>

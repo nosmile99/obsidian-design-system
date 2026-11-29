@@ -1,0 +1,167 @@
+<!-- @dsCard group="Form" height=560 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>RadioGroup</title>
+<style>
+  .rg-pad{padding:20px}
+  .rg-pad + .rg-pad{margin-top:16px}
+  .rg-sec{display:grid;gap:10px}
+  .rg-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .rg-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  .field-label{display:block;font:700 12px/1.45 var(--font-body);letter-spacing:.02em;color:var(--muted,#9a9dab)}
+  .radio-group{display:grid;gap:6px}
+  .radio-stack{display:grid;gap:8px}
+  .radio-row{display:flex;flex-wrap:wrap;gap:12px}
+  .radio{display:flex;align-items:flex-start;gap:10px;min-height:40px;padding:8px 10px;
+    border-radius:10px;border:1px solid transparent;cursor:pointer;
+    font:600 13px/1.2 var(--font-body);color:var(--text,#f4f4f6)}
+  .radio:hover{background:var(--item-hover-fill,#e5c1580f);border-color:var(--item-hover-line,#e5c15866)}
+  .radio input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+  .radio-dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;
+    border:1px solid var(--line-strong,#ffffff1a);background:var(--fill,#ffffff0a);
+    display:grid;place-items:center}
+  .radio-dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent,#e5c158);
+    transform:scale(0);transition:transform 161ms cubic-bezier(.25,1.08,.35,1)}
+  .radio input:checked + .radio-dot{border-color:var(--item-hover-line,#e5c15866)}
+  .radio input:checked + .radio-dot::after{transform:scale(1)}
+  .radio input:focus-visible + .radio-dot{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .radio-sm .radio-dot{width:16px;height:16px}
+  .radio-sm .radio-dot::after{width:7px;height:7px}
+  .radio-body{display:grid;gap:2px;min-width:0}
+  .radio-note{font:400 11.5px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .radio.is-disabled{color:var(--muted,#9a9dab);cursor:not-allowed}
+  .radio.is-disabled:hover{background:transparent;border-color:transparent}
+  .radio.is-disabled .radio-dot{border-color:var(--line,#ffffff14);background:transparent}
+  .radio.is-disabled input:checked + .radio-dot::after{background:var(--muted,#9a9dab)}
+  .field-err-wrap{min-height:18px}
+  .field-err{font:600 12px/1.45 var(--font-body);color:var(--danger,#fca5a5)}
+  .radio-group.is-err .radio-dot{border-color:var(--error-line,#f87171b3)}
+  .rg-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .rg-status b{color:var(--text,#f4f4f6);font-weight:600}
+  .btn-2{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 14px;
+    border-radius:10px;border:1px solid var(--amber-line,#fbbf244d);background:var(--fill,#ffffff0a);
+    font:600 12.5px/1 var(--font-body);color:var(--gold-pale,#fde68a);cursor:pointer}
+  .btn-2:hover{background:var(--fill-hover,#ffffff1a)}
+  @media (max-width: 760px){
+    .radio-row{flex-direction:column;gap:8px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .radio-dot::after{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface rg-pad">
+  <div class="rg-sec">
+    <span class="rg-cap">Visibilitas papan</span>
+    <fieldset class="radio-group" id="visGroup" style="border:0;padding:0;margin:0">
+      <legend class="field-label">Siapa yang bisa melihat papan ini</legend>
+      <div class="radio-stack">
+        <label class="radio">
+          <input type="radio" name="visibilitas" value="privat">
+          <span class="radio-dot" aria-hidden="true"></span>
+          <span class="radio-body">Privat<span class="radio-note">Hanya kamu</span></span>
+        </label>
+        <label class="radio">
+          <input type="radio" name="visibilitas" value="tim" checked>
+          <span class="radio-dot" aria-hidden="true"></span>
+          <span class="radio-body">Tim<span class="radio-note">Semua anggota tim produk</span></span>
+        </label>
+        <label class="radio">
+          <input type="radio" name="visibilitas" value="publik">
+          <span class="radio-dot" aria-hidden="true"></span>
+          <span class="radio-body">Publik<span class="radio-note">Siapa saja dengan tautan</span></span>
+        </label>
+        <label class="radio is-disabled">
+          <input type="radio" name="visibilitas" value="organisasi" disabled>
+          <span class="radio-dot" aria-hidden="true"></span>
+          <span class="radio-body">Organisasi<span class="radio-note">Terkunci · butuh paket tim</span></span>
+        </label>
+      </div>
+    </fieldset>
+    <p class="rg-status" id="visStatus" role="status">Dipilih: <b>Tim</b></p>
+  </div>
+  <p class="rg-note">Satu nilai per grup, selalu terlihat. Panah atas dan bawah memindahkan pilihan, tanpa skrip.</p>
+</div>
+<div class="v-obsidian-surface rg-pad">
+  <div class="rg-sec">
+    <span class="rg-cap">Prioritas · baris</span>
+    <fieldset class="radio-group" style="border:0;padding:0;margin:0">
+      <legend class="field-label">Prioritas kartu</legend>
+      <div class="radio-row">
+        <label class="radio radio-sm">
+          <input type="radio" name="prioritas" value="rendah">
+          <span class="radio-dot" aria-hidden="true"></span>
+          <span class="radio-body">Rendah</span>
+        </label>
+        <label class="radio radio-sm">
+          <input type="radio" name="prioritas" value="sedang" checked>
+          <span class="radio-dot" aria-hidden="true"></span>
+          <span class="radio-body">Sedang</span>
+        </label>
+        <label class="radio radio-sm">
+          <input type="radio" name="prioritas" value="tinggi">
+          <span class="radio-dot" aria-hidden="true"></span>
+          <span class="radio-body">Tinggi</span>
+        </label>
+      </div>
+    </fieldset>
+  </div>
+  <p class="rg-note">Dua atau tiga opsi pendek boleh duduk sebaris. Baris membungkus di bawah 760px dan tidak pernah menggulir horizontal.</p>
+</div>
+<div class="v-obsidian-surface rg-pad">
+  <div class="rg-sec">
+    <span class="rg-cap">Wajib diisi · galat</span>
+    <fieldset class="radio-group" id="modeGroup" style="border:0;padding:0;margin:0">
+      <legend class="field-label">Mode sprint</legend>
+      <div class="radio-stack">
+        <label class="radio">
+          <input type="radio" name="mode" value="mingguan">
+          <span class="radio-dot" aria-hidden="true"></span>
+          <span class="radio-body">Mingguan<span class="radio-note">Sprint 1 minggu</span></span>
+        </label>
+        <label class="radio">
+          <input type="radio" name="mode" value="dua-mingguan">
+          <span class="radio-dot" aria-hidden="true"></span>
+          <span class="radio-body">Dua mingguan<span class="radio-note">Sprint 2 minggu</span></span>
+        </label>
+      </div>
+      <div class="field-err-wrap"><span class="field-err" id="modeErr" hidden>Pilih satu opsi.</span></div>
+    </fieldset>
+    <div><button class="btn-2" id="modeSave" type="button">Simpan</button></div>
+  </div>
+  <p class="rg-note">Galat muncul saat menyimpan tanpa pilihan, dan hilang begitu satu opsi dipilih. Formulir tidak pernah melompat.</p>
+</div>
+</div>
+
+<script>
+(function(){
+  var vis = document.getElementById('visGroup');
+  var status = document.getElementById('visStatus');
+  vis.addEventListener('change', function(e){
+    var label = e.target.closest('.radio').querySelector('.radio-body').firstChild.textContent;
+    status.innerHTML = 'Dipilih: <b>' + label + '</b>';
+  });
+  var mode = document.getElementById('modeGroup');
+  var err = document.getElementById('modeErr');
+  var save = document.getElementById('modeSave');
+  mode.addEventListener('change', function(){
+    mode.classList.remove('is-err');
+    err.hidden = true;
+  });
+  save.addEventListener('click', function(){
+    var picked = mode.querySelector('input:checked');
+    if (!picked){
+      mode.classList.add('is-err');
+      err.hidden = false;
+      mode.querySelector('input').focus();
+    } else {
+      mode.classList.remove('is-err');
+      err.hidden = true;
+    }
+  });
+})();
+</script>
+</body>
+</html>

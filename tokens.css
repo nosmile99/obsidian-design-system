@@ -1,0 +1,111 @@
+/* Obsidian — generated from tokens.json */
+:root, [data-theme="dark"] {
+  --bg: #08090c;
+  --text: #f4f4f6;
+  --text-soft: #d5d7df;
+  --text-dim: #c7c9d3;
+  --muted: #9a9dab;
+  --faint: #8d909e;
+  --accent: #e5c158;
+  --accent-ink: #08090c;
+  --gold-light: #f0d27a;
+  --gold-deep: #c99e32;
+  --on-gold: #0d0e12;
+  --gold-pale: #fde68a;
+  --gold-edge: #fff3c999;
+  --amber-fill: #fbbf2426;
+  --amber-line: #fbbf244d;
+  --surface-top: #1e2028;
+  --surface-bottom: #0e1015;
+  --surface-line: #e5c15840;
+  --item-top: #ffffff0d;
+  --item-bottom: #ffffff05;
+  --item-hover-line: #e5c15866;
+  --item-hover-fill: #e5c1580f;
+  --fill: #ffffff0a;
+  --fill-hover: #ffffff1a;
+  --line: #ffffff14;
+  --line-strong: #ffffff1a;
+  --line-chip: #ffffff1f;
+  --focus-line: #e5c15880;
+  --topbar-fill: #08090ce0;
+  --backdrop: #040508bd;
+  --option-fill: #14161c;
+  --lens-top: #ffffff;
+  --lens-bottom: #e9eaef;
+  --glow-gold: #e5c15817;
+  --glow-blue: #6e82ff0d;
+  --danger: #fca5a5;
+  --danger-line: #f8717159;
+  --error-line: #f87171b3;
+  --success-light: #6ee7b7;
+  --success-deep: #10b981;
+  --success-edge: #a7f3d0;
+  --status-backlog: #a1a8bb;
+  --status-doing: #72abff;
+  --status-blocked: #ff8282;
+  --status-done: #34d399;
+  --label-dev: #7db2ff;
+  --label-desain: #b79bff;
+  --label-riset: #f1d36b;
+  --label-konten: #ff9db5;
+  --label-docs: #6ee7b7;
+  --shadow-surface: 0 24px 48px -12px #000000bf, inset 0 1px 0 #ffffff1a;
+  --shadow-modal: 0 40px 90px -20px #000000e6, 0 0 0 1px #e5c1582e, inset 0 1px 0 #ffffff1a;
+  --shadow-gold: 0 8px 24px -4px #e5c15859, inset 0 1px 1px #ffffffa6;
+  --shadow-gold-hover: 0 12px 30px -4px #e5c1588c, inset 0 1px 2px #ffffffcc;
+  --shadow-confirm: 0 8px 24px -4px #10b98173;
+  --shadow-lens: 0 6px 16px -4px #00000099, inset 0 1px 0 #ffffff;
+  --shadow-drag: 0 28px 50px -10px #000000bf, 0 0 30px #e5c1582e;
+  --shadow-lift: 0 30px 54px -12px #000000cc, 0 0 34px #e5c15833;
+  --shadow-glow: 0 0 25px #e5c15880;
+  --shadow-thumb: 0 2px 6px #00000080;
+  --shadow-dropline: 0 0 14px #e5c158b3;
+}
+:root {
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-18: 18px;
+  --space-20: 20px;
+  --space-22: 22px;
+  --space-24: 24px;
+  --space-28: 28px;
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-9: 9px;
+  --radius-10: 10px;
+  --radius-11: 11px;
+  --radius-12: 12px;
+  --radius-14: 14px;
+  --radius-18: 18px;
+  --radius-full: 999px;
+  --z-topbar: 30;
+  --z-layer: 70;
+  --z-fly: 90;
+  --z-toast: 100;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+.type-display { font-family: var(--font-serif); font-size: 60px; line-height: 1; font-weight: 400; letter-spacing: -0.01em; }
+.type-brand { font-family: var(--font-display); font-size: 16px; line-height: 1.45; font-weight: 700; letter-spacing: 0.01em; }
+.type-block-title { font-family: var(--font-display); font-size: 16px; line-height: 1.45; font-weight: 600; }
+.type-column-title { font-family: var(--font-display); font-size: 14px; line-height: 1.45; font-weight: 600; letter-spacing: 0.01em; }
+.type-modal-title { font-family: var(--font-body); font-size: 24px; line-height: 1.25; font-weight: 700; letter-spacing: -0.005em; }
+.type-body { font-family: var(--font-body); font-size: 14px; line-height: 1.45; font-weight: 400; }
+.type-card-title { font-family: var(--font-body); font-size: 14px; line-height: 1.35; font-weight: 600; }
+.type-label { font-family: var(--font-body); font-size: 13px; line-height: 1.2; font-weight: 600; }
+.type-small { font-family: var(--font-body); font-size: 12.5px; line-height: 1.45; font-weight: 600; }
+.type-field-label { font-family: var(--font-body); font-size: 12px; line-height: 1.45; font-weight: 700; letter-spacing: 0.02em; }
+.type-meta { font-family: var(--font-body); font-size: 11.5px; line-height: 1.45; font-weight: 400; }
+.type-tag { font-family: var(--font-body); font-size: 11px; line-height: 1.8; font-weight: 700; letter-spacing: 0.01em; }
+.type-metric { font-family: var(--font-mono); font-size: 30px; line-height: 1.2; font-weight: 600; }
+.type-eyebrow { font-family: var(--font-mono); font-size: 11px; line-height: 1.45; font-weight: 400; letter-spacing: 0.16em; }
+.type-overline { font-family: var(--font-mono); font-size: 10.5px; line-height: 1.45; font-weight: 400; letter-spacing: 0.14em; }
+.type-mono-meta { font-family: var(--font-mono); font-size: 11.5px; line-height: 1.45; font-weight: 400; }

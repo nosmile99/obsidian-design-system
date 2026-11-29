@@ -1,0 +1,28 @@
+<!-- @dsCard group="Forms" height=360 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Input</title></head>
+<body>
+<div class="ds-stage" style="display:block;max-width:520px"><form class="kit-form" id="f" novalidate style="display:flex;flex-direction:column;gap:14px">
+<label class="search"><span id="si"></span><span class="sr">Cari kartu</span><input type="search" placeholder="Cari kartu" autocomplete="off"></label>
+<div class="field"><label class="m-lab" for="t">Judul tugas</label><input class="inp" id="t" autocomplete="off" maxlength="80" placeholder="Contoh: Uji refund QRIS"><div class="field-err-wrap"><p class="field-err" id="err" hidden></p></div></div>
+<div class="field"><div class="field-top"><label class="m-lab" for="n">Catatan</label><span class="ck-count"><span class="roller" id="ch"></span>/120</span></div><textarea class="m-desc" id="n" rows="2" maxlength="120" placeholder="Opsional"></textarea></div>
+<div><button class="v-obsidian-btn" type="submit"><span class="ml"><span class="ml-cur">Buat kartu</span></span></button></div>
+</form></div>
+<script>
+(function(){ var O=window.Obsidian, I=O.icon;
+document.getElementById('si').outerHTML=I('search');
+var t=document.getElementById('t'), err=document.getElementById('err'), n=document.getElementById('n'); err._on=false;
+var ch=O.Roller(document.getElementById('ch')); ch.set(0);
+n.addEventListener('input',function(){ ch.set(n.value.length); });
+var show=function(m){ err.textContent=m; t.classList.add('is-err'); t.setAttribute('aria-invalid','true'); O.toggleShown(err,true); };
+var hide=function(){ t.classList.remove('is-err'); t.removeAttribute('aria-invalid'); O.toggleShown(err,false); };
+t.addEventListener('input',function(){ if(t.value.trim().length>=3) hide(); });
+document.getElementById('f').addEventListener('submit',function(e){ e.preventDefault(); var v=t.value.trim();
+  if(v.length<3){ show(v?'Judul minimal 3 karakter.':'Judul wajib diisi.'); t.focus(); return; }
+  var b=e.target.querySelector('.v-obsidian-btn'), ml=b.querySelector('.ml'); b.classList.add('is-confirmed'); O.morph(ml,'Kartu dibuat');
+  t.value=''; n.value=''; O.grow(n); ch.set(0); setTimeout(function(){ b.classList.remove('is-confirmed'); O.morph(ml,'Buat kartu'); },O.motion().confirmHold); });
+})();
+</script>
+</body>
+</html>

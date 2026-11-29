@@ -1,0 +1,36 @@
+<!-- @dsCard group="Disclosure" height=680 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Comment thread</title></head>
+<body>
+<div class="ds-stage" style="display:block;max-width:520px"><section class="v-obsidian-surface" style="padding:20px;display:flex;flex-direction:column;gap:16px">
+<header style="display:flex;align-items:flex-start;justify-content:space-between"><div><h3 class="font-display" style="margin:0;font-size:16px;font-weight:600">Thread diskusi</h3><p style="margin:4px 0 0;color:var(--muted);font-size:12.5px">Integrasi gateway QRIS</p></div><span class="badge font-mono-tech" id="nb"><span class="roller" id="n"></span></span></header>
+<ol class="thread" id="th"></ol>
+<form class="cm-form" id="cf"><label class="sr" for="ct">Tulis komentar</label><textarea id="ct" class="m-desc" rows="2" maxlength="240" placeholder="Tulis komentar"></textarea><button class="v-obsidian-btn btn-sm" type="submit" id="send"></button></form>
+</section></div>
+<script>
+(function(){ var O=window.Obsidian, I=O.icon;
+var S=[{n:'Bagas Putra',i:'BG',h:212,at:'09:12',t:'Vendor bilang sertifikat produksi keluar Kamis. Kartu QRIS tetap Blocked sampai itu.',likes:2,liked:false,r:[{n:'Aulia Rahma',i:'AU',h:42,at:'09:40',t:'Oke. Sementara aku siapkan skenario uji refund di sandbox.',likes:1,liked:false}]},
+{n:'Citra Lestari',i:'CT',h:330,at:'10:05',t:'Copy halaman harga sudah masuk review. Butuh angka final dari tim bisnis.',likes:0,liked:false,r:[]}];
+document.getElementById('send').innerHTML=I('send')+'Kirim';
+var th=document.getElementById('th'), count=3, nr=O.Roller(document.getElementById('n')); nr.set(count);
+function cm(c,reply){ var li=O.el('li','cm');
+ li.innerHTML='<span class="avatar" style="--h:'+c.h+'">'+c.i+'</span><div class="cm-main"><div class="cm-bubble v-obsidian-item"><div class="cm-meta"><strong>'+O.esc(c.n)+'</strong><time>'+c.at+'</time></div><p></p></div>'+
+  '<div class="cm-actions"><button class="link-btn" type="button" data-k="like" aria-pressed="'+c.liked+'">'+I('heart')+'<span class="roller font-mono-tech"></span></button>'+(reply?'':'<button class="link-btn" type="button" data-k="reply">Balas</button>')+'</div>'+(reply?'':'<div class="cm-slot"></div><ol class="cm-replies"></ol>')+'</div>';
+ li.querySelector('p').textContent=c.t; li._c=c; li._r=O.Roller(li.querySelector('.roller')); li._r.set(c.likes); return li; }
+S.forEach(function(c){ var li=cm(c); th.appendChild(li); c.r.forEach(function(r){ li.querySelector('.cm-replies').appendChild(cm(r,true)); }); });
+var nowHM=function(){ return new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}).replace('.',':'); };
+var bump=function(){ nr.set(++count); O.pop(document.getElementById('nb')); };
+th.addEventListener('click',function(e){ var b=e.target.closest('.link-btn'); if(!b)return; var li=b.closest('.cm'), c=li._c;
+ if(b.dataset.k==='like'){ c.liked=!c.liked; c.likes+=c.liked?1:-1; b.setAttribute('aria-pressed',c.liked); li._r.set(c.likes); O.pop(b.querySelector('.ic'),0,1.4); return; }
+ var slot=li.querySelector('.cm-slot'), f=slot.firstElementChild;
+ if(!f){ f=O.el('form','cm-form cm-reply','<label class="sr">Balasan</label><textarea class="m-desc" rows="2" maxlength="240" placeholder="Balas '+O.esc(c.n.split(' ')[0])+'"></textarea><button class="v-obsidian-btn btn-sm" type="submit">'+I('send')+'Kirim</button>'); f.hidden=true; slot.appendChild(f);
+  f.addEventListener('submit',function(ev){ ev.preventDefault(); var ta=f.querySelector('textarea'), v=ta.value.trim(); if(!v){ta.focus();return;}
+   var rli=cm({n:'Kamu',i:'KM',h:48,at:nowHM(),t:v,likes:0,liked:false},true); li.querySelector('.cm-replies').appendChild(rli); ta.value=''; O.grow(ta); f.hidden=true; O.appear(rli); bump(); }); }
+ f.hidden=!f.hidden; if(!f.hidden){ O.appear(f,{glow:false}); f.querySelector('textarea').focus({preventScroll:true}); } });
+document.getElementById('cf').addEventListener('submit',function(e){ e.preventDefault(); var ta=document.getElementById('ct'), v=ta.value.trim(); if(!v){ta.focus();return;}
+ var li=cm({n:'Kamu',i:'KM',h:48,at:nowHM(),t:v,likes:0,liked:false},false); th.appendChild(li); O.appear(li); ta.value=''; O.grow(ta); bump(); });
+})();
+</script>
+</body>
+</html>

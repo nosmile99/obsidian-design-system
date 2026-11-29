@@ -1,0 +1,133 @@
+<!-- @dsCard group="Display" height=460 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Kbd</title>
+<style>
+  .kbd{display:inline-flex;align-items:center;justify-content:center;height:20px;min-width:20px;
+    padding:0 6px;border-radius:6px;border:1px solid var(--line-strong,#ffffff1a);
+    border-bottom-width:2px;background:var(--fill,#ffffff0a);
+    font:600 11px/1 var(--font-mono);color:var(--text-dim,#c7c9d3);white-space:nowrap}
+  .kbd-sm{height:18px;min-width:18px;padding:0 5px;font-size:10px}
+  .kbd-combo{display:inline-flex;align-items:center;gap:4px}
+  .kbd-combo .kb-plus{font:400 11px/1 var(--font-mono);color:var(--faint,#8d909e)}
+  .kbd.is-down{color:var(--text,#f4f4f6);border-color:var(--item-hover-line,#e5c15866);
+    background:var(--item-hover-fill,#e5c1580f);transform:translateY(1px)}
+  @media (prefers-reduced-motion: reduce){
+    .kbd.is-down{transform:none}
+  }
+  .kb-pad{padding:20px}
+  .kb-pad + .kb-pad{margin-top:16px}
+  .kb-sec{display:grid;gap:10px}
+  .kb-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;
+    color:var(--faint,#8d909e)}
+  .kb-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .kb-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  .kb-menu{display:grid;gap:2px}
+  .kb-menu-item{display:flex;align-items:center;gap:10px;min-height:38px;padding:0 12px;
+    border-radius:10px;border:1px solid transparent;background:linear-gradient(180deg,var(--item-top,#ffffff0d),var(--item-bottom,#ffffff05));
+    font:600 13px/1.2 var(--font-body);color:var(--text,#f4f4f6)}
+  .kb-menu-item:hover{border-color:var(--item-hover-line,#e5c15866);background:var(--item-hover-fill,#e5c1580f)}
+  .kb-menu-item .kb-sp{flex:1}
+  .kb-search{display:flex;align-items:center;gap:8px;height:38px;min-width:220px;padding:0 8px 0 12px;
+    border-radius:12px;border:1px solid var(--line-strong,#ffffff1a);background:var(--fill,#ffffff0a)}
+  .kb-search .ic{width:16px;height:16px;color:var(--muted,#9a9dab);flex:none}
+  .kb-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;
+    font:400 14px/1.45 var(--font-body);color:var(--text,#f4f4f6)}
+  .kb-search input::placeholder{color:var(--faint,#8d909e)}
+  .kb-demo{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface kb-pad">
+  <div class="kb-sec">
+    <span class="kb-cap">Ukuran</span>
+    <div class="kb-row">
+      <kbd class="kbd">Esc</kbd>
+      <kbd class="kbd">Tab</kbd>
+      <kbd class="kbd">Enter</kbd>
+      <kbd class="kbd">Space</kbd>
+      <kbd class="kbd">↑</kbd>
+      <kbd class="kbd">↓</kbd>
+    </div>
+    <div class="kb-row">
+      <kbd class="kbd kbd-sm">Ctrl</kbd>
+      <kbd class="kbd kbd-sm">K</kbd>
+      <kbd class="kbd kbd-sm">Shift</kbd>
+      <kbd class="kbd kbd-sm">Esc</kbd>
+    </div>
+  </div>
+  <p class="kb-note">Satu tombol, dua ukuran. Kecil untuk baris menu dan kotak cari.</p>
+</div>
+<div class="v-obsidian-surface kb-pad">
+  <div class="kb-sec">
+    <span class="kb-cap">Kombinasi</span>
+    <div class="kb-row">
+      <span class="kbd-combo"><kbd class="kbd">Ctrl</kbd><span class="kb-plus" aria-hidden="true">+</span><kbd class="kbd">K</kbd></span>
+      <span class="kbd-combo"><kbd class="kbd">Shift</kbd><span class="kb-plus" aria-hidden="true">+</span><kbd class="kbd">Enter</kbd></span>
+      <span class="kbd-combo"><kbd class="kbd">Ctrl</kbd><span class="kb-plus" aria-hidden="true">+</span><kbd class="kbd">Shift</kbd><span class="kb-plus" aria-hidden="true">+</span><kbd class="kbd">P</kbd></span>
+    </div>
+  </div>
+  <p class="kb-note">Tanda tambah pemisah, bukan bagian dari nama tombol.</p>
+</div>
+<div class="v-obsidian-surface kb-pad">
+  <div class="kb-sec">
+    <span class="kb-cap">Di tempatnya</span>
+    <div class="kb-menu">
+      <div class="kb-menu-item">Kartu baru<span class="kb-sp"></span><kbd class="kbd kbd-sm">Ctrl</kbd><kbd class="kbd kbd-sm">N</kbd></div>
+      <div class="kb-menu-item">Cari kartu<span class="kb-sp"></span><kbd class="kbd kbd-sm">Ctrl</kbd><kbd class="kbd kbd-sm">K</kbd></div>
+    </div>
+    <div class="kb-search">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="text" placeholder="Cari kartu" aria-label="Cari kartu">
+      <span class="kbd-combo"><kbd class="kbd kbd-sm">Ctrl</kbd><span class="kb-plus" aria-hidden="true">+</span><kbd class="kbd kbd-sm">K</kbd></span>
+    </div>
+  </div>
+  <p class="kb-note">Petunjuk di ujung baris menu dan di dalam kotak cari.</p>
+</div>
+<div class="v-obsidian-surface kb-pad">
+  <div class="kb-sec">
+    <span class="kb-cap">Coba tekan</span>
+    <div class="kb-demo" id="demoKeys">
+      <kbd class="kbd" data-key="Control">Ctrl</kbd>
+      <kbd class="kbd" data-key="Shift">Shift</kbd>
+      <kbd class="kbd" data-key="Alt">Alt</kbd>
+      <kbd class="kbd" data-key="k">K</kbd>
+      <kbd class="kbd" data-key="Enter">Enter</kbd>
+      <kbd class="kbd" data-key="Escape">Esc</kbd>
+      <kbd class="kbd" data-key="ArrowUp">↑</kbd>
+      <kbd class="kbd" data-key="ArrowDown">↓</kbd>
+      <kbd class="kbd" data-key="ArrowLeft">←</kbd>
+      <kbd class="kbd" data-key="ArrowRight">→</kbd>
+    </div>
+  </div>
+  <p class="kb-note" id="demoNote">Tekan tombol di keyboard. Tombol yang ditekan menyala selama ditahan.</p>
+</div>
+</div>
+<script>
+(function(){
+  var keys = {};
+  document.querySelectorAll('#demoKeys .kbd').forEach(function(el){
+    keys[el.getAttribute('data-key')] = el;
+  });
+  var note = document.getElementById('demoNote');
+  function keyName(e){
+    if (e.key.length === 1) return e.key.toLowerCase();
+    return e.key;
+  }
+  document.addEventListener('keydown', function(e){
+    var el = keys[keyName(e)];
+    if (!el) return;
+    el.classList.add('is-down');
+    note.textContent = 'Ditekan: ' + el.textContent + '.';
+  });
+  document.addEventListener('keyup', function(e){
+    var el = keys[keyName(e)];
+    if (!el) return;
+    el.classList.remove('is-down');
+    note.textContent = 'Tekan tombol di keyboard. Tombol yang ditekan menyala selama ditahan.';
+  });
+})();
+</script>
+</body>
+</html>

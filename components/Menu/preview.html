@@ -1,0 +1,30 @@
+<!-- @dsCard group="Overlays" height=300 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Menu</title></head>
+<body>
+<div class="ds-stage" style="align-items:flex-start;gap:20px">
+<div class="menu v-obsidian-surface" role="menu" style="position:relative" id="m1"></div>
+<div class="menu sel-menu v-obsidian-surface" role="listbox" style="position:relative;min-width:220px" id="m2"></div>
+<div class="field" style="width:220px"><span class="m-lab" id="ol">Penanggung jawab</span>
+<button class="inp sel-btn no-swell" id="own" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ol own"></button></div>
+</div>
+<script>
+(function(){ var O=window.Obsidian, I=O.icon;
+var C=[['backlog','Backlog',3],['doing','In Progress',3],['done','Done',3]];
+var P={AU:['Aulia Rahma',42],BG:['Bagas Putra',212],CT:['Citra Lestari',330],DM:['Dimas Aryo',150]};
+var m1=document.getElementById('m1'); m1.innerHTML='<p class="menu-title">PINDAH KE</p>'+C.map(function(c){return '<button class="menu-item v-obsidian-item" role="menuitem" type="button"><span class="dot tone-'+c[0]+'"></span><span>'+c[1]+'</span><span class="menu-n">'+c[2]+'</span></button>'}).join('');
+var opts=function(v){return Object.keys(P).map(function(k){var on=k===v; return '<button class="menu-item v-obsidian-item'+(on?' is-selected':'')+'" role="option" aria-selected="'+on+'" type="button" data-v="'+k+'"><span class="avatar" style="--h:'+P[k][1]+'">'+k+'</span><span>'+P[k][0]+'</span>'+(on?I('check'):'')+'</button>'}).join('');};
+document.getElementById('m2').innerHTML=opts('BG');
+var own=document.getElementById('own'), val='AU';
+own.innerHTML='<span class="avatar" style="--h:42">AU</span><span class="ml"><span class="ml-cur">Aulia Rahma</span></span>'+I('chev','chev');
+var open=null;
+own.onclick=function(){ if(open){ O.vanish(open,{kind:'dl',dir:0}); open=null; own.setAttribute('aria-expanded','false'); return; }
+  var m=O.el('div','menu sel-menu v-obsidian-surface',opts(val)); m.setAttribute('role','listbox'); m.style.zIndex=70;
+  O.popover(m,own,{minWidth:own.offsetWidth}); open=m; own.setAttribute('aria-expanded','true');
+  m.addEventListener('click',function(e){ var b=e.target.closest('.menu-item'); if(!b)return; val=b.dataset.v; var av=own.querySelector('.avatar'); av.textContent=val; av.style.setProperty('--h',P[val][1]); O.pop(av,0,1.3); O.morph(own.querySelector('.ml'),P[val][0]); O.vanish(m,{kind:'dl',dir:0}); open=null; own.setAttribute('aria-expanded','false'); });
+};
+})();
+</script>
+</body>
+</html>

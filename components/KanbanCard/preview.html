@@ -1,0 +1,32 @@
+<!-- @dsCard group="Board" height=300 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Kanban card</title></head>
+<body>
+<div class="ds-stage" style="align-items:flex-start" id="w"></div>
+<script>
+(function(){ var O=window.Obsidian, I=O.icon;
+
+var LT={Dev:'dev',Desain:'desain',Riset:'riset',Konten:'konten',Docs:'docs'};
+function card(c){ var el=O.el('article','card v-obsidian-item'); el.tabIndex=0;
+  var n=c.ck?c.ck.length:0, d=c.ck?c.ck.filter(Boolean).length:0;
+  el.innerHTML='<button class="grip no-swell" type="button" aria-label="Seret kartu" tabindex="-1">'+I('grip')+'</button>'+
+   '<div class="tags">'+(c.labels||[]).map(function(l){return '<span class="tag tone-'+LT[l]+'">'+l+'</span>'}).join('')+'</div>'+
+   '<h3 class="card-title"></h3>'+(n?'<div class="card-bar"><i style="width:'+(d/n*100)+'%"></i></div>':'')+
+   '<div class="card-meta">'+(c.due?'<span class="meta">'+I('cal')+'<span class="ml"><span class="ml-cur">'+c.due+'</span></span></span>':'')+
+   (n?'<span class="meta">'+I('checksq')+'<span>'+d+'/'+n+'</span></span>':'')+(c.cm?'<span class="meta">'+I('msg')+'<span>'+c.cm+'</span></span>':'')+
+   '<span class="sp"></span>'+(c.done?'':'<button class="btn-2 btn-move" type="button" aria-label="Pindahkan kartu"><span class="mv-t">Pindah</span>'+I('arrow')+'</button>')+
+   '<span class="avatar" style="--h:'+c.h+'">'+c.o+'</span></div>';
+  el.querySelector('.card-title').textContent=c.t; return el; }
+
+var w=document.getElementById('w');
+[{t:'Migrasi database ke PostgreSQL 17',labels:['Dev'],due:'6 Nov',o:'DM',h:150,ck:[1,1,1,0,0],cm:3},
+ {t:'Integrasi gateway pembayaran QRIS',labels:['Dev','Docs'],due:'10 Nov',o:'BG',h:212,ck:[1,0,0],cm:7},
+ {t:'Setup CI/CD di Cloudflare',labels:['Dev'],due:'28 Okt',o:'DM',h:150,done:true}].forEach(function(c,i){
+  var el=card(c); el.style.width='280px'; w.appendChild(el); O.appear(el,{delay:i*O.motion().stagger});
+});
+w.addEventListener('click',function(e){ var b=e.target.closest('.btn-move'); if(b) O.toast('Dipindah ke Done','var(--status-done)'); });
+})();
+</script>
+</body>
+</html>

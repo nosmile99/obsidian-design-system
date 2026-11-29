@@ -1,0 +1,68 @@
+<!-- @dsCard group="Navigation" height=340 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Breadcrumb</title>
+<style>
+  .crumbs{display:flex;align-items:center;gap:8px;list-style:none;margin:0;padding:0;white-space:nowrap;overflow:hidden}
+  .crumbs li{display:flex;align-items:center;gap:8px;min-width:0}
+  .crumb-link{color:var(--muted);text-decoration:none}
+  .crumb-link:hover{color:var(--text)}
+  .crumb-sep{color:var(--faint)}
+  .crumb-current{color:var(--text);font-weight:600;overflow:hidden;text-overflow:ellipsis}
+  .crumb-more{border:0;background:transparent;color:var(--faint);font:inherit;cursor:pointer;padding:2px 6px;border-radius:8px;line-height:1.2}
+  .crumb-more:hover{background:var(--fill);color:var(--text)}
+  .bc-pad{padding:20px}
+  .bc-pad + .bc-pad{margin-top:16px}
+  .bc-title{margin-top:12px}
+  .bc-sub{color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface bc-pad">
+  <nav aria-label="Breadcrumb">
+    <ol class="crumbs font-mono-tech">
+      <li><a class="crumb-link" href="#">Beranda</a><span class="crumb-sep" aria-hidden="true">/</span></li>
+      <li><a class="crumb-link" href="#">Proyek</a><span class="crumb-sep" aria-hidden="true">/</span></li>
+      <li><a class="crumb-link" href="#">Sprint 14</a><span class="crumb-sep" aria-hidden="true">/</span></li>
+      <li><span class="crumb-current" aria-current="page">Integrasi gateway pembayaran QRIS</span></li>
+    </ol>
+  </nav>
+  <p class="type-block-title bc-title">Integrasi gateway pembayaran QRIS</p>
+  <p class="type-body bc-sub">Jalur di atas panel, di bawah TopBar. Judul panel tidak perlu mengulang lokasinya.</p>
+</div>
+<div class="v-obsidian-surface bc-pad">
+  <nav aria-label="Breadcrumb">
+    <ol class="crumbs font-mono-tech">
+      <li><a class="crumb-link" href="#">Beranda</a><span class="crumb-sep" aria-hidden="true">/</span></li>
+      <li><span class="crumb-current" aria-current="page">Pengaturan</span></li>
+    </ol>
+  </nav>
+  <p class="type-body bc-sub" style="margin-top:12px">Jalur pendek: dua level, tanpa tombol singkap.</p>
+</div>
+<div class="v-obsidian-surface bc-pad">
+  <nav aria-label="Breadcrumb">
+    <ol class="crumbs font-mono-tech" id="demo-crumbs">
+      <li><a class="crumb-link" href="#">Beranda</a><span class="crumb-sep" aria-hidden="true">/</span></li>
+      <li id="demo-more"><button class="crumb-more" type="button" id="demo-btn" aria-label="Tampilkan semua level">&#8230;</button><span class="crumb-sep" aria-hidden="true">/</span></li>
+      <li data-hidden-crumb hidden><a class="crumb-link" href="#">Proyek</a><span class="crumb-sep" aria-hidden="true">/</span></li>
+      <li data-hidden-crumb hidden><a class="crumb-link" href="#">Sprint 14</a><span class="crumb-sep" aria-hidden="true">/</span></li>
+      <li><a class="crumb-link" href="#">Board</a><span class="crumb-sep" aria-hidden="true">/</span></li>
+      <li><span class="crumb-current" aria-current="page">Migrasi database ke PostgreSQL 17</span></li>
+    </ol>
+  </nav>
+  <p class="type-body bc-sub" style="margin-top:12px">Jalur panjang: level tengah disingkat di balik &#8230;. Klik untuk menyingkap.</p>
+</div>
+</div>
+<script>
+(function(){
+var btn=document.getElementById('demo-btn'), more=document.getElementById('demo-more'),
+    hidden=document.querySelectorAll('[data-hidden-crumb]');
+btn.onclick=function(){
+  hidden.forEach(function(li){ li.hidden = false; });
+  more.hidden = true;
+};
+})();
+</script>
+</body>
+</html>

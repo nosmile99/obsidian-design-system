@@ -1,0 +1,28 @@
+<!-- @dsCard group="Forms" height=350 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Checklist</title></head>
+<body>
+<div class="ds-stage" style="display:block;max-width:460px"><div class="m-sec" id="ck" style="position:relative">
+<div class="ck-head"><span class="m-lab">Checklist</span><span class="ck-count"><span class="ml"><span class="ml-cur"></span></span></span></div>
+<div class="ck-bar"><i></i></div><div class="ck-list" style="position:relative"></div>
+<form class="ck-add"><label class="sr" for="mCk">Item baru</label><input id="mCk" placeholder="Tambah item" autocomplete="off"><button class="btn-2 btn-sm" type="submit">Tambah</button></form>
+</div></div>
+<script>
+(function(){ var O=window.Obsidian, I=O.icon;
+
+function ckList(root, items){
+  var list=root.querySelector('.ck-list'), ml=root.querySelector('.ck-count .ml'), bar=root.querySelector('.ck-bar i');
+  var refresh=function(a){ var n=items.length, d=items.filter(function(x){return x.d}).length; O.morph(ml, n? d+'/'+n : '0/0', a); bar.style.width=(n?d/n*100:0)+'%'; };
+  var row=function(it){ var r=O.el('div','ck'+(it.d?' is-done':'')); r.innerHTML='<button class="ck-box no-swell'+(it.d?' is-on':'')+'" type="button" role="checkbox" aria-checked="'+it.d+'" aria-label="Selesai">'+I('check')+'</button><span class="ck-t"></span><button class="ck-x" type="button" aria-label="Hapus item">'+I('x')+'</button>'; r.querySelector('.ck-t').textContent=it.t; r._it=it; return r; };
+  items.forEach(function(it){ list.appendChild(row(it)); }); refresh(false);
+  list.addEventListener('click',function(e){ var r=e.target.closest('.ck'); if(!r)return; var it=r._it;
+    if(e.target.closest('.ck-box')){ it.d=!it.d; r.classList.toggle('is-done',it.d); var b=r.querySelector('.ck-box'); b.classList.toggle('is-on',it.d); b.setAttribute('aria-checked',it.d); refresh(); }
+    else if(e.target.closest('.ck-x')){ items.splice(items.indexOf(it),1); var rc=r.getBoundingClientRect(), c=r.cloneNode(true); Object.assign(c.style,{position:'fixed',left:rc.left+'px',top:rc.top+'px',width:rc.width+'px',margin:'0',pointerEvents:'none'}); document.body.appendChild(c); O.vanish(c,{kind:'dl'}); var sn=O.snap([].filter.call(list.children,function(x){return x!==r})); r.remove(); var t=O.motion(); O.play(sn,{dur:t.dlDur,ease:t.dlEase}); refresh(); } });
+  var form=root.querySelector('.ck-add'); form && form.addEventListener('submit',function(e){ e.preventDefault(); var inp=form.querySelector('input'); var v=inp.value.trim(); if(!v)return; var it={t:v,d:false}; items.push(it); var r=row(it); list.appendChild(r); O.appear(r,{kind:'dl',glow:false}); inp.value=''; refresh(); });
+}
+ckList(document.getElementById('ck'),[{t:'Backup penuh',d:true},{t:'Restore di staging',d:true},{t:'Uji query laporan',d:true},{t:'Jadwal cutover',d:false},{t:'Rencana rollback',d:false}]);
+})();
+</script>
+</body>
+</html>

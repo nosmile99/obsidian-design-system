@@ -1,0 +1,16 @@
+<!-- @dsCard group="Display" height=100 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Status pill</title></head>
+<body>
+<div class="ds-col"><div class="ds-stage" style="padding:0" id="p"></div><div class="ds-stage" style="padding:0" id="s"></div></div>
+<script>
+(function(){ var O=window.Obsidian, I=O.icon;
+var S=[['backlog','Backlog'],['doing','In Progress'],['blocked','Blocked'],['done','Done']];
+document.getElementById('p').innerHTML=S.map(function(s){return '<span class="pill tone-'+s[0]+'"><span class="dot"></span><span>'+s[1]+'</span></span>'}).join('');
+var st=document.getElementById('s'); st.innerHTML='<button class="status-btn tone-doing" type="button" aria-haspopup="menu"><span class="dot"></span><span class="ml"><span class="ml-cur">In Progress</span></span></button><span class="m-lab">klik untuk ganti</span>';
+var b=st.querySelector('.status-btn'), i=1; b.onclick=function(){ i=(i+1)%4; b.className='status-btn tone-'+S[i][0]; O.morph(b.querySelector('.ml'),S[i][1]); };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!-- @dsCard group="Feedback" height=460 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Spinner</title>
+<style>
+  .spinner{flex:none;width:16px;height:16px;border-radius:999px;border:2px solid var(--line,#ffffff14);
+    border-top-color:var(--accent,#e5c158);animation:spin .8s linear infinite}
+  .spinner-sm{width:13px;height:13px}
+  .spinner-lg{width:20px;height:20px}
+  .spinner-on-gold{border-color:#0d0e124d;border-top-color:var(--on-gold,#0d0e12)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion: reduce){
+    .spinner{animation:none}
+  }
+  .spin-line{display:flex;align-items:center;gap:8px;color:var(--muted,#9a9dab)}
+  .sp-pad{padding:20px}
+  .sp-row{display:flex;align-items:center;gap:20px}
+  .sp-cap{color:var(--muted,#9a9dab);margin-top:12px}
+  .sp-pad + .sp-pad{margin-top:16px}
+  .sp-btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;border:1px solid var(--line,#ffffff14);
+    background:var(--fill,#ffffff0a);color:var(--text,#f4f4f6);padding:10px 16px;cursor:pointer;
+    font:600 14px/1.45 var(--font-body)}
+  .sp-btn:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .sp-btn[disabled]{cursor:default;opacity:.86}
+  .sp-btn[aria-disabled="true"]{cursor:default;opacity:.86}
+  .sp-btn-gold{background:linear-gradient(135deg,var(--gold-light,#f0d27a),var(--gold-deep,#c99e32));
+    border-color:var(--gold-edge,#fff3c999);color:var(--on-gold,#0d0e12)}
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface sp-pad">
+  <div class="sp-row">
+    <span class="spinner spinner-sm" aria-hidden="true"></span>
+    <span class="spinner" aria-hidden="true"></span>
+    <span class="spinner spinner-lg" aria-hidden="true"></span>
+  </div>
+  <p class="type-body sp-cap">Tiga ukuran: 13px di dalam baris, 16px bawaan, 20px untuk panel. Busurnya selalu emas, lingkarannya nyaris tak terlihat.</p>
+</div>
+<div class="v-obsidian-surface sp-pad">
+  <div class="sp-row">
+    <button class="sp-btn sp-btn-gold" type="button" id="btnSave" aria-disabled="true">
+      <span class="spinner spinner-on-gold" aria-hidden="true"></span><span class="sp-btn-label">Menyimpan</span>
+    </button>
+    <button class="sp-btn" type="button" id="btnSync" aria-disabled="true">
+      <span class="spinner" aria-hidden="true"></span><span class="sp-btn-label">Menyinkronkan</span>
+    </button>
+  </div>
+  <p class="type-body sp-cap">Spinner di dalam tombol menggantikan ikon dan labelnya memakai bentuk progresif. Klik tombol untuk beralih antara keadaan sibuk dan diam; pemakaian nyata memakai atribut disabled, pratinjau memakai aria-disabled supaya tombolnya tetap bisa diklik.</p>
+</div>
+<div class="v-obsidian-surface sp-pad">
+  <p class="spin-line" role="status"><span class="spinner" aria-hidden="true"></span><span>Memuat kartu</span></p>
+  <p class="type-body sp-cap">Baris status: spinner plus satu kalimat yang menyebut apa yang sedang terjadi. Cincinnya disembunyikan dari pembaca layar, kalimatnya yang diumumkan.</p>
+</div>
+</div>
+<script>
+(function(){
+  function wire(id, idle, busy, gold){
+    var btn = document.getElementById(id);
+    var label = btn.querySelector('.sp-btn-label');
+    var busyState = true;
+    btn.addEventListener('click', function(){
+      if (busyState) {
+        busyState = false;
+        btn.querySelector('.spinner').remove();
+        label.textContent = idle;
+        btn.removeAttribute('aria-disabled');
+      } else {
+        busyState = true;
+        var spin = document.createElement('span');
+        spin.className = 'spinner' + (gold ? ' spinner-on-gold' : '');
+        spin.setAttribute('aria-hidden', 'true');
+        btn.insertBefore(spin, label);
+        label.textContent = busy;
+        btn.setAttribute('aria-disabled', 'true');
+      }
+    });
+  }
+  wire('btnSave', 'Simpan perubahan', 'Menyimpan', true);
+  wire('btnSync', 'Sinkronkan', 'Menyinkronkan', false);
+})();
+</script>
+</body>
+</html>

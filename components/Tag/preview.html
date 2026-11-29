@@ -1,0 +1,13 @@
+<!-- @dsCard group="Display" height=80 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Tag</title></head>
+<body>
+<div class="ds-stage"><div class="tags" id="tags"></div></div>
+<script>
+(function(){ var O=window.Obsidian, I=O.icon;
+document.getElementById('tags').innerHTML=['Dev','Desain','Riset','Konten','Docs'].map(function(n){return '<span class="tag tone-'+n.toLowerCase()+'">'+n+'</span>'}).join('');
+})();
+</script>
+</body>
+</html>

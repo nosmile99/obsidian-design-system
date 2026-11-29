@@ -1,0 +1,315 @@
+<!-- @dsCard group="Forms" height=720 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Select</title>
+<style>
+  .avatar{--h:42;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;
+    font-size:9px;font-weight:800;color:var(--on-gold,#0d0e12);flex:none;
+    background:linear-gradient(135deg,hsl(var(--h) 72% 74%),hsl(var(--h) 60% 52%))}
+  .dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--tone,var(--accent,#e5c158))}
+  .ic{width:16px;height:16px;flex:none}
+  .select{position:relative;min-width:0}
+  .m-lab{display:block;font:700 12px/1.45 var(--font-body);letter-spacing:.02em;color:var(--muted,#9a9dab);margin:0 0 6px}
+  .sel-trigger{display:flex;align-items:center;gap:10px;width:100%;height:38px;padding:0 12px;
+    background:var(--fill,#ffffff0a);border:1px solid var(--line-strong,#ffffff1a);border-radius:10px;
+    color:var(--text,#f4f4f6);font:400 14px/1.45 var(--font-body);text-align:left;cursor:pointer}
+  .sel-trigger:hover{background:var(--fill-hover,#ffffff1a)}
+  .sel-trigger:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .sel-trigger[aria-expanded="true"]{border-color:var(--focus-line,#e5c15880)}
+  .sel-trigger.is-empty .ml{color:var(--faint,#8d909e)}
+  .sel-trigger.is-err{border-color:var(--error-line,#f87171b3);box-shadow:0 0 0 3px #f871711f}
+  .sel-trigger:disabled{color:var(--faint,#8d909e);cursor:default}
+  .sel-trigger:disabled:hover{background:var(--fill,#ffffff0a)}
+  .sel-trigger:disabled .sel-chev{color:var(--faint,#8d909e)}
+  .ml{position:relative;display:inline-block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sel-chev{margin-left:auto;color:var(--muted,#9a9dab);rotate:90deg;
+    transition:rotate 616ms cubic-bezier(.25,1.08,.35,1)}
+  .sel-trigger[aria-expanded="true"] .sel-chev{rotate:-90deg}
+  .sel-list{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:70;display:none;
+    padding:8px;border-radius:14px;box-shadow:0 24px 48px -12px #000000bf,inset 0 1px 0 #ffffff1a;
+    background:radial-gradient(120% 120% at 50% 0%,var(--surface-top,#1e2028),var(--surface-bottom,#0e1015));
+    border:1px solid var(--surface-line,#e5c15840)}
+  .sel-list.is-above{top:auto;bottom:calc(100% + 6px)}
+  .select.is-open .sel-list{display:block;animation:sel-in 161ms cubic-bezier(.25,1.08,.35,1)}
+  @keyframes sel-in{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+  .sel-group + .sel-group{margin-top:8px}
+  .sel-group-head{margin:0;padding:8px 10px 4px;font:400 10.5px/1.45 var(--font-mono);
+    letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .sel-option{display:flex;align-items:center;gap:10px;width:100%;min-height:38px;padding:8px 10px;
+    background:linear-gradient(180deg,var(--item-top,#ffffff0d),var(--item-bottom,#ffffff05));
+    border:1px solid transparent;border-radius:10px;color:var(--text,#f4f4f6);
+    font:600 13px/1.2 var(--font-body);text-align:left;cursor:pointer}
+  .sel-option:hover{border-color:var(--item-hover-line,#e5c15866);background:var(--item-hover-fill,#e5c1580f)}
+  .sel-option:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .sel-option.is-selected{border-color:var(--item-hover-line,#e5c15866);
+    background:color-mix(in srgb,var(--accent,#e5c158) 8%,transparent)}
+  .sel-option.is-selected .ic{margin-left:auto;color:var(--accent,#e5c158)}
+  .sel-option.is-disabled{color:var(--muted,#9a9dab);cursor:default}
+  .sel-option.is-disabled:hover{border-color:transparent;
+    background:linear-gradient(180deg,var(--item-top,#ffffff0d),var(--item-bottom,#ffffff05))}
+  .menu-n{margin-left:auto;font:400 11px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .select.is-open .sel-option{animation:sel-opt-in 161ms cubic-bezier(.25,1.08,.35,1) both;
+    animation-delay:calc(var(--i,0) * 21ms)}
+  @keyframes sel-opt-in{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+  @media (prefers-reduced-motion: reduce){
+    .select.is-open .sel-list,.select.is-open .sel-option{animation:none}
+    .sel-chev{transition:none}
+  }
+  .field-err-wrap{min-height:18px}
+  .field-err{margin:0;color:var(--danger,#fca5a5);font-size:12px;font-weight:600}
+  .select.is-disabled .m-lab{color:var(--faint,#8d909e)}
+  .sl-pad{padding:20px}
+  .sl-pad + .sl-pad{margin-top:16px}
+  .sl-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .sl-btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;border:1px solid var(--amber-line,#fbbf244d);
+    background:var(--fill,#ffffff0a);color:var(--gold-pale,#fde68a);padding:10px 16px;cursor:pointer;
+    font:600 14px/1.45 var(--font-body)}
+  .sl-btn:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .sl-btn-row{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+  .sl-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  .sl-cap{color:var(--muted,#9a9dab);margin:12px 0 0}
+  .sl-stack{display:grid;gap:16px}
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface sl-pad">
+  <div class="sl-row">
+    <div class="select" id="selAssignee">
+      <label class="m-lab" id="labAssignee">Penanggung jawab</label>
+      <button class="sel-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="labAssignee trigAssignee">
+        <span class="avatar" style="--h:42" aria-hidden="true">AU</span>
+        <span class="ml" id="trigAssignee">Aulia Rahma</span>
+        <svg class="ic sel-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <div class="sel-list" role="listbox" aria-labelledby="labAssignee"></div>
+      <div class="field-err-wrap"><p class="field-err" hidden></p></div>
+    </div>
+    <div class="select" id="selPriority">
+      <label class="m-lab" id="labPriority">Prioritas</label>
+      <button class="sel-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="labPriority trigPriority">
+        <span class="dot" style="--tone:var(--label-riset,#f1d36b)" aria-hidden="true"></span>
+        <span class="ml" id="trigPriority">Sedang</span>
+        <svg class="ic sel-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <div class="sel-list" role="listbox" aria-labelledby="labPriority"></div>
+      <div class="field-err-wrap"><p class="field-err" hidden></p></div>
+    </div>
+  </div>
+  <div class="sl-btn-row">
+    <button class="sl-btn" type="button" id="btnReset">Reset</button>
+  </div>
+  <p class="sl-note" id="liveNote">Klik pemicu atau tekan panah bawah untuk membuka daftar. Panah bergerak antar opsi, Enter memilih, Escape menutup.</p>
+</div>
+<div class="v-obsidian-surface sl-pad">
+  <div class="sl-stack">
+    <div class="select">
+      <label class="m-lab">Sprint</label>
+      <button class="sel-trigger is-empty" type="button" aria-haspopup="listbox" aria-expanded="false" disabled>
+        <span class="ml">Belum diatur</span>
+        <svg class="ic sel-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <div class="field-err-wrap"><p class="field-err" hidden></p></div>
+      <p class="type-body sl-cap">Tanpa nilai, pemicu menampilkan placeholder dalam warna faint. Placeholder bukan nilai.</p>
+    </div>
+    <div class="select">
+      <label class="m-lab">Penanggung jawab</label>
+      <button class="sel-trigger is-err is-empty" type="button" aria-haspopup="listbox" aria-expanded="false" aria-invalid="true" disabled>
+        <span class="ml">Belum diatur</span>
+        <svg class="ic sel-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <div class="field-err-wrap"><p class="field-err">Penanggung jawab wajib diisi.</p></div>
+    </div>
+    <div class="select is-disabled">
+      <label class="m-lab">Label</label>
+      <button class="sel-trigger is-empty" type="button" aria-haspopup="listbox" aria-expanded="false" disabled>
+        <span class="ml">Belum diatur</span>
+        <svg class="ic sel-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <div class="field-err-wrap"><p class="field-err" hidden></p></div>
+    </div>
+  </div>
+  <p class="type-body sl-cap">Status statis: placeholder, error, dan field nonaktif. Error hilang begitu nilai dipilih.</p>
+</div>
+</div>
+<script>
+(function(){
+  var CHECK = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  function avatar(init, hue){
+    return '<span class="avatar" style="--h:' + hue + '" aria-hidden="true">' + init + '</span>';
+  }
+  function dot(tone){
+    return '<span class="dot" style="--tone:' + tone + '" aria-hidden="true"></span>';
+  }
+  var selects = [
+    {
+      root: document.getElementById('selAssignee'),
+      value: 'AU',
+      options: [
+        { group: 'Tim produk', items: [
+          { v: 'AU', label: 'Aulia Rahma', lead: avatar('AU', 42) },
+          { v: 'BG', label: 'Bagas Putra', lead: avatar('BG', 212) },
+          { v: 'CT', label: 'Citra Lestari', lead: avatar('CT', 330) }
+        ]},
+        { group: 'Tim lain', items: [
+          { v: 'DM', label: 'Dimas Aryo', lead: avatar('DM', 150), disabled: true, note: 'Cuti' }
+        ]}
+      ]
+    },
+    {
+      root: document.getElementById('selPriority'),
+      value: 'sedang',
+      options: [
+        { group: null, items: [
+          { v: 'tinggi', label: 'Tinggi', lead: dot('var(--status-blocked,#ff8282)') },
+          { v: 'sedang', label: 'Sedang', lead: dot('var(--label-riset,#f1d36b)') },
+          { v: 'rendah', label: 'Rendah', lead: dot('var(--status-backlog,#a1a8bb)') }
+        ]}
+      ]
+    }
+  ];
+  var note = document.getElementById('liveNote');
+  var openSel = null;
+  var typeBuf = '', typeTimer = null;
+
+  function flatOptions(sel){
+    var out = [];
+    sel.options.forEach(function(g){ g.items.forEach(function(o){ out.push(o); }); });
+    return out;
+  }
+  function renderList(sel){
+    var list = sel.root.querySelector('.sel-list');
+    var i = 0, html = '';
+    sel.options.forEach(function(g, gi){
+      if (g.group) {
+        html += '<div class="sel-group" role="group" aria-labelledby="gh-' + sel.root.id + '-' + gi + '">'
+          + '<p class="sel-group-head" id="gh-' + sel.root.id + '-' + gi + '">' + g.group + '</p>';
+      } else {
+        html += '<div class="sel-group" role="group">';
+      }
+      g.items.forEach(function(o){
+        var on = o.v === sel.value;
+        html += '<button class="sel-option' + (on ? ' is-selected' : '') + (o.disabled ? ' is-disabled' : '')
+          + '" type="button" role="option" aria-selected="' + on + '"'
+          + (o.disabled ? ' aria-disabled="true" tabindex="-1"' : ' tabindex="-1"')
+          + ' data-v="' + o.v + '" style="--i:' + (i++) + '">' + o.lead + '<span>' + o.label + '</span>'
+          + (o.note ? '<span class="menu-n">' + o.note + '</span>' : '')
+          + (on ? CHECK : '') + '</button>';
+      });
+      html += '</div>';
+    });
+    list.innerHTML = html;
+  }
+  function enabledOptions(sel){
+    return Array.prototype.slice.call(sel.root.querySelectorAll('.sel-option:not(.is-disabled)'));
+  }
+  function focusOption(sel, opt){
+    if (opt) opt.focus();
+  }
+  function closeSel(sel, refocus){
+    sel.root.classList.remove('is-open');
+    sel.root.querySelector('.sel-trigger').setAttribute('aria-expanded', 'false');
+    if (openSel === sel) openSel = null;
+    if (refocus) sel.root.querySelector('.sel-trigger').focus();
+  }
+  function openSelList(sel){
+    if (openSel && openSel !== sel) closeSel(openSel, false);
+    renderList(sel);
+    var trigger = sel.root.querySelector('.sel-trigger');
+    var list = sel.root.querySelector('.sel-list');
+    sel.root.classList.add('is-open');
+    trigger.setAttribute('aria-expanded', 'true');
+    list.classList.remove('is-above');
+    var r = list.getBoundingClientRect();
+    if (r.bottom > window.innerHeight - 8) list.classList.add('is-above');
+    openSel = sel;
+    var current = sel.root.querySelector('.sel-option.is-selected') || enabledOptions(sel)[0];
+    focusOption(sel, current);
+  }
+  function pick(sel, opt){
+    var v = opt.getAttribute('data-v');
+    var all = flatOptions(sel);
+    var chosen = null;
+    all.forEach(function(o){ if (o.v === v) chosen = o; });
+    if (!chosen) return;
+    sel.value = v;
+    var trigger = sel.root.querySelector('.sel-trigger');
+    var lead = trigger.querySelector('.avatar, .dot');
+    if (lead) lead.outerHTML = chosen.lead;
+    trigger.querySelector('.ml').textContent = chosen.label;
+    trigger.classList.remove('is-empty');
+    var err = sel.root.querySelector('.field-err');
+    if (err) { err.hidden = true; trigger.classList.remove('is-err'); trigger.removeAttribute('aria-invalid'); }
+    closeSel(sel, true);
+    note.textContent = 'Dipilih: ' + chosen.label + '.';
+  }
+  function move(sel, dir){
+    var opts = enabledOptions(sel);
+    if (!opts.length) return;
+    var idx = opts.indexOf(document.activeElement);
+    var next = idx < 0 ? (dir > 0 ? 0 : opts.length - 1) : (idx + dir + opts.length) % opts.length;
+    focusOption(sel, opts[next]);
+  }
+  function typeAhead(sel, ch){
+    typeBuf += ch.toLowerCase();
+    clearTimeout(typeTimer);
+    typeTimer = setTimeout(function(){ typeBuf = ''; }, 600);
+    var opts = enabledOptions(sel);
+    var found = opts.find(function(o){
+      return o.textContent.trim().toLowerCase().indexOf(typeBuf) === 0;
+    });
+    if (found) focusOption(sel, found);
+  }
+
+  selects.forEach(function(sel){
+    var trigger = sel.root.querySelector('.sel-trigger');
+    var list = sel.root.querySelector('.sel-list');
+    renderList(sel);
+    trigger.addEventListener('click', function(){
+      if (sel.root.classList.contains('is-open')) closeSel(sel, false);
+      else openSelList(sel);
+    });
+    trigger.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openSelList(sel);
+      }
+    });
+    list.addEventListener('click', function(e){
+      var b = e.target.closest('.sel-option');
+      if (b && !b.classList.contains('is-disabled')) pick(sel, b);
+    });
+    list.addEventListener('keydown', function(e){
+      var b = e.target.closest('.sel-option');
+      if (e.key === 'ArrowDown') { e.preventDefault(); move(sel, 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); move(sel, -1); }
+      else if (e.key === 'Home') { e.preventDefault(); focusOption(sel, enabledOptions(sel)[0]); }
+      else if (e.key === 'End') { e.preventDefault(); var o = enabledOptions(sel); focusOption(sel, o[o.length - 1]); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (b && !b.classList.contains('is-disabled')) pick(sel, b); }
+      else if (e.key === 'Escape') { e.preventDefault(); closeSel(sel, true); }
+      else if (e.key === 'Tab') { closeSel(sel, false); }
+      else if (e.key.length === 1) { typeAhead(sel, e.key); }
+    });
+  });
+  document.addEventListener('pointerdown', function(e){
+    if (openSel && !openSel.root.contains(e.target)) closeSel(openSel, false);
+  });
+  document.getElementById('btnReset').addEventListener('click', function(){
+    selects.forEach(function(sel){
+      if (sel.root.id === 'selAssignee') sel.value = 'AU';
+      if (sel.root.id === 'selPriority') sel.value = 'sedang';
+      var trigger = sel.root.querySelector('.sel-trigger');
+      var chosen = null;
+      flatOptions(sel).forEach(function(o){ if (o.v === sel.value) chosen = o; });
+      var lead = trigger.querySelector('.avatar, .dot');
+      if (lead && chosen) lead.outerHTML = chosen.lead;
+      if (chosen) trigger.querySelector('.ml').textContent = chosen.label;
+      trigger.classList.remove('is-empty');
+      renderList(sel);
+    });
+    note.textContent = 'Klik pemicu atau tekan panah bawah untuk membuka daftar. Panah bergerak antar opsi, Enter memilih, Escape menutup.';
+  });
+})();
+</script>
+</body>
+</html>

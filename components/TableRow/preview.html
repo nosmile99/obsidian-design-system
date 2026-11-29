@@ -1,0 +1,23 @@
+<!-- @dsCard group="Board" height=250 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Table</title></head>
+<body>
+<div class="ds-stage" style="display:block"><div class="tbl v-obsidian-surface">
+<div class="thead tgrid" aria-hidden="true"><span>KARTU</span><span>STATUS</span><span>LABEL</span><span>TENGGAT</span><span>PEMILIK</span></div>
+<div class="tbody" id="tb"></div></div></div>
+<script>
+(function(){ var O=window.Obsidian, I=O.icon;
+var rows=[['Migrasi database ke PostgreSQL 17','doing','In Progress',['Dev'],'6 Nov','DM',150,'Dimas Aryo'],
+['Integrasi gateway pembayaran QRIS','blocked','Blocked',['Dev'],'10 Nov','BG',212,'Bagas Putra'],
+['Audit aksesibilitas aplikasi kasir','done','Done',['Desain'],'30 Okt','AU',42,'Aulia Rahma']];
+var tb=document.getElementById('tb'), t=O.motion();
+rows.forEach(function(r,i){ var el=O.el('div','trow tgrid v-obsidian-item'); el.tabIndex=0;
+ el.innerHTML='<span class="row-title"></span><button class="status-btn tone-'+r[1]+'" type="button" aria-haspopup="menu"><span class="dot"></span><span class="ml"><span class="ml-cur">'+r[2]+'</span></span></button>'+
+ '<span class="tags">'+r[3].map(function(l){return '<span class="tag tone-'+l.toLowerCase()+'">'+l+'</span>'}).join('')+'</span><span class="t-due">'+r[4]+'</span>'+
+ '<span class="t-owner"><span class="avatar" style="--h:'+r[6]+'">'+r[5]+'</span><span class="t-name">'+r[7]+'</span></span>';
+ el.querySelector('.row-title').textContent=r[0]; tb.appendChild(el); O.appear(el,{delay:(i+1)*t.stagger,glow:false}); });
+})();
+</script>
+</body>
+</html>

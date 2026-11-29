@@ -1,0 +1,28 @@
+<!-- @dsCard group="Disclosure" height=380 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Accordion</title></head>
+<body>
+<div class="ds-col" style="align-items:stretch;max-width:560px">
+<div class="acc" id="acc"></div>
+<section><button class="notion-toggle" id="tg" type="button" aria-expanded="false" aria-controls="ap"><span id="chv"></span><span class="font-display">Aktivitas</span><span class="badge font-mono-tech" id="ab"><span class="roller" id="ar"></span></span></button>
+<div class="expand-grid-wrapper" id="ap"><div class="expand-grid-inner"><ul class="act-list" id="al"></ul></div></div></section></div>
+<script>
+(function(){ var O=window.Obsidian, I=O.icon;
+var ACC=[{t:'Catatan rilis v2.0',l:['Laporan harian bisa diekspor ke CSV.','Checkout QRIS masuk beta tertutup.','Onboarding toko baru dipangkas jadi tiga langkah.']},
+{t:'Aturan cutover database',l:['Cutover hanya setelah jam tutup toko.','Backup penuh wajib selesai sebelum restore.']},
+{t:'Siapa dihubungi saat Blocked?',l:['Pemilik kartu dan PIC vendor ditandai otomatis.','Update status di thread diskusi tiap hari kerja.','Eskalasi ke lead setelah dua hari tanpa kabar.']}];
+var acc=document.getElementById('acc');
+acc.innerHTML=ACC.map(function(a,i){return '<div class="acc-item v-obsidian-item" data-i="'+i+'"><button class="acc-head no-swell" type="button" aria-expanded="false">'+I('chev','chev')+'<span>'+O.esc(a.t)+'</span></button></div>'}).join('');
+acc.addEventListener('click',function(e){ var hd=e.target.closest('.acc-head'); if(!hd)return; var it=hd.parentElement, open=hd.getAttribute('aria-expanded')!=='true';
+  if(open && !it.querySelector('.expand-grid-wrapper')){ var a=ACC[+it.dataset.i]; var w=O.el('div','expand-grid-wrapper','<div class="expand-grid-inner"><div class="acc-body">'+a.l.map(function(l,k){return '<p class="acc-line expand-stagger-item" style="--i:'+k+'">'+O.esc(l)+'</p>'}).join('')+'</div></div>'); it.appendChild(w); w.getBoundingClientRect(); }
+  hd.setAttribute('aria-expanded',open); var w2=it.querySelector('.expand-grid-wrapper'); if(w2) w2.classList.toggle('is-open',open); });
+var A=[['Citra menyelesaikan "Moodboard Dark Luxe"','20:58'],['Dimas memindahkan "Migrasi database ke PostgreSQL 17" ke In Progress','19:30'],['Aulia menambahkan "Komponen kanban dan seret-lepas"','Kemarin']];
+document.getElementById('chv').outerHTML=I('chev','chev');
+document.getElementById('al').innerHTML=A.map(function(a,i){return '<li class="act-item expand-stagger-item v-obsidian-item" style="--i:'+i+'"><span class="dot"></span><span>'+O.esc(a[0])+'</span><time>'+a[1]+'</time></li>'}).join('');
+O.Roller(document.getElementById('ar')).set(A.length);
+var tg=document.getElementById('tg'); tg.onclick=function(){ var o=tg.getAttribute('aria-expanded')!=='true'; tg.setAttribute('aria-expanded',o); document.getElementById('ap').classList.toggle('is-open',o); };
+})();
+</script>
+</body>
+</html>

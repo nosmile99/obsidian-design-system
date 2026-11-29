@@ -1,0 +1,84 @@
+<!-- @dsCard group="Display" height=460 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Tabs</title>
+<style>
+  .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line,#ffffff14);
+    overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;padding:10px 12px;border:0;border-radius:10px 10px 0 0;background:none;cursor:pointer;
+    font:600 13px/1.2 var(--font-body);color:var(--muted,#9a9dab);white-space:nowrap;position:relative}
+  .tab:hover{color:var(--text,#f4f4f6)}
+  .tab:hover::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;
+    background:var(--line-strong,#ffffff1a)}
+  .tab[aria-selected="true"]{color:var(--text,#f4f4f6)}
+  .tab[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;
+    background:linear-gradient(90deg,var(--gold-light,#f0d27a),var(--gold-deep,#c99e32))}
+  .tab:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .tab[aria-disabled="true"]{color:var(--faint,#8d909e);cursor:default}
+  .tab[aria-disabled="true"]:hover{color:var(--faint,#8d909e)}
+  .tab[aria-disabled="true"]:hover::after{display:none}
+  .tab-count{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;background:var(--fill,#ffffff0a);
+    font:400 11px/1.45 var(--font-mono);color:var(--faint,#8d909e);vertical-align:1px}
+  .tab-panel{padding:16px 0;font:400 14px/1.45 var(--font-body);color:var(--text-soft,#d5d7df)}
+  .tab-panel[hidden]{display:none}
+  .tp-pad{padding:20px}
+  .tp-cap{color:var(--muted,#9a9dab);margin-top:12px}
+  .tp-pad + .tp-pad{margin-top:16px}
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface tp-pad">
+  <div class="tabs" role="tablist" aria-label="Detail kartu" id="tb-1">
+    <button class="tab" type="button" role="tab" id="tb-1-a" aria-selected="true" aria-controls="tp-1-a" tabindex="0">Detail</button>
+    <button class="tab" type="button" role="tab" id="tb-1-b" aria-selected="false" aria-controls="tp-1-b" tabindex="-1">Aktivitas<span class="tab-count">12</span></button>
+    <button class="tab" type="button" role="tab" id="tb-1-c" aria-selected="false" aria-controls="tp-1-c" tabindex="-1" aria-disabled="true">Lampiran</button>
+  </div>
+  <div class="tab-panel" role="tabpanel" id="tp-1-a" aria-labelledby="tb-1-a" tabindex="0">Judul, deskripsi, dan penanggung jawab kartu ini. Bagian yang paling sering dibuka.</div>
+  <div class="tab-panel" role="tabpanel" id="tp-1-b" aria-labelledby="tb-1-b" tabindex="0" hidden>Dua belas aktivitas tercatat: kartu dibuat, dipindah dua kali, dan tiga komentar ditambahkan.</div>
+  <div class="tab-panel" role="tabpanel" id="tp-1-c" aria-labelledby="tb-1-c" tabindex="0" hidden>Belum ada lampiran pada kartu ini.</div>
+  <p class="type-body tp-cap">Tiga bagian, satu garis bawah emas. Klik atau pakai panah kiri dan kanan; Lampiran dinonaktifkan karena belum ada berkas.</p>
+</div>
+<div class="v-obsidian-surface tp-pad">
+  <div class="tabs" role="tablist" aria-label="Panel proyek" id="tb-2">
+    <button class="tab" type="button" role="tab" id="tb-2-a" aria-selected="true" aria-controls="tp-2-a" tabindex="0">Ringkasan</button>
+    <button class="tab" type="button" role="tab" id="tb-2-b" aria-selected="false" aria-controls="tp-2-b" tabindex="-1">Anggota<span class="tab-count">6</span></button>
+    <button class="tab" type="button" role="tab" id="tb-2-c" aria-selected="false" aria-controls="tp-2-c" tabindex="-1">Pengaturan</button>
+  </div>
+  <div class="tab-panel" role="tabpanel" id="tp-2-a" aria-labelledby="tb-2-a" tabindex="0">Sprint 14 berjalan 2–13 November 2026; 60 kartu selesai dari 84.</div>
+  <div class="tab-panel" role="tabpanel" id="tp-2-b" aria-labelledby="tb-2-b" tabindex="0" hidden>Enam anggota aktif di proyek ini, dua di antaranya penanggung jawab sprint.</div>
+  <div class="tab-panel" role="tabpanel" id="tp-2-c" aria-labelledby="tb-2-c" tabindex="0" hidden>Pengaturan panel: visibilitas, label bawaan, dan arsip otomatis.</div>
+  <p class="type-body tp-cap">Tanpa tab yang dinonaktifkan. Hitungan hanya muncul bila bagiannya berisi sesuatu.</p>
+</div>
+</div>
+<script>
+(function(){
+  document.querySelectorAll('.tabs').forEach(function(bar){
+    var tabs = Array.prototype.slice.call(bar.querySelectorAll('.tab'));
+    function select(tab){
+      if (tab.getAttribute('aria-disabled') === 'true') return;
+      tabs.forEach(function(t){
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !on;
+      });
+    }
+    tabs.forEach(function(tab, i){
+      tab.addEventListener('click', function(){ select(tab); });
+      tab.addEventListener('keydown', function(e){
+        var next = null;
+        if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+        if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (e.key === 'Home') next = tabs[0];
+        if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); select(next); next.focus(); }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

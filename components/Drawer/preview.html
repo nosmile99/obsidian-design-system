@@ -1,0 +1,226 @@
+<!-- @dsCard group="Overlay" height=460 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Drawer</title>
+<style>
+  .drawer-backdrop{position:fixed;inset:0;background:var(--backdrop,#040508bd);
+    opacity:0;pointer-events:none;transition:opacity 161ms cubic-bezier(.25,1.08,.35,1);z-index:60}
+  .drawer-backdrop.is-open{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100dvh;width:400px;max-width:calc(100vw - 32px);
+    display:flex;flex-direction:column;z-index:61;
+    background:linear-gradient(180deg,var(--surface-top,#12141a),var(--surface-bottom,#0a0b0f));
+    border-left:1px solid var(--surface-line,#e5c1582e);
+    border-radius:18px 0 0 18px;box-shadow:var(--shadow-modal,0 40px 90px -20px #000000e6,0 0 0 1px #e5c1582e,inset 0 1px 0 #ffffff1a);
+    transform:translateX(48px);filter:blur(12px);opacity:0;pointer-events:none;
+    transition:transform 616ms cubic-bezier(.22,1.38,.36,1),filter 616ms cubic-bezier(.22,1.38,.36,1),opacity 616ms cubic-bezier(.22,1.38,.36,1)}
+  .drawer.is-open{transform:translateX(0);filter:blur(0);opacity:1;pointer-events:auto}
+  .drawer-sm{width:320px}
+  .drawer-lg{width:480px}
+  .drawer-head{display:flex;align-items:flex-start;gap:12px;padding:20px 20px 16px;flex:none}
+  .drawer-head-titles{flex:1;min-width:0;display:grid;gap:4px}
+  .drawer-eyebrow{font:500 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent,#e5c158)}
+  .drawer-title{font:600 20px/1.25 var(--font-display);color:var(--text,#f4f4f6);margin:0}
+  .drawer-close{flex:none;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;
+    border-radius:10px;border:1px solid transparent;background:var(--fill,#ffffff0a);color:var(--muted,#9a9dab);cursor:pointer}
+  .drawer-close:hover{border-color:var(--item-hover-line,#e5c15866);background:var(--item-hover-fill,#e5c1580f);color:var(--text,#f4f4f6)}
+  .drawer-close .ic{width:16px;height:16px}
+  .drawer-body{flex:1;min-height:0;overflow-y:auto;padding:4px 20px 20px;display:grid;gap:20px;align-content:start}
+  .drawer-sec{display:grid;gap:10px;padding-top:16px;border-top:1px solid var(--line,#ffffff14)}
+  .drawer-sec:first-child{padding-top:12px;border-top:0}
+  .drawer-sec-head{font:500 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .drawer-sec p{margin:0;font:400 14px/1.45 var(--font-body);color:var(--muted,#9a9dab)}
+  .drawer-row{display:flex;align-items:center;gap:10px;min-height:38px;padding:0 12px;border-radius:10px;
+    border:1px solid var(--line,#ffffff14);
+    background:linear-gradient(180deg,var(--item-top,#ffffff0d),var(--item-bottom,#ffffff05));
+    font:600 13px/1.2 var(--font-body);color:var(--text,#f4f4f6)}
+  .drawer-row .dr-sp{flex:1}
+  .drawer-row .dr-meta{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .drawer-foot{flex:none;display:flex;align-items:center;gap:10px;padding:16px 20px;
+    border-top:1px solid var(--line,#ffffff14)}
+  .drawer-foot .df-sp{flex:1}
+  .btn{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 16px;border-radius:12px;
+    border:1px solid var(--amber-line,#e5c15840);background:var(--fill,#ffffff0a);
+    font:600 14px/1 var(--font-body);color:var(--gold-pale,#f0d27a);cursor:pointer}
+  .btn:hover{background:var(--fill-hover,#ffffff12)}
+  .btn-primary{border-color:transparent;color:var(--on-gold,#1a1405);
+    background:linear-gradient(135deg,var(--gold-light,#f0d27a),var(--gold-deep,#c99e32))}
+  @media (prefers-reduced-motion: reduce){
+    .drawer,.drawer-backdrop{transition:none}
+    .drawer{transform:none;filter:none}
+  }
+  .dr-pad{padding:20px}
+  .dr-pad + .dr-pad{margin-top:16px}
+  .dr-sec{display:grid;gap:10px}
+  .dr-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .dr-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  .dr-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface dr-pad">
+  <div class="dr-sec">
+    <span class="dr-cap">Ukuran</span>
+    <div class="dr-row">
+      <button class="btn" type="button" data-open="drawerSm">Buka panel kecil</button>
+      <button class="btn" type="button" data-open="drawerMain">Buka panel</button>
+      <button class="btn" type="button" data-open="drawerLg">Buka panel lebar</button>
+    </div>
+  </div>
+  <p class="dr-note">Tiga lebar, satu bingkai. Panel menempel di tepi kanan dan papan tetap terlihat di baliknya.</p>
+</div>
+<div class="v-obsidian-surface dr-pad">
+  <div class="dr-sec">
+    <span class="dr-cap">Anatomi</span>
+    <div class="dr-row">
+      <span class="drawer-row" style="flex:1;min-width:220px">Kepala · judul dan tombol tutup<span class="dr-sp"></span><span class="dr-meta">tetap</span></span>
+    </div>
+    <div class="dr-row">
+      <span class="drawer-row" style="flex:1;min-width:220px">Badan · bagian yang bisa digulir<span class="dr-sp"></span><span class="dr-meta">gulir</span></span>
+    </div>
+    <div class="dr-row">
+      <span class="drawer-row" style="flex:1;min-width:220px">Kaki · aksi, satu tombol emas<span class="dr-sp"></span><span class="dr-meta">tetap</span></span>
+    </div>
+  </div>
+  <p class="dr-note">Kepala dan kaki menempel, hanya badan yang bergulir. Tutup dengan Esc, klik latar, atau tombol tutup.</p>
+</div>
+</div>
+
+<div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+
+<aside class="drawer drawer-sm" id="drawerSm" role="dialog" aria-modal="true" aria-labelledby="drawerSmTitle" hidden>
+  <div class="drawer-head">
+    <div class="drawer-head-titles">
+      <span class="drawer-eyebrow">Filter</span>
+      <h2 class="drawer-title" id="drawerSmTitle">Filter kartu</h2>
+    </div>
+    <button class="drawer-close" type="button" data-close aria-label="Tutup panel">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body">
+    <div class="drawer-sec">
+      <span class="drawer-sec-head">Label</span>
+      <div class="drawer-row">Desain<span class="dr-sp"></span><span class="dr-meta">12 kartu</span></div>
+      <div class="drawer-row">Teknis<span class="dr-sp"></span><span class="dr-meta">8 kartu</span></div>
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn" type="button" data-close>Reset filter</button>
+    <span class="df-sp"></span>
+    <button class="btn btn-primary" type="button" data-close>Terapkan</button>
+  </div>
+</aside>
+
+<aside class="drawer" id="drawerMain" role="dialog" aria-modal="true" aria-labelledby="drawerMainTitle" hidden>
+  <div class="drawer-head">
+    <div class="drawer-head-titles">
+      <span class="drawer-eyebrow">Detail kartu</span>
+      <h2 class="drawer-title" id="drawerMainTitle">Peluncuran Kasir Pro</h2>
+    </div>
+    <button class="drawer-close" type="button" data-close aria-label="Tutup panel">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body">
+    <div class="drawer-sec">
+      <span class="drawer-sec-head">Status</span>
+      <div class="drawer-row">In Progress<span class="dr-sp"></span><span class="dr-meta">Sprint 14</span></div>
+      <div class="drawer-row">Pemilik<span class="dr-sp"></span><span class="dr-meta">Aulia</span></div>
+      <div class="drawer-row">Tenggat<span class="dr-sp"></span><span class="dr-meta">12 Nov</span></div>
+    </div>
+    <div class="drawer-sec">
+      <span class="drawer-sec-head">Deskripsi</span>
+      <p>Kasir offline-first untuk toko kecil. Panel ini tetap terbuka selagi papan terlihat di baliknya.</p>
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn" type="button" data-close>Batal</button>
+    <span class="df-sp"></span>
+    <button class="btn btn-primary" type="button" data-close>Simpan perubahan</button>
+  </div>
+</aside>
+
+<aside class="drawer drawer-lg" id="drawerLg" role="dialog" aria-modal="true" aria-labelledby="drawerLgTitle" hidden>
+  <div class="drawer-head">
+    <div class="drawer-head-titles">
+      <span class="drawer-eyebrow">Pengaturan proyek</span>
+      <h2 class="drawer-title" id="drawerLgTitle">Pengaturan papan</h2>
+    </div>
+    <button class="drawer-close" type="button" data-close aria-label="Tutup panel">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body">
+    <div class="drawer-sec">
+      <span class="drawer-sec-head">Kolom</span>
+      <div class="drawer-row">Backlog<span class="dr-sp"></span><span class="dr-meta">24 kartu</span></div>
+      <div class="drawer-row">In Progress<span class="dr-sp"></span><span class="dr-meta">6 kartu</span></div>
+      <div class="drawer-row">Done<span class="dr-sp"></span><span class="dr-meta">41 kartu</span></div>
+    </div>
+    <div class="drawer-sec">
+      <span class="drawer-sec-head">Anggota</span>
+      <p>Lima anggota di papan ini. Tambah anggota dari panel anggota, bukan dari sini.</p>
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn" type="button" data-close>Batal</button>
+    <span class="df-sp"></span>
+    <button class="btn btn-primary" type="button" data-close>Simpan perubahan</button>
+  </div>
+</aside>
+
+<script>
+(function(){
+  var backdrop = document.getElementById('drawerBackdrop');
+  var current = null;
+  var opener = null;
+  function open(id, trigger){
+    close();
+    var el = document.getElementById(id);
+    if (!el) return;
+    current = el;
+    opener = trigger || null;
+    el.hidden = false;
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        backdrop.classList.add('is-open');
+        el.classList.add('is-open');
+      });
+    });
+    var focusTarget = el.querySelector('.drawer-close');
+    if (focusTarget) focusTarget.focus();
+  }
+  function close(){
+    if (!current) return;
+    var el = current;
+    current = null;
+    backdrop.classList.remove('is-open');
+    el.classList.remove('is-open');
+    setTimeout(function(){ el.hidden = true; }, 200);
+    if (opener && opener.focus) opener.focus();
+    opener = null;
+  }
+  document.querySelectorAll('[data-open]').forEach(function(btn){
+    btn.addEventListener('click', function(){ open(btn.getAttribute('data-open'), btn); });
+  });
+  document.querySelectorAll('[data-close]').forEach(function(btn){
+    btn.addEventListener('click', close);
+  });
+  backdrop.addEventListener('click', close);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && current) close();
+    if (e.key === 'Tab' && current){
+      var focusables = current.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      if (!focusables.length) return;
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!-- @dsCard group="Display" height=170 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Metric</title></head>
+<body>
+<div class="ds-col"><dl class="metrics">
+<div class="metric"><dt>KARTU</dt><dd><span class="roller" id="rT"></span></dd></div>
+<div class="metric"><dt>SELESAI</dt><dd><span class="roller" id="rD"></span></dd></div>
+<div class="metric"><dt>PROGRESS</dt><dd><span class="roller" id="rP"></span><span class="pct-sign" id="pct">%</span></dd><div class="bar"><i id="bar"></i></div></div>
+</dl><button class="btn-2 btn-sm" id="go" type="button">Selesaikan satu kartu</button></div>
+<script>
+(function(){ var O=window.Obsidian, I=O.icon;
+var total=10, d=3, rT=O.Roller(document.getElementById('rT')), rD=O.Roller(document.getElementById('rD')), rP=O.Roller(document.getElementById('rP'));
+var show=function(first){ var p=Math.round(d/total*100); rT.set(total); rD.set(d); rP.set(p); document.getElementById('bar').style.width=p+'%'; if(!first){O.pop(document.getElementById('rD')); O.pop(document.getElementById('rP'),0,1.18);} };
+show(true);
+document.getElementById('go').onclick=function(){ d = d>=total ? 0 : d+1; show(); };
+})();
+</script>
+</body>
+</html>

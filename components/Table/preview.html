@@ -1,0 +1,290 @@
+<!-- @dsCard group="Board" height=1080 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Table</title>
+<style>
+  .tb-pad{padding:20px}
+  .tb-pad + .tb-pad{margin-top:16px}
+  .tb-sec{display:grid;gap:10px}
+  .tb-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .tb-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  .tb-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .tb-status b{color:var(--text,#f4f4f6);font-weight:600}
+  /* Table shell: head, sort, selection box, bar, footer, sticky, dense */
+  .tbl-head{padding:6px 14px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;color:var(--faint,#8d909e);text-transform:uppercase}
+  .tbl-sort{display:inline-flex;align-items:center;gap:4px;padding:0;border:0;background:none;cursor:pointer;
+    font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit}
+  .tbl-sort:hover{color:var(--muted,#9a9dab)}
+  .tbl-sort:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px;border-radius:4px}
+  .tbl-sort .ic{width:12px;height:12px;opacity:.5;transition:transform var(--dl-dur,161ms) var(--v-ease,cubic-bezier(.25,1.08,.35,1)),opacity var(--dl-dur,161ms) var(--v-ease,cubic-bezier(.25,1.08,.35,1))}
+  .tbl-sort.is-asc .ic{transform:rotate(-90deg);opacity:1;color:var(--accent,#e5c158)}
+  .tbl-sort.is-desc .ic{transform:rotate(90deg);opacity:1;color:var(--accent,#e5c158)}
+  .tgrid-sel{grid-template-columns:36px minmax(0,2.4fr) 150px minmax(0,1.5fr) 80px 150px}
+  .tbl-check{position:relative;display:inline-flex;width:20px;height:20px;cursor:pointer;justify-self:start}
+  .tbl-check input{position:absolute;opacity:0;width:20px;height:20px;margin:0;cursor:pointer}
+  .tbl-check .box{display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;
+    border:1px solid var(--line-strong,#ffffff1a);background:var(--fill,#ffffff0a);color:transparent;
+    transition:background var(--hb-dur,616ms) var(--hb-ease-pop,cubic-bezier(.2,1.4,.4,1)),border-color var(--dl-dur,161ms) var(--v-ease,cubic-bezier(.25,1.08,.35,1))}
+  .tbl-check .box .ic{width:12px;height:12px}
+  .tbl-check input:checked + .box{background:linear-gradient(135deg,var(--gold-light,#f0d27a),var(--gold-deep,#c99e32));border-color:var(--gold-edge,#fff3c999);color:var(--on-gold,#0d0e12)}
+  .tbl-check input:indeterminate + .box{background:linear-gradient(135deg,var(--gold-light,#f0d27a),var(--gold-deep,#c99e32));border-color:var(--gold-edge,#fff3c999);color:var(--on-gold,#0d0e12)}
+  .tbl-check input:focus-visible + .box{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .trow.is-checked{background:var(--item-hover-fill,#e5c1580f);border-color:var(--item-hover-line,#e5c15866)}
+  .tbl-bar{display:flex;align-items:center;gap:12px;padding:8px 14px;border:1px solid var(--item-hover-line,#e5c15866);
+    border-radius:12px;background:var(--item-hover-fill,#e5c1580f)}
+  .tbl-bar-count{font:600 12px/1.45 var(--font-mono);color:var(--text,#f4f4f6);margin-right:auto}
+  .btn-2{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 14px;
+    border-radius:10px;border:1px solid var(--amber-line,#fbbf244d);background:var(--fill,#ffffff0a);
+    font:600 12.5px/1 var(--font-body);color:var(--gold-pale,#fde68a);cursor:pointer}
+  .btn-2:hover{background:var(--fill-hover,#ffffff1a)}
+  .btn-sm{height:30px;padding:0 10px;font-size:12px}
+  .btn-2.is-danger{color:var(--danger,#fca5a5);border-color:var(--danger-line,#f8717159)}
+  .tbl-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px 4px;border-top:1px solid var(--line,#ffffff14)}
+  .tbl-count{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .tbl-scroll{overflow-y:auto;max-height:320px;display:flex;flex-direction:column;gap:6px}
+  .tbl-sticky .tbl-head{position:sticky;top:0;z-index:1;background:var(--surface-top,#1e2028);border-bottom:1px solid var(--line,#ffffff14)}
+  .tbl-dense .trow{height:32px;padding:0 14px}
+  .tbl-dense .row-title{font-size:13px}
+  .tbl-dense .t-due,.tbl-dense .t-owner{font-size:11px}
+  .tbl-dense .avatar{width:20px;height:20px;font-size:9px}
+  .tbl-dense .status-btn{padding:2px 8px 2px 7px;font-size:11px}
+  .tbl-dense .tag{height:18px}
+  .tbl-dense .tbl-check,.tbl-dense .tbl-check input,.tbl-dense .tbl-check .box{width:16px;height:16px}
+  .tbl-dense .tbl-check .box .ic{width:10px;height:10px}
+  @media (max-width:900px){.tgrid-sel{grid-template-columns:36px minmax(0,2fr) 140px minmax(0,1.3fr) 150px}}
+  @media (max-width:760px){.tgrid-sel{grid-template-columns:36px minmax(0,1fr) auto}}
+  @media (prefers-reduced-motion: reduce){
+    .tbl-sort .ic,.tbl-check .box{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface tb-pad">
+  <div class="tb-sec">
+    <span class="tb-cap">Sprint 14 · semua kartu</span>
+    <div class="tbl v-obsidian-surface" role="table" aria-label="Kartu Sprint 14" id="tbl1">
+      <div class="tbl-head tgrid tgrid-sel" role="row" id="tbl1Head">
+        <span role="columnheader"><label class="tbl-check" aria-label="Pilih semua kartu yang terlihat"><input type="checkbox" id="tbl1All"><span class="box" aria-hidden="true"></span></label></span>
+        <span role="columnheader" aria-sort="none"><button class="tbl-sort" type="button" data-sort="title" aria-label="Urutkan berdasarkan kartu, naik">Kartu<svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button></span>
+        <span role="columnheader" aria-sort="none"><button class="tbl-sort" type="button" data-sort="status" aria-label="Urutkan berdasarkan status, naik">Status<svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button></span>
+        <span role="columnheader">Label</span>
+        <span role="columnheader" aria-sort="none"><button class="tbl-sort" type="button" data-sort="due" aria-label="Urutkan berdasarkan tenggat, naik">Tenggat<svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button></span>
+        <span role="columnheader" aria-sort="none"><button class="tbl-sort" type="button" data-sort="owner" aria-label="Urutkan berdasarkan pemilik, naik">Pemilik<svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button></span>
+      </div>
+      <div class="tbl-bar" id="tbl1Bar" hidden>
+        <span class="tbl-bar-count"><span class="ml"><span class="ml-cur">0 dipilih</span></span></span>
+        <button class="btn-2 btn-sm" type="button" data-act="move">Pindah</button>
+        <button class="btn-2 btn-sm is-danger" type="button" data-act="delete">Hapus</button>
+        <button class="btn-2 btn-sm" type="button" data-act="clear">Batalkan</button>
+      </div>
+      <div class="tbody" role="rowgroup" id="tbl1Body"></div>
+      <div class="tbl-foot">
+        <span class="tbl-count" role="status" id="tbl1Count">6 dari 6 kartu</span>
+        <span class="tbl-count" id="tbl1Status">Belum ada kartu dibuka.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="v-obsidian-surface tb-pad">
+  <div class="tb-sec">
+    <span class="tb-cap">Padat · panel samping</span>
+    <div class="tbl tbl-dense v-obsidian-surface" role="table" aria-label="Kartu padat" id="tbl2">
+      <div class="tbl-head tgrid" role="row">
+        <span role="columnheader">Kartu</span><span role="columnheader">Status</span><span role="columnheader">Label</span><span role="columnheader">Tenggat</span><span role="columnheader">Pemilik</span>
+      </div>
+      <div class="tbody" role="rowgroup" id="tbl2Body"></div>
+    </div>
+  </div>
+</div>
+
+<div class="v-obsidian-surface tb-pad">
+  <div class="tb-sec">
+    <span class="tb-cap">Kepala menempel · arsip</span>
+    <div class="tbl tbl-sticky v-obsidian-surface" role="table" aria-label="Kartu arsip" id="tbl3">
+      <div class="tbl-scroll">
+        <div class="tbl-head tgrid" role="row">
+          <span role="columnheader">Kartu</span><span role="columnheader">Status</span><span role="columnheader">Label</span><span role="columnheader">Tenggat</span><span role="columnheader">Pemilik</span>
+        </div>
+        <div class="tbody" role="rowgroup" id="tbl3Body"></div>
+      </div>
+      <div class="tbl-foot"><span class="tbl-count" role="status">8 dari 8 kartu</span></div>
+    </div>
+  </div>
+</div>
+</div>
+<script>
+(function(){
+  var O = window.Obsidian || null;
+  var STATUS_ORDER = {backlog: 0, doing: 1, blocked: 2, done: 3};
+  var ROWS = [
+    {id: 'c1', title: 'Migrasi database ke PostgreSQL 17', status: 'doing', statusLabel: 'In Progress', labels: ['Dev'], due: '2026-11-06', dueLabel: '6 Nov', owner: 'DM', hue: 150, ownerName: 'Dimas Aryo'},
+    {id: 'c2', title: 'Integrasi gateway pembayaran QRIS', status: 'blocked', statusLabel: 'Blocked', labels: ['Dev'], due: '2026-11-10', dueLabel: '10 Nov', owner: 'BG', hue: 212, ownerName: 'Bagas Putra'},
+    {id: 'c3', title: 'Audit aksesibilitas aplikasi kasir', status: 'done', statusLabel: 'Done', labels: ['Desain'], due: '2026-10-30', dueLabel: '30 Okt', owner: 'AU', hue: 42, ownerName: 'Aulia Rahma'},
+    {id: 'c4', title: 'Peluncuran Kasir Pro', status: 'backlog', statusLabel: 'Backlog', labels: ['Konten'], due: '2026-11-13', dueLabel: '13 Nov', owner: 'DM', hue: 150, ownerName: 'Dimas Aryo'},
+    {id: 'c5', title: 'Perbaiki glyph ikon Board', status: 'doing', statusLabel: 'In Progress', labels: ['Desain'], due: '2026-11-04', dueLabel: '4 Nov', owner: 'AU', hue: 42, ownerName: 'Aulia Rahma'},
+    {id: 'c6', title: 'Tinjau ulang EmptyState', status: 'done', statusLabel: 'Done', labels: ['Desain'], due: '2026-11-12', dueLabel: '12 Nov', owner: 'BG', hue: 212, ownerName: 'Bagas Putra'}
+  ];
+  var ARCHIVE = ROWS.concat([
+    {id: 'c7', title: 'Rapat retrospektif', status: 'done', statusLabel: 'Done', labels: ['Riset'], due: '2026-11-12', dueLabel: '12 Nov', owner: 'AU', hue: 42, ownerName: 'Aulia Rahma'},
+    {id: 'c8', title: 'Perbarui CHANGELOG', status: 'done', statusLabel: 'Done', labels: ['Docs'], due: '2026-11-12', dueLabel: '12 Nov', owner: 'DM', hue: 150, ownerName: 'Dimas Aryo'}
+  ]);
+
+  function icon(name){
+    if (O && O.icon) return O.icon(name);
+    return '<svg class="ic" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
+  }
+  function rowEl(r, selectable){
+    var el = document.createElement('div');
+    el.className = 'trow tgrid' + (selectable ? ' tgrid-sel' : '') + ' v-obsidian-item';
+    el.setAttribute('role', 'row');
+    el.dataset.id = r.id;
+    el.tabIndex = 0;
+    var check = selectable
+      ? '<span role="cell"><label class="tbl-check" aria-label="Pilih kartu ' + r.title + '"><input type="checkbox" data-row-check><span class="box" aria-hidden="true">' + icon('check') + '</span></label></span>'
+      : '';
+    el.innerHTML = check +
+      '<span role="cell" class="row-title"></span>' +
+      '<span role="cell"><button class="status-btn tone-' + r.status + '" type="button" aria-haspopup="menu"><span class="dot" aria-hidden="true"></span><span class="ml"><span class="ml-cur">' + r.statusLabel + '</span></span></button></span>' +
+      '<span role="cell" class="tags">' + r.labels.map(function(l){ return '<span class="tag tone-' + l.toLowerCase() + '">' + l + '</span>'; }).join('') + '</span>' +
+      '<span role="cell" class="t-due">' + r.dueLabel + '</span>' +
+      '<span role="cell" class="t-owner"><span class="avatar" style="--h:' + r.hue + '">' + r.owner + '</span><span class="t-name">' + r.ownerName + '</span></span>';
+    el.querySelector('.row-title').textContent = r.title;
+    return el;
+  }
+
+  /* Main table: sort, select, bar, footer. */
+  (function(){
+    var root = document.getElementById('tbl1');
+    var body = document.getElementById('tbl1Body');
+    var bar = document.getElementById('tbl1Bar');
+    var countHost = bar.querySelector('.tbl-bar-count .ml');
+    var allBox = document.getElementById('tbl1All');
+    var status = document.getElementById('tbl1Status');
+    var order = ROWS.slice();
+    var sortKey = null, sortDir = 0; // 0 none, 1 asc, -1 desc
+    var selected = {};
+
+    function renderRows(animate){
+      order.forEach(function(r, i){
+        var el = rowEls[r.id];
+        if (selected[r.id]) { el.classList.add('is-checked'); el.querySelector('[data-row-check]').checked = true; }
+        body.appendChild(el);
+        if (animate && O) O.appear(el, {delay: (i + 1) * O.motion().stagger, glow: false});
+      });
+    }
+    function setCount(){
+      var n = Object.keys(selected).length;
+      var label = n + ' dipilih';
+      if (O && O.morph) O.morph(countHost, label);
+      else countHost.querySelector('.ml-cur').textContent = label;
+      if (O && O.toggleShown) O.toggleShown(bar, n > 0);
+      else bar.hidden = n === 0;
+      var total = order.length, checked = 0;
+      order.forEach(function(r){ if (selected[r.id]) checked++; });
+      allBox.checked = checked === total && total > 0;
+      allBox.indeterminate = checked > 0 && checked < total;
+      var headBox = allBox.parentElement.querySelector('.box');
+      headBox.innerHTML = allBox.indeterminate ? icon('minus') : (allBox.checked ? icon('check') : '');
+    }
+    function sortBy(key){
+      if (sortKey === key) sortDir = sortDir === 1 ? -1 : (sortDir === -1 ? 0 : 1);
+      else { sortKey = key; sortDir = 1; }
+      document.querySelectorAll('#tbl1Head [data-sort]').forEach(function(btn){
+        var on = btn.dataset.sort === key && sortDir !== 0;
+        btn.classList.toggle('is-asc', on && sortDir === 1);
+        btn.classList.toggle('is-desc', on && sortDir === -1);
+        var dirWord = sortDir === 1 ? 'turun' : 'naik';
+        btn.setAttribute('aria-label', 'Urutkan berdasarkan ' + btn.textContent.trim().replace(/\s+/g, ' ').toLowerCase() + ', ' + (on ? dirWord : 'naik'));
+        btn.closest('[role="columnheader"]').setAttribute('aria-sort', on ? (sortDir === 1 ? 'ascending' : 'descending') : 'none');
+      });
+      var els = Array.prototype.slice.call(body.children);
+      var map = O ? O.snap(els) : null;
+      if (sortDir === 0) order = ROWS.slice();
+      else order = ROWS.slice().sort(function(a, b){
+        var va, vb;
+        if (key === 'status') { va = STATUS_ORDER[a.status]; vb = STATUS_ORDER[b.status]; }
+        else if (key === 'due') { va = a.due; vb = b.due; }
+        else if (key === 'owner') { va = a.ownerName; vb = b.ownerName; }
+        else { va = a.title; vb = b.title; }
+        return (va < vb ? -1 : va > vb ? 1 : 0) * sortDir;
+      });
+      renderRows(false);
+      if (O && map) O.play(map);
+    }
+
+    root.querySelectorAll('[data-sort]').forEach(function(btn){
+      btn.addEventListener('click', function(){ sortBy(btn.dataset.sort); });
+    });
+    body.addEventListener('change', function(e){
+      var cb = e.target.closest('[data-row-check]');
+      if (!cb) return;
+      var row = cb.closest('.trow');
+      if (cb.checked) selected[row.dataset.id] = true;
+      else delete selected[row.dataset.id];
+      row.classList.toggle('is-checked', cb.checked);
+      setCount();
+    });
+    body.addEventListener('click', function(e){
+      if (e.target.closest('.tbl-check')) return;
+      var row = e.target.closest('.trow');
+      if (!row) return;
+      var r = ROWS.filter(function(x){ return x.id === row.dataset.id; })[0];
+      status.innerHTML = 'Membuka kartu: <b></b>';
+      status.querySelector('b').textContent = r.title;
+    });
+    allBox.addEventListener('change', function(){
+      var on = allBox.checked;
+      order.forEach(function(r){
+        if (on) selected[r.id] = true; else delete selected[r.id];
+        var el = rowEls[r.id];
+        el.classList.toggle('is-checked', on);
+        el.querySelector('[data-row-check]').checked = on;
+      });
+      setCount();
+    });
+    bar.addEventListener('click', function(e){
+      var act = e.target.closest('[data-act]');
+      if (!act) return;
+      if (act.dataset.act === 'clear') {
+        selected = {};
+        order.forEach(function(r){
+          var el = rowEls[r.id];
+          el.classList.remove('is-checked');
+          el.querySelector('[data-row-check]').checked = false;
+        });
+        setCount();
+        status.textContent = 'Pilihan dibatalkan.';
+      } else if (act.dataset.act === 'move') {
+        status.textContent = Object.keys(selected).length + ' kartu dipindah.';
+      } else {
+        status.textContent = Object.keys(selected).length + ' kartu dihapus.';
+        order = order.filter(function(r){ return !selected[r.id]; });
+        Object.keys(selected).forEach(function(id){ rowEls[id].remove(); });
+        selected = {};
+        setCount();
+      }
+    });
+
+    var rowEls = {};
+    ROWS.forEach(function(r){ rowEls[r.id] = rowEl(r, true); });
+    renderRows(true);
+    setCount();
+  })();
+
+  /* Dense variant: rows only, no selection. */
+  (function(){
+    var body = document.getElementById('tbl2Body');
+    ROWS.slice(0, 3).forEach(function(r){ body.appendChild(rowEl(r, false)); });
+  })();
+
+  /* Sticky variant: 8 rows in a scrolling box. */
+  (function(){
+    var body = document.getElementById('tbl3Body');
+    ARCHIVE.forEach(function(r){ body.appendChild(rowEl(r, false)); });
+  })();
+})();
+</script>
+</body>
+</html>

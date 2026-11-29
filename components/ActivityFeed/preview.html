@@ -1,0 +1,171 @@
+<!-- @dsCard group="Display" height=760 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>ActivityFeed</title>
+<style>
+  .avatar{--h:42;width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;
+    font-size:10px;font-weight:800;color:var(--on-gold,#0d0e12);flex:none;
+    background:linear-gradient(135deg,hsl(var(--h) 72% 74%),hsl(var(--h) 60% 52%))}
+  .feed{list-style:none;margin:0;padding:0}
+  .feed-day + .feed-day{margin-top:20px}
+  .feed-day-head{margin:0 0 12px 36px;font:400 10.5px/1.45 var(--font-mono);
+    letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .feed-items{position:relative;list-style:none;margin:0;padding:0}
+  .feed-items::before{content:"";position:absolute;left:11px;top:12px;bottom:12px;width:1px;
+    background:var(--line,#ffffff14)}
+  .feed-item{position:relative;display:grid;grid-template-columns:24px 1fr auto;gap:12px;
+    align-items:start;padding:6px 0}
+  .feed-marker{position:relative;z-index:1}
+  .feed-marker-sys{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+    background:var(--fill,#ffffff0a);border:1px solid var(--line-chip,#ffffff1f)}
+  .feed-marker-sys .feed-dot{width:8px;height:8px;margin:0}
+  .feed-text{font:400 12.5px/1.45 var(--font-body);color:var(--text-soft,#d5d7df);margin:0}
+  .feed-text strong{font-weight:600;color:var(--text,#f4f4f6)}
+  .feed-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--tone);
+    margin-right:6px;vertical-align:1px}
+  .feed-object{background:none;border:0;padding:0;cursor:pointer;
+    font:600 12px/1.45 var(--font-body);color:var(--muted,#9a9dab)}
+  .feed-object:hover{color:var(--gold-pale,#fde68a)}
+  .feed-object:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px;border-radius:4px}
+  .feed-time{font:400 11.5px/1.45 var(--font-mono);color:var(--faint,#8d909e);padding-top:1px;white-space:nowrap}
+  .feed-item.is-entering{animation:feed-in 616ms cubic-bezier(.25,1.08,.35,1)}
+  @keyframes feed-in{from{transform:scale(.92) translateY(10px);opacity:0;box-shadow:0 0 25px #e5c15880}
+    to{transform:scale(1) translateY(0);opacity:1;box-shadow:0 0 0 transparent}}
+  @media (prefers-reduced-motion: reduce){
+    .feed-item.is-entering{animation:none}
+  }
+  .af-pad{padding:20px}
+  .af-pad + .af-pad{margin-top:16px}
+  .af-cap{color:var(--muted,#9a9dab);margin:12px 0 0}
+  .af-btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;border:1px solid var(--amber-line,#fbbf244d);
+    background:var(--fill,#ffffff0a);color:var(--gold-pale,#fde68a);padding:10px 16px;cursor:pointer;
+    font:600 14px/1.45 var(--font-body)}
+  .af-btn:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .af-btn-row{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+  .af-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface af-pad">
+  <ol class="feed" role="log" aria-label="Aktivitas tim">
+    <li class="feed-day">
+      <h3 class="feed-day-head">Hari ini · 13 Nov 2026</h3>
+      <ol class="feed-items">
+        <li class="feed-item">
+          <span class="avatar feed-marker" style="--h:42" aria-hidden="true">AU</span>
+          <p class="feed-text"><strong>Aulia Rahma</strong> memindahkan <button class="feed-object" type="button">Migrasi database ke PostgreSQL 17</button> ke <span style="--tone:var(--status-doing,#72abff)"><span class="feed-dot" aria-hidden="true"></span>In Progress</span></p>
+          <time class="feed-time" datetime="2026-11-13T20:58">20:58</time>
+        </li>
+        <li class="feed-item">
+          <span class="avatar feed-marker" style="--h:212" aria-hidden="true">BG</span>
+          <p class="feed-text"><strong>Bagas Putra</strong> mengomentari <button class="feed-object" type="button">Integrasi gateway pembayaran QRIS</button></p>
+          <time class="feed-time" datetime="2026-11-13T20:41">20:41</time>
+        </li>
+        <li class="feed-item">
+          <span class="avatar feed-marker" style="--h:330" aria-hidden="true">CT</span>
+          <p class="feed-text"><strong>Citra Lestari</strong> menambahkan <strong>Bagas Putra</strong> ke <button class="feed-object" type="button">Peluncuran Kasir Pro</button></p>
+          <time class="feed-time" datetime="2026-11-13T19:12">19:12</time>
+        </li>
+        <li class="feed-item">
+          <span class="avatar feed-marker" style="--h:150" aria-hidden="true">DM</span>
+          <p class="feed-text"><strong>Dimas Aryo</strong> menambahkan label <span style="--tone:var(--label-desain,#b79bff)"><span class="feed-dot" aria-hidden="true"></span>Desain</span> pada <button class="feed-object" type="button">Audit aksesibilitas panel</button></p>
+          <time class="feed-time" datetime="2026-11-13T18:03">18:03</time>
+        </li>
+      </ol>
+    </li>
+    <li class="feed-day">
+      <h3 class="feed-day-head">Kemarin · 12 Nov 2026</h3>
+      <ol class="feed-items">
+        <li class="feed-item">
+          <span class="feed-marker feed-marker-sys" style="--tone:var(--status-done,#34d399)" aria-hidden="true"><span class="feed-dot"></span></span>
+          <p class="feed-text"><strong>Sprint 14</strong> ditutup, 12 kartu selesai</p>
+          <time class="feed-time" datetime="2026-11-12T17:30">17:30</time>
+        </li>
+        <li class="feed-item">
+          <span class="avatar feed-marker" style="--h:48" aria-hidden="true">KM</span>
+          <p class="feed-text"><strong>Kamu</strong> membuat kartu <button class="feed-object" type="button">Perbaiki kontras badge</button></p>
+          <time class="feed-time" datetime="2026-11-12T16:05">16:05</time>
+        </li>
+        <li class="feed-item">
+          <span class="avatar feed-marker" style="--h:262" aria-hidden="true">EK</span>
+          <p class="feed-text"><strong>Eka Putri</strong> memindahkan <button class="feed-object" type="button">Riset kompetitor</button> ke <span style="--tone:var(--status-done,#34d399)"><span class="feed-dot" aria-hidden="true"></span>Done</span></p>
+          <time class="feed-time" datetime="2026-11-12T15:47">15:47</time>
+        </li>
+      </ol>
+    </li>
+  </ol>
+  <p class="type-body af-cap">Satu baris per kejadian, dikelompokkan per hari, terbaru di atas. Warna status dan label hanya muncul sebagai titik.</p>
+</div>
+<div class="v-obsidian-surface af-pad">
+  <ol class="feed" role="log" aria-label="Aktivitas tim, demo langsung">
+    <li class="feed-day">
+      <h3 class="feed-day-head">Hari ini · 13 Nov 2026</h3>
+      <ol class="feed-items" id="liveItems">
+        <li class="feed-item">
+          <span class="avatar feed-marker" style="--h:42" aria-hidden="true">AU</span>
+          <p class="feed-text"><strong>Aulia Rahma</strong> memindahkan <button class="feed-object" type="button">Migrasi database ke PostgreSQL 17</button> ke <span style="--tone:var(--status-doing,#72abff)"><span class="feed-dot" aria-hidden="true"></span>In Progress</span></p>
+          <time class="feed-time" datetime="2026-11-13T20:58">20:58</time>
+        </li>
+        <li class="feed-item">
+          <span class="avatar feed-marker" style="--h:212" aria-hidden="true">BG</span>
+          <p class="feed-text"><strong>Bagas Putra</strong> mengomentari <button class="feed-object" type="button">Integrasi gateway pembayaran QRIS</button></p>
+          <time class="feed-time" datetime="2026-11-13T20:41">20:41</time>
+        </li>
+      </ol>
+    </li>
+  </ol>
+  <div class="af-btn-row">
+    <button class="af-btn" type="button" id="btnSim">Simulasikan aktivitas</button>
+    <button class="af-btn" type="button" id="btnReset">Reset</button>
+  </div>
+  <p class="af-note" id="liveNote">Kejadian baru masuk di atas dengan animasi Honey Bubble. Klik nama kartu untuk membukanya.</p>
+</div>
+</div>
+<script>
+(function(){
+  var pool = [
+    { init: 'CT', hue: 330, name: 'Citra Lestari', html: ' menambahkan <strong>Bagas Putra</strong> ke ', obj: 'Peluncuran Kasir Pro' },
+    { init: 'DM', hue: 150, name: 'Dimas Aryo', html: ' menambahkan label Desain pada ', obj: 'Audit aksesibilitas panel' },
+    { init: 'EK', hue: 262, name: 'Eka Putri', html: ' memindahkan ', obj: 'Riset kompetitor', tail: ' ke Done' },
+    { init: 'KM', hue: 48, name: 'Kamu', html: ' membuat kartu ', obj: 'Perbaiki kontras badge' }
+  ];
+  var list = document.getElementById('liveItems');
+  var note = document.getElementById('liveNote');
+  var initial = list.innerHTML;
+  var n = 0;
+  function openCard(title){
+    note.textContent = 'Membuka kartu: ' + title + '.';
+  }
+  list.addEventListener('click', function(e){
+    var btn = e.target.closest('.feed-object');
+    if (btn) openCard(btn.textContent);
+  });
+  document.getElementById('btnSim').addEventListener('click', function(){
+    var ev = pool[n % pool.length];
+    n++;
+    var li = document.createElement('li');
+    li.className = 'feed-item is-entering';
+    var now = new Date();
+    var hh = String(now.getHours()).padStart(2, '0');
+    var mm = String(now.getMinutes()).padStart(2, '0');
+    var tail = ev.tail
+      ? ' ke <span style="--tone:var(--status-done,#34d399)"><span class="feed-dot" aria-hidden="true"></span>Done</span>'
+      : '';
+    li.innerHTML =
+      '<span class="avatar feed-marker" style="--h:' + ev.hue + '" aria-hidden="true">' + ev.init + '</span>' +
+      '<p class="feed-text"><strong>' + ev.name + '</strong>' + ev.html +
+      '<button class="feed-object" type="button">' + ev.obj + '</button>' + tail + '</p>' +
+      '<time class="feed-time" datetime="2026-11-13T' + hh + ':' + mm + '">' + hh + ':' + mm + '</time>';
+    list.insertBefore(li, list.firstChild);
+    note.textContent = 'Kejadian baru: ' + ev.name + ' — ' + ev.obj + '.';
+  });
+  document.getElementById('btnReset').addEventListener('click', function(){
+    list.innerHTML = initial;
+    n = 0;
+    note.textContent = 'Kejadian baru masuk di atas dengan animasi Honey Bubble. Klik nama kartu untuk membukanya.';
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!-- @dsCard group="Forms" height=110 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Switch</title></head>
+<body>
+<div class="ds-col">
+<div class="switch-row"><button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="l1"></button><span id="l1">Buka Board setelah kartu dibuat</span></div>
+<div class="switch-row"><button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="l2"></button><span id="l2">Kirim notifikasi ke pemilik kartu</span></div></div>
+<script>
+(function(){ var O=window.Obsidian, I=O.icon;
+document.querySelectorAll('.switch').forEach(function(s){ s.onclick=function(){ s.setAttribute('aria-checked', s.getAttribute('aria-checked')!=='true'); }; });
+})();
+</script>
+</body>
+</html>

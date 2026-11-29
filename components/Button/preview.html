@@ -1,0 +1,30 @@
+<!-- @dsCard group="Actions" height=150 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Button</title></head>
+<body>
+<div class="ds-col">
+  <div class="ds-stage" style="padding:0" id="row1"></div>
+  <div class="ds-stage" style="padding:0" id="row2"></div>
+</div>
+<script>
+(function(){ var O=window.Obsidian, I=O.icon;
+var r1=document.getElementById('row1'), r2=document.getElementById('row2');
+r1.innerHTML='<button class="v-obsidian-btn" type="button" id="save"><span class="ml"><span class="ml-cur">Simpan perubahan</span></span></button>'+
+ '<button class="btn-2" type="button">Sekunder</button>'+
+ '<button class="btn-2 danger" type="button">'+I('trash')+'Hapus</button>'+
+ '<button class="btn-2 icon-btn" type="button" aria-label="Tambah">'+I('plus')+'</button>';
+r2.innerHTML='<button class="v-obsidian-btn btn-sm" type="button">'+I('send')+'Kirim</button>'+
+ '<button class="btn-2 btn-sm" type="button">Batal</button>'+
+ '<button class="btn-2 btn-move" type="button"><span class="mv-t">Pindah</span>'+I('arrow')+'</button>'+
+ '<button class="v-obsidian-btn is-confirmed" type="button">Tersimpan</button>';
+var b=document.getElementById('save');
+b.addEventListener('click',function(){ if(b._busy)return; b._busy=true; var t=O.motion(), ml=b.querySelector('.ml');
+  O.morph(ml,'Menyimpan');
+  setTimeout(function(){ b.classList.add('is-confirmed'); O.morph(ml,'Tersimpan'); },t.dur*2);
+  setTimeout(function(){ b.classList.remove('is-confirmed'); O.morph(ml,'Simpan perubahan'); b._busy=false; },t.dur*2+t.confirmHold);
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!-- @dsCard group="Navigation" height=420 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Pagination</title>
+<style>
+  .pagination{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    padding-top:16px}
+  .page-status{font:400 11.5px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .page-list{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+  .page-btn{flex:none;width:34px;height:34px;border:1px solid var(--line,#ffffff14);border-radius:11px;
+    background:var(--fill,#ffffff0a);cursor:pointer;padding:0;
+    font:600 12px/1 var(--font-mono);color:var(--text-dim,#c7c9d3)}
+  .page-btn:hover{background:var(--fill-hover,#ffffff1a);color:var(--text,#f4f4f6)}
+  .page-btn:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .page-btn[aria-current="page"]{background:linear-gradient(135deg,var(--gold-light,#f0d27a),var(--gold-deep,#c99e32));
+    border-color:var(--gold-edge,#fff3c999);color:var(--on-gold,#0d0e12)}
+  .page-btn[aria-current="page"]:hover{background:linear-gradient(135deg,var(--gold-light,#f0d27a),var(--gold-deep,#c99e32));
+    color:var(--on-gold,#0d0e12)}
+  .page-btn[disabled]{color:var(--faint,#8d909e);cursor:default}
+  .page-btn[disabled]:hover{background:var(--fill,#ffffff0a);color:var(--faint,#8d909e)}
+  .page-btn .ic{width:16px;height:16px;vertical-align:-3px}
+  .page-ellipsis{flex:none;width:34px;height:34px;display:flex;align-items:center;justify-content:center;
+    font:600 12px/1 var(--font-mono);color:var(--faint,#8d909e)}
+  .pg-pad{padding:20px}
+  .pg-cap{color:var(--muted,#9a9dab);margin-top:12px}
+  .pg-pad + .pg-pad{margin-top:16px}
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface pg-pad">
+  <nav class="pagination" aria-label="Pagination" data-total="9" data-current="5" data-size="20" data-count="168">
+    <p class="page-status"></p>
+    <ul class="page-list"></ul>
+  </nav>
+  <p class="type-body pg-cap">Sembilan halaman, halaman 5 aktif. Ujung-ujungnya tetap terlihat, tengahnya disembunyikan di balik titik-titik.</p>
+</div>
+<div class="v-obsidian-surface pg-pad">
+  <nav class="pagination" aria-label="Pagination" data-total="3" data-current="1" data-size="20" data-count="42">
+    <p class="page-status"></p>
+    <ul class="page-list"></ul>
+  </nav>
+  <p class="type-body pg-cap">Tiga halaman, halaman 1 aktif. Tombol sebelumnya dinonaktifkan; semua nomor muat, jadi tidak ada titik-titik.</p>
+</div>
+</div>
+<script>
+(function(){
+  function windowPages(total, current){
+    if (total <= 7) {
+      var all = [];
+      for (var i = 1; i <= total; i++) all.push(i);
+      return all;
+    }
+    var keep = [1, total, current - 1, current, current + 1]
+      .filter(function(n){ return n >= 1 && n <= total; })
+      .filter(function(n, i, a){ return a.indexOf(n) === i; });
+    keep.sort(function(a, b){ return a - b; });
+    var out = [], prev = 0;
+    keep.forEach(function(n){ if (n - prev > 1) out.push('\u2026'); out.push(n); prev = n; });
+    return out;
+  }
+  function chev(left){
+    return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' +
+      (left ? 'M15 6l-6 6 6 6' : 'M9 6l6 6-6 6') + '"/></svg>';
+  }
+  document.querySelectorAll('.pagination').forEach(function(nav){
+    var total = parseInt(nav.getAttribute('data-total'), 10);
+    var size = parseInt(nav.getAttribute('data-size'), 10);
+    var count = parseInt(nav.getAttribute('data-count'), 10);
+    var current = parseInt(nav.getAttribute('data-current'), 10);
+    var status = nav.querySelector('.page-status');
+    var list = nav.querySelector('.page-list');
+    function render(){
+      var from = (current - 1) * size + 1;
+      var to = Math.min(current * size, count);
+      status.textContent = 'Menampilkan ' + from + '\u2013' + to + ' dari ' + count + ' kartu';
+      list.innerHTML = '';
+      function item(cls, label, page, disabled, isCurrent){
+        var li = document.createElement('li');
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = cls;
+        b.innerHTML = label;
+        if (isCurrent) b.setAttribute('aria-current', 'page');
+        if (disabled) b.disabled = true;
+        b.setAttribute('aria-label', page ? 'Halaman ' + page : label);
+        if (page && !isCurrent) b.addEventListener('click', function(){ current = page; render(); });
+        li.appendChild(b);
+        list.appendChild(li);
+      }
+      item('page-btn page-prev', chev(true), current - 1, current === 1, false);
+      windowPages(total, current).forEach(function(p){
+        if (p === '\u2026') {
+          var li = document.createElement('li');
+          li.className = 'page-ellipsis';
+          li.setAttribute('aria-hidden', 'true');
+          li.textContent = '\u2026';
+          list.appendChild(li);
+        } else {
+          item('page-btn', String(p), p, false, p === current);
+        }
+      });
+      item('page-btn page-next', chev(false), current + 1, current === total, false);
+      list.querySelector('.page-prev').setAttribute('aria-label', 'Halaman sebelumnya');
+      list.querySelector('.page-next').setAttribute('aria-label', 'Halaman berikutnya');
+    }
+    render();
+  });
+})();
+</script>
+</body>
+</html>

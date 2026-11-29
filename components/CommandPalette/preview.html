@@ -1,0 +1,290 @@
+<!-- @dsCard group="Overlay" height=460 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>CommandPalette</title>
+<style>
+  .palette-backdrop{position:fixed;inset:0;background:var(--backdrop,#040508bd);
+    opacity:0;pointer-events:none;transition:opacity 161ms cubic-bezier(.25,1.08,.35,1);z-index:60}
+  .palette-backdrop.is-open{opacity:1;pointer-events:auto}
+  .palette{position:fixed;top:12vh;left:50%;width:560px;max-width:calc(100vw - 32px);
+    max-height:calc(100dvh - 160px);display:flex;flex-direction:column;z-index:61;
+    background:linear-gradient(180deg,var(--surface-top,#12141a),var(--surface-bottom,#0a0b0f));
+    border:1px solid var(--surface-line,#e5c1582e);border-radius:18px;
+    box-shadow:var(--shadow-modal,0 40px 90px -20px #000000e6,0 0 0 1px #e5c1582e,inset 0 1px 0 #ffffff1a);
+    transform:translate(-50%,-10px) scale(.98);filter:blur(12px);opacity:0;pointer-events:none;
+    transition:transform 616ms cubic-bezier(.22,1.38,.36,1),filter 616ms cubic-bezier(.22,1.38,.36,1),opacity 616ms cubic-bezier(.22,1.38,.36,1)}
+  .palette.is-open{transform:translate(-50%,0) scale(1);filter:blur(0);opacity:1;pointer-events:auto}
+  .palette-lg{width:640px}
+  .palette-input{display:flex;align-items:center;gap:10px;height:52px;flex:none;
+    padding:0 16px;border-bottom:1px solid var(--line,#ffffff14)}
+  .palette-input .ic{width:16px;height:16px;flex:none;color:var(--muted,#9a9dab)}
+  .palette-input input{flex:1;min-width:0;border:0;outline:0;background:transparent;
+    font:400 14px/1.45 var(--font-body);color:var(--text,#f4f4f6);padding:0}
+  .palette-input input::placeholder{color:var(--faint,#8d909e)}
+  .palette-list{flex:1;min-height:0;overflow-y:auto;padding:8px;display:grid;gap:4px;align-content:start}
+  .palette-group{display:grid;gap:2px}
+  .palette-group-head{padding:10px 12px 4px;font:500 10.5px/1.45 var(--font-mono);
+    letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .palette-item{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 12px;
+    border-radius:10px;border:1px solid transparent;cursor:pointer;
+    font:600 13px/1.2 var(--font-body);color:var(--text,#f4f4f6)}
+  .palette-item .ic{width:16px;height:16px;flex:none;color:var(--muted,#9a9dab)}
+  .palette-item .pi-lab{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .palette-item .pi-meta{flex:none;font:400 11.5px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .palette-item.is-active{background:var(--item-hover-fill,#e5c1580f);border-color:var(--item-hover-line,#e5c15866)}
+  .palette-item.is-active .ic{color:var(--text,#f4f4f6)}
+  .palette-foot{flex:none;display:flex;align-items:center;gap:16px;padding:12px 16px;
+    border-top:1px solid var(--line,#ffffff14)}
+  .palette-foot span{display:inline-flex;align-items:center;gap:6px;
+    font:400 11px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .palette-empty{padding:48px 16px;text-align:center;display:grid;gap:4px}
+  .palette-empty b{font:600 14px/1.45 var(--font-body);color:var(--text,#f4f4f6)}
+  .palette-empty span{font:400 12.5px/1.45 var(--font-body);color:var(--faint,#8d909e)}
+  .kbd{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;
+    padding:0 5px;border-radius:6px;border:1px solid var(--line-strong,#ffffff1a);
+    border-bottom-width:2px;background:var(--fill,#ffffff0a);
+    font:600 11px/1 var(--font-mono);color:var(--text-dim,#c7c9d3)}
+  @media (prefers-reduced-motion: reduce){
+    .palette,.palette-backdrop{transition:none}
+    .palette{transform:translate(-50%,0) scale(1);filter:none}
+  }
+  .btn{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 16px;border-radius:12px;
+    border:1px solid var(--amber-line,#e5c15840);background:var(--fill,#ffffff0a);
+    font:600 14px/1 var(--font-body);color:var(--gold-pale,#f0d27a);cursor:pointer}
+  .btn:hover{background:var(--fill-hover,#ffffff12)}
+  .cp-pad{padding:20px}
+  .cp-pad + .cp-pad{margin-top:16px}
+  .cp-sec{display:grid;gap:10px}
+  .cp-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .cp-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  .cp-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .cp-status{font:400 12.5px/1.45 var(--font-mono);color:var(--muted,#9a9dab)}
+  .cp-demo-row{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 12px;border-radius:10px;
+    border:1px solid var(--line,#ffffff14);
+    background:linear-gradient(180deg,var(--item-top,#ffffff0d),var(--item-bottom,#ffffff05));
+    font:600 13px/1.2 var(--font-body);color:var(--text,#f4f4f6)}
+  .cp-demo-row .cp-sp{flex:1}
+  .cp-demo-row .cp-meta{font:400 11.5px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,8px);z-index:70;
+    display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;
+    border:1px solid var(--surface-line,#e5c1582e);
+    background:linear-gradient(180deg,var(--surface-top,#12141a),var(--surface-bottom,#0a0b0f));
+    box-shadow:var(--shadow-surface,0 24px 48px -12px #000000bf,inset 0 1px 0 #ffffff1a);
+    font:600 13px/1.2 var(--font-body);color:var(--text,#f4f4f6);
+    opacity:0;pointer-events:none;transition:opacity 175ms cubic-bezier(.25,1.08,.35,1),transform 175ms cubic-bezier(.25,1.08,.35,1)}
+  .toast.is-show{opacity:1;transform:translate(-50%,0)}
+  .toast .t-dot{width:8px;height:8px;border-radius:50%;background:var(--status-done,#34d399);flex:none}
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface cp-pad">
+  <div class="cp-sec">
+    <span class="cp-cap">Buka palet</span>
+    <div class="cp-row">
+      <button class="btn" type="button" data-open>Perintah cepat</button>
+      <span class="kbd" aria-hidden="true">Ctrl</span>
+      <span class="kbd" aria-hidden="true">K</span>
+      <span class="cp-status" id="cpStatus">Belum ada perintah yang dijalankan.</span>
+    </div>
+  </div>
+  <p class="cp-note">Tekan Ctrl K dari mana saja, atau tombol di atas. Ketik untuk menyaring, panah untuk pindah, Enter untuk menjalankan.</p>
+</div>
+<div class="v-obsidian-surface cp-pad">
+  <div class="cp-sec">
+    <span class="cp-cap">Anatomi</span>
+    <div class="cp-row">
+      <span class="cp-demo-row" style="flex:1;min-width:220px">Baris cari · ikon, isian, Esc<span class="cp-sp"></span><span class="cp-meta">52px</span></span>
+    </div>
+    <div class="cp-row">
+      <span class="cp-demo-row" style="flex:1;min-width:220px">Grup · kepala overline, baris 40px<span class="cp-sp"></span><span class="cp-meta">gulir</span></span>
+    </div>
+    <div class="cp-row">
+      <span class="cp-demo-row" style="flex:1;min-width:220px">Kaki · petunjuk tombol, tanpa tombol<span class="cp-sp"></span><span class="cp-meta">tetap</span></span>
+    </div>
+  </div>
+  <p class="cp-note">Satu palet terbuka dalam satu waktu. Tutup dengan Esc atau klik latar, fokus kembali ke pemicu.</p>
+</div>
+</div>
+
+<div class="palette-backdrop" id="paletteBackdrop" aria-hidden="true"></div>
+
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Perintah cepat" hidden>
+  <div class="palette-input">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="paletteInput" type="text" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-activedescendant="pi-1" aria-label="Cari perintah atau kartu" placeholder="Cari perintah atau kartu" autocomplete="off" spellcheck="false">
+    <span class="kbd" aria-hidden="true">Esc</span>
+  </div>
+  <div class="palette-list" id="paletteList" role="listbox" aria-label="Hasil perintah">
+    <div class="palette-group" role="group" aria-labelledby="pg-actions">
+      <div class="palette-group-head" id="pg-actions">Aksi</div>
+      <div class="palette-item is-active" id="pi-1" role="option" aria-selected="true" data-label="Buat kartu">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span class="pi-lab">Buat kartu</span><span class="pi-meta">Kartu baru</span>
+      </div>
+      <div class="palette-item" id="pi-2" role="option" aria-selected="false" data-label="Pindah ke Done">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
+        <span class="pi-lab">Pindah ke Done</span><span class="pi-meta">Kartu aktif</span>
+      </div>
+      <div class="palette-item" id="pi-3" role="option" aria-selected="false" data-label="Tambah label Desain">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11V4h7l10 10-7 7L3 11z"/><circle cx="8" cy="9" r="1.5" fill="currentColor" stroke="none"/></svg>
+        <span class="pi-lab">Tambah label Desain</span><span class="pi-meta">Label</span>
+      </div>
+    </div>
+    <div class="palette-group" role="group" aria-labelledby="pg-cards">
+      <div class="palette-group-head" id="pg-cards">Kartu</div>
+      <div class="palette-item" id="pi-4" role="option" aria-selected="false" data-label="Migrasi database ke PostgreSQL 17">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12l2 2 4-4"/></svg>
+        <span class="pi-lab">Migrasi database ke PostgreSQL 17</span><span class="pi-meta">Sprint 14</span>
+      </div>
+      <div class="palette-item" id="pi-5" role="option" aria-selected="false" data-label="Peluncuran Kasir Pro">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12l2 2 4-4"/></svg>
+        <span class="pi-lab">Peluncuran Kasir Pro</span><span class="pi-meta">12 Nov</span>
+      </div>
+      <div class="palette-item" id="pi-6" role="option" aria-selected="false" data-label="Integrasi gateway pembayaran QRIS">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12l2 2 4-4"/></svg>
+        <span class="pi-lab">Integrasi gateway pembayaran QRIS</span><span class="pi-meta">In Progress</span>
+      </div>
+    </div>
+    <div class="palette-group" role="group" aria-labelledby="pg-go">
+      <div class="palette-group-head" id="pg-go">Menuju</div>
+      <div class="palette-item" id="pi-7" role="option" aria-selected="false" data-label="Papan">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v6h-4z"/></svg>
+        <span class="pi-lab">Papan</span><span class="pi-meta">Tampilan</span>
+      </div>
+      <div class="palette-item" id="pi-8" role="option" aria-selected="false" data-label="Pengaturan papan">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg>
+        <span class="pi-lab">Pengaturan papan</span><span class="pi-meta">Proyek</span>
+      </div>
+    </div>
+    <div class="palette-empty" id="paletteEmpty" hidden>
+      <b>Tidak ada hasil.</b>
+      <span>Coba kata lain.</span>
+    </div>
+  </div>
+  <div class="palette-foot">
+    <span><span class="kbd" aria-hidden="true">&#8593;&#8595;</span> Pindah</span>
+    <span><span class="kbd" aria-hidden="true">Enter</span> Jalankan</span>
+    <span><span class="kbd" aria-hidden="true">Esc</span> Tutup</span>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"><span class="t-dot" aria-hidden="true"></span><span id="toastText"></span></div>
+
+<script>
+(function(){
+  var palette = document.getElementById('palette');
+  var backdrop = document.getElementById('paletteBackdrop');
+  var input = document.getElementById('paletteInput');
+  var list = document.getElementById('paletteList');
+  var empty = document.getElementById('paletteEmpty');
+  var status = document.getElementById('cpStatus');
+  var toast = document.getElementById('toast');
+  var toastText = document.getElementById('toastText');
+  var opener = null;
+  var toastTimer = null;
+  function items(){
+    return Array.prototype.filter.call(
+      list.querySelectorAll('.palette-item'),
+      function(el){ return el.offsetParent !== null; }
+    );
+  }
+  function active(){
+    return list.querySelector('.palette-item.is-active');
+  }
+  function setActive(el){
+    list.querySelectorAll('.palette-item').forEach(function(it){
+      it.classList.remove('is-active');
+      it.setAttribute('aria-selected', 'false');
+    });
+    if (!el) { input.removeAttribute('aria-activedescendant'); return; }
+    el.classList.add('is-active');
+    el.setAttribute('aria-selected', 'true');
+    input.setAttribute('aria-activedescendant', el.id);
+    el.scrollIntoView({ block: 'nearest' });
+  }
+  function filter(){
+    var q = input.value.trim().toLowerCase();
+    var any = false;
+    list.querySelectorAll('.palette-group').forEach(function(group){
+      var groupAny = false;
+      group.querySelectorAll('.palette-item').forEach(function(it){
+        var hit = !q || it.getAttribute('data-label').toLowerCase().indexOf(q) !== -1;
+        it.style.display = hit ? '' : 'none';
+        if (hit) groupAny = true;
+      });
+      group.style.display = groupAny ? '' : 'none';
+      if (groupAny) any = true;
+    });
+    empty.hidden = any;
+    input.setAttribute('aria-expanded', any ? 'true' : 'false');
+    var first = items()[0];
+    setActive(first || null);
+  }
+  function open(trigger){
+    if (!palette.hidden) return;
+    opener = trigger || null;
+    palette.hidden = false;
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        backdrop.classList.add('is-open');
+        palette.classList.add('is-open');
+      });
+    });
+    input.value = '';
+    filter();
+    input.focus();
+  }
+  function close(){
+    if (palette.hidden) return;
+    backdrop.classList.remove('is-open');
+    palette.classList.remove('is-open');
+    setTimeout(function(){ palette.hidden = true; }, 200);
+    if (opener && opener.focus) opener.focus();
+    opener = null;
+  }
+  function run(el){
+    if (!el) return;
+    var label = el.getAttribute('data-label');
+    close();
+    status.textContent = 'Dijalankan: ' + label + '.';
+    toastText.textContent = 'Dijalankan: ' + label;
+    toast.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('is-show'); }, 3200);
+  }
+  document.querySelectorAll('[data-open]').forEach(function(btn){
+    btn.addEventListener('click', function(){ open(btn); });
+  });
+  backdrop.addEventListener('click', close);
+  input.addEventListener('input', filter);
+  input.addEventListener('keydown', function(e){
+    var listItems = items();
+    if (!listItems.length) { if (e.key === 'Escape') close(); return; }
+    var idx = listItems.indexOf(active());
+    if (e.key === 'ArrowDown'){ e.preventDefault(); setActive(listItems[(idx + 1) % listItems.length]); }
+    else if (e.key === 'ArrowUp'){ e.preventDefault(); setActive(listItems[(idx - 1 + listItems.length) % listItems.length]); }
+    else if (e.key === 'Enter'){ e.preventDefault(); run(active()); }
+    else if (e.key === 'Escape'){ e.preventDefault(); close(); }
+  });
+  list.addEventListener('click', function(e){
+    var item = e.target.closest('.palette-item');
+    if (item) run(item);
+  });
+  list.addEventListener('mousemove', function(e){
+    var item = e.target.closest('.palette-item');
+    if (item && !item.classList.contains('is-active')) setActive(item);
+  });
+  document.addEventListener('keydown', function(e){
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'){
+      e.preventDefault();
+      if (palette.hidden) open(document.activeElement);
+      else input.focus();
+    } else if (e.key === 'Escape' && !palette.hidden){
+      close();
+    }
+  });
+})();
+</script>
+</body>
+</html>

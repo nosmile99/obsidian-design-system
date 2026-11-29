@@ -1,0 +1,15 @@
+<!-- @dsCard group="Motion" height=120 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Morphing label</title></head>
+<body>
+<div class="ds-col"><span style="font-size:20px;font-weight:700"><span class="ml" id="ml"><span class="ml-cur">Backlog</span></span></span>
+<button class="btn-2 btn-sm" id="go" type="button">Ganti label</button></div>
+<script>
+(function(){ var O=window.Obsidian, I=O.icon;
+var L=['Backlog','In Progress','Blocked','Done','12 Nov','Menyimpan','Tersimpan'], i=0, ml=document.getElementById('ml');
+document.getElementById('go').onclick=function(){ i=(i+1)%L.length; O.morph(ml,L[i]); };
+})();
+</script>
+</body>
+</html>

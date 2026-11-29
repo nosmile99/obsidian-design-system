@@ -1,0 +1,220 @@
+<!-- @dsCard group="Form" height=560 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Stepper</title>
+<style>
+  .st-pad{padding:20px}
+  .st-pad + .st-pad{margin-top:16px}
+  .st-sec{display:grid;gap:14px}
+  .st-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .st-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  .st-row{display:flex;gap:8px;align-items:center}
+  .st-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .st-status b{color:var(--text,#f4f4f6);font-weight:600}
+  .btn-2{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 14px;
+    border-radius:10px;border:1px solid var(--amber-line,#fbbf244d);background:var(--fill,#ffffff0a);
+    font:600 12.5px/1 var(--font-body);color:var(--gold-pale,#fde68a);cursor:pointer}
+  .btn-2:hover{background:var(--fill-hover,#ffffff1a)}
+  .btn-2:disabled{opacity:.45;cursor:not-allowed}
+  .btn-2:disabled:hover{background:var(--fill,#ffffff0a)}
+  /* Stepper */
+  .stepper{list-style:none;margin:0;padding:0;display:flex}
+  .step{flex:1;display:grid;justify-items:center;gap:8px;text-align:center;position:relative;min-width:0}
+  .step-mark{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:var(--fill,#ffffff0a);border:1px solid var(--line-strong,#ffffff1a);
+    font:600 12px/1 var(--font-mono);color:var(--muted,#9a9dab);position:relative;z-index:1;
+    transition:border-color 161ms cubic-bezier(.25,1.08,.35,1),color 161ms cubic-bezier(.25,1.08,.35,1),transform 161ms cubic-bezier(.25,1.08,.35,1),box-shadow 161ms cubic-bezier(.25,1.08,.35,1)}
+  .step-mark svg{width:16px;height:16px}
+  .step-text{display:grid;gap:2px;justify-items:center;min-width:0}
+  .step-label{font:600 13px/1.2 var(--font-body);color:var(--muted,#9a9dab);white-space:nowrap}
+  .step-note{font:400 11.5px/1.45 var(--font-mono);color:var(--faint,#8d909e);white-space:nowrap}
+  .step:not(:first-child)::before{content:"";position:absolute;left:0;right:calc(50% + 17px);top:15px;height:1px;background:var(--line,#ffffff14)}
+  .step:not(:last-child)::after{content:"";position:absolute;left:calc(50% + 17px);right:0;top:15px;height:1px;background:var(--line,#ffffff14)}
+  .step.is-done::before,.step.is-current::before{background:linear-gradient(90deg,var(--gold-light,#f0d27a),var(--gold-deep,#c99e32))}
+  .step:has(+ .step.is-done)::after,.step:has(+ .step.is-current)::after{background:linear-gradient(90deg,var(--gold-light,#f0d27a),var(--gold-deep,#c99e32))}
+  .step.is-done .step-mark{background:linear-gradient(135deg,var(--gold-light,#f0d27a),var(--gold-deep,#c99e32));
+    border-color:var(--gold-edge,#fff3c999);color:var(--on-gold,#0d0e12)}
+  .step.is-done .step-label{color:var(--text,#f4f4f6)}
+  .step.is-current .step-mark{border-color:var(--accent,#e5c158);color:var(--accent,#e5c158);box-shadow:0 0 0 3px #e5c1581f}
+  .step.is-current .step-label{color:var(--text,#f4f4f6)}
+  .step-go{all:unset;display:grid;justify-items:center;gap:8px;cursor:pointer;text-align:center}
+  .step-go:hover .step-label{color:var(--text,#f4f4f6)}
+  .step-go:hover .step-mark{box-shadow:0 8px 24px -4px #e5c15859,inset 0 1px 1px #ffffffa6}
+  .step-go:focus-visible{outline:none}
+  .step-go:focus-visible .step-mark{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .step.is-current .step-mark{animation:st-pop 161ms cubic-bezier(.25,1.08,.35,1)}
+  @keyframes st-pop{0%{transform:scale(1.08)}100%{transform:scale(1)}}
+  /* Vertical */
+  .stepper-v{flex-direction:column;gap:20px}
+  .stepper-v .step{display:flex;gap:12px;text-align:left;justify-items:start}
+  .stepper-v .step-text{justify-items:start}
+  .stepper-v .step:not(:first-child)::before{left:15px;right:auto;top:-20px;width:1px;height:20px;background:var(--line,#ffffff14)}
+  .stepper-v .step:not(:last-child)::after{left:15px;right:auto;top:30px;bottom:0;width:1px;height:auto;background:var(--line,#ffffff14)}
+  .stepper-v .step.is-done::before,.stepper-v .step.is-current::before{background:linear-gradient(180deg,var(--gold-light,#f0d27a),var(--gold-deep,#c99e32))}
+  .stepper-v .step:has(+ .step.is-done)::after,.stepper-v .step:has(+ .step.is-current)::after{background:linear-gradient(180deg,var(--gold-light,#f0d27a),var(--gold-deep,#c99e32))}
+  .stepper-v .step-go{grid-template-columns:30px 1fr;justify-items:start;text-align:left}
+  /* Small */
+  .stepper-sm .step-mark{width:24px;height:24px;font-size:11px}
+  .stepper-sm .step-mark svg{width:13px;height:13px}
+  .stepper-sm .step-label{font-size:12.5px}
+  .stepper-sm .step:not(:first-child)::before,.stepper-sm .step:not(:last-child)::after{top:12px}
+  .stepper-sm .step:not(:first-child)::before{right:calc(50% + 14px)}
+  .stepper-sm .step:not(:last-child)::after{left:calc(50% + 14px)}
+  @media (prefers-reduced-motion: reduce){
+    .step-mark{transition:none}
+    .step.is-current .step-mark{animation:none}
+  }
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface st-pad">
+  <div class="st-sec">
+    <span class="st-cap">Buat proyek · alur empat langkah</span>
+    <ol class="stepper" id="mainStepper" aria-label="Langkah pembuatan proyek">
+      <li class="step is-done">
+        <button class="step-go" type="button" aria-label="Detail proyek, selesai">
+          <span class="step-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg></span>
+          <span class="step-text"><span class="step-label">Detail proyek</span><span class="step-note">Nama dan deskripsi</span></span>
+        </button>
+      </li>
+      <li class="step is-current" aria-current="step">
+        <span class="step-mark" aria-hidden="true">2</span>
+        <span class="step-text"><span class="step-label">Anggota</span><span class="step-note">3 ditambahkan</span></span>
+      </li>
+      <li class="step">
+        <span class="step-mark" aria-hidden="true">3</span>
+        <span class="step-text"><span class="step-label">Label</span><span class="step-note">Opsional</span></span>
+      </li>
+      <li class="step">
+        <span class="step-mark" aria-hidden="true">4</span>
+        <span class="step-text"><span class="step-label">Tinjau</span></span>
+      </li>
+    </ol>
+    <div class="st-row">
+      <button class="btn-2" id="stBack" type="button">Kembali</button>
+      <button class="btn-2" id="stNext" type="button">Lanjut</button>
+      <span class="st-status" id="stStatus" role="status">Langkah <b>2 dari 4</b> · Anggota</span>
+    </div>
+  </div>
+  <p class="st-note">Jalur yang sudah dilewati berwarna emas, jalur di depan tetap tenang. Langkah selesai bisa diklik untuk kembali, langkah depan tidak bisa dilompati.</p>
+</div>
+<div class="v-obsidian-surface st-pad">
+  <div class="st-sec">
+    <span class="st-cap">Pengaturan sprint · vertikal</span>
+    <ol class="stepper stepper-v" aria-label="Langkah pengaturan sprint">
+      <li class="step is-done">
+        <button class="step-go" type="button" aria-label="Tanggal sprint, selesai">
+          <span class="step-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg></span>
+          <span class="step-text"><span class="step-label">Tanggal sprint</span><span class="step-note">2–13 Nov 2026</span></span>
+        </button>
+      </li>
+      <li class="step is-current" aria-current="step">
+        <span class="step-mark" aria-hidden="true">2</span>
+        <span class="step-text"><span class="step-label">Kapasitas tim</span><span class="step-note">5 anggota · 32 poin</span></span>
+      </li>
+      <li class="step">
+        <span class="step-mark" aria-hidden="true">3</span>
+        <span class="step-text"><span class="step-label">Tujuan sprint</span></span>
+      </li>
+    </ol>
+  </div>
+  <p class="st-note">Varian vertikal untuk panel sempit: penanda di kiri, label di kanan, konektor turun mengikuti kolom penanda.</p>
+</div>
+<div class="v-obsidian-surface st-pad">
+  <div class="st-sec">
+    <span class="st-cap">Impor papan · ringkas</span>
+    <ol class="stepper stepper-sm" aria-label="Langkah impor papan">
+      <li class="step is-done">
+        <span class="step-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg></span>
+        <span class="step-text"><span class="step-label">Pilih berkas</span></span>
+      </li>
+      <li class="step is-current" aria-current="step">
+        <span class="step-mark" aria-hidden="true">2</span>
+        <span class="step-text"><span class="step-label">Petakan kolom</span></span>
+      </li>
+      <li class="step">
+        <span class="step-mark" aria-hidden="true">3</span>
+        <span class="step-text"><span class="step-label">Impor</span></span>
+      </li>
+    </ol>
+  </div>
+  <p class="st-note">Varian kecil untuk kepala kartu atau panel padat, penanda 24px dengan label yang tetap terbaca.</p>
+</div>
+</div>
+
+<script>
+(function(){
+  var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg>';
+  var stepper = document.getElementById('mainStepper');
+  var steps = Array.prototype.slice.call(stepper.querySelectorAll('.step'));
+  var labels = ['Detail proyek', 'Anggota', 'Label', 'Tinjau'];
+  var notes = ['Nama dan deskripsi', '3 ditambahkan', 'Opsional', ''];
+  var back = document.getElementById('stBack');
+  var next = document.getElementById('stNext');
+  var status = document.getElementById('stStatus');
+  var current = 1; // zero-based index of the current step
+
+  function render(){
+    steps.forEach(function(step, i){
+      var mark = step.querySelector('.step-mark');
+      var text = step.querySelector('.step-text');
+      var label = step.querySelector('.step-label');
+      var note = step.querySelector('.step-note');
+      var oldBtn = step.querySelector('.step-go');
+      step.classList.remove('is-done', 'is-current');
+      step.removeAttribute('aria-current');
+      if (i < current){
+        step.classList.add('is-done');
+        mark.innerHTML = CHECK;
+        if (!oldBtn){
+          var btn = document.createElement('button');
+          btn.className = 'step-go';
+          btn.type = 'button';
+          btn.setAttribute('aria-label', labels[i] + ', selesai');
+          btn.appendChild(mark);
+          btn.appendChild(text);
+          step.appendChild(btn);
+          btn.addEventListener('click', function(){ goTo(i); });
+        }
+      } else if (i === current){
+        step.classList.add('is-current');
+        step.setAttribute('aria-current', 'step');
+        mark.textContent = String(i + 1);
+        if (oldBtn){
+          step.appendChild(mark);
+          step.appendChild(text);
+          oldBtn.remove();
+        }
+      } else {
+        mark.textContent = String(i + 1);
+        if (oldBtn){
+          step.appendChild(mark);
+          step.appendChild(text);
+          oldBtn.remove();
+        }
+      }
+      label.textContent = labels[i];
+      if (note){ note.textContent = notes[i]; note.hidden = !notes[i]; }
+      else if (notes[i]){
+        var n = document.createElement('span');
+        n.className = 'step-note';
+        n.textContent = notes[i];
+        text.appendChild(n);
+      }
+    });
+    status.innerHTML = 'Langkah <b>' + (current + 1) + ' dari ' + steps.length + '</b> · ' + labels[current];
+    back.disabled = current === 0;
+    next.disabled = current === steps.length - 1;
+  }
+  function goTo(i){
+    current = i;
+    render();
+  }
+  back.addEventListener('click', function(){ if (current > 0) goTo(current - 1); });
+  next.addEventListener('click', function(){ if (current < steps.length - 1) goTo(current + 1); });
+  render();
+})();
+</script>
+</body>
+</html>

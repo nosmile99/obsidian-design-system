@@ -1,0 +1,237 @@
+<!-- @dsCard group="Form" height=860 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>ColorPicker</title>
+<style>
+  .cp-pad{padding:20px}
+  .cp-pad + .cp-pad{margin-top:16px}
+  .cp-sec{display:grid;gap:10px}
+  .cp-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .cp-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  .cp-row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+  .field-label{display:block;font:700 12px/1.45 var(--font-body);letter-spacing:.02em;color:var(--muted,#9a9dab)}
+  .color-picker{display:grid;gap:6px}
+  .color-btn{display:inline-flex;align-items:center;gap:10px;height:38px;padding:0 12px;
+    border-radius:10px;border:1px solid var(--line-strong,#ffffff1a);background:var(--fill,#ffffff0a);
+    font:600 13px/1 var(--font-body);color:var(--text,#f4f4f6);cursor:pointer;text-align:left;white-space:nowrap}
+  .color-btn:hover{background:var(--fill-hover,#ffffff1a)}
+  .color-btn:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .color-btn[aria-expanded="true"]{border-color:var(--focus-line,#e5c15880)}
+  .color-dot{width:16px;height:16px;border-radius:50%;background:var(--tone,transparent);flex:none}
+  .color-btn.is-empty .color-dot{background:var(--fill,#ffffff0a);border:1px dashed var(--line-strong,#ffffff1a)}
+  .color-btn.is-empty .ml{color:var(--faint,#8d909e);font-weight:400}
+  .color-pop{width:288px;max-width:calc(100vw - 32px);padding:12px;gap:8px}
+  .color-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px}
+  .color-opt{display:grid;justify-items:center;gap:6px;padding:6px 0 2px;border:0;background:none;cursor:pointer;border-radius:10px}
+  .color-opt:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .color-sw{width:32px;height:32px;border-radius:50%;background:var(--tone,transparent);display:grid;place-items:center;
+    transition:transform var(--dl-dur,161ms) var(--v-ease,cubic-bezier(.25,1.08,.35,1)),box-shadow var(--dl-dur,161ms) var(--v-ease,cubic-bezier(.25,1.08,.35,1))}
+  .color-sw .ic{color:var(--faint,#8d909e)}
+  .color-opt[data-tone="none"] .color-sw{background:var(--fill,#ffffff0a);border:1px dashed var(--line-strong,#ffffff1a)}
+  .color-opt:hover .color-sw{transform:scale(1.1)}
+  .color-opt.is-selected .color-sw{box-shadow:0 0 0 2px var(--bg,#08090c),0 0 0 4px var(--accent,#e5c158)}
+  .color-name{font:400 11px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .color-opt:hover .color-name,.color-opt:focus-visible .color-name{color:var(--text,#f4f4f6)}
+  .color-opt.is-selected .color-name{color:var(--text,#f4f4f6);font-weight:600}
+  .color-foot{display:flex;justify-content:space-between;align-items:center;margin-top:4px;padding-top:12px;border-top:1px solid var(--line,#ffffff14)}
+  .color-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .btn-2{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 14px;
+    border-radius:10px;border:1px solid var(--amber-line,#fbbf244d);background:var(--fill,#ffffff0a);
+    font:600 12.5px/1 var(--font-body);color:var(--gold-pale,#fde68a);cursor:pointer}
+  .btn-2:hover{background:var(--fill-hover,#ffffff1a)}
+  .btn-sm{height:30px;padding:0 10px;font-size:12px}
+  .field-err-wrap{min-height:18px}
+  .field-err{font:600 12px/1.45 var(--font-body);color:var(--danger,#fca5a5)}
+  .color-picker.is-err .color-btn{border-color:var(--error-line,#f87171b3);box-shadow:0 0 0 3px #f871711f}
+  .color-picker.is-disabled .color-btn{color:var(--muted,#9a9dab);cursor:not-allowed}
+  .color-picker.is-disabled .color-btn:hover{background:var(--fill,#ffffff0a)}
+  .cp-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .cp-status b{color:var(--text,#f4f4f6);font-weight:600}
+  @media (prefers-reduced-motion: reduce){
+    .color-sw{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface cp-pad">
+  <div class="cp-sec">
+    <span class="cp-cap">Label baru · warna sudah dipilih</span>
+    <div class="cp-row">
+      <div class="color-picker" id="cp1">
+        <label class="field-label" id="cp1Lab">Warna label</label>
+        <button class="color-btn" id="cp1Btn" type="button" aria-haspopup="dialog" aria-expanded="true" aria-labelledby="cp1Lab cp1Btn"><span class="color-dot" style="--tone:var(--label-desain)"></span><span class="ml"><span class="ml-cur">Desain</span></span></button>
+      </div>
+      <div class="menu color-pop v-obsidian-surface" role="dialog" aria-label="Pilih warna label" style="position:relative" id="cp1Pop">
+        <div class="color-grid" role="listbox" aria-label="Warna label"></div>
+        <div class="color-foot">
+          <button class="btn-2 btn-sm" type="button" data-act="clear">Hapus</button>
+          <span class="color-status" role="status">Warna: Desain</span>
+        </div>
+      </div>
+    </div>
+    <p class="cp-status" id="cp1Status" role="status">Dipilih: <b>Desain</b></p>
+  </div>
+  <p class="cp-note">Lima warna label dan satu tanpa warna; klik sekali memilih sekaligus memastikan. Panel ditampilkan terbuka agar terlihat; di pemakaian nyata pemicu membuka dan menutupnya.</p>
+</div>
+<div class="v-obsidian-surface cp-pad">
+  <div class="cp-sec">
+    <span class="cp-cap">Label baru · kosong</span>
+    <div class="cp-row">
+      <div class="color-picker" id="cp2">
+        <label class="field-label" id="cp2Lab">Warna label</label>
+        <button class="color-btn is-empty" id="cp2Btn" type="button" aria-haspopup="dialog" aria-expanded="true" aria-labelledby="cp2Lab cp2Btn"><span class="color-dot"></span><span class="ml"><span class="ml-cur">Pilih warna</span></span></button>
+      </div>
+      <div class="menu color-pop v-obsidian-surface" role="dialog" aria-label="Pilih warna label" style="position:relative" id="cp2Pop">
+        <div class="color-grid" role="listbox" aria-label="Warna label"></div>
+        <div class="color-foot">
+          <button class="btn-2 btn-sm" type="button" data-act="clear">Hapus</button>
+          <span class="color-status" role="status">Tanpa warna</span>
+        </div>
+      </div>
+    </div>
+    <p class="cp-status" id="cp2Status" role="status">Belum ada warna dipilih.</p>
+  </div>
+  <p class="cp-note">Arahkan kursor ke lingkaran untuk melihat namanya menyala; panah keyboard bergerak satu opsi atau satu baris.</p>
+</div>
+<div class="v-obsidian-surface cp-pad">
+  <div class="cp-sec">
+    <span class="cp-cap">Galat · nonaktif</span>
+    <div class="cp-row">
+      <div class="color-picker is-err" id="cp3">
+        <label class="field-label" id="cp3Lab">Warna label</label>
+        <button class="color-btn is-empty" id="cp3Btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="cp3Lab cp3Btn"><span class="color-dot"></span><span class="ml"><span class="ml-cur">Pilih warna</span></span></button>
+        <div class="field-err-wrap"><span class="field-err">Pilih warna label dulu.</span></div>
+      </div>
+      <div class="color-picker is-disabled" id="cp4">
+        <label class="field-label" id="cp4Lab">Warna label</label>
+        <button class="color-btn" id="cp4Btn" type="button" disabled aria-labelledby="cp4Lab cp4Btn"><span class="color-dot" style="--tone:var(--label-riset)"></span><span class="ml"><span class="ml-cur">Riset</span></span></button>
+        <div class="field-err-wrap"><span class="field-err" style="color:var(--faint,#8d909e);font-weight:400">Terkunci · butuh paket tim</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="cp-note">Galat memakai pola Input: garis merah di pemicu dan pesan di bawah, dalam bungkus tinggi tetap supaya formulir tidak melompat. Yang nonaktif tidak pernah membuka panel.</p>
+</div>
+</div>
+
+<script>
+(function(){
+  var O = window.Obsidian || null;
+  var TONES = [
+    {id: 'dev', name: 'Dev', token: 'var(--label-dev)'},
+    {id: 'desain', name: 'Desain', token: 'var(--label-desain)'},
+    {id: 'riset', name: 'Riset', token: 'var(--label-riset)'},
+    {id: 'konten', name: 'Konten', token: 'var(--label-konten)'},
+    {id: 'docs', name: 'Docs', token: 'var(--label-docs)'},
+    {id: 'none', name: 'Tanpa warna', token: null}
+  ];
+
+  function init(rootId, opts){
+    var root = document.getElementById(rootId);
+    var btn = document.getElementById(rootId + 'Btn');
+    var pop = document.getElementById(rootId + 'Pop');
+    var status = document.getElementById(rootId + 'Status');
+    var grid = pop.querySelector('.color-grid');
+    var foot = pop.querySelector('.color-status');
+    var dot = btn.querySelector('.color-dot');
+    var value = opts.value || null;
+
+    TONES.forEach(function(t){
+      var b = O ? O.el('button', 'color-opt', '') : document.createElement('button');
+      b.className = 'color-opt';
+      b.type = 'button';
+      b.dataset.tone = t.id;
+      b.setAttribute('role', 'option');
+      b.setAttribute('aria-label', t.name);
+      var sw = document.createElement('span');
+      sw.className = 'color-sw';
+      if (t.token) sw.style.setProperty('--tone', t.token);
+      if (t.id === 'none' && O && O.icon) sw.innerHTML = O.icon('minus');
+      else if (t.id === 'none') sw.textContent = '–';
+      var nm = document.createElement('span');
+      nm.className = 'color-name';
+      nm.textContent = t.name;
+      b.appendChild(sw);
+      b.appendChild(nm);
+      grid.appendChild(b);
+    });
+
+    function toneOf(id){
+      for (var i = 0; i < TONES.length; i++) if (TONES[i].id === id) return TONES[i];
+      return null;
+    }
+    function setBtn(){
+      var t = toneOf(value);
+      btn.classList.toggle('is-empty', !t);
+      dot.style.setProperty('--tone', t && t.token ? t.token : '');
+      var label = t ? t.name : 'Pilih warna';
+      if (O && O.morph) O.morph(btn.querySelector('.ml'), label);
+      else btn.querySelector('.ml-cur').textContent = label;
+      if (status) status.innerHTML = t ? 'Dipilih: <b>' + t.name + '</b>' : 'Belum ada warna dipilih.';
+      if (foot) foot.textContent = t ? 'Warna: ' + t.name : 'Tanpa warna';
+    }
+    function mark(){
+      grid.querySelectorAll('.color-opt').forEach(function(b){
+        var on = (value === null && b.dataset.tone === 'none') || b.dataset.tone === value;
+        b.classList.toggle('is-selected', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    }
+    function focusOpt(id){
+      var b = grid.querySelector('[data-tone="' + id + '"]');
+      if (b) b.focus();
+    }
+    function confirm(){
+      root.classList.remove('is-err');
+      setBtn();
+      mark();
+      btn.setAttribute('aria-expanded', 'false');
+      btn.focus();
+    }
+    function pick(id){
+      value = id === 'none' ? null : id;
+      confirm();
+    }
+
+    pop.addEventListener('click', function(e){
+      var opt = e.target.closest('.color-opt'), act = e.target.closest('[data-act]');
+      if (opt) pick(opt.dataset.tone);
+      else if (act){
+        value = null;
+        setBtn();
+        mark();
+      }
+    });
+    pop.addEventListener('keydown', function(e){
+      var opt = e.target.closest('.color-opt');
+      if (!opt) return;
+      var idx = TONES.findIndex(function(t){ return t.id === opt.dataset.tone; });
+      var handled = true, next = idx;
+      if (e.key === 'ArrowRight') next = Math.min(TONES.length - 1, idx + 1);
+      else if (e.key === 'ArrowLeft') next = Math.max(0, idx - 1);
+      else if (e.key === 'ArrowDown') next = Math.min(TONES.length - 1, idx + 3);
+      else if (e.key === 'ArrowUp') next = Math.max(0, idx - 3);
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = TONES.length - 1;
+      else if (e.key === 'Enter' || e.key === ' '){ pick(opt.dataset.tone); }
+      else if (e.key === 'Escape'){ btn.focus(); }
+      else handled = false;
+      if (!handled) return;
+      e.preventDefault();
+      if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Escape') focusOpt(TONES[next].id);
+    });
+    btn.addEventListener('click', function(){
+      btn.setAttribute('aria-expanded', 'true');
+      focusOpt(value || TONES[0].id);
+    });
+
+    setBtn();
+    mark();
+  }
+
+  init('cp1', {value: 'desain'});
+  init('cp2', {value: null});
+})();
+</script>
+</body>
+</html>

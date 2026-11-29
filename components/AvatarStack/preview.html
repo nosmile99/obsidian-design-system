@@ -1,0 +1,149 @@
+<!-- @dsCard group="Display" height=560 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>AvatarStack</title>
+<style>
+  .avatar{--h:42;width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;
+    font-size:10px;font-weight:800;color:var(--on-gold,#0d0e12);flex:none;
+    background:linear-gradient(135deg,hsl(var(--h) 72% 74%),hsl(var(--h) 60% 52%))}
+  .avatar-stack{display:inline-flex;align-items:center;--stack-ring:var(--bg,#08090c)}
+  .avatar-stack .avatar{position:relative;margin-left:-8px;box-shadow:0 0 0 2px var(--stack-ring);
+    transition:transform 175ms cubic-bezier(.25,1.08,.35,1)}
+  .avatar-stack .avatar:first-child{margin-left:0}
+  .avatar-stack .avatar:hover{transform:translateY(-2px);z-index:5}
+  .avatar-stack-lg .avatar{width:28px;height:28px;font-size:11px;margin-left:-9px}
+  .avatar-more{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;
+    margin-left:-8px;position:relative;background:var(--fill,#ffffff0a);border:1px solid var(--line-chip,#ffffff1f);
+    color:var(--muted,#9a9dab);font:600 11px/1 var(--font-mono)}
+  .avatar-stack-lg .avatar-more{width:28px;height:28px;font-size:12px;margin-left:-9px}
+  .avatar-stack .avatar.is-entering{animation:stack-in 616ms cubic-bezier(.25,1.08,.35,1)}
+  @keyframes stack-in{from{transform:scale(.92) translateY(10px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+  @media (prefers-reduced-motion: reduce){
+    .avatar-stack .avatar{transition:none}
+    .avatar-stack .avatar:hover{transform:none}
+    .avatar-stack .avatar.is-entering{animation:none}
+  }
+  .as-pad{padding:20px}
+  .as-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .as-cap{color:var(--muted,#9a9dab);margin-top:12px}
+  .as-pad + .as-pad{margin-top:16px}
+  .as-btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;border:1px solid var(--amber-line,#fbbf244d);
+    background:var(--fill,#ffffff0a);color:var(--gold-pale,#fde68a);padding:10px 16px;cursor:pointer;
+    font:600 14px/1.45 var(--font-body)}
+  .as-btn:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .as-btn[disabled]{cursor:default;opacity:.5}
+  button.avatar-stack{border:0;background:none;padding:0;cursor:pointer;font:inherit}
+  button.avatar-stack:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px;border-radius:999px}
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface as-pad">
+  <div class="as-row">
+    <span class="avatar-stack" role="group" aria-label="Ditugaskan ke Aulia, Bagas, Citra, dan 2 lainnya">
+      <span class="avatar" style="--h:42" title="Aulia Rahma" aria-hidden="true">AU</span>
+      <span class="avatar" style="--h:212" title="Bagas Putra" aria-hidden="true">BG</span>
+      <span class="avatar" style="--h:330" title="Citra Lestari" aria-hidden="true">CT</span>
+      <span class="avatar-more" aria-hidden="true">+2</span>
+    </span>
+    <span class="avatar-stack" role="group" aria-label="Ditugaskan ke Dimas dan Kamu">
+      <span class="avatar" style="--h:150" title="Dimas Aryo" aria-hidden="true">DM</span>
+      <span class="avatar" style="--h:48" title="Kamu" aria-hidden="true">KM</span>
+    </span>
+    <span class="avatar-stack avatar-stack-lg" role="group" aria-label="Anggota: Aulia, Bagas, Citra, dan 1 lainnya">
+      <span class="avatar" style="--h:42" title="Aulia Rahma" aria-hidden="true">AU</span>
+      <span class="avatar" style="--h:212" title="Bagas Putra" aria-hidden="true">BG</span>
+      <span class="avatar" style="--h:330" title="Citra Lestari" aria-hidden="true">CT</span>
+      <span class="avatar-more" aria-hidden="true">+1</span>
+    </span>
+  </div>
+  <p class="type-body as-cap">Paling banyak tiga avatar, sisanya masuk ke hitungan. Dua orang atau kurang tidak punya hitungan. Arahkan kursor ke satu avatar untuk mengangkatnya dari tumpukan.</p>
+</div>
+<div class="v-obsidian-surface as-pad">
+  <div class="as-row">
+    <span class="avatar-stack" id="liveStack" role="group" aria-label="Ditugaskan ke Aulia dan Bagas">
+      <span class="avatar" style="--h:42" title="Aulia Rahma" aria-hidden="true">AU</span>
+      <span class="avatar" style="--h:212" title="Bagas Putra" aria-hidden="true">BG</span>
+    </span>
+    <button class="as-btn" type="button" id="btnAdd">Tambah anggota</button>
+    <button class="as-btn" type="button" id="btnReset">Reset</button>
+  </div>
+  <p class="type-body as-cap">Tumpukan yang bertambah: anggota baru masuk dengan animasi Honey Bubble, dan begitu jumlahnya melewati tiga, sisanya pindah ke hitungan.</p>
+</div>
+<div class="v-obsidian-surface as-pad">
+  <div class="as-row">
+    <button class="avatar-stack" type="button" id="stackBtn" aria-label="Ditugaskan ke Aulia, Bagas, Citra, dan 2 lainnya. Buka daftar anggota">
+      <span class="avatar" style="--h:42" title="Aulia Rahma" aria-hidden="true">AU</span>
+      <span class="avatar" style="--h:212" title="Bagas Putra" aria-hidden="true">BG</span>
+      <span class="avatar" style="--h:330" title="Citra Lestari" aria-hidden="true">CT</span>
+      <span class="avatar-more" aria-hidden="true">+2</span>
+    </button>
+    <span class="type-body" id="stackBtnNote" style="color:var(--muted,#9a9dab)">Klik tumpukan untuk membuka daftar anggota.</span>
+  </div>
+  <p class="type-body as-cap">Varian tombol: tumpukan yang sama, dibungkus tombol asli supaya bisa difokuskan keyboard dan dibuka sebagai daftar anggota.</p>
+</div>
+</div>
+<script>
+(function(){
+  var roster = [
+    { init: 'CT', hue: 330, name: 'Citra Lestari' },
+    { init: 'DM', hue: 150, name: 'Dimas Aryo' },
+    { init: 'KM', hue: 48, name: 'Kamu' },
+    { init: 'EK', hue: 262, name: 'Eka Putri' },
+    { init: 'FJ', hue: 18, name: 'Fajar Nugroho' }
+  ];
+  var people = [
+    { init: 'AU', hue: 42, name: 'Aulia Rahma' },
+    { init: 'BG', hue: 212, name: 'Bagas Putra' }
+  ];
+  var stack = document.getElementById('liveStack');
+  var btnAdd = document.getElementById('btnAdd');
+  var btnReset = document.getElementById('btnReset');
+  function label(list){
+    var names = list.map(function(p){ return p.name; });
+    if (names.length <= 1) return 'Ditugaskan ke ' + names.join('');
+    return 'Ditugaskan ke ' + names.slice(0, -1).join(', ') + ', dan ' + names[names.length - 1];
+  }
+  function render(animateLast){
+    stack.innerHTML = '';
+    var shown = people.slice(0, 3);
+    shown.forEach(function(p, i){
+      var el = document.createElement('span');
+      el.className = 'avatar' + (animateLast && i === shown.length - 1 && people.length <= 3 ? ' is-entering' : '');
+      el.style.setProperty('--h', p.hue);
+      el.title = p.name;
+      el.setAttribute('aria-hidden', 'true');
+      el.textContent = p.init;
+      stack.appendChild(el);
+    });
+    if (people.length > 3) {
+      var more = document.createElement('span');
+      more.className = 'avatar-more';
+      more.setAttribute('aria-hidden', 'true');
+      more.textContent = '+' + (people.length - 3);
+      stack.appendChild(more);
+    }
+    var hidden = people.length - 3;
+    stack.setAttribute('aria-label', hidden > 0
+      ? 'Ditugaskan ke ' + shown.map(function(p){ return p.name; }).join(', ') + ', dan ' + hidden + ' lainnya'
+      : label(people));
+    btnAdd.disabled = people.length >= roster.length + 2;
+  }
+  btnAdd.addEventListener('click', function(){
+    if (people.length >= roster.length + 2) return;
+    people.push(roster[people.length - 2]);
+    render(true);
+  });
+  btnReset.addEventListener('click', function(){
+    people = people.slice(0, 2);
+    render(false);
+  });
+  var stackBtn = document.getElementById('stackBtn');
+  var note = document.getElementById('stackBtnNote');
+  stackBtn.addEventListener('click', function(){
+    note.textContent = 'Daftar anggota terbuka: Aulia, Bagas, Citra, Dimas, Kamu.';
+  });
+})();
+</script>
+</body>
+</html>

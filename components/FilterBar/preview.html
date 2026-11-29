@@ -1,0 +1,164 @@
+<!-- @dsCard group="Board" height=460 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>FilterBar</title>
+<style>
+  .filter-bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+  .filter-search{display:flex;align-items:center;gap:8px;height:38px;flex:1 1 220px;max-width:320px;
+    min-width:220px;padding:0 12px;border-radius:12px;border:1px solid var(--line-strong,#ffffff1a);
+    background:var(--fill,#ffffff0a)}
+  .filter-search:focus-within{border-color:var(--focus-line,#e5c158)}
+  .filter-search .ic{width:16px;height:16px;flex:none;color:var(--muted,#9a9dab)}
+  .filter-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;
+    font:400 14px/1.45 var(--font-body);color:var(--text,#f4f4f6);padding:0}
+  .filter-search input::placeholder{color:var(--faint,#8d909e)}
+  .filter-chips{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;
+    border:1px solid var(--line-chip,#ffffff1f);background:var(--fill,#ffffff0a);
+    font:600 12.5px/1 var(--font-body);color:var(--text-dim,#c7c9d3);cursor:pointer}
+  .chip:hover{color:var(--text,#f4f4f6);background:#ffffff17}
+  .chip .dot{width:8px;height:8px;border-radius:50%;background:var(--tone,#8e96ad);flex:none}
+  .chip.is-selected{background:linear-gradient(135deg,var(--gold-light,#f0d27a),var(--gold-deep,#c9a13b));
+    border-color:var(--gold-edge,#e5c15880);color:var(--on-gold,#1a1405)}
+  .chip.is-selected .dot{background:var(--on-gold,#1a1405)}
+  .filter-count{flex:none;font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);white-space:nowrap}
+  .filter-reset{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 12px;
+    border-radius:10px;border:1px solid var(--amber-line,#e5c15840);background:var(--fill,#ffffff0a);
+    font:600 12.5px/1 var(--font-body);color:var(--gold-pale,#f0d27a);cursor:pointer;flex:none}
+  .filter-reset:hover{background:var(--fill-hover,#ffffff12)}
+  .filter-spacer{flex:1}
+  .fb-list{display:grid;gap:8px;margin-top:14px}
+  .fb-row{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 12px;border-radius:10px;
+    border:1px solid var(--line,#ffffff14);
+    background:linear-gradient(180deg,var(--item-top,#ffffff0d),var(--item-bottom,#ffffff05));
+    font:600 13px/1.2 var(--font-body);color:var(--text,#f4f4f6)}
+  .fb-row .fb-dot{width:8px;height:8px;border-radius:50%;background:var(--tone,#8e96ad);flex:none}
+  .fb-row .fb-sp{flex:1}
+  .fb-row .fb-meta{font:400 11.5px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .fb-empty{padding:24px 16px;text-align:center;display:grid;gap:4px}
+  .fb-empty b{font:600 14px/1.45 var(--font-body);color:var(--text,#f4f4f6)}
+  .fb-empty span{font:400 12.5px/1.45 var(--font-body);color:var(--faint,#8d909e)}
+  .fb-pad{padding:20px}
+  .fb-pad + .fb-pad{margin-top:16px}
+  .fb-sec{display:grid;gap:10px}
+  .fb-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .fb-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  @media (max-width: 760px){
+    .filter-search{max-width:none;flex-basis:100%}
+    .filter-count{flex-basis:100%}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .filter-reset,.chip{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface fb-pad">
+  <div class="fb-sec">
+    <span class="fb-cap">Filter papan</span>
+    <div class="filter-bar" id="filterBar">
+      <label class="filter-search">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="filterInput" type="text" aria-label="Cari kartu" placeholder="Cari kartu" autocomplete="off" spellcheck="false">
+      </label>
+      <div class="filter-chips" role="group" aria-label="Filter">
+        <button class="chip" type="button" aria-pressed="false" data-chip="desain"><span class="dot" style="--tone:#c084fc" aria-hidden="true"></span>Desain</button>
+        <button class="chip" type="button" aria-pressed="false" data-chip="dev"><span class="dot" style="--tone:#5b9dff" aria-hidden="true"></span>Dev</button>
+        <button class="chip" type="button" aria-pressed="false" data-chip="blocked"><span class="dot" style="--tone:#ff6b6b" aria-hidden="true"></span>Blocked</button>
+      </div>
+      <span class="filter-spacer" aria-hidden="true"></span>
+      <span class="filter-count" id="filterCount" role="status">6 kartu</span>
+      <button class="filter-reset" id="filterReset" type="button" hidden>Reset filter</button>
+    </div>
+    <div class="fb-list" id="filterList">
+      <div class="fb-row" data-label="migrasi database ke postgresql 17" data-tags="dev"><span class="fb-dot" style="--tone:#5b9dff" aria-hidden="true"></span>Migrasi database ke PostgreSQL 17<span class="fb-sp"></span><span class="fb-meta">Sprint 14</span></div>
+      <div class="fb-row" data-label="peluncuran kasir pro" data-tags="desain"><span class="fb-dot" style="--tone:#c084fc" aria-hidden="true"></span>Peluncuran Kasir Pro<span class="fb-sp"></span><span class="fb-meta">12 Nov</span></div>
+      <div class="fb-row" data-label="integrasi gateway pembayaran qris" data-tags="dev blocked"><span class="fb-dot" style="--tone:#ff6b6b" aria-hidden="true"></span>Integrasi gateway pembayaran QRIS<span class="fb-sp"></span><span class="fb-meta">Blocked</span></div>
+      <div class="fb-row" data-label="audit aksesibilitas papan" data-tags="desain"><span class="fb-dot" style="--tone:#c084fc" aria-hidden="true"></span>Audit aksesibilitas papan<span class="fb-sp"></span><span class="fb-meta">In Progress</span></div>
+      <div class="fb-row" data-label="rapikan token warna status" data-tags="dev"><span class="fb-dot" style="--tone:#5b9dff" aria-hidden="true"></span>Rapikan token warna status<span class="fb-sp"></span><span class="fb-meta">Backlog</span></div>
+      <div class="fb-row" data-label="tulis panduan onboarding tim" data-tags="desain"><span class="fb-dot" style="--tone:#c084fc" aria-hidden="true"></span>Tulis panduan onboarding tim<span class="fb-sp"></span><span class="fb-meta">Done</span></div>
+    </div>
+    <div class="fb-empty" id="filterEmpty" hidden>
+      <b>Tidak ada kartu yang cocok.</b>
+      <span>Ubah kata kunci atau reset filter.</span>
+    </div>
+  </div>
+  <p class="fb-note">Ketik untuk menyaring, ketuk chip untuk membatasi label. Reset muncul hanya saat ada filter aktif.</p>
+</div>
+<div class="v-obsidian-surface fb-pad">
+  <div class="fb-sec">
+    <span class="fb-cap">Anatomi</span>
+    <div class="filter-bar">
+      <span class="filter-search" aria-hidden="true"><span class="fb-row" style="flex:1;border:0;background:transparent;min-height:0;padding:0">Kotak cari · ikon, isian, fokus emas</span></span>
+    </div>
+    <div class="filter-bar">
+      <span class="chip is-selected"><span class="dot" style="--tone:#1a1405" aria-hidden="true"></span>Chip terpilih · emas</span>
+      <span class="chip"><span class="dot" style="--tone:#8e96ad" aria-hidden="true"></span>Chip mati · tenang</span>
+      <span class="filter-spacer" aria-hidden="true"></span>
+      <span class="filter-count">12 dari 48 kartu</span>
+      <span class="filter-reset">Reset filter</span>
+    </div>
+  </div>
+  <p class="fb-note">Satu bar filter per tampilan, di atas daftar yang disaringnya. Bar tidak pernah menggulir horizontal dan tidak pernah memotong chip.</p>
+</div>
+</div>
+
+<script>
+(function(){
+  var input = document.getElementById('filterInput');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('[data-chip]'));
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#filterList .fb-row'));
+  var count = document.getElementById('filterCount');
+  var reset = document.getElementById('filterReset');
+  var empty = document.getElementById('filterEmpty');
+  var total = rows.length;
+  function activeChips(){
+    return chips.filter(function(c){ return c.classList.contains('is-selected'); })
+      .map(function(c){ return c.getAttribute('data-chip'); });
+  }
+  function apply(){
+    var q = input.value.trim().toLowerCase();
+    var tags = activeChips();
+    var shown = 0;
+    rows.forEach(function(row){
+      var hitQ = !q || row.getAttribute('data-label').indexOf(q) !== -1;
+      var rowTags = row.getAttribute('data-tags').split(' ');
+      var hitTag = !tags.length || tags.every(function(t){ return rowTags.indexOf(t) !== -1; });
+      var hit = hitQ && hitTag;
+      row.style.display = hit ? '' : 'none';
+      if (hit) shown += 1;
+    });
+    var filtered = q !== '' || tags.length > 0;
+    count.textContent = filtered ? shown + ' dari ' + total + ' kartu' : total + ' kartu';
+    reset.hidden = !filtered;
+    empty.hidden = shown !== 0;
+  }
+  input.addEventListener('input', apply);
+  input.addEventListener('keydown', function(e){
+    if (e.key === 'Escape'){
+      if (input.value !== ''){ e.preventDefault(); input.value = ''; apply(); }
+      else { input.blur(); }
+    }
+  });
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var on = chip.classList.toggle('is-selected');
+      chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+      apply();
+    });
+  });
+  reset.addEventListener('click', function(){
+    input.value = '';
+    chips.forEach(function(chip){
+      chip.classList.remove('is-selected');
+      chip.setAttribute('aria-pressed', 'false');
+    });
+    apply();
+    input.focus();
+  });
+  apply();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!-- @dsCard group="Overlays" height=400 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Date picker</title></head>
+<body>
+<div class="ds-stage" style="align-items:flex-start"><div class="menu cal v-obsidian-surface" role="dialog" aria-label="Pilih tanggal" style="position:relative" id="cal">
+<div class="cal-head"><button class="btn-2 icon-btn cal-nav" type="button" data-nav="-1" aria-label="Bulan sebelumnya"></button><span class="cal-title"><span class="ml"><span class="ml-cur"></span></span></span><button class="btn-2 icon-btn cal-nav" type="button" data-nav="1" aria-label="Bulan berikutnya"></button></div>
+<div class="cal-dow" aria-hidden="true"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div>
+<div class="cal-body" id="body"></div>
+<div class="cal-foot"><button class="btn-2 btn-sm" type="button" data-act="today">Hari ini</button><button class="btn-2 btn-sm" type="button" data-act="clear">Hapus</button></div></div>
+<div class="field" style="width:240px"><span class="m-lab" id="dl">Tenggat</span><button class="inp date-btn no-swell is-empty" id="db" type="button" aria-labelledby="dl db"></button></div></div>
+<script>
+(function(){ var O=window.Obsidian, I=O.icon;
+var MONTHS=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+var navs=document.querySelectorAll('.cal-nav'); navs[0].innerHTML=I('chev','flip'); navs[1].innerHTML=I('chev');
+var db=document.getElementById('db'); db.innerHTML=I('cal')+'<span class="ml"><span class="ml-cur">Pilih tanggal</span></span>';
+var today=new Date(); today.setHours(0,0,0,0); var value=null; var view=new Date(today.getFullYear(),today.getMonth(),1);
+var body=document.getElementById('body'), title=document.querySelector('.cal-title .ml'), cal=document.getElementById('cal');
+var iso=function(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function render(dir){ var first=new Date(view.getFullYear(),view.getMonth(),1), start=new Date(first); start.setDate(1-((first.getDay()+6)%7));
+  var g=O.el('div','cal-grid');
+  for(var i=0;i<42;i++){ var d=new Date(start); d.setDate(start.getDate()+i);
+    var b=O.el('button','cal-day no-swell'+(d.getMonth()!==view.getMonth()?' is-out':'')+(+d===+today?' is-today':'')+(value&&+d===+value?' is-selected':''),String(d.getDate()));
+    b.type='button'; b._d=d; b.setAttribute('aria-label',d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear()); g.appendChild(b); }
+  var old=body.querySelector('.cal-grid'); O.morph(title,MONTHS[view.getMonth()]+' '+view.getFullYear(),!!old);
+  if(old){ old.classList.add('cal-old'); old.inert=true; O.vanish(old,{kind:'dl',dir:-dir*14}); body.appendChild(g); O.appear(g,{kind:'dl',glow:false}); } else body.appendChild(g); }
+render(0);
+var setVal=function(d){ value=d; db.classList.toggle('is-empty',!d); O.morph(db.querySelector('.ml'), d? d.toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'long',year:'numeric'}) : 'Pilih tanggal'); body.querySelectorAll('.cal-day').forEach(function(b){ b.classList.toggle('is-selected', !!d && +b._d===+d); }); };
+cal.addEventListener('click',function(e){ var n=e.target.closest('[data-nav]'), day=e.target.closest('.cal-day'), a=e.target.closest('[data-act]');
+  if(n){ view.setMonth(view.getMonth()+(+n.dataset.nav)); render(+n.dataset.nav); }
+  else if(day){ setVal(day._d); } else if(a){ setVal(a.dataset.act==='today'?today:null); } });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!-- @dsCard group="Form" height=640 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Checkbox</title>
+<style>
+  .cb-pad{padding:20px}
+  .cb-pad + .cb-pad{margin-top:16px}
+  .cb-sec{display:grid;gap:10px}
+  .cb-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .cb-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  .field-label{display:block;font:700 12px/1.45 var(--font-body);letter-spacing:.02em;color:var(--muted,#9a9dab)}
+  .check-group{display:grid;gap:6px}
+  .check-stack{display:grid;gap:8px}
+  .check-row{display:flex;flex-wrap:wrap;gap:12px}
+  .check{display:flex;align-items:flex-start;gap:10px;min-height:40px;padding:8px 10px;
+    border-radius:10px;border:1px solid transparent;cursor:pointer;
+    font:600 13px/1.2 var(--font-body);color:var(--text,#f4f4f6)}
+  .check:hover{background:var(--item-hover-fill,#e5c1580f);border-color:var(--item-hover-line,#e5c15866)}
+  .check input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+  .check-box{flex:none;width:20px;height:20px;margin-top:1px;border-radius:6px;
+    border:1px solid var(--line-strong,#ffffff1a);background:var(--fill,#ffffff0a);
+    display:grid;place-items:center;color:var(--on-gold,#0d0e12)}
+  .check-box .check-mark{width:13px;height:13px;stroke-width:3;scale:0;
+    transition:scale var(--hb-dur,616ms) var(--hb-ease-pop,cubic-bezier(.3,1.34,.5,1))}
+  .check-box .check-dash{width:10px;height:2px;border-radius:2px;background:var(--on-gold,#0d0e12);scale:0;
+    transition:scale 161ms cubic-bezier(.25,1.08,.35,1)}
+  .check-box .check-mark,.check-box .check-dash{grid-area:1/1}
+  .check input:checked + .check-box,
+  .check input:indeterminate + .check-box{
+    background:linear-gradient(135deg,var(--gold-light,#f0d27a),var(--gold-deep,#c99e32));
+    border-color:var(--gold-edge,#fff3c999)}
+  .check input:checked + .check-box .check-mark{scale:1}
+  .check input:indeterminate + .check-box .check-dash{scale:1}
+  .check input:focus-visible + .check-box{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .check-sm .check-box{width:16px;height:16px}
+  .check-sm .check-box .check-mark{width:10px;height:10px}
+  .check-sm .check-box .check-dash{width:8px}
+  .check-body{display:grid;gap:2px;min-width:0}
+  .check-note{font:400 11.5px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .check.is-disabled{color:var(--muted,#9a9dab);cursor:not-allowed}
+  .check.is-disabled:hover{background:transparent;border-color:transparent}
+  .check.is-disabled .check-box{border-color:var(--line,#ffffff14);background:transparent}
+  .field-err-wrap{min-height:18px}
+  .field-err{font:600 12px/1.45 var(--font-body);color:var(--danger,#fca5a5)}
+  .check-group.is-err .check-box{border-color:var(--error-line,#f87171b3)}
+  .cb-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .cb-status b{color:var(--text,#f4f4f6);font-weight:600}
+  .btn-2{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 14px;
+    border-radius:10px;border:1px solid var(--amber-line,#fbbf244d);background:var(--fill,#ffffff0a);
+    font:600 12.5px/1 var(--font-body);color:var(--gold-pale,#fde68a);cursor:pointer}
+  .btn-2:hover{background:var(--fill-hover,#ffffff1a)}
+  @media (max-width: 760px){
+    .check-row{flex-direction:column;gap:8px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .check-box .check-mark,.check-box .check-dash{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface cb-pad">
+  <div class="cb-sec">
+    <span class="cb-cap">Label kartu</span>
+    <fieldset class="check-group" id="labelGroup" style="border:0;padding:0;margin:0">
+      <legend class="field-label">Label yang dipakai kartu ini</legend>
+      <div class="check-stack">
+        <label class="check">
+          <input type="checkbox" name="label" value="dev">
+          <span class="check-box" aria-hidden="true"><svg class="check-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg><span class="check-dash"></span></span>
+          <span class="check-body">Dev<span class="check-note">Pekerjaan teknis</span></span>
+        </label>
+        <label class="check">
+          <input type="checkbox" name="label" value="desain" checked>
+          <span class="check-box" aria-hidden="true"><svg class="check-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg><span class="check-dash"></span></span>
+          <span class="check-body">Desain<span class="check-note">Antarmuka dan aset</span></span>
+        </label>
+        <label class="check">
+          <input type="checkbox" name="label" value="riset">
+          <span class="check-box" aria-hidden="true"><svg class="check-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg><span class="check-dash"></span></span>
+          <span class="check-body">Riset<span class="check-note">Wawancara dan data</span></span>
+        </label>
+        <label class="check is-disabled">
+          <input type="checkbox" name="label" value="arsip" disabled>
+          <span class="check-box" aria-hidden="true"><svg class="check-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg><span class="check-dash"></span></span>
+          <span class="check-body">Arsip<span class="check-note">Terkunci · butuh paket tim</span></span>
+        </label>
+      </div>
+    </fieldset>
+    <p class="cb-status" id="labelStatus" role="status">Dipilih: <b>1 label</b></p>
+  </div>
+  <p class="cb-note">Nol atau lebih pilihan, selalu terlihat. Spasi mencentang, Tab berpindah antar opsi, tanpa skrip.</p>
+</div>
+<div class="v-obsidian-surface cb-pad">
+  <div class="cb-sec">
+    <span class="cb-cap">Pilih semua · tak tentu</span>
+    <fieldset class="check-group" id="colGroup" style="border:0;padding:0;margin:0">
+      <legend class="field-label">Kolom yang ikut disaring</legend>
+      <div class="check-stack">
+        <label class="check" id="colParent">
+          <input type="checkbox" id="colAll">
+          <span class="check-box" aria-hidden="true"><svg class="check-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg><span class="check-dash"></span></span>
+          <span class="check-body">Semua kolom<span class="check-note">3 kolom di papan ini</span></span>
+        </label>
+        <label class="check check-sm">
+          <input type="checkbox" name="kolom" value="backlog" checked>
+          <span class="check-box" aria-hidden="true"><svg class="check-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg><span class="check-dash"></span></span>
+          <span class="check-body">Backlog</span>
+        </label>
+        <label class="check check-sm">
+          <input type="checkbox" name="kolom" value="doing">
+          <span class="check-box" aria-hidden="true"><svg class="check-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg><span class="check-dash"></span></span>
+          <span class="check-body">In Progress</span>
+        </label>
+        <label class="check check-sm">
+          <input type="checkbox" name="kolom" value="done">
+          <span class="check-box" aria-hidden="true"><svg class="check-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg><span class="check-dash"></span></span>
+          <span class="check-body">Done</span>
+        </label>
+      </div>
+    </fieldset>
+    <p class="cb-status" id="colStatus" role="status">Dipilih: <b>1 dari 3 kolom</b></p>
+  </div>
+  <p class="cb-note">Satu anak tercentang dari tiga: induknya tak tentu dan memakai garis, bukan centang. Klik induk mencentang semua.</p>
+</div>
+<div class="v-obsidian-surface cb-pad">
+  <div class="cb-sec">
+    <span class="cb-cap">Wajib diisi · galat</span>
+    <fieldset class="check-group" id="agreeGroup" style="border:0;padding:0;margin:0">
+      <legend class="field-label">Persetujuan</legend>
+      <div class="check-stack">
+        <label class="check">
+          <input type="checkbox" id="agreeBox" name="setuju" value="ya">
+          <span class="check-box" aria-hidden="true"><svg class="check-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg><span class="check-dash"></span></span>
+          <span class="check-body">Saya setuju dengan aturan tim<span class="check-note">Wajib sebelum menyimpan</span></span>
+        </label>
+      </div>
+      <div class="field-err-wrap"><span class="field-err" id="agreeErr" hidden>Centang persetujuan dulu.</span></div>
+    </fieldset>
+    <div><button class="btn-2" id="agreeSave" type="button">Simpan</button></div>
+  </div>
+  <p class="cb-note">Satu centang yang harus diberikan, bukan pengaturan yang dibalik. Galat muncul saat menyimpan tanpa centang, dan hilang begitu dicentang.</p>
+</div>
+</div>
+
+<script>
+(function(){
+  var labelGroup = document.getElementById('labelGroup');
+  var labelStatus = document.getElementById('labelStatus');
+  var updateLabel = function(){
+    var n = labelGroup.querySelectorAll('input:checked').length;
+    labelStatus.innerHTML = n ? 'Dipilih: <b>' + n + ' label</b>' : 'Belum ada label dipilih.';
+  };
+  labelGroup.addEventListener('change', updateLabel);
+
+  var colGroup = document.getElementById('colGroup');
+  var colAll = document.getElementById('colAll');
+  var colStatus = document.getElementById('colStatus');
+  var children = Array.prototype.slice.call(colGroup.querySelectorAll('input[name="kolom"]'));
+  var syncParent = function(){
+    var n = children.filter(function(c){ return c.checked; }).length;
+    colAll.checked = n === children.length;
+    colAll.indeterminate = n > 0 && n < children.length;
+    colStatus.innerHTML = 'Dipilih: <b>' + n + ' dari ' + children.length + ' kolom</b>';
+  };
+  colAll.addEventListener('change', function(){
+    var on = colAll.checked;
+    children.forEach(function(c){ c.checked = on; });
+    colAll.indeterminate = false;
+    syncParent();
+  });
+  children.forEach(function(c){ c.addEventListener('change', syncParent); });
+  syncParent();
+
+  var agree = document.getElementById('agreeGroup');
+  var agreeBox = document.getElementById('agreeBox');
+  var agreeErr = document.getElementById('agreeErr');
+  var agreeSave = document.getElementById('agreeSave');
+  agreeBox.addEventListener('change', function(){
+    agree.classList.remove('is-err');
+    agreeErr.hidden = true;
+  });
+  agreeSave.addEventListener('click', function(){
+    if (!agreeBox.checked){
+      agree.classList.add('is-err');
+      agreeErr.hidden = false;
+      agreeBox.focus();
+    } else {
+      agree.classList.remove('is-err');
+      agreeErr.hidden = true;
+    }
+  });
+})();
+</script>
+</body>
+</html>

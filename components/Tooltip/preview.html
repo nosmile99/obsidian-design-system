@@ -1,0 +1,74 @@
+<!-- @dsCard group="Display" height=420 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Tooltip</title>
+<style>
+  .tip-wrap{position:relative;display:inline-flex}
+  .tooltip{position:absolute;z-index:var(--z-topbar,30);padding:6px 10px;border-radius:10px;white-space:nowrap;
+    background:linear-gradient(180deg,var(--surface-top),var(--surface-bottom));
+    border:1px solid var(--surface-line);box-shadow:var(--shadow-surface);
+    font:400 12px/1.45 var(--font-mono);color:var(--text);
+    visibility:hidden;opacity:0;pointer-events:none;
+    transition:opacity var(--dl-enter,175ms) var(--v-ease,ease),transform var(--dl-enter,175ms) var(--v-ease,ease),visibility 0s linear var(--dl-enter,175ms)}
+  .tooltip::after{content:"";position:absolute;width:8px;height:8px;transform:rotate(45deg);
+    background:var(--surface-bottom);border:1px solid var(--surface-line)}
+  .tip-top{left:50%;bottom:calc(100% + 8px);transform:translate(-50%,4px)}
+  .tip-top::after{left:calc(50% - 4px);bottom:-5px;border-top:0;border-left:0}
+  .tip-bottom{left:50%;top:calc(100% + 8px);transform:translate(-50%,-4px)}
+  .tip-bottom::after{left:calc(50% - 4px);top:-5px;border-bottom:0;border-right:0}
+  .tip-left{right:calc(100% + 8px);top:50%;transform:translate(4px,-50%)}
+  .tip-left::after{right:-5px;top:calc(50% - 4px);border-bottom:0;border-left:0}
+  .tip-right{left:calc(100% + 8px);top:50%;transform:translate(-4px,-50%)}
+  .tip-right::after{left:-5px;top:calc(50% - 4px);border-top:0;border-right:0}
+  @media (hover:hover){
+    .tip-wrap:hover .tooltip,.tip-wrap:focus-within .tooltip{visibility:visible;opacity:1;
+      transform:translate(-50%,0);transition-delay:350ms,350ms,0s}
+    .tip-wrap:hover .tip-left,.tip-wrap:focus-within .tip-left,
+    .tip-wrap:hover .tip-right,.tip-wrap:focus-within .tip-right{transform:translate(0,-50%)}
+  }
+  @media (prefers-reduced-motion:reduce){.tooltip{transition:none}}
+  .tp-btn{width:34px;height:34px;border:1px solid var(--line-strong);border-radius:11px;background:var(--fill);
+    color:var(--muted);font:600 14px/1 var(--font-body);cursor:pointer;padding:0}
+  .tp-btn:hover{color:var(--text);background:var(--fill-hover)}
+  .tp-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .tp-row{display:flex;gap:16px;align-items:center;justify-content:center;padding:28px 20px}
+  .tp-pad{padding:20px}
+  .tp-cap{color:var(--muted);margin-top:12px}
+  .tp-pad + .tp-pad{margin-top:16px}
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface tp-pad">
+  <div class="tp-row">
+    <span class="tip-wrap">
+      <button class="tp-btn" type="button" aria-label="Pindah kartu" aria-describedby="tp-1">&rarr;</button>
+      <span class="tooltip tip-top" role="tooltip" id="tp-1">Pindah kartu</span>
+    </span>
+    <span class="tip-wrap">
+      <button class="tp-btn" type="button" aria-label="Hapus kartu" aria-describedby="tp-2">&times;</button>
+      <span class="tooltip tip-top" role="tooltip" id="tp-2">Hapus kartu</span>
+    </span>
+    <span class="tip-wrap">
+      <button class="tp-btn" type="button" aria-label="Tambah kartu" aria-describedby="tp-3">+</button>
+      <span class="tooltip tip-top" role="tooltip" id="tp-3">Tambah kartu</span>
+    </span>
+  </div>
+  <p class="type-body tp-cap">Atas, penempatan bawaan. Arahkan kursor atau fokus dengan keyboard; muncul setelah 350ms.</p>
+</div>
+<div class="v-obsidian-surface tp-pad">
+  <div class="tp-row">
+    <span class="tip-wrap">
+      <button class="tp-btn" type="button" aria-label="Seret untuk mengurutkan" aria-describedby="tp-4">&#8942;</button>
+      <span class="tooltip tip-bottom" role="tooltip" id="tp-4">Seret untuk mengurutkan</span>
+    </span>
+    <span class="tip-wrap">
+      <button class="tp-btn" type="button" aria-label="Lihat detail" aria-describedby="tp-5">i</button>
+      <span class="tooltip tip-right" role="tooltip" id="tp-5">Lihat detail</span>
+    </span>
+  </div>
+  <p class="type-body tp-cap">Bawah dan kanan. Penempatan dipilih dari ruang di sekitar pemicu; tooltip tidak pernah menutupi tombolnya.</p>
+</div>
+</div>
+</body>
+</html>

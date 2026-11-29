@@ -1,0 +1,22 @@
+<!-- @dsCard group="Display" height=110 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Badge</title></head>
+<body>
+<div class="ds-col">
+<div class="ds-stage" style="padding:0"><span class="m-lab">Notifikasi</span>
+<button class="btn-2 icon-btn" type="button" id="dec" aria-label="Kurangi"></button>
+<span class="badge font-mono-tech" id="badge"><span class="roller" id="r"></span></span>
+<button class="btn-2 icon-btn" type="button" id="inc" aria-label="Tambah"></button>
+<button class="btn-2 btn-sm" type="button" id="inc10">+10</button></div>
+<div class="ds-stage" style="padding:0"><span class="badge font-mono-tech">3</span><span class="badge font-mono-tech">12</span><span class="badge font-mono-tech">128</span></div></div>
+<script>
+(function(){ var O=window.Obsidian, I=O.icon;
+document.getElementById('dec').innerHTML=I('minus'); document.getElementById('inc').innerHTML=I('plus');
+var n=3, badge=document.getElementById('badge'), r=O.Roller(document.getElementById('r')); r.set(n); badge._on=true;
+var set=function(v){ n=Math.max(0,Math.min(999,v)); r.set(n); O.pop(badge); O.toggleShown(badge,n>0); };
+document.getElementById('dec').onclick=function(){set(n-1)}; document.getElementById('inc').onclick=function(){set(n+1)}; document.getElementById('inc10').onclick=function(){set(n+10)};
+})();
+</script>
+</body>
+</html>

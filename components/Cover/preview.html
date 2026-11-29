@@ -1,0 +1,66 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Obsidian</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--bg); color:var(--text); font-family:var(--font-body); overflow:hidden; }
+  .cover { position:relative; height:288px; width:960px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:520px; height:288px; }
+  .gold { fill:var(--accent); }
+  .deep { fill:var(--gold-deep); }
+  .pale { fill:var(--gold-pale); }
+  .doing { fill:var(--status-doing); }
+  .cut { fill:var(--bg); }
+  .rise { fill:var(--gold-light); }
+  .slab { rx:var(--radius-18); }
+  .pill { rx:var(--radius-11); }
+  .b6 { rx:var(--radius-6); } .b8 { rx:var(--radius-8); } .b10 { rx:var(--radius-10); }
+  .b12 { rx:var(--radius-12); } .b14 { rx:var(--radius-14); } .b18 { rx:var(--radius-18); }
+  .words { position:absolute; left:var(--space-28); bottom:var(--space-28); max-width:440px; }
+  .name { margin:0; font-family:var(--font-serif); font-weight:400; font-size:96px; line-height:.92; letter-spacing:-.01em; color:var(--text); }
+  .tagline { margin:var(--space-10) 0 0 4px; font-size:14px; line-height:20px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 520 288" width="520" height="288">
+<!--
+  blocks      accent 168×252 slab bled off the top (the gold people remember, largest) · gold-deep 120×138 · gold-pale 176×84 bleeding off the right (the tint) · status-doing 64×22 pill once (a signal, kept small) — ≈34% of 960×288
+  arrangement one tall gold slab with descending satellites, bottoms on one line space-22+ above the edge, space-16 gutters
+  pattern     discs — the literal motif of "Honey Bubble": bubbles rising and shrinking, cut into the slab in bg, rising off the satellites in gold-light
+  scales      gutters space-16; slab corners radius-18; pill rx radius-11 (half of 22); disc sizes 12–36 with rx radius-6/8/10/12/14/18 (half each side)
+-->
+<rect class="gold slab" x="24" y="-18" width="168" height="252" rx="18"/>
+<rect class="deep slab" x="208" y="96" width="120" height="138" rx="18"/>
+<rect class="pale slab" x="344" y="150" width="196" height="84" rx="18"/>
+<rect class="doing pill" x="24" y="250" width="64" height="22" rx="11"/>
+<!-- bubbles cut into the slab, rising and thinning -->
+<rect class="cut b18" x="52" y="168" width="36" height="36" rx="18"/>
+<rect class="cut b12" x="112" y="182" width="24" height="24" rx="12"/>
+<rect class="cut b10" x="96" y="132" width="20" height="20" rx="10"/>
+<rect class="cut b8" x="140" y="110" width="16" height="16" rx="8"/>
+<rect class="cut b6" x="70" y="96" width="12" height="12" rx="6"/>
+<rect class="cut b6" x="120" y="64" width="12" height="12" rx="6"/>
+<!-- bubbles leaving the satellites -->
+<rect class="rise b14" x="234" y="50" width="28" height="28" rx="14"/>
+<rect class="rise b10" x="282" y="54" width="20" height="20" rx="10"/>
+<rect class="rise b8" x="256" y="18" width="16" height="16" rx="8"/>
+<rect class="rise b6" x="300" y="22" width="12" height="12" rx="6"/>
+<rect class="rise b12" x="372" y="110" width="24" height="24" rx="12"/>
+<rect class="rise b8" x="420" y="118" width="16" height="16" rx="8"/>
+<rect class="rise b6" x="400" y="80" width="12" height="12" rx="6"/>
+<rect class="rise b6" x="446" y="88" width="12" height="12" rx="6"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Obsidian</h1>
+<p class="tagline">Dark Luxe surfaces, Honey Bubble motion.</p>
+</div>
+</div>
+</body>
+</html>
