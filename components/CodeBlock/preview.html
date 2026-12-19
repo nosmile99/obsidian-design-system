@@ -1,0 +1,119 @@
+<!-- @dsCard group="Data" height=1050 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>CodeBlock</title>
+<style>
+  .cb-pad{padding:20px}
+  .cb-pad + .cb-pad{margin-top:16px}
+  .cb-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .cb-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  .cb-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:12px 0 0}
+  .cb-text{color:var(--text-soft,#d5d7df);font:400 14px/1.45 var(--font-body);margin:8px 0 0}
+
+  .codeblock{background:var(--fill,#ffffff0a);border:1px solid var(--line-strong,#ffffff1a);
+    border-radius:var(--radius-12,12px);overflow:hidden;margin-top:8px}
+  .code-head{display:flex;align-items:center;gap:8px;padding:8px 12px;
+    border-bottom:1px solid var(--line,#ffffff14)}
+  .code-file{font:400 12px/1.45 var(--font-mono);color:var(--muted,#9a9dab)}
+  .code-lang{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;
+    text-transform:uppercase;color:var(--faint,#8d909e)}
+  .code-copy{margin-left:auto;border:0;background:none;padding:2px 4px;cursor:pointer;
+    font:600 12px/1.45 var(--font-body);color:var(--gold-pale,#fde68a);border-radius:var(--radius-6,6px)}
+  .code-copy:hover{color:var(--text,#f4f4f6)}
+  .code-copy:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .code-body{margin:0;padding:14px 16px;overflow-x:auto;
+    font:400 12.5px/1.65 var(--font-mono);color:var(--text-soft,#d5d7df);tab-size:2}
+  .code-body:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .code-body code{font:inherit}
+  .code-lines{counter-reset:cb-line}
+  .code-line{display:block;counter-increment:cb-line;padding-left:3.5ch;position:relative}
+  .code-line::before{content:counter(cb-line);position:absolute;left:0;width:2ch;
+    text-align:right;color:var(--faint,#8d909e)}
+  .code-line.is-hl{background:var(--item-hover-fill,#e5c1580f);
+    box-shadow:inset 2px 0 0 var(--accent,#e5c158)}
+  .tok-k{color:var(--accent,#e5c158)}
+  .tok-s{color:var(--label-docs,#6ee7b7)}
+  .tok-n{color:var(--label-dev,#7db2ff)}
+  .tok-c{color:var(--faint,#8d909e);font-style:italic}
+  .code-wrap .code-body{white-space:pre-wrap;overflow-wrap:anywhere}
+  .code-inline{background:var(--fill,#ffffff0a);border:1px solid var(--line,#ffffff14);
+    border-radius:var(--radius-6,6px);padding:1px 5px;
+    font:400 12.5px/1.45 var(--font-mono);color:var(--text-soft,#d5d7df)}
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface cb-pad">
+  <span class="cb-cap">Berkas · nomor baris, satu baris disorot</span>
+  <div class="codeblock" role="region" aria-label="Kode: migrasi-017.sql">
+    <div class="code-head">
+      <span class="code-file">migrasi-017.sql</span>
+      <span class="code-lang">SQL</span>
+      <button type="button" class="code-copy" id="cbCopy" aria-label="Salin kode migrasi-017.sql">Salin</button>
+    </div>
+    <pre class="code-body code-lines" tabindex="0"><code id="cbSource"><span class="code-line"><span class="tok-c">-- tambah kolom tenggat ke kartu</span></span><span class="code-line"><span class="tok-k">alter table</span> kartu</span><span class="code-line">  <span class="tok-k">add column</span> tenggat timestamptz;</span><span class="code-line is-hl"><span class="tok-k">update</span> kartu <span class="tok-k">set</span> tenggat = <span class="tok-s">'2026-11-12 20:58'</span></span><span class="code-line">  <span class="tok-k">where</span> sprint_id = <span class="tok-n">14</span>;</span></code></pre>
+  </div>
+  <p class="cb-status" role="status"><span class="ml" id="cbStatus"><span class="ml-cur">Status: Belum ada yang disalin</span></span></p>
+  <p class="cb-note">Baris 4 yang disorot: tenggat lama diisi sekali untuk Sprint 14, sesudah itu kolomnya diisi dari kartu.</p>
+</div>
+<div class="v-obsidian-surface cb-pad">
+  <span class="cb-cap">Perintah · tanpa kepala, tanpa nomor</span>
+  <div class="codeblock" role="region" aria-label="Kode: perintah deploy">
+    <pre class="code-body" tabindex="0"><code>npm run build &amp;&amp; npm run deploy -- --env produksi</code></pre>
+  </div>
+  <p class="cb-note">Perintah yang ditempel apa adanya tidak diberi nomor baris dan tidak diberi kepala berkas.</p>
+</div>
+<div class="v-obsidian-surface cb-pad">
+  <span class="cb-cap">Di dalam kalimat · log yang membungkus</span>
+  <p class="cb-text">Jalankan <code class="code-inline">npm run build</code> lalu muat ulang halamannya. Kalau gagal, log terakhirnya seperti ini.</p>
+  <div class="codeblock code-wrap" role="region" aria-label="Kode: log build">
+    <div class="code-head">
+      <span class="code-file">build.log</span>
+    </div>
+    <pre class="code-body" tabindex="0"><code>[20:58:11] build gagal: berkas src/kartu/tenggat.ts tidak ditemukan saat menyusun bundel produksi untuk workspace Kasir Pro</code></pre>
+  </div>
+  <p class="cb-note">Log membungkus karena barisnya tidak punya jeda yang berarti; kode sumber tidak pernah membungkus, ia bergeser ke samping.</p>
+</div>
+</div>
+
+<script>
+(function(){
+  var O = window.Obsidian || null;
+  var btn = document.getElementById('cbCopy');
+  var status = document.getElementById('cbStatus');
+  var timer = null;
+
+  function setStatus(text){
+    if (O && O.morph && status.querySelector('.ml-cur')) O.morph(status, text, true);
+    else status.textContent = text;
+  }
+
+  btn.addEventListener('click', function(){
+    var lines = document.querySelectorAll('#cbSource .code-line');
+    var value = Array.prototype.map.call(lines, function(l){ return l.textContent; }).join('\n');
+    var settled = false;
+    function done(){
+      if (settled) return;
+      settled = true;
+      btn.textContent = 'Disalin';
+      setStatus('Status: Kode migrasi-017.sql disalin · ' + lines.length + ' baris');
+      clearTimeout(timer);
+      timer = setTimeout(function(){ btn.textContent = 'Salin'; }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(done, done);
+      setTimeout(done, 500);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = value;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+      done();
+    }
+  });
+})();
+</script>
+</body>
+</html>

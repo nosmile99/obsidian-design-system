@@ -6,6 +6,2018 @@ tokens.json, tokens.css, components/, assets/) is Ryuki's Claude
 artifact export, imported 2026-11-02; entries below record what
 changed after import, not the import's own contents.
 
+## [1.47.0] - 2026-12-19
+
+Forty-seventh daily iteration after adoption. Added one
+portability mapping step: the Android shadow token
+mapping (`portability/android-shadow-tokens.md`), the
+fifth portability item, following color, type, spacing,
+and radius, and the step those four files left open.
+
+- How the shadow token set is named and valued on
+  Android, where it cannot be converted, only decided.
+  A web shadow is a list of layers with offset, blur,
+  spread, and inset; an Android shadow is one shadow
+  derived from the outline and one elevation, with no
+  spread, no inset, and no second layer. So each token
+  is decomposed and every part gets exactly one carrier:
+  the offset drop is platform elevation, the elevation
+  being the web layer's vertical offset with the number
+  unchanged (surface 24dp, modal 40dp, gold 8dp, thumb
+  2dp), the platform deriving a blur in the same roughly
+  two-to-one relation the web values already hold, and
+  the negative spread dropped rather than faked; the
+  drop's color is the spot shadow color, converted
+  alpha-first as in the color mapping (`#000000bf` is
+  `0xBF000000`), with the ambient shadow color always
+  transparent, because the token names one shadow and
+  the platform ambient would double the drop and grey
+  the gold; a centered glow is drawn, never elevated,
+  `shadow-glow`, `shadow-dropline`, and the gold halo
+  layer of drag and lift as a blurred copy of the shape
+  behind the element, since elevation always falls
+  downward and would smear light under the element
+  instead of around it; the modal's outer ring and the
+  inset top highlight are drawn on the shape, the
+  highlight a 1dp line along the inside of the top edge
+  clipped to the corner, never a four-sided border.
+  One token, three spellings, the token name is the
+  identity: web `var(--shadow-surface)`, Compose
+  `ObsidianShadow.Surface` as a recipe value holding
+  elevation, spot, ring, highlight, and glow, not a `Dp`
+  and not a Material elevation level, Views
+  `@style/Obsidian.Shadow.Surface` carrying elevation and
+  from API 28 the outline shadow colors, with ring and
+  highlight in the background layer list, applied
+  together or not at all, and below API 28 the platform
+  ambient accepted rather than worked around. The table
+  lists all 11 tokens with web drop, elevation, spot,
+  both names, and what is drawn besides. On the
+  near-black ground a black drop is close to invisible,
+  so the order of importance travels: hairline, surface
+  gradient, and top highlight exact, elevation the
+  approximation; Material tonal elevation stays 0 so it
+  cannot wash the gradient grey, and framework dialog,
+  sheet, and snackbar depths are replaced by the token
+  for the kind. State marks (the error halo, a focus
+  ring, the column flash) stay component geometry, never
+  promoted into the table. `shadow-gold-hover` is a
+  pointer and keyboard state, a finger press keeps
+  `shadow-gold`; a confirmed button swaps the whole
+  recipe to `shadow-confirm` at the same elevation;
+  elevation and alpha animate with a flight, blur radius
+  never does, and reduced motion resolves to the end
+  state; a parent does not clip where a child's shadow
+  must fall, and the outline follows the radius rung.
+  The rules that travel: depth is black and light is
+  gold and the two never swap carriers, one named recipe
+  applied whole with no raw elevation at a call site,
+  ambient transparent and tonal elevation 0 everywhere,
+  an unlisted depth is a question rather than a literal,
+  and items inside a surface carry no shadow at rest on
+  either platform. Motion is the remaining set and its
+  own step.
+- Rationale: color was the identity, type is the voice,
+  spacing is the rhythm, and radius is the silhouette,
+  and shadow is the light, the one set where a port that
+  copies numbers keeps the invisible part, the black
+  drop on a near-black ground, and loses the visible
+  ones, the gold around the action and the white line
+  along the top edge, because Android has no inset and
+  no second layer to copy them into. The decomposition
+  is the decision the previous four mappings deferred,
+  made before a port improvises it screen by screen. It
+  changes nothing about Obsidian's dark web look and
+  implements into no project: it is a document under this
+  home, adopted by an Android project only on Ryuki's
+  word.
+- Bundle untouched: `components/bundle.css` and
+  `components/bundle.js` carry the web kit and a mapping
+  document adds no classes to fold in. No system-wide
+  web rule changed, so README.md is untouched.
+- Verified by script against the source: a checker
+  parses the mapping table and compares every row with
+  `tokens.json`, 91/91, 11 rows for 11 shadow tokens in
+  source order, every web drop exact, every elevation
+  equal to the layer's vertical offset, every spot color
+  alpha-first exact with none on the two glow-only
+  tokens, every Compose and Views name exact, and every
+  drawn part, top highlight, ring, and glow with its
+  radius and alpha-first color, matching its source
+  layer; the transparent ambient, tonal elevation 0,
+  API 28, reduced motion, glow never elevated, items
+  unshadowed at rest, motion left as its own step, the
+  not-an-implementation gate, the top-edge-not-border
+  rule, and the press-does-not-lift rule all stated; no
+  exclamation marks.
+
+## [1.46.0] - 2026-12-18
+
+Forty-sixth daily iteration after adoption. Added one
+portability mapping step: the Android radius token
+mapping (`portability/android-radius-tokens.md`), the
+fourth portability item, following color, type, and
+spacing.
+
+- How the radius token set is named and valued on
+  Android, so the nested corners survive the platform
+  change. One token, three spellings, the token name is
+  the identity and the number stays in it: web
+  `var(--radius-12)`, Compose `ObsidianRadius.Radius12`
+  (a `Dp` in `RoundedCornerShape`, no Material shape
+  scale renamed onto the steps, which would collapse 9,
+  10, and 11 into one bucket), Views
+  `@dimen/obsidian_radius_12`. Values convert px to dp
+  with the number unchanged, both units being
+  density-independent. The spacing traps repeat: never
+  sp, because a corner growing with the font scale
+  rounds a control the layout did not grow; never raw
+  px, a physical-pixel corner that renders at a third of
+  its size on a high-density phone. `radius-full` is not
+  a distance and does not convert as one: 999px means
+  half the element's height, so Compose takes
+  `RoundedCornerShape(percent = 50)` as
+  `ObsidianRadius.Full`, with `CircleShape` for the
+  square cases (avatar, switch thumb), and Views keeps
+  the clamped oversize in one resource,
+  `obsidian_radius_full` at 999dp, referenced and never
+  retyped. The table lists all 9 tokens already
+  converted with their jobs. Component geometry (the
+  progress bar's 3dp end, the card bar's 2dp end, the
+  status dot) converts the same way, stays in the
+  component's own spec, and is never promoted into the
+  table. The ladder steps down by kind, surface 18, menu
+  and track 14, item and button 12, small control 10,
+  tag 8, checkbox 6, and a rung is picked by what the
+  element is, not computed from its parent: a card in a
+  column is 12 because it is an item, not 18 minus the
+  column's 14dp padding. The one arithmetic case is the
+  flush lens, inner radius equals outer minus inset, as
+  the segmented control already does (track 14, inset 4,
+  lens 10); a menu item keeps the item rung, 12, because
+  it is a thing in its own right, not a lens tracing the
+  menu. Borders follow the corner they outline, border
+  and clip taking the same shape, and content is clipped
+  to its corner so nothing square pokes past the gold
+  hairline. The rules that travel: the stepped ladder is
+  identity as much as the gold, platform surfaces the app
+  styles itself (bottom sheet, dialog, snackbar) take
+  the 18 or 14 rung and not the framework corner;
+  corners never shrink a touch target and the 48dp
+  target never inflates a corner, the pressed state
+  clipped to the tile; call sites name tokens, never raw
+  corners; 9 and 11 are real rungs, the logo tile and
+  the icon button, never rounded to 8 or 12 to shorten
+  the table. Shadow and motion are separate sets and
+  separate steps; shadow still needs its own decision
+  and is not improvised here.
+- Rationale: color was the identity, type is the voice,
+  and spacing is the rhythm, and radius is the
+  silhouette, the set a port is most tempted to replace
+  with a platform shape scale or one uniform corner,
+  because every framework ships a default and the
+  difference between 9, 10, and 11 looks like noise
+  until the small controls stop being told apart. The
+  mapping also kills the one silent trap in the set,
+  `radius-full` copied as a 999dp distance that only
+  looks right by clamping. It changes nothing about
+  Obsidian's dark web look and implements into no
+  project: it is a document under this home, adopted by
+  an Android project only on Ryuki's word.
+- Bundle untouched: `components/bundle.css` and
+  `components/bundle.js` carry the web kit and a mapping
+  document adds no classes to fold in. No system-wide
+  web rule changed, so README.md is untouched.
+- Verified by script against the source: a checker
+  parses the mapping table and compares every row with
+  `tokens.json`, 22/22 — 9 rows for 9 radius tokens in
+  source order, every px value, dp value, Compose name,
+  and Views resource name exact, `radius-full` as 50
+  percent rather than a distance; the never-sp and
+  never-raw-px rules, the `CircleShape` square case, the
+  ladder-by-kind rule with the card-in-column example,
+  the concentric lens case, the 48dp touch target, the
+  not-an-implementation gate, and the shadow decision
+  left open all stated; no exclamation marks.
+
+## [1.45.0] - 2026-12-17
+
+Forty-fifth daily iteration after adoption. Added one
+portability mapping step: the Android spacing token
+mapping (`portability/android-spacing-tokens.md`), the
+third portability item, following color and type.
+
+- How the spacing token set is named and valued on
+  Android, so the rhythm survives the platform change.
+  One token, three spellings, the token name is the
+  identity and the number stays in it: web
+  `var(--space-12)`, Compose `ObsidianSpacing.Space12`
+  (a `Dp`, no Material scale renamed onto the steps),
+  Views `@dimen/obsidian_space_12`. Values convert px
+  to dp with the number unchanged, both units being
+  density-independent, so no density bucket gets its
+  own copy of the table. Two unit traps named in
+  opposite directions: never sp, because spacing must
+  not follow the user's font-size setting the way type
+  does, a gutter that grows with the font scale squeezes
+  the content it frames; never raw px, a physical-pixel
+  distance that renders at a third of its size on a
+  high-density phone. The steps are not snapped to a 4
+  or 8 grid on the way across: 6, 10, 14, 18, and 22
+  are real steps with real jobs, and rounding them
+  collapses distinctions the source made on purpose.
+  The 1px hairline is not a spacing token: borders and
+  dividers are 1dp, named by their color token, never
+  by a `space-1` that does not exist. The table lists
+  all 12 tokens already converted with their jobs.
+  Component dimensions (a 240dp sidebar, a 420dp confirm
+  dialog, the modal's 26dp side padding) convert the
+  same way, stay in the component's own spec, and are
+  never rounded to the nearest token or promoted into
+  the table. A gap has one owner: repeated sibling gaps
+  belong to the parent (`Arrangement.spacedBy`), padding
+  belongs to the thing, a one-off distance is declared
+  once on one side, because Android margins do not
+  collapse and a gap declared twice is a gap doubled.
+  The page gutter swaps `space-28` to `space-16` under
+  a 760dp window width, the web phone breakpoint as dp,
+  a token swap with no interpolation and no change to
+  the vertical rhythm; system insets add to the gutter,
+  never replace it, and the toast's `space-22` offset
+  is measured from above the navigation bar and the
+  keyboard. Spacing is start and end, never left and
+  right, so a right-to-left locale mirrors without a
+  second set of values. The rules that travel: the
+  dense unsnapped rhythm is identity as much as the
+  gold; spacing never shrinks a touch target, a
+  touchable row is at least 48dp tall and a touchable
+  icon at least 48dp square with the visual tile centred
+  and the token gaps kept; call sites name tokens, never
+  raw distances, the exceptions being component
+  dimensions and the 1dp hairline. Radius, shadow, and
+  motion are separate sets and separate steps; shadow
+  still needs its own decision and is not improvised
+  here.
+- Rationale: color was the identity and type is the
+  voice, and spacing is the rhythm, the set most likely
+  to be silently normalised by a port, because every
+  platform convention pushes toward an 8dp grid, sp
+  units copied from the type table, and margins on
+  every child. Each of those keeps the colors and the
+  type and still produces a screen that is not
+  Obsidian. The mapping kills those before a port
+  starts, and it changes nothing about Obsidian's dark
+  web look and implements into no project: it is a
+  document under this home, adopted by an Android
+  project only on Ryuki's word.
+- Bundle untouched: `components/bundle.css` and
+  `components/bundle.js` carry the web kit and a mapping
+  document adds no classes to fold in. No system-wide
+  web rule changed, so README.md is untouched.
+- Verified by script against the source: a checker
+  parses the mapping table and compares every row with
+  `tokens.json`, 19/19 — 12 rows for 12 spacing tokens
+  in source order, every px value, dp value, Compose
+  name, and Views resource name exact; the never-sp,
+  never-raw-px, and unsnapped rules, the 1dp hairline,
+  the component-dimension boundary, the one-owner gap
+  rule, the 760dp gutter swap, insets adding to the
+  gutter, the toast offset above the keyboard, the
+  start-and-end rule, the 48dp touch target, and the
+  not-an-implementation gate all stated; no exclamation
+  marks.
+
+## [1.44.0] - 2026-12-16
+
+Forty-fourth daily iteration after adoption. Added one
+portability mapping step: the Android type token mapping
+(`portability/android-type-tokens.md`), the second
+portability item, following yesterday's color mapping.
+
+- How the type token set is named and valued on Android,
+  so the voice survives the platform change. One token,
+  three spellings, the token name is the identity: web
+  kebab-case class (`.type-card-title`), Compose
+  PascalCase on one object (`ObsidianType.CardTitle`, a
+  `TextStyle`, no Material type roles renamed onto the
+  tokens, `bodyLarge` is not `type-body`), Views a text
+  appearance per style
+  (`@style/TextAppearance.Obsidian.CardTitle`); families
+  follow the same rule (`ObsidianFonts.Body` and
+  `@font/obsidian_body`, and likewise display, serif,
+  mono). The families travel as files, not fallbacks: the
+  web stacks end in `Georgia`, `ui-monospace`, and
+  `sans-serif`, none of which keeps the look on Android,
+  so all four families ship as bundled font resources,
+  only the weights tokens name (Plus Jakarta Sans 400,
+  600, 700, not the imported 500 and 800; Space Grotesk
+  600, 700; Instrument Serif 400 regular and italic, its
+  only weight, never faked bold; JetBrains Mono 400,
+  600), bundled rather than fetched so the first frame
+  already carries the signature, licence notices shipped
+  with the files, and no synthetic bold or oblique.
+  Values convert with two traps named: size px to sp,
+  never dp, number unchanged, because sp follows the
+  user's font-size setting and dp silently opts every
+  screen out of it; line height from the unitless ratio
+  to absolute sp, size times ratio (`type-body` 14 times
+  1.45 is 20.3sp); tracking stays em in both Android
+  spellings (Compose `0.16.em`, Views
+  `android:letterSpacing="0.16"`), copying the em number
+  into a sp field would strip the eyebrow of almost all
+  its tracking; weight is the numeric token, never the
+  words normal and bold. The table lists all 16 styles
+  already converted, nobody converts by hand. Two styles
+  stay fluid: `type-display` keeps its clamp as a
+  formula over window width (6 percent, floored at 38sp
+  on a 360dp phone, 48sp at 800dp, capped at 60sp from
+  1000dp, line height equal to size throughout, the
+  table's 60sp is the cap, not a phone size), and
+  `type-metric` drops 30sp to 24sp under a 760dp window,
+  line height 28.8sp at the same ratio. The rules that
+  travel: one serif title per screen with the product
+  noun italic in `accent` as a span, never a second text
+  view; each family keeps its one job, tabular duty
+  belongs to the mono styles; eyebrows and overlines
+  uppercase with their tracking; the font scale is
+  respected with minimum heights and wrapping, checked
+  at a large font scale before shipping; call sites name
+  styles, never raw sizes. Spacing, radius, shadow, and
+  motion are separate sets and separate steps; shadow
+  still needs its own decision and is not improvised
+  here.
+- Rationale: color was the identity and type is the
+  voice, and it is the set with the most silent failure
+  modes on a port: a dp conversion that ignores the
+  user's font setting, an em tracking copied into a sp
+  field, a Georgia fallback that does not exist, a 60sp
+  title hardcoded onto a phone. The mapping kills those
+  before a port starts, and it changes nothing about
+  Obsidian's dark web look and implements into no
+  project: it is a document under this home, adopted by
+  an Android project only on Ryuki's word.
+- Bundle untouched: `components/bundle.css` and
+  `components/bundle.js` carry the web kit and a mapping
+  document adds no classes to fold in. No system-wide web
+  rule changed, so README.md is untouched.
+- Verified by script against the source: a checker
+  parses the mapping table and compares every row with
+  `tokens.json`, 16/16 styles in source order, every
+  family, size, computed line height, weight, tracking,
+  Compose name, and Views style name exact; the fluid
+  display figures (38sp floor, 48sp at 800dp, 60sp cap
+  from 1000dp), the metric breakpoint (24sp under
+  760dp, 28.8sp line height), the em tracking spelling,
+  the sp-never-dp rule, and the not-an-implementation
+  gate all stated; no exclamation marks.
+
+## [1.43.0] - 2026-12-15
+
+Forty-third daily iteration after adoption. Added one
+portability mapping step: the Android color token mapping
+(`portability/android-color-tokens.md`), the first
+portability item and the first file under `portability/`.
+
+- How the color token set is named and valued on Android,
+  so the signature survives the platform change. One
+  token, three spellings, the token name is the identity:
+  web kebab-case (`var(--surface-line)`), Compose
+  PascalCase on one object (`ObsidianColors.SurfaceLine`,
+  no Material roles renamed onto the tokens, `primary` is
+  not `accent`), Views snake_case with the `obsidian_`
+  prefix (`@color/obsidian_surface_line`). Values are
+  converted, not copied: web writes alpha last
+  (`#RRGGBBAA`), Android writes alpha first
+  (`#AARRGGBB`), and 20 of the 50 color tokens carry
+  alpha, so an unconverted copy silently swaps the color
+  with its transparency (`surface-line` `#e5c15840` is
+  `0x40E5C158`, gold at 25 percent); opaque tokens gain an
+  `FF` alpha, and the table lists all 50 tokens already
+  converted, nobody converts by hand. Gradients are
+  recipes over the stops and travel with them: the gold
+  gradient (and the confirmed green) CSS 135deg is
+  top-left to bottom-right, `Brush.linearGradient` corner
+  to corner in Compose and `android:angle="315"` in
+  Views, text on either fill `on-gold`, never white; the
+  surface radial (`surface-top` 0 percent to
+  `surface-bottom` 70 percent, centred 50 percent across,
+  0 percent down, radius 120 percent) has no percentage
+  centre in Views, so a Views surface sets
+  `android:gradientRadius` per size or falls back to flat
+  `surface-bottom` with the `surface-line` border, never
+  a linear substitute; the item and lens gradients run
+  top to bottom, `android:angle="270"`; the page glows
+  stay ambient, `glow-blue` never a UI color. Tone tints
+  lose `color-mix` and gain alpha replacement: the tone
+  at 12 to 14 percent fill and 30 to 35 percent border is
+  `copy(alpha = ...)` in Compose and a precomputed
+  resource per tone and step in Views (alpha byte
+  `round(percent * 255)`), the tone still only as dots,
+  tags, and pills. The rules that travel: dark only, one
+  set, no `values-night` split and a declared dark theme
+  so system surfaces do not arrive light; dynamic color
+  stays off, Material You would recolor the gold from
+  the wallpaper and the gold is the signature; gold is
+  light, not paint, one gold fill per view, quiet
+  controls keep the amber outline; contrast carries over
+  unchanged because values and grounds are the same
+  (`text` 18:1, `accent` 11.5:1 on `bg`, `on-gold` 7.7:1
+  on `gold-deep`, pills and tags at least 4.6:1 on their
+  tint), a new pairing gets checked before it ships;
+  call sites name tokens, never hex. Type, spacing,
+  radius, shadow, and motion are separate sets and
+  separate steps; shadow needs its own decision (Android
+  elevation is one shadow, Obsidian depth is a black
+  drop plus a 1px white inner highlight) and is not
+  improvised here.
+- Rationale: 42 iterations built the web kit and none
+  touched portability, while the standing requirement is
+  that the system become usable across many app and web
+  types as a signature identity; the color set is the
+  first mapping because it is the identity itself, and
+  its one real trap, alpha position, is exactly the kind
+  of silent wrongness a mapping exists to kill before a
+  port starts. The mapping changes nothing about
+  Obsidian's dark web look, and it implements into no
+  project: it is a document under this home, adopted by
+  an Android project only on Ryuki's word.
+- Bundle untouched: `components/bundle.css` and
+  `components/bundle.js` carry the web kit and a mapping
+  document adds no classes to fold in. No system-wide web
+  rule changed, so README.md is untouched.
+- Verified by script against the source: a checker
+  parses the mapping table and compares every row with
+  `tokens.json`, 8/8 — 50 rows for 50 color tokens in
+  source order with no duplicates; every web value, every
+  `AARRGGBB` conversion, every Compose name, and every
+  Views resource name exact; the `surface-line` alpha
+  example present in both spellings; the 20-alpha-token
+  count, both gradient angles, the dark-only and
+  dynamic-color rules, and the not-an-implementation gate
+  all stated; no exclamation marks.
+
+## [1.42.0] - 2026-12-14
+
+Forty-second daily iteration after adoption. Added one
+component: CodeBlock (`components/CodeBlock/`, README.md +
+preview.html).
+
+- Code shown to be read or copied, never edited
+  (`.codeblock`, `fill` ground, 1px `line-strong` border,
+  `radius-12`, `overflow: hidden`; an item on a surface or
+  on `bg`, no `shadow-surface`, never nested), for the one
+  moment the question is "jalankan apa, persisnya": a
+  migration in a card, a command in a runbook, a log
+  excerpt in a comment. `.code-head` is the head row (flex,
+  8px gap, padding 8px 12px, a 1px `line` rule below)
+  holding `.code-file` (mono 12px in `muted`,
+  "migrasi-017.sql"), `.code-lang` (`type-overline` in
+  `faint`, "SQL", omitted when the filename already says
+  it), and `.code-copy`, the quiet "Salin" text button from
+  PropertyList (12px, `gold-pale`, no fill,
+  `margin-left: auto`); the head exists only when there is
+  a filename or a copy button, a bare snippet renders no
+  head at all. Clicking Salin copies the source exactly as
+  provided, never the line numbers and never a trailing
+  blank line, the label morphs to "Disalin" for
+  `--confirm-hold`, and a `role="status"` line names what
+  was copied; a block only read in place omits the button.
+  `.code-body` is a real `<pre><code>`, margin 0, padding
+  14px 16px, `overflow-x: auto`, JetBrains Mono 12.5px/1.65
+  in `text-soft`, `tab-size: 2`; long lines scroll
+  sideways, the font never shrinks to fit, and at most 24
+  lines are shown, a longer file excerpted by the consumer
+  with the omitted span named in a comment line, never
+  scrolled internally. `.code-lines` is the numbered form,
+  each line a `.code-line` span with the number a CSS
+  counter in `faint` in a 2ch gutter, presentation only,
+  never in a copy; numbering is for code someone will
+  point at, a command to paste stays unnumbered.
+  `.code-line.is-hl` is the highlighted line,
+  `item-hover-fill` ground with a 2px `accent` bar inset at
+  its left edge, the same selected bar as Sidebar and
+  TreeView, at most three lines per block, the reason named
+  in the surrounding text, never by colour alone. Syntax
+  colour is four tokens and no theme: `.tok-k` keywords in
+  `accent`, `.tok-s` strings in `label-docs`, `.tok-n`
+  numbers in `label-dev`, `.tok-c` comments in `faint`
+  italic, everything else `text-soft`; status hues never
+  appear in code, plain code is always acceptable, and the
+  consumer wraps tokens, the component never parses.
+  `.code-wrap` is the wrapping form (`white-space:
+  pre-wrap`, `overflow-wrap: anywhere`) for logs and error
+  output; source code never wraps. `.code-inline` is code
+  inside a sentence (`fill`, 1px `line`, `radius-6`,
+  padding 1px 5px, mono 12.5px in `text-soft`) for one
+  command or one name; anything that must be copied whole
+  belongs in a block. The block is static and never owns
+  the code: the consumer provides the exact source, the
+  filename and language, the line and token spans, and the
+  copy string. The block is `role="region"` with an
+  `aria-label` naming the code ("Kode: migrasi-017.sql"),
+  `.code-body` carries `tabindex="0"` so long lines scroll
+  by keyboard, the copy button's `aria-label` names the
+  file ("Salin kode migrasi-017.sql"), line numbers are
+  counters so assistive tech reads the code not the
+  gutter, focus is `:focus-visible` as a 2px solid
+  `accent` outline at 2px offset, and under
+  `prefers-reduced-motion: reduce` the label morph
+  resolves instantly.
+- Rationale: JetBrains Mono already carries the system's
+  numbers, dates, and ids, and Input and the composer own
+  code you type, but no component owned code you take
+  away, so each surface that showed a command or a
+  migration would have improvised its own ground, its own
+  copy button, its own syntax colours, or pasted code as
+  body text where spaces and flags break. CodeBlock names
+  that block without changing Input's, PropertyList's,
+  Sidebar's, or EmptyState's contract; the copy button is
+  PropertyList's, the highlight bar is Sidebar's, the
+  empty case is EmptyState's, and the four-token colour
+  rule, the counter gutter, and the wrap-only-for-logs
+  rule are new.
+- Bundle integration pending: `components/bundle.css` and
+  `components/bundle.js` are hand-written single files, not
+  generated from the component folders, so they are left
+  untouched and the preview carries its own scoped styles
+  and a small wiring script until a bundle pass folds the
+  `.codeblock` classes in. No system-wide rule changed, so
+  README.md is untouched.
+- Verified in a real browser: a smoke page (tokens.css +
+  bundle.css + bundle.js + the preview, assertions run
+  in-page in headless Chromium) passes 23/23 — three
+  blocks render, the first a region labelled "Kode:
+  migrasi-017.sql" with filename, SQL language, five
+  counter-numbered lines, exactly one highlighted line at
+  line 4, keyword in accent, string in label-docs green,
+  comment italic, body mono 12.5px with `tabindex="0"` and
+  `radius-12`; the bare command block carries no head;
+  the inline code reads "npm run build"; the log block
+  wraps with a head and no copy button; clicking Salin
+  morphs the label to "Disalin" with the status naming
+  the file and its 5 lines; at 480px nothing overflows
+  horizontally. (The Google Fonts import cannot load in
+  the sandbox; the failed font fetch is environmental.)
+
+## [1.41.0] - 2026-12-13
+
+Forty-first daily iteration after adoption. Added one
+component: PropertyList (`components/PropertyList/`,
+README.md + preview.html).
+
+- The label and value rows of a detail view: what this
+  thing is, who owns it, when it is due (`.props`, a real
+  `<dl>`, flex column, margin 0; one list per thing, a
+  second thing gets a second list under its own heading),
+  for the one moment the question is "fakta benda ini apa
+  saja": a card detail, a workspace summary, an invoice.
+  `.prop` is one row, grid `116px minmax(0, 1fr)`, 10px
+  gap, `align-items: center`, padding 6px 0, min-height
+  38px, the label column never growing. `.pk` is the
+  label, a `<dt>`, inline-flex, 8px gap, 13px in `muted`,
+  optionally one 17-icon-set icon at 14px in `faint`
+  (`cal`, `user`, `tag`), nouns in sentence case —
+  "Penanggung jawab", "Tenggat", "Sprint" — never
+  questions. `.pv` is the value, a `<dd>`, flex, 8px gap,
+  wrapping, `min-width: 0`, margin 0, 13px in `text-soft`,
+  holding whatever names the fact best: plain text, a
+  StatusPill, a Tag row, an Avatar beside a name, an
+  EditableText; one fact per row. `.pv-empty` is the
+  missing value, "Belum diatur" in `faint`, never a blank
+  row and never a dash, so the shape of the list does not
+  change when a value arrives. `.pv-mono` is the tabular
+  value, JetBrains Mono 12.5px in `text-soft` for ids,
+  dates, and amounts — "KRT-2481", "12 Nov 2026",
+  "Rp 1.250.000". `.prop-copy` is the copyable value, a
+  quiet "Salin" text button (12px, `gold-pale`, no fill)
+  after a mono value, only for values pasted elsewhere;
+  clicking copies the value exactly as shown, the label
+  morphs to "Disalin" for `--confirm-hold`, and a
+  `role="status"` line names what was copied.
+  `.props-lines` is the ruled form, a 1px `line` hairline
+  under every row but the last, for long lists where the
+  eye needs a track across; the modal form stays unruled.
+  `.props-stack` is the narrow form, one column, the
+  label above the value in `type-overline` `faint`, for
+  panels under 300px; the same markup, only the class
+  changes. The list is static and never owns the facts:
+  the consumer provides the pairs in reading order, the
+  value markup, the empty rows left in place, and the
+  copy string; a changed value is re-rendered in place.
+  A real `<dl>` announces each label with its value, the
+  copy button's `aria-label` names the fact ("Salin ID
+  kartu"), label icons are `aria-hidden="true"`, focus
+  is `:focus-visible` as a 2px solid `accent` outline at
+  2px offset, and under `prefers-reduced-motion: reduce`
+  the label morph resolves instantly.
+- Rationale: the bundle already carries the row shape
+  from the card modal (`.props`, `.prop`, `.pk`, `.pv`),
+  and Table owns many rows of many things, but no
+  component owned the facts of one thing, so each detail
+  surface improvised its own label width, its own empty
+  value, its own date format, or hid the empty row and
+  changed the list's shape. PropertyList names that
+  assembly without changing Modal's, Table's,
+  StatusPill's, Tag's, Avatar's, or EditableText's
+  contract; the row shape is the modal's, the values are
+  theirs, and the empty rule, the mono value, the copy
+  button, the ruled form, and the stacked form are new.
+- Bundle integration pending: `components/bundle.css`
+  and `components/bundle.js` are hand-written single
+  files, not generated from the component folders, so
+  they are left untouched and the preview carries its
+  own scoped styles and a small wiring script until a
+  bundle pass folds the `.pv-empty`, `.pv-mono`,
+  `.prop-copy`, `.props-lines`, and `.props-stack`
+  classes in. No system-wide rule changed, so README.md
+  is untouched.
+- Verified in a real browser: a smoke page (tokens.css
+  + bundle.css + bundle.js + the preview, driven by a
+  Playwright script) passes 22/22 — the card list is a
+  `<dl>` of five `.prop` rows with five `dt.pk` labels
+  in the 116px column and five `dd.pv` values, the Done
+  pill, the avatar beside Aulia, the mono tenggat, two
+  tags, four label icons from the sprite, and the copy
+  button labelled "Salin ID kartu"; clicking Salin
+  morphs the label to "Disalin" with the status naming
+  KRT-2481 and the label returning after the hold; the
+  stacked list renders one column with uppercase
+  overline labels naming Kasir Pro and Rp 1.250.000; the
+  ruled list shows two "Belum diatur" empty values with
+  a 1px `line` rule under every row but the last while
+  the card list stays unruled; at 480px nothing
+  overflows horizontally; and no page or console errors.
+  (The Google Fonts import cannot load in the sandbox;
+  the failed font fetch is environmental and excluded
+  from the error check.)
+
+## [1.40.0] - 2026-12-12
+
+Fortieth daily iteration after adoption. Added one component:
+ConfirmDialog (`components/ConfirmDialog/`, README.md +
+preview.html).
+
+- The small dialog between a destructive click and the thing
+  it destroys (`.confirm-wrap`, fixed, inset 0, `z-layer`,
+  centred, 16px padding; `.confirm-backdrop` in `backdrop`,
+  a click on it cancels like Escape), for the one moment the
+  question is "yakin, dan apa akibatnya": deleting a card,
+  archiving a sprint, deleting a workspace. One confirm at a
+  time, never stacked, never opened from a Toast or a Menu
+  item that could have asked inline. `.confirm` is a
+  `v-obsidian-surface`, width min(420px, 100%), `radius-18`,
+  `shadow-modal`, padding 24px. `.confirm-ic` is an optional
+  40px tile (`fill`, 1px `line-strong`, `radius-10`, one
+  17-icon-set icon at 20px in `muted` — `trash` for a
+  delete, `checksq` for an archive); `.confirm-danger`
+  turns its border `danger-line` and its icon `danger`, and
+  a dialog with no honest icon omits the tile.
+  `.confirm-title` is `type-block-title` in `text`, the
+  question verb-first naming the object — "Hapus kartu
+  ini", "Arsipkan Sprint 14" — never "Apakah kamu yakin",
+  which asks about the user instead of the action.
+  `.confirm-body` is `type-body` in `muted`, one or two
+  sentences naming what happens next and whether it can be
+  undone, the object in `<strong>` (600, `text-soft`) —
+  "Kartu <strong>Migrasi database ke PostgreSQL 17</strong>
+  dihapus dari Done. Tindakan ini tidak bisa dibatalkan."
+  `.confirm-actions` is flex, 8px gap, right-aligned,
+  margin-top 20px, exactly two buttons, cancel first: `.btn-2`
+  "Batal", then the confirm last and rightmost — gold
+  `.v-obsidian-btn` for a non-destructive confirm
+  ("Arsipkan"), `.btn-2.danger` with the `trash` icon for a
+  destructive one ("Hapus kartu"), because gold is light
+  for the action the view is for, never paint on a delete.
+  The confirm label repeats the verb and the object, never
+  "Ya" or "OK". `.confirm-type` is the type-to-confirm form
+  for the rare irreversible, wide-blast action: an Input
+  `.field` under the body ("Ketik Kasir Pro untuk
+  melanjutkan") and the danger button `disabled` until the
+  typed value matches the name exactly, trimmed and
+  case-sensitive; ordinary deletes never ask for typing.
+  The dialog enters with `Obsidian.appear` and leaves with
+  `Obsidian.vanish`, the consumer removing the layer after
+  the exit; opening focuses "Batal", the safe choice, so
+  Enter on reflex cancels, except in `.confirm-type`, where
+  focus goes to the input because typing is the deliberate
+  act. Escape and a backdrop click cancel exactly as
+  "Batal" does; confirming closes the dialog and hands the
+  action to the consumer, and the result is reported where
+  results live, a Toast ("Kartu dihapus"), never inside the
+  dialog. Closing returns focus to the opener. The dialog
+  is `role="alertdialog"`, `aria-modal="true"`,
+  `aria-labelledby` on the title, `aria-describedby` on the
+  body, focus trapped inside while open, the icon tile
+  `aria-hidden="true"`, focus `:focus-visible` as a 2px
+  solid `accent` outline at 2px offset; under
+  `prefers-reduced-motion: reduce` the enter and exit
+  resolve instantly. The dialog shows the question and
+  never owns the answer: the consumer provides the title,
+  the body with its object, the confirm label, the two
+  handlers, and the exact name for `.confirm-type`. An
+  action a Toast with undo would cover is not confirmed at
+  all: do it and offer the undo instead of asking first.
+- Rationale: Button already carries the rule — never use
+  `.danger` without a confirming context — and Modal's
+  Hapus button, Sidebar's locked items, and every delete in
+  the kit lean on it, but no component owned that context,
+  so each surface would have improvised its own question,
+  its own button order, its own focus target, or skipped
+  the question and deleted on the first click.
+  ConfirmDialog names that context without changing
+  Button's, Modal's, Input's, or Toast's contract; the
+  danger button is Button's, the field is Input's, the
+  result line is Toast's, and the question shape, the
+  safe-focus rule, and type-to-confirm are new.
+- Bundle integration pending: `components/bundle.css` and
+  `components/bundle.js` are hand-written single files, not
+  generated from the component folders, so they are left
+  untouched and the preview carries its own scoped styles
+  and a small wiring script until a bundle pass folds the
+  `.confirm` classes in. No system-wide rule changed, so
+  README.md is untouched.
+- Verified in a real browser: a smoke page (tokens.css +
+  bundle.css + bundle.js + the preview, driven by a
+  Playwright script) passes 24/24 — the delete dialog is a
+  420px `alertdialog` labelled and described by its title
+  and body, the body naming the card in `<strong>`, Batal
+  first and the danger "Hapus kartu" last with its `trash`
+  icon and no gold class; cancelling hides it with the
+  status following and focus back on the opener, reopening
+  focuses Batal, Escape cancels, and confirming reports
+  "Kartu dihapus"; the archive dialog carries the gold
+  confirm and reports the sprint archived; the
+  type-to-confirm button starts disabled, a case-mismatched
+  name keeps it disabled, the exact "Kasir Pro" enables it
+  with the status following, and confirming reports the
+  workspace deleted; at 480px the dialog fits the phone
+  gutter; and no page or console errors. (The Google Fonts
+  import cannot load in the sandbox; the failed font fetch
+  is environmental and excluded from the error check.)
+
+## [1.39.0] - 2026-12-11
+
+Thirty-ninth daily iteration after adoption. Added one component:
+Banner (`components/Banner/`, README.md + preview.html).
+
+- The full-width strip at the top of a view: what is true
+  about this whole view right now (`.banner`, a real `<div>`,
+  flex, `align-items: center`, 12px gap, wrapping, padding
+  10px 28px — the page gutter, so the strip runs edge to edge
+  — `fill` ground, a 1px `line` rule at the bottom, no radius,
+  no shadow), for the one moment the question is "apa yang
+  berlaku untuk seluruh tampilan ini": a scheduled maintenance
+  window, read-only mode, a closed sprint, a failed sync. One
+  per view, directly under TopBar and above PageHead, never
+  inside a panel (that is Notice), never stacked two in one
+  view — a second message waits its turn. `.banner-dot` is an
+  8px dot in `--tone` (`aria-hidden="true"`), the first thing
+  in the row; no icon, the dot carries the tone the way the
+  Notice dot does. `.banner-info`, `.banner-success`,
+  `.banner-warning`, `.banner-error` are the tone classes and
+  only set `--tone` (info `status-doing`, success
+  `status-done`, warning `accent`, error `status-blocked`); the
+  tone appears as a dot and nothing else, never as a tint,
+  never as a large fill, never as gold paint. `.banner-text`
+  is `type-body` 14px in `text-soft`, one short sentence, the
+  fact named in words so it reads the same without colour,
+  the key fact in `<strong>` (600, `text`) — "Pemeliharaan
+  terjadwal <strong>Sabtu 02.00–04.00</strong>"; a banner has
+  one sentence, a second sentence belongs in the action's
+  destination, not in the strip. `.banner-action` is at most
+  one quiet action, a small secondary button
+  (`.btn-2.btn-sm`, `margin-left: auto`), performing the fix
+  or opening the detail ("Lihat jadwal", "Coba lagi"), never
+  opening a menu; a banner with no action omits it, and the
+  close button, when shown, stays at the right end after it.
+  `.banner-close` is an optional 28px dismiss button (the `x`
+  icon at 16px, `muted`, brightening to `text` on hover) with
+  `aria-label="Tutup pengumuman"`, shown only when the message
+  can be dismissed without losing anything; an error with an
+  unresolved cause keeps no close button, the same rule as
+  Notice. A banner appears with `Obsidian.appear` on the Dark
+  Luxe enter and, when dismissed, leaves with
+  `Obsidian.vanish`; the consumer removes the element after
+  the exit, and a banner never appears on its own timer and
+  never replaces another banner. An error banner carries
+  `role="alert"`; info, success and warning carry
+  `role="status"`. Focus is `:focus-visible` as a 2px solid
+  `accent` outline at 2px offset around the action and the
+  close button. Below 760px the padding drops to the phone
+  gutter (10px 16px) and the action wraps below the text; the
+  strip never clips. Under `prefers-reduced-motion: reduce`
+  the appear and the vanish resolve instantly. The banner
+  shows state and never owns it: the consumer provides the
+  tone class, the one-sentence copy with its `<strong>` fact,
+  the optional action and its handler, and the dismiss
+  behaviour when the banner can be closed.
+- Rationale: Notice owns the persistent message inside a
+  panel and Toast owns the transient confirmation, but no
+  component owned the view-wide fact — the one line above
+  PageHead that the whole view has to know — so each view
+  improvised its own strip as a Notice inside the first
+  panel, or left the fact unsaid until the user hit it.
+  Banner names that strip without changing Notice's, Toast's,
+  TopBar's, or PageHead's contract; the dot is Notice's, the
+  close rule is Notice's, the placement is above PageHead's,
+  and the full-width strip, the page-gutter padding, and the
+  one-sentence rule are new.
+- Bundle integration pending: `components/bundle.css` and
+  `components/bundle.js` are hand-written single files, not
+  generated from the component folders, so they are left
+  untouched and the preview carries its own scoped styles and
+  a small wiring script until a bundle pass folds the
+  `.banner` classes in. No system-wide rule changed, so
+  README.md is untouched.
+- Verified in a real browser: a smoke page (tokens.css +
+  bundle.css + bundle.js + the preview, driven by a Playwright
+  script) passes 22/22 — the info banner is a `<div>` with
+  `role="status"`, a 1px `line` rule at the bottom, `fill`
+  ground with no radius, spanning its wrapper edge to edge,
+  its dot status-doing blue, its text naming "Pemeliharaan
+  terjadwal Sabtu 02.00–04.00" with the time in `<strong>`,
+  holding one "Lihat jadwal" action and one close button with
+  the `x` icon from the sprite; clicking the action morphs
+  the status to "Aksi terakhir: Lihat jadwal", closing the
+  banner hides it with the status following to "Pengumuman
+  ditutup", and restoring brings it back; the tone cycle
+  walks warning (gold dot) to success (green) to error (red
+  dot, `role="alert"`) to info (blue, `role="status"`); the
+  error banner carries `role="alert"`, names "Sinkronisasi
+  gagal · coba lagi dari pemberitahuan", and holds no button
+  at all; at 480px the padding drops to the 16px phone gutter
+  with text and action still visible; and no page or console
+  errors. (The Google Fonts import cannot load in the sandbox;
+  the failed font fetch is environmental and excluded from the
+  error check.)
+
+## [1.38.0] - 2026-12-10
+
+Thirty-eighth daily iteration after adoption. Added one component:
+StatusBar (`components/StatusBar/`, README.md + preview.html).
+
+- The bottom strip of a view: whether the work is saved, what
+  the view holds, and which keys do something (`.statusbar`, a
+  real `<footer>`, flex, `align-items: center`, 16px gap,
+  wrapping, a 1px `line` rule on top, padding 12px 0 0,
+  `margin-top: 28px`), for the one moment the question is
+  "aman tidak kerjaan ini": opening the board, a project, a
+  settings page, after a save or a lost connection. One per
+  view, always the last element of the view, never inside a
+  panel (a panel footer is Divider's rule plus its own
+  actions) and never stacked two in one view. `.sb-sync` is
+  the sync state, first on the left: an 8px dot in `--tone`
+  (`aria-hidden="true"`) and a `type-mono-meta` line in
+  `faint`, the state named in words so it reads the same
+  without colour. Four states, one at a time: `.sb-saved`
+  (tone `status-done`, "Tersimpan · 20:58", the time of the
+  last save in the view's own clock); `.sb-saving` (tone
+  `status-doing`, "Menyimpan", the dot pulsing on Dark Luxe
+  timing while the save is in flight); `.sb-error` (tone
+  `status-blocked`, "Sinkronisasi gagal", the failure named,
+  never "Error" alone, the bar carries no retry button, the
+  fix lives in Notice, the bar only reports); `.sb-offline`
+  (tone `status-backlog`, "Luring · perubahan tersimpan di
+  perangkat", so offline reads as safe, not broken).
+  `.sb-counts` is `type-mono-meta` in `faint`, dot-separated
+  facts about the view in the same order as PageHead's meta,
+  counts first, "24 kartu · 6 anggota · Sprint 14", and a
+  count of zero is written out ("0 kartu"), never hidden,
+  because the bar is the place the view's totals are checked.
+  `.sb-right` is the right group (`margin-left: auto`, flex,
+  16px gap, wrapping) holding `.sb-keys`, the shortcut hints,
+  and `.sb-ver`, the build label. `.sb-keys` holds at most two
+  hints, each a `type-mono-meta` `faint` label beside a Kbd
+  `.kbd-sm` combo, "Cari" with "Ctrl K", "Kartu baru" with
+  "N", a hint names a shortcut the app actually has and
+  never invents one, the `+` between keys `aria-hidden="true"`
+  the way Kbd does it. `.sb-ver` is `type-mono-meta` in
+  `faint`, the build the user is looking at
+  ("v0.1.0-dev.20261210"), optional; a view with no build to
+  name omits it, never renders a placeholder. A bar with no
+  hints omits `.sb-keys`, a bar with no version omits
+  `.sb-ver`, a bar with no counts omits `.sb-counts`; the sync
+  state is the one part never omitted, a view that cannot say
+  whether its work is saved has no bottom line. The bar is
+  static: it shows state and never owns it, the consumer
+  sets the sync class and text, the counts, the hints, and
+  the version, and updates them when the state changes, and
+  nothing in it is focusable, because it holds no buttons, no
+  links, no menus. The sync text is a `role="status"` live
+  region, so "Menyimpan" becoming "Tersimpan · 20:58" is
+  announced without the user watching the dot, and under
+  `prefers-reduced-motion: reduce` the saving pulse resolves
+  to a steady dot. Below 760px the hints hide (`.sb-keys` is
+  `display: none`) so the sync state and the counts keep the
+  full width; the bar wraps instead of clipping.
+- Rationale: PageHead owns the top of a view and TopBar owns
+  the app chrome, but no component owned the bottom line, so
+  each view ended at its last card with no word about sync,
+  or improvised its own footer line, its own counts, its own
+  shortcut hints, with no shared shape for the four sync
+  states. StatusBar names that strip without changing
+  PageHead's, TopBar's, Notice's, Divider's, or Kbd's
+  contract; the meta order is PageHead's, the retry is
+  Notice's, the panel footer is Divider's, the caps are Kbd's,
+  and the four sync states, the zero-count rule, and the
+  never-omit sync line are new.
+- Bundle integration pending: `components/bundle.css` and
+  `components/bundle.js` are hand-written single files, not
+  generated from the component folders, so they are left
+  untouched and the preview carries its own scoped styles and
+  a small wiring script until a bundle pass folds the
+  `.statusbar` classes in. No system-wide rule changed, so
+  README.md is untouched.
+- Verified in a real browser: a smoke page (tokens.css +
+  bundle.css + bundle.js + the preview, driven by a Playwright
+  script) passes 22/22, the full bar is a `<footer>` with a
+  1px `line` rule on top, its sync text reads "Tersimpan ·
+  20:58" in a `role="status"` live region with a
+  `status-done` green dot, its counts read "24 kartu · 6
+  anggota · Sprint 14" in faint mono, it carries two shortcut
+  hints with three real kbd caps and the version
+  "v0.1.0-dev.20261210"; the demo cycle walks all four sync
+  states with the dot colour and the status line following
+  each step and returns to Tersimpan; the error bar names
+  "Sinkronisasi gagal" with no button and no version; the
+  offline bar writes "0 kartu · 1 anggota" with no right
+  group at all; at 480px the hints hide while the sync state
+  and the counts stay visible; and no page or console errors.
+  (The Google Fonts import cannot load in the sandbox; the
+  failed font fetch is environmental and excluded from the
+  error check.)
+
+## [1.37.0] - 2026-12-09
+
+Thirty-seventh daily iteration after adoption. Added one component:
+PageHead (`components/PageHead/`, README.md + preview.html).
+
+- The top of a view: one eyebrow, one display title, one sub
+  line, one meta line, and the view's actions, in that order
+  (`.ph`, a `<header>`, flex, `align-items: flex-end`,
+  `justify-content: space-between`, 24px gap, wrapping,
+  `margin-bottom: 22px`), for the one moment the question is
+  where am I, what is this view for, and what can I do here:
+  opening the board, a project, a settings page. `.ph-main`
+  is the left column (`min-width: 0`, a flex column) holding
+  eyebrow, title, sub, and meta in that order, and
+  `.ph-actions` is the right column (flex, 8px gap, wrapping,
+  `margin-left: auto`). `.ph-back` is the back link above the
+  eyebrow, optional — a real `<a>` in `type-label` 600
+  `muted`, 6px gap, the `arrow` icon at 14px rotated 180° so
+  it points left, 10px of space below it, naming where back
+  goes in words ("Kembali ke Papan"); hover brightens the
+  label to `text` and the icon to `accent`. `.ph-eyebrow` is
+  `type-eyebrow` in `accent`, uppercase, margin 0 0 8px —
+  "SPRINT 14 · 2–13 NOV 2026" — short dot-separated facts
+  only, never a sentence. `.ph-title` is the view's one `h1`,
+  `type-display` (Instrument Serif, `clamp(38px, 6vw, 60px)`,
+  line-height 1), margin 0, the product noun in `<em>` to
+  turn it `accent` — "Peluncuran <em>Kasir Pro</em>". `.ph-sub`
+  is `type-body` in `muted`, `max-width: 46ch`, margin 12px 0
+  0 — one plain sentence saying what the view is for. `.ph-meta`
+  is mono 11.5px `faint`, margin 10px 0 0, uppercase with
+  .12em tracking — "24 KARTU · 6 ANGGOTA · TERAKHIR DIUBAH
+  20:58" — facts about the view, dot-separated, counts first,
+  then the last change. A head with no sub or no meta omits
+  the line; it never renders empty. The actions slot holds at
+  most one `.v-obsidian-btn` (one gold button per view, last
+  and rightmost); everything else is `.btn-2` or quiet, and a
+  head with no actions omits the slot entirely. `.ph-compact`
+  is the compact form for a detail or nested view — the title
+  drops to `type-modal-title` (24px/1.25/700, Plus Jakarta
+  Sans), `margin-bottom: 16px`, no sub (a compact head never
+  carries one), meta margin-top 6px, the eyebrow staying so a
+  small head never reads as a section title. The head is
+  static: it shows the view and never owns it — the actions
+  are the consumer's buttons with the consumer's handlers,
+  the back link is the consumer's href, nothing in the head
+  animates on its own, and the title never morphs. Below 760px
+  the actions drop below the title column (the head wraps,
+  `.ph-actions` takes the full width) and the bottom margin
+  drops to 16px. The title is the page's single `h1`; the
+  eyebrow, sub, and meta are plain `<p>` elements, never
+  headings; the icon is `aria-hidden="true"`; focus is
+  `:focus-visible` as a 2px solid `accent` outline at 2px
+  offset around the back link. Under `prefers-reduced-motion:
+  reduce` there is nothing to resolve — the head has no motion
+  of its own. The component shows state and never owns it:
+  the consumer provides the eyebrow, the title with its
+  `<em>` noun, the sub, the meta segments in order, the
+  actions with the primary last, and the back href.
+- Rationale: the bundle already carries the pieces — the
+  `.page-head` layout and the `.eyebrow`, `.page-title`, and
+  `.page-sub` type classes — and the kit's intro page uses
+  them, but no component owned the assembly, so each view
+  improvised its own eyebrow, its own title size, its own
+  actions row, or skipped the meta line entirely. PageHead
+  names that assembly without changing the bundle's type
+  classes or any other component's contract; the eyebrow, the
+  display title, and the sub are theirs, and the meta line,
+  the back link, the actions slot, and the compact form are
+  new.
+- Bundle integration pending: `components/bundle.css` and
+  `components/bundle.js` are hand-written single files, not
+  generated from the component folders, so they are left
+  untouched and the preview carries its own scoped styles and
+  a small wiring script until a bundle pass folds the `.ph`
+  classes in. No system-wide rule changed, so README.md is
+  untouched.
+- Verified in a real browser: a smoke page (tokens.css +
+  bundle.css + bundle.js + the preview, driven by a Playwright
+  script) passes 25/25 — the full head renders its eyebrow in
+  accent uppercase, its title as the one `h1` at 60px serif
+  with the `em` noun in accent, its sub in muted capped at
+  46ch, and its meta in faint mono uppercase with counts
+  first, the back link naming Papan with its arrow from the
+  sprite, and exactly one gold button beside one quiet
+  "Bagikan"; clicking the primary action morphs the status to
+  "Aksi terakhir: Kartu baru" and the back link to "Kembali ke
+  Papan"; the compact head renders its title at 24px in Plus
+  Jakarta Sans with no sub and no gold button; the plain head
+  has no actions slot; the settings head has no meta with a
+  gold "Simpan perubahan" that morphs its own status; at 480px
+  the actions wrap below the title column and the title clamps
+  to 38px; and no page or console errors. (The Google Fonts
+  import cannot load in the sandbox; the failed font fetch is
+  environmental and excluded from the error check.)
+
+## [1.36.0] - 2026-12-08
+
+Thirty-sixth daily iteration after adoption. Added one component:
+Sidebar (`components/Sidebar/`, README.md + preview.html).
+
+- The app navigation rail: one column of where you can go,
+  pinned to the left of the workspace shell, under the TopBar
+  (`.sidebar`, a `<nav aria-label="Navigasi utama">`, 240px
+  wide, the full height of its shell), for the one moment the
+  question is "ke mana saja bisa pergi": the board, the
+  calendar, the activity, the teams, the projects. It is a
+  shell slot, not a surface — `bg` ground, a 1px
+  `surface-line` rule down its right edge (the same hairline
+  TopBar puts under itself), padding 16px 12px, no
+  `shadow-surface`, no `radius-18`. `.side-section` groups
+  the items (16px top margin from the second section on) under
+  a `.side-head` in `type-overline` `faint` — "MENU", "TIM",
+  "PROYEK" — and `.side-list` is a grid of items, 2px gap.
+  Each `.side-item` is a real `<a>` (a link, because it
+  navigates), 36px, `radius-10`, padding 0 10px, 10px gap, a
+  16px icon in `muted` and a label in `type-label` `text-dim`,
+  its border 1px transparent at rest so hover never shifts the
+  row; hover takes `item-hover-fill` with an
+  `item-hover-line` border and the label brightens to `text`.
+  `.side-item.is-active` is the one current destination per
+  sidebar — `item-hover-fill` ground, `item-hover-line`
+  border, the label in `text` at 600, the icon in `accent`,
+  and a 2px `accent` bar inset at its left edge
+  (`box-shadow: inset 2px 0 0 var(--accent)`), gold as a
+  point of light, never a fill, the same selected bar as
+  TreeView, carrying `aria-current="page"`. `.side-count` is
+  a count at the right (mono 11px/600 `faint`,
+  `margin-left: auto`) — the cards in a project, the unread
+  in a discussion — and `.side-count.is-alert` is the
+  attention form in `amber-fill` with `gold-pale` text
+  (Badge's treatment); a count of zero is never rendered.
+  `.side-foot` is pinned to the bottom with `margin-top:
+  auto`, a 1px `line` rule on top (Divider's `.divider`),
+  padding-top 12px, holding the user row and the collapse
+  toggle. `.side-user` is a `<button>` opening the account
+  menu (the consumer's Menu): a 28px `.avatar` on the user's
+  hue, the name in `type-label` `text` over the role in mono
+  11.5px `faint`, a trailing `chev` in `muted`, its
+  `aria-label` naming the person ("Akun: Aulia, Desainer").
+  `.side-collapse` is a `<button>` in the foot — the `chev`
+  icon, pointing left while expanded, rotating 180° on Dark
+  Luxe timing when the rail collapses, `aria-expanded` in
+  sync and its label naming the action in both states
+  ("Ciutkan navigasi" / "Bentangkan navigasi").
+  `.sidebar.is-collapsed` is 64px wide: labels, counts,
+  section heads, and the user text hide, items centre their
+  icons, the user row becomes the avatar alone, and the
+  width change runs on `--dl-dur` with `--v-ease`. A
+  collapsed item with no visible label carries its own
+  `aria-label` ("Diskusi, 3 belum dibaca"). `.side-item.is-disabled`
+  is `muted` with no hover, `cursor: not-allowed`,
+  `aria-disabled="true"`, skipped by the keyboard
+  (`tabindex="-1"`), reason in the note slot, "Terkunci ·
+  butuh paket tim" — a disabled item never becomes active.
+  Clicking an item moves the active state, the
+  `aria-current`, and the `role="status"` line naming the
+  destination; the active item never moves on collapse. Icons
+  come from the 17-icon set only: Papan `checksq`, Kalender
+  `cal`, Aktivitas `status`, Anggota `user`, Diskusi `msg`, a
+  project `tag` — a destination with no honest icon takes
+  `tag` rather than a new drawing. Below 760px the sidebar is
+  hidden and the consumer opens it inside a Drawer; the brand
+  stays in TopBar and the sidebar never carries the logo.
+  Focus is `:focus-visible` as a 2px solid `accent` outline
+  at 2px offset around items, the user row, and the toggle,
+  and under `prefers-reduced-motion: reduce` the collapse and
+  the chev rotation resolve instantly. The sidebar shows state
+  and never owns it: the consumer provides the sections and
+  items in order, the active href, the current user, and the
+  navigation handler.
+- Rationale: TopBar owns the app name and the current view,
+  Tabs own switching within a view, and Menu owns transient
+  lists, but no component owned the persistent map of the
+  app — the destinations a workspace returns to all day —
+  so each shell would have improvised its own rail, active
+  mark, counts, and collapse, or left the destinations
+  scattered across the TopBar. Sidebar names that pattern
+  without changing TopBar's, Tabs', Menu's, TreeView's, or
+  Drawer's contract; the selected bar is TreeView's, the
+  alert count is Badge's, the foot rule is Divider's, the
+  mobile home is Drawer's, and the rail, the collapse, and
+  the one-active rule are new.
+- Bundle integration pending: `components/bundle.css` and
+  `components/bundle.js` are hand-written single files, not
+  generated from the component folders, so they are left
+  untouched and the preview carries its own scoped styles
+  and a small wiring script until a bundle pass folds the
+  `.sidebar` classes in. No system-wide rule changed, so
+  README.md is untouched.
+- Verified in a real browser: a smoke page (tokens.css +
+  bundle.css + bundle.js + the preview, driven by a Playwright
+  script) passes 25/25 — the full sidebar renders 240px wide
+  with three sections and seven items, Papan active with
+  `aria-current="page"`, Diskusi carrying the alert count 3
+  and Kasir Pro the count 12, the user row naming Aulia the
+  Desainer, the collapse toggle starting expanded, and all
+  seven icons rendered from the sprite; clicking Kalender
+  moves the active state with the status following to "Aktif:
+  Kalender"; the collapse toggle shrinks the rail to 64px
+  with the toggle label flipping to "Bentangkan navigasi",
+  the status reading "Diciutkan · Aktif: Kalender", and the
+  labels hidden, and expanding restores 240px with Kalender
+  still active; the collapsed panel renders 64px wide with
+  hidden labels, per-item aria-labels, and an icon-only click
+  moving the active state; the disabled item carries
+  `aria-disabled="true"` with `tabindex="-1"` and a forced
+  click changes nothing; and no page or console errors. (The
+  Google Fonts import cannot load in the sandbox; the failed
+  font fetch is environmental and excluded from the error
+  check.)
+
+## [1.35.0] - 2026-12-07
+
+Thirty-fifth daily iteration after adoption. Added one component:
+Divider (`components/Divider/`, README.md + preview.html).
+
+- One thin rule between two things (`.divider`, a real
+  `<hr>`), for the one moment the question is where one
+  section ends and the next begins: between the head and the
+  body of a panel, above a footer, between two choices. The
+  rule is a 1px `line` hairline, full width, 1px tall, margin
+  0 — it carries no spacing of its own, the gap of the stack
+  it sits in is its spacing, so a divider never moves the
+  things around it. `.divider-gold` is the same rule in
+  `surface-line`, gold as light, for the one major break in
+  a view — under a page head, above a summary footer — at
+  most one per view, a minor break always stays the plain
+  `line` rule. `.divider-label` is a labelled break, a flex
+  row of two `.divider-line` spans (`flex: 1`, the same 1px
+  rule, `aria-hidden="true"`) around a `.divider-text` in
+  `type-overline` `faint` — "ATAU", "LANJUTAN",
+  "SELENGKAPNYA" — the wrapper a `<div role="separator">`,
+  so only the label text is announced and the lines stay
+  hidden from assistive tech. `.divider-v` is the vertical
+  form for inline groups — a toolbar, a footer row — 1px
+  wide, `align-self: stretch`, a `border-left` in `line`,
+  `aria-hidden="true"` inside a group that already has its
+  own label; `.divider-v.divider-gold` is its gold form
+  under the same one-per-view rule, and
+  `.divider-label.divider-gold` is a labelled break with
+  gold lines. A divider is static: no hover, no press, no
+  enter, and no reduced-motion rule, because there is nothing
+  to animate. It never sits inside a button or a link, never
+  as the only child of a panel, never stacked two with
+  nothing between them, and never as a surface border —
+  surfaces carry their own `surface-line`. A plain `<hr>`
+  carries the implicit `separator` role, so the break is
+  named without any attribute, and focus never lands on a
+  divider. The component shows state and never owns it: the
+  consumer places the divider in markup and supplies the
+  label word when the break needs one.
+- Rationale: NotificationList, MemberPicker, ColorPicker,
+  and the modal actions each drew their own 1px `line` rule
+  above a footer, and every one of them had to decide the
+  token, the spacing, and whether the break carried a word —
+  the same decision made four different ways, with no shared
+  shape for the labelled break or the vertical one. Divider
+  names that rule once without changing any of those
+  components' contracts; the token is `line`, the gold form
+  is `surface-line`, and the labelled break, the vertical
+  form, and the no-margin rule are new.
+- Bundle integration pending: `components/bundle.css` and
+  `components/bundle.js` are hand-written single files, not
+  generated from the component folders, so they are left
+  untouched and the preview carries its own scoped styles
+  until a bundle pass folds the `.divider` classes in. No
+  system-wide rule changed, so README.md is untouched.
+- Verified in a real browser: a smoke page (tokens.css +
+  bundle.css + the preview, driven by a Playwright script)
+  passes 23/23 — the plain divider is a 1px `<hr>` in the
+  `line` token with no margin and full width, the gold
+  divider is 1px in `surface-line`, the labelled divider
+  carries `role="separator"` with two `aria-hidden` lines and
+  the text "Atau" in faint uppercase overline, the gold
+  labelled divider has gold lines with the text
+  "Selengkapnya", the toolbar holds two vertical dividers
+  1px wide stretching with the row in the `line` token with
+  `aria-orientation="vertical"`, and no page or console
+  errors. (The Google Fonts import cannot load in the
+  sandbox; the failed font fetch is environmental and
+  excluded from the error check.)
+
+## [1.34.0] - 2026-12-06
+
+Thirty-fourth daily iteration after adoption. Added one component:
+Reaction (`components/Reaction/`, README.md + preview.html).
+
+- A row of toggleable reaction pills under a comment or on a
+  card (`.reacts`, flex, 6px gap, wrapping), for the one
+  moment the question is "aku juga" without writing a reply:
+  a quick acknowledgement on a comment, a nod on a card.
+  The system defines exactly two kinds, both from the
+  17-icon set: Suka (`heart`) and Setuju (`check`). No custom
+  kinds, no third icon, no free text — a reaction is a tap,
+  not a message — so the row never grows past two pills plus
+  the add pill. Each `.react` is a real `<button
+  type="button">` — `fill` ground, 1px `line-chip`,
+  `radius-full`, padding 4px 10px, 6px gap, the icon at 14px
+  in `muted` and the count (`.react-count`, a `Roller` host)
+  in mono 12px/600 `text-dim`; hover takes
+  `item-hover-fill` with an `item-hover-line` border and the
+  label brightens to `text`. `.react.is-mine` is your
+  reaction — the gold gradient with `on-gold` icon and count
+  and a `gold-edge` border, the same selected treatment as
+  Chip, and the heart fills, the way CommentThread's pressed
+  like fills; a pressed pill stays legible on hover (no hover
+  override). `.react-add` is the add pill, a dashed
+  `line-chip` border with the `plus` icon and the label
+  "Tambah reaksi" in `muted`; it opens the kind menu and is
+  not a reaction itself. `.react-menu` is a
+  `.menu.v-obsidian-surface` placed with `Obsidian.popover`
+  6px below the add pill, flipping above on overflow, with
+  two `.menu-item` rows — Suka, Setuju — each with its icon,
+  its name, and a trailing `check` in `accent` while it is
+  yours. `.react-status` (mono 12px `faint`,
+  `role="status"`) is the row summary — "3 suka · 2 setuju",
+  "1 suka", "Belum ada reaksi" while empty. A kind with zero
+  reactions is not rendered: un-reacting the last reactor
+  removes the pill with `Obsidian.vanish` on Dark Luxe
+  timing, and the add menu can bring it back.
+  `.reacts.is-disabled` is `muted`, pills `disabled`, the
+  add pill `disabled`, reason in the note slot, "Terkunci ·
+  butuh paket tim" — a disabled row never toggles and never
+  opens the menu. Clicking a pill toggles your reaction for
+  that kind: the count rolls, the icon pops on Dark Luxe
+  timing, `aria-pressed` flips, and the status morphs.
+  Clicking a kind in the menu toggles your reaction for that
+  kind and closes the menu, the same confirm shape as
+  ColorPicker's option pick — picking a kind you already
+  have removes your reaction, picking one you do not have
+  adds it, and if the kind was not on the row it enters with
+  `Obsidian.appear` (Honey Bubble enter, brief gold glow).
+  Escape or an outside click closes the menu without picking
+  and focus returns to the add pill. The row shows state and
+  never owns it: the consumer provides the reactions in kind
+  order (`{kind, count, mine, names}`, names newest first,
+  starting with "Kamu" when it is yours) and the toggle
+  handler. Each pill's `aria-label` names the kind, the
+  count, the reactors, and your state in words — "Suka, 3
+  reaksi, Kamu, Aulia, dan 1 lainnya, kamu sudah menyukai" —
+  kept in sync when the state changes; names are written out
+  (one name, two joined with "dan", three or more as "Aulia,
+  Bagas, dan 1 lainnya"), so the count never has to be read
+  off colour or position. The status is a `role="status"`
+  live region, the menu is a `role="menu"` with `menuitem`
+  rows, and focus is `:focus-visible` as a 2px solid
+  `accent` outline at 2px offset around each pill and each
+  menu item. Under `prefers-reduced-motion: reduce` the roll,
+  the pop, the enter, the vanish, and the morph resolve
+  instantly.
+- Rationale: CommentThread owns the single inline like on a
+  comment — one button, one kind, no grouping, no way to add
+  a kind — but no component owned the grouped, multi-kind
+  reaction row with its names and its add menu, so each
+  surface that wanted a quick acknowledgement — a comment,
+  a card — would have improvised its own pills, counts, and
+  add flow, or fallen back to the one-kind like where two
+  kinds belong. Reaction names that pattern without changing
+  CommentThread's, Chip's, Menu's, or Roller's contract; the
+  pill is Chip's shape, the menu is Menu's popover, the count
+  is Roller's, the pressed heart is CommentThread's like,
+  and the fixed two-kind set, the names in words, and the
+  zero-count removal are new.
+- Bundle integration pending: `components/bundle.css` and
+  `components/bundle.js` are hand-written single files, not
+  generated from the component folders, so they are left
+  untouched and the preview carries its own scoped styles and
+  a small wiring script until a bundle pass folds the
+  `.react` classes in. No system-wide rule changed, so
+  README.md is untouched.
+- Verified in a real browser: a smoke page (tokens.css +
+  bundle.css + bundle.js + the preview, driven by a Playwright
+  script) passes 44/44 — the comment panel renders Suka
+  pressed at count 3 with its aria-label naming Kamu, Aulia,
+  and 1 lainnya and status "3 suka · 2 setuju", toggling
+  Setuju presses it with the count rolling to 3 and the
+  status to "3 suka · 3 setuju", toggling Suka off drops the
+  count to 2 with the aria-label losing Kamu, the empty card
+  panel shows "Belum ada reaksi", the add menu opens with two
+  kinds and no check, picking Suka adds a pressed pill at
+  count 1 with the menu closing and focus back on the add
+  pill, un-reacting the only reactor removes the pill and
+  restores "Belum ada reaksi", picking Setuju adds it and
+  reopening the menu shows the check on the owned kind,
+  Escape closes the menu with focus back on the add pill,
+  the disabled panel renders two disabled pills with status
+  "2 suka · 1 setuju" and a forced click changes nothing,
+  and no page or console errors. (The Google Fonts import
+  cannot load in the sandbox; the failed font fetch is
+  environmental and excluded from the error check.)
+
+## [1.33.0] - 2026-12-05
+
+Thirty-third daily iteration after adoption. Added one component:
+NotificationList (`components/NotificationList/`, README.md +
+preview.html).
+
+- A panel of notifications — what changed, who changed it,
+  and whether you have seen it yet (`.notif`, a
+  `v-obsidian-surface`, padding 20, width set by the
+  consumer, 360px in the preview), for the one moment the
+  question is "apa yang masih perlu dilihat": a mention, a
+  card moved to your column, a sprint closed. `.notif-head`
+  holds `.notif-title` (`type-overline` in `faint`,
+  "NOTIFIKASI"), the unread count as a `.badge` (hidden at
+  zero), and a quiet `.btn-2.btn-sm` "Tandai semua dibaca"
+  at the right (hidden when nothing is unread). `.notif-list`
+  is a `<ul role="list">` of `.notif-item` rows, 6px gap.
+  Each row is a real `<button type="button" class="notif-row">`
+  — the whole row is the click target — so the object inside
+  it is a `<span class="notif-object">`, never a nested
+  button: a grid of 24px marker, text, and a right column
+  (12px gap), padding 10px 12px, `radius-12`, the item
+  gradient, hover taking `item-hover-fill` with an
+  `item-hover-line` border. `.notif-marker` is the 24px
+  marker: a person notification shows the actor's plain
+  `.avatar`, a system notification (sprint closed, import
+  finished) shows a `fill` circle with a `line-chip` border
+  and an 8px tone dot in its centre, the same marker as
+  ActivityFeed's system event. `.notif-text` is 12.5px/1.45,
+  `text-soft` for the verb, the actor name in `<strong>` (600,
+  `text`), the object as `.notif-object` (12px/600 `muted`,
+  `gold-pale` on row hover); `.notif-tone` is a 6px tone dot
+  (`--tone`) before a destination column or label name, the
+  same dot as ActivityFeed's `.feed-dot`, the state named in
+  words beside it. `.notif-time` is a real
+  `<time datetime="...">` in mono 11.5px `faint`: "20:58" for
+  today, "Kemarin" for yesterday, "12 Nov" for older days —
+  the list has no day heads, so the time carries the day
+  itself, where ActivityFeed never says "Kemarin" because its
+  day head already does. `.notif-dot` is the unread mark, an
+  8px `accent` dot in the right column under the time, gold
+  as a point of light, never a fill. `.notif-item.is-unread`
+  takes an `item-hover-fill` ground with an
+  `item-hover-line` border, so an unread row reads as lit
+  even before the dot is noticed; the text weight never
+  changes between read and unread, the ground and the dot
+  carry the state and the text never moves. `.notif-foot` (a
+  1px `line` rule on top, padding-top 12) holds
+  `.notif-status` (mono 12px `faint`, `role="status"`) —
+  "2 belum dibaca", "1 belum dibaca", "Semua sudah dibaca"
+  while nothing is unread. `.notif-compact` is the dense
+  variant (padding 8px 10px, text 12px) for a narrow panel or
+  a side sheet. Cap rule: at most 20 notifications are shown;
+  older ones page with Pagination, the list never grows its
+  own pager and never scrolls internally, and a list with no
+  notifications is not rendered at all — the panel shows
+  EmptyState instead. Clicking a row marks it read and opens
+  the object it names in one click: the dot vanishes on Dark
+  Luxe timing, the row loses its unread ground, the badge
+  count morphs and pops, and at zero the badge and the "Tandai
+  semua dibaca" button hide. "Tandai semua dibaca" marks
+  every row read with a stagger, then the status becomes
+  "Semua sudah dibaca". A new notification is prepended at
+  the top with `Obsidian.appear` (Honey Bubble enter, brief
+  gold glow) and the count pops. The list shows state and
+  never owns it: the consumer provides the notifications
+  (id, actor, hue, time, datetime, verb, object, objectKind,
+  tone, unread) in newest-first order, the open handler, and
+  the mark-read handler. Each row is a real `<button>` with
+  an `aria-label` naming the notification in words including
+  its read state ("Aulia memindahkan Migrasi database ke
+  PostgreSQL 17 ke Done, 20:58, belum dibaca"), kept in sync
+  when the state changes; avatars and dots are
+  `aria-hidden="true"` because the actor and the state are
+  already named in words; the status is a `role="status"`
+  live region; focus is `:focus-visible` as a 2px solid
+  `accent` outline at 2px offset around the row; under
+  `prefers-reduced-motion: reduce` the enter, the stagger,
+  the morph, and the pop resolve instantly.
+- Rationale: ActivityFeed owns history — a chronological log
+  of events, newest first, with no notion of seen or unseen —
+  and Toast owns the transient moment, but no component owned
+  attention: the list of what still needs the user's eyes,
+  with an unread mark that clears on open. Each surface that
+  needed one — the bell in TopBar, a notification drawer —
+  would have improvised its own rows, unread dot, count, and
+  mark-all-read rule, or fallen back to ActivityFeed, where
+  nothing ever clears. NotificationList names that pattern
+  without changing ActivityFeed's, Badge's, Avatar's, or
+  EmptyState's contract; the marker is ActivityFeed's, the
+  count is Badge's, the empty panel is EmptyState's, and the
+  unread state, the one-click mark-and-open, and the
+  mark-all-read stagger are new.
+- Bundle integration pending: `components/bundle.css` and
+  `components/bundle.js` are hand-written single files, not
+  generated from the component folders, so they are left
+  untouched and the preview carries its own scoped styles and
+  a small wiring script until a bundle pass folds the
+  `.notif` classes in. No system-wide rule changed, so
+  README.md is untouched.
+- Verified in a real browser: a smoke page (tokens.css +
+  bundle.css + bundle.js + the preview, driven by a Playwright
+  script) passes 37/37 — the mixed panel renders four items
+  with two unread, badge "2", status "2 belum dibaca", and a
+  visible "Tandai semua dibaca" button, the first row's
+  aria-label names its read state and its time carries a
+  `datetime`, the system row carries its tone dot and
+  yesterday reads "Kemarin", clicking the first unread row
+  marks it read with the badge morphing to "1", the status to
+  "1 belum dibaca", the aria-label to "sudah dibaca", and the
+  dot gone, simulating a new notification prepends a Dimas
+  mention at the top with the badge back to "2", "Tandai
+  semua dibaca" clears all unread with the badge and button
+  hiding and the status reading "Semua sudah dibaca",
+  clicking a read row changes nothing, the all-read panel
+  renders three items with no badge, no button, and the same
+  status, the empty panel renders no list and shows
+  EmptyState's "Belum ada notifikasi" in the compact variant,
+  and no page or console errors. (The Google Fonts import
+  cannot load in the sandbox; the failed font fetch is
+  environmental and excluded from the error check.)
+
+## [1.32.0] - 2026-12-04
+
+Thirty-second daily iteration after adoption. Added one component:
+EditableText (`components/EditableText/`, README.md + preview.html).
+
+- Text that reads as plain text and becomes a field when clicked
+  (`.editable` wrapper, `inline-block`, `max-width: 100%`), for
+  the one moment the question is "judulnya apa, diubah jadi
+  apa": a card title on the board, a column title, the modal
+  title in place. `.edit-text` is the text at rest (a `<span>`
+  with `tabindex="0"` and `role="button"`, labelled "Ubah
+  \<nama bidang\>"), by default `type-card-title` (14px/1.35,
+  600, `text`) with 2px 6px padding on a -2px -6px margin and
+  `radius-8`, so the hover shape never moves the line; at rest
+  it has no border and no fill, it reads as text, not as a
+  field, and hover takes `item-hover-fill` with an
+  `item-hover-line` border, the quiet hint that the text can
+  change. An empty value shows "Belum diatur" in `faint` at
+  400, never a blank line. `.edit-lg` is the large size
+  (`type-modal-title`, 24px/1.25/700, 4px 8px padding) for the
+  card title inside the detail modal, and `.edit-display` is
+  the display size (`type-column-title`, Space Grotesk 14px/600)
+  for a column title. `.edit-inp` is the field it turns into,
+  Input's `.inp` with its height freed — `fill`, 1px
+  `line-strong`, `radius-10`, padding matching the display
+  size, the font of the size it replaces, so the text never
+  jumps size when the field opens, and focus takes the
+  `focus-line` border the way a focused Input does; the script
+  sizes it to the display width (at least 120px, at most the
+  wrapper width), so a short title opens a short field and a
+  long one a long field. Clicking the text, or pressing Enter
+  or Space while it holds focus, opens the field with the
+  current value selected, so typing replaces it at once. Enter
+  commits and returns focus to the text, Escape reverts to the
+  previous value and returns focus to the text, and leaving
+  the field (blur, Tab) commits the way Enter does. A commit
+  of an empty value reverts instead — Modal's title rule,
+  "Enter commits, empty reverts" — so the field can never be
+  left blank. Values are trimmed and stored as typed. A commit
+  morphs the label through `Obsidian.morph`, the way a Button
+  label morphs, and the field enters on Dark Luxe timing
+  (`Obsidian.appear`, kind `dl`); both resolve instantly under
+  `prefers-reduced-motion: reduce`. `.edit-status` (mono 12px
+  `faint`, `role="status"`) names the value in words under the
+  field — "Judul: Migrasi database ke PostgreSQL 17", "Belum
+  diatur" while empty — so the edit is checkable without
+  opening it. A disabled editable (`.editable.is-disabled`,
+  `muted`, the display `tabindex="-1"` and
+  `aria-disabled="true"`, reason in the note slot, "Terkunci ·
+  butuh paket tim") never opens and shows no hover. Focus is
+  `:focus-visible` as a 2px solid `accent` outline at 2px
+  offset around the text at rest. The component shows state
+  and never owns it: the consumer provides the current text,
+  the save handler, and the field name for the aria-label.
+- Rationale: Modal owns the one editable title inside the
+  detail modal (its `contenteditable` `h2.m-title`), but no
+  component owned inline editing as a reusable pattern, so
+  each surface that wanted a rename in place — a column title,
+  a card title on the board, a checklist line — would have
+  improvised its own field swap and commit rule, or fallen
+  back to a form field with a visible label where the board
+  wants plain text. EditableText names that pattern without
+  changing Modal's, Input's, or Button's contract; the field
+  is Input's, the commit morph is Button's, the empty rule is
+  Modal's, and the click-to-edit turn is new.
+- Bundle integration pending: `components/bundle.css` and
+  `components/bundle.js` are hand-written single files, not
+  generated from the component folders, so they are left
+  untouched and the preview carries its own scoped styles and
+  a small wiring script until a bundle pass folds the
+  `.editable` classes in. No system-wide rule changed, so
+  README.md is untouched.
+- Verified in a real browser: a smoke page (tokens.css +
+  bundle.css + bundle.js + the preview, driven by a Playwright
+  script) passes 43/43 — the card title renders in
+  `type-card-title` with role button and aria-label "Ubah
+  judul kartu" and the status naming its value, clicking it
+  opens the field with the value selected and focused while
+  the display hides, typing a new value and pressing Enter
+  commits it with the status following and focus back on the
+  display, Escape reverts to the committed value with the
+  status unchanged, leaving the field commits the way Enter
+  does, an empty commit reverts to the previous value, Enter
+  or Space on the focused display opens the field, the large
+  panel renders at 24px with its input matching, the column
+  panel renders in Space Grotesk with status "Kolom: In
+  Progress", the empty panel shows "Belum diatur" and accepts
+  a value that clears `is-empty`, the disabled panel keeps its
+  reason with `tabindex="-1"` and `aria-disabled="true"` and
+  ignores a click and an Enter, and no page or console errors.
+  (The Google Fonts import cannot load in the sandbox; the
+  failed font fetch is environmental and excluded from the
+  error check.)
+
+## [1.31.0] - 2026-12-03
+
+Thirty-first daily iteration after adoption. Added one component:
+Dropzone (`components/Dropzone/`, README.md + preview.html).
+
+- One place to add files to a card, a panel, or a thread by
+  dropping them or picking them from the file picker
+  (`.dropzone`, a `<div>` with `role="button"` and `tabindex="0"`,
+  wrapping a hidden `<input type="file" multiple>`), for the one
+  moment the question is "file apa saja yang dilampirkan": the
+  documents for a card, the screenshots for a bug report, the
+  sheets for a sprint. The surface is a 1px dashed `line-chip`
+  border, `radius-12`, `fill` ground, padding 20px, min-height
+  132px, content centred with an 8px gap; clicking anywhere on
+  it, or pressing Enter or Space while it holds focus, opens the
+  file picker, and dropping files on it takes them the same way.
+  `.drop-ic` is a 40px tile (`fill`, 1px `line-strong`,
+  `radius-10`) holding the `plus` icon at 20px in `muted` — the
+  17-icon set has no upload icon, so the plus is the mark, the
+  same plus as Attachment's add button, not a new drawing.
+  `.drop-title` is `type-label` 600 in `text-dim` ("Seret file ke
+  sini"); `.drop-hint` is mono 12px `faint` and states the
+  accepted types and the per-file limit in words ("PDF, PNG, JPG
+  · maks 10 MB per file"), so the limits are stated on the
+  surface, not discovered by trial; a quiet `.btn-2.btn-sm`
+  "Pilih file" (`.drop-pick`) sits at the bottom of the zone for
+  the click that does not drag. Hover takes an `item-hover-line`
+  border. `.dropzone.is-over`, while a drag hovers the zone,
+  turns the border solid `focus-line` on an `item-hover-fill`
+  ground, takes the gold gradient on the icon tile with the plus
+  in `on-gold` — gold as light on the one moment the drop is
+  invited — and swaps the hint for `.drop-over` ("Lepaskan untuk
+  mengunggah", mono 12px `gold-pale`); a drag that leaves without
+  dropping returns the zone to rest. The files it receives land
+  as Attachment rows in `.drop-list`, Attachment's `.attach-list`
+  reused, not redrawn: a dropped or picked file appears at once
+  as an `.attach.is-uploading` row with its ProgressBar, enters
+  with `Obsidian.appear`, and settles into a finished row at
+  100%. `.drop-status` (mono 12px `faint`, `role="status"`) is the
+  whole summary under the zone — "Belum ada file" while empty,
+  "2 file · 3,0 MB" once files land, "1 diterima · 1 ditolak"
+  when a drop is partly refused. Validation is per file, at the
+  moment it arrives: a type outside the accepted list is refused
+  with "Catatan.txt bukan jenis yang diterima.", a file over the
+  limit with "Ringkasan.pdf terlalu besar (maks 10 MB)."; the
+  accepted files still land and only the refused ones are named.
+  The refusal reuses Input's pattern (`.dropzone.is-err` puts an
+  `error-line` border on the zone with the 3px halo, `.field-err`
+  12px/600 `danger` in the fixed-height `.field-err-wrap`,
+  cleared as soon as a file is accepted), so the form never
+  jumps. `.drop-compact` is the dense variant for a narrow panel
+  or a side sheet (min-height 64px, one row: a 32px icon tile,
+  the title and hint stacked at the left, the "Pilih file"
+  button at the right); it drops the same way, only the shape is
+  smaller. A disabled zone (`.dropzone.is-disabled`, `muted`,
+  reason in the note slot, "Terkunci · butuh paket tim") never
+  opens the picker and ignores drops. The zone shows state and
+  never owns it: the consumer provides the accepted types, the
+  per-file size limit, and the upload handler that reports
+  progress and failure. Files arrive in the order they were
+  dropped or picked; the same file dropped twice lands twice,
+  because two copies are two files, not a duplicate — TagInput's
+  duplicate rule does not apply here — and the hidden input is
+  reset after every pick so the same file can be picked again.
+  Keyboard: Enter or Space on the zone opens the picker the way
+  a click does. The zone is a `role="button"` with an
+  `aria-label` naming both ways in, the status is a
+  `role="status"` live region and a refusal is announced through
+  it as well as shown in the error line, and focus is
+  `:focus-visible` as a 2px solid `accent` outline at 2px offset
+  around the zone and the pick button. Under
+  `prefers-reduced-motion: reduce` the drag-over change, the
+  hint swap, and the row enter resolve instantly.
+- Rationale: Attachment owns showing an attached file — its row,
+  its download and remove actions, its uploading and failed
+  states — and even carries an add button that opens the file
+  picker, but no component owned the drop surface itself, so
+  each panel that wanted drag-and-drop would have improvised
+  its own dashed area, drag-over state, type and size rules,
+  and received-files summary, or fallen back to a plain button
+  with no way to drop. Dropzone names that pattern without
+  changing Attachment's, Input's, or ProgressBar's contract;
+  the received files are Attachment's rows, the error shape is
+  Input's, and the drag-over light, the validation, and the
+  count are new.
+- Bundle integration pending: `components/bundle.css` and
+  `components/bundle.js` are hand-written single files, not
+  generated from the component folders, so they are left
+  untouched and the preview carries its own scoped styles and
+  a small wiring script until a bundle pass folds the
+  `.dropzone` classes in. No system-wide rule changed, so
+  README.md is untouched.
+- Verified in a real browser: a smoke page (tokens.css +
+  bundle.css + bundle.js + the preview, driven by a Playwright
+  script) passes 38/38 — the filled panel renders two
+  Attachment rows with status "2 file · 3,0 MB" and the note
+  naming both files, the empty panel shows "Belum ada file",
+  the compact zone is 64px tall, the error panel shows
+  "Ringkasan.pdf terlalu besar (maks 10 MB)." and the disabled
+  panel its reason, dragenter adds `.is-over` with the over
+  text visible and dragleave clears it, dropping a .txt file is
+  refused with "Catatan.txt bukan jenis yang diterima." and
+  status "0 diterima · 1 ditolak" with no row landing, dropping
+  a PDF adds an uploading row that finishes with a download
+  button and status "1 file · 2 KB", an 11 MB file picked
+  through the input is refused as too big, a picked PDF
+  finishes on the compact zone, Enter on the focused zone opens
+  the picker, the disabled zone ignores a drag, a drop, and a
+  click, removing a row drops the count to "1 file · 2,4 MB"
+  with the note following, and no page or console errors. (The
+  Google Fonts import cannot load in the sandbox; the failed
+  font fetch is environmental and excluded from the error check.)
+
+## [1.30.0] - 2026-12-02
+
+Thirtieth daily iteration after adoption. Added one component:
+TagInput (`components/TagInput/`, README.md + preview.html).
+
+- A label list edited inside a form field (`.tag-input` field
+  wrapper, label over control, 6px gap, the same shape as
+  Input's `.field`), for the one moment the question is "label
+  apa saja": the labels on a card, the tags on a task, the
+  topics of a change. The box (`.tag-box`, Input's `.inp`
+  grown to hold chips — `fill`, 1px `line-strong`, `radius-10`,
+  padding 5px 6px, 6px gap) starts at 38px tall and grows
+  downward as tags wrap, never scrolling and never clipping a
+  tag; clicking anywhere in it focuses the typing input, and
+  `:focus-within` takes the `focus-line` border, the way a
+  focused Input does. Each chip is Tag's `.tag` (20px,
+  `radius-8`, 11px/700) with its remove button inside it
+  (`.tag-x`, a 16px square, the `x` icon at 12px in `muted`,
+  `danger` on hover, a real `<button type="button">` with an
+  `aria-label` naming the tag it removes, "Hapus label
+  Desain"). The tone is fixed by the word, not chosen by the
+  user: the five known label words keep their canonical tone
+  (Desain → `tone-desain`, Riset → `tone-riset`, Dev →
+  `tone-dev`, Konten → `tone-konten`, Docs → `tone-docs`),
+  and any other word takes a tone from a hash of its lowercased
+  letters (sum of code points, mod 5, over dev, desain, riset,
+  konten, docs in that order), so the same word always reads in
+  the same tone wherever it appears, and no sixth tone is ever
+  invented. The typing input (`.tag-type`, borderless,
+  transparent, 14px `text`, at least 120px wide, placeholder
+  "Tambah label") adds the word on Enter or comma and clears
+  itself; a duplicate (case-insensitive) is refused quietly
+  and the hint says so for a moment ("Desain sudah ada."),
+  Backspace on an empty input removes the last tag, Escape
+  clears the draft without touching the tags, and words are
+  stored as typed ("Riset pasar" keeps its space and its
+  capitals). `.tag-hint` (mono 12px `faint`) holds the hint at
+  the left ("Enter menambah · Backspace menghapus label
+  terakhir") and `.tag-count` at the right (`role="status"`,
+  "3 label", "Belum ada label" while empty); at eight labels
+  the typing input disables and the hint becomes "Maksimal 8
+  label." — the limit is stated in the field, not discovered
+  by trial. Error reuses Input's pattern (`.tag-input.is-err`
+  puts an `error-line` border on the box, `.field-err` 12px/600
+  `danger` in the fixed-height `.field-err-wrap`, cleared as
+  soon as a tag is added), so the form never jumps. A disabled
+  field (`.tag-input.is-disabled`, `muted`, remove buttons
+  hidden, typing input `disabled`, reason in the note slot,
+  "Terkunci · butuh paket tim") never accepts typing. Added
+  tags pop in on Dark Luxe timing and removed tags vanish the
+  same way; both resolve instantly under
+  `prefers-reduced-motion: reduce`. The field shows state and
+  never owns it: the consumer provides the tags in order, the
+  add and remove handlers, and an optional error message.
+  Keyboard: Enter or comma adds, Backspace on an empty input
+  removes the last tag, Escape clears the draft, Tab moves
+  from the typing input through each tag's remove button in
+  order. The box is `role="group"` labelled by the field
+  label, the tag list is `role="list"` with each tag a
+  `role="listitem"`, the count is a `role="status"` live
+  region, and focus is `:focus-visible` as a 2px solid
+  `accent` outline at 2px offset around each remove button.
+- Rationale: Tag owns showing a label in its tone and Chip
+  owns multi-value toggles shown as chips, but no component
+  owned editing a label list inside a form, so each form that
+  needed card labels would have improvised its own chips,
+  typing input, duplicate rule, and remove buttons, or fallen
+  back to a free text field with no shared shape. TagInput
+  names that pattern without changing Tag's, Chip's, or
+  Input's contract; the chip is Tag's drawing, the box is
+  Input's field, and the typing, the duplicate rule, and the
+  Backspace removal are new.
+- Bundle integration pending: `components/bundle.css` and
+  `components/bundle.js` are hand-written single files, not
+  generated from the component folders, so they are left
+  untouched and the preview carries its own scoped styles and
+  a small wiring script until a bundle pass folds the
+  `.tag-input` classes in. No system-wide rule changed, so
+  README.md is untouched.
+- Verified in a real browser: a smoke page (tokens.css +
+  bundle.css + bundle.js + the preview, driven by a Playwright
+  script) passes 35/35 — the filled panel renders Desain,
+  Riset, and Docs in their canonical tones with count "3
+  label" and a 38px box, clicking the box focuses the typing
+  input, Enter adds Konten with the count going to "4 label"
+  and the input clearing, a duplicate "desain" is refused with
+  the hint "desain sudah ada.", the remove button drops Riset,
+  Backspace on an empty input removes the last tag, a comma
+  adds QA in `tone-dev` from the hash, Escape clears the draft,
+  the empty panel shows "Belum ada label" with the "Tambah
+  label" placeholder and keeps "Riset pasar" as one
+  multi-word tag, adding up to eight tags disables the input
+  with the hint "Maksimal 8 label." and removing one
+  re-enables it, the error panel shows "Tambah minimal satu
+  label." and adding Dev clears it, the disabled panel renders
+  two tags with no visible remove buttons and a disabled input,
+  and no page or console errors. (The Google Fonts import
+  cannot load in the sandbox; the failed font fetch is
+  environmental and excluded from the error check.)
+
+## [1.29.0] - 2026-12-01
+
+Twenty-ninth daily iteration after adoption. Added one component:
+MemberPicker (`components/MemberPicker/`, README.md + preview.html).
+
+- One team member, picked from a searchable popover list
+  (`.member-picker` field wrapper, label over control, 6px
+  gap, the same shape as Input's `.field` and Select's
+  `.select`), for the one moment the question is "siapa
+  penanggung jawabnya": the owner of a card, the assignee
+  of a task, the reviewer of a change. The trigger
+  (`.member-btn`, Input's `.inp` as a `<button>`, 38px,
+  `fill`, 1px `line-strong`, `radius-10`) carries a leading
+  24px `.avatar` on the member's hue with two initials and
+  an `.ml` name in `type-label` `text`, plus a trailing
+  `chev` that points down while closed and up while open,
+  rotating 90 degrees to -90 degrees on Dark Luxe timing;
+  a field with no member shows "Pilih anggota" in `faint`
+  (`.is-empty`) and the avatar slot is an empty dashed
+  circle with the `user` icon in `faint`, and an open
+  trigger takes the `focus-line` border, the way Select's
+  open trigger does. The popover (`.member-pop`, a
+  `.menu.v-obsidian-surface`, 288px wide, padding 12,
+  `role="dialog"`, `aria-label="Pilih anggota"`) is placed
+  with `Obsidian.popover` 6-8px below the trigger, flipping
+  above on overflow, and holds the search, the list, and a
+  footer. `.member-search` is Input's `.inp` at 34px with
+  the `search` icon in `muted` and the placeholder "Cari
+  anggota"; typing filters the list at once (name or role,
+  case-insensitive, substring), so "des" finds Aulia the
+  designer and "back" finds Bagas, and clearing the search
+  restores the full list. `.member-list` is a
+  `role="listbox"` of `.member-opt` rows (40px, building on
+  Menu's `.menu-item`): a leading 28px `.avatar`, the name
+  in `type-label` `text` over the role in mono 11.5px
+  `faint`, and a trailing `check` in `accent` when picked;
+  `.is-selected` is Select's treatment, the accent-tinted
+  fill with an `item-hover-line` border, and hover takes
+  `item-hover-fill` with an `item-hover-line` border. At
+  most eight members show before the list scrolls; a team
+  bigger than that is searched, not scrolled. A disabled
+  member (`.member-opt.is-disabled`, `muted`, no hover,
+  `aria-disabled="true"`) carries its reason in the
+  trailing `.menu-n` slot ("Cuti"), skipped by the keyboard
+  and never selectable, but still matches the search: it is
+  visible and unpickable, never hidden. `.member-empty` is
+  the no-match line ("Tidak ada anggota yang cocok.", mono
+  12px `faint`, centred), so the list never renders empty
+  without saying so. `.member-foot` (a 1px `line` rule on
+  top) holds one `.btn-2.btn-sm` "Hapus" at the left and
+  `.member-status` at the right (mono 12px `faint`,
+  `role="status"`, "Anggota: Aulia" for the picked member,
+  "Belum dipilih" while empty); "Hapus" clears the value to
+  no member and stays open. The pick rule is the one state
+  no other popover owns in one place: one click picks,
+  confirms, and closes, the same confirm shape as Select's
+  option pick, morphing the trigger label to the name,
+  swapping the avatar's hue and initials, and returning
+  focus to the trigger; picking the member already selected
+  leaves the value and closes, and the search text clears
+  on pick, so reopening always shows the full list. A
+  disabled picker (`.member-picker.is-disabled`, `muted`,
+  trigger `disabled`, reason in the note slot, "Terkunci
+  · butuh paket tim") never opens. Error reuses Input's
+  pattern (`.member-picker.is-err` puts an `error-line`
+  border on the trigger, `.field-err` 12px/600 `danger` in
+  the fixed-height `.field-err-wrap`, cleared as soon as a
+  member is picked), so the form never jumps. The picker
+  shows state and never owns it: the consumer provides the
+  members (id, name, role, initials, hue, optional
+  disabled reason), the current value (a member id, or
+  none), and the pick handler. Keyboard: Down, Up, Enter,
+  or Space on the trigger opens the list and focus moves
+  to the search field; ArrowDown from the search moves
+  focus into the first visible option, ArrowUp / ArrowDown
+  move within the visible options with disabled options
+  skipped, Home / End jump to the first / last visible
+  option, Enter or Space picks the focused option the way
+  a click does, Escape closes without picking; focus
+  returns to the trigger on close. Each option is a
+  `role="option"` with `aria-selected` in sync, disabled
+  options carry `aria-disabled="true"`, avatars, the chev,
+  the search icon, and the check are `aria-hidden="true"`
+  because the name and role already name the member in
+  words, the status is a `role="status"` live region, and
+  focus is `:focus-visible` as a 2px solid `accent`
+  outline at 2px offset around the trigger, the search,
+  and the focused option. Under
+  `prefers-reduced-motion: reduce` the enter, the stagger,
+  the pop, the rotation, and the morph resolve instantly.
+- Rationale: Select owns picking one value from a short
+  list and even carries an avatar on its options, but its
+  own rule says a list long enough to need its own search
+  is a different component, and a team list is exactly
+  that list: it grows past what fits on sight, it needs
+  filtering by name or role, and its unit is the person
+  (avatar, name, and role together), not a text label. So
+  each form that needed a card owner would have improvised
+  its own search, its own member rows, and its own pick
+  rule, or fallen back to a plain Select whose list grows
+  without a search. MemberPicker names that pattern
+  without changing Select's, Menu's, Avatar's, or Input's
+  contract; the trigger, the list, the selected mark, the
+  error, and the disabled shapes are theirs, and the
+  search inside the list plus the person as the value are
+  new.
+- Bundle integration pending: `components/bundle.css` and
+  `components/bundle.js` are hand-written single files, not
+  generated from the component folders, so they are left
+  untouched and the preview carries its own scoped styles
+  and a small wiring script until a bundle pass folds the
+  `.member-picker` classes in. No system-wide rule changed, so
+  README.md is untouched.
+- Verified in a real browser: a smoke page (tokens.css +
+  bundle.css + bundle.js + the preview, driven by a Playwright
+  script) passes 58/58: the picked panel renders five
+  options with Aulia selected (`aria-selected` true) and the
+  trigger reading "Aulia" with its avatar on hue 42 and
+  initials AU, status "Dipilih: Aulia · Desain" and footer
+  "Anggota: Aulia", Citra disabled with its reason "Cuti",
+  option rows 40px with name and role, the empty picker
+  reads "Pilih anggota" with a user icon in the avatar slot
+  and no option selected, searching "cit" leaves only Citra
+  and "back" only Bagas, "xyz" shows "Tidak ada anggota
+  yang cocok." and clearing the search restores all five,
+  picking Bagas confirms in one click with the trigger
+  morphing to "Bagas", its avatar on hue 212 with initials
+  BA, `aria-expanded` false and focus back on the trigger
+  and the search cleared, clicking disabled Citra keeps
+  Bagas picked, "Hapus" clears back to empty, the trigger
+  click focuses the search field, ArrowDown enters the list
+  at Aulia and skips disabled Citra to Dimas, Home and End
+  jump to the first and last visible options, Enter picks
+  Kamu, Escape keeps the value with focus back on the
+  trigger, the error field shows "Pilih penanggung jawab
+  dulu.", the disabled field is disabled with its reason,
+  and no page or console errors. (The Google Fonts import
+  cannot load in the sandbox; the failed font fetch is
+  environmental and excluded from the error check.)
+
+## [1.28.0] - 2026-11-30
+
+Twenty-eighth daily iteration after adoption. Added one component:
+TreeView (`components/TreeView/`, README.md + preview.html).
+
+- A nested, collapsible hierarchy of folders and files — or
+  sections and pages (`.tree`, a `<ul role="tree">` with an
+  `aria-label` naming it), for the one moment a flat list
+  cannot say where a thing lives: a docs sidebar, a file
+  browser, a nested task list. Each `.tree-item` is an `<li
+  role="treeitem">` carrying `aria-level` and, for a parent,
+  `aria-expanded` in sync with its children; a parent with
+  no children is a leaf, never a folder. `.tree-row` is the
+  visible row (32px, `radius-10`, a 24px marker column, an
+  8px gap, then the label and an optional trailing
+  `.tree-meta` in mono 11.5px `faint` — a file size, a count,
+  or a disabled reason); hover takes `item-hover-fill` with
+  an `item-hover-line` border, the whole row is the click
+  target for selection and the marker column the target for
+  expand and collapse. The folder marker (`.tree-toggle`, a
+  24px button) holds the 16px `chev` icon in `muted`, pointing
+  right while collapsed and rotating 90° down on Dark Luxe
+  timing when the node opens; it is `tabindex="-1"` and
+  `aria-hidden="true"`, so the row owns focus and the tree
+  keeps one tab stop, and clicking it expands or collapses
+  without selecting. The file marker (`.tree-ext`, 24×20px)
+  is Attachment's kind tile shrunk to the row — the
+  extension as mono 9px/700 `muted`, uppercase, at most four
+  letters ("JS", "CSS", "MD", "ENV") on `fill` ground with a
+  1px `line` border and `radius-6` — while a page leaf
+  carries an empty 24px `.tree-spacer` in the same column,
+  so every label starts at the same offset. Folder labels
+  are `type-label` 600 in `text`; file and page labels are
+  400, so containers read heavier than leaves. `.tree-children`
+  is the nested `<ul role="group">`, indented one marker
+  column per level with a 1px `line` guide rail down its
+  left edge, sitting under the parent's toggle centre; children
+  enter and leave with `Obsidian.toggleShown` on Dark Luxe
+  timing, and collapsing hides them whole, so the keyboard
+  never lands on a hidden node. `.tree-item.is-selected` is
+  the one selected node per tree — its row takes
+  `item-hover-fill` with an `item-hover-line` border and a
+  2px `accent` bar inset at its left edge, gold as a point
+  of light, never a fill, and its label goes to 600;
+  picking a second node moves the selection, never adds
+  one. `.tree-item.is-disabled` is `muted` with no hover
+  and `cursor: not-allowed`, skipped by the keyboard and by
+  type-ahead, its reason in the meta slot ("Terkunci"); a
+  disabled parent still expands, but a disabled leaf never
+  selects. `.tree-compact` is the dense variant (28px rows,
+  12.5px labels, a 22px marker column) for a narrow panel or
+  a side sheet. The tree shows state and never owns it: the
+  consumer provides the nodes (id, label, kind — folder,
+  file, or page — optional meta, optional disabled reason),
+  the selected id, the expanded ids, and the select and
+  toggle handlers. Keyboard is the WAI-ARIA treeview
+  contract with roving tabindex: ArrowDown / ArrowUp move
+  to the next / previous visible node, ArrowRight expands a
+  collapsed parent or moves into its first child, ArrowLeft
+  collapses an expanded parent or moves to its parent, Home
+  / End jump to the first / last visible node, Enter or
+  Space selects the focused node, and typing a letter jumps
+  to the next visible node starting with it, the way
+  Select's type-ahead does. A tree with no nodes is not
+  rendered — the panel shows EmptyState instead, the same
+  rule as ActivityFeed — and trees stay at most four levels
+  deep. Focus is `:focus-visible` as a 2px solid `accent`
+  outline at 2px offset around the row, and under
+  `prefers-reduced-motion: reduce` the rotation and the
+  enter resolve instantly.
+- Rationale: Accordion owns one-level expand and collapse of
+  content sections, Menu owns flat listboxes, and
+  BoardColumn owns flat columns, but no component owned a
+  nested hierarchy — which docs page sits under which
+  section, which file under which folder — so each sidebar
+  or file browser would have improvised its own indent,
+  rail, toggle, and tree keyboard, or fallen back to a flat
+  list with no nesting at all. TreeView names that pattern
+  without changing Accordion's, Menu's, Attachment's, or
+  EmptyState's contract; the row is an item, the file marker
+  is Attachment's tile, and the expand is
+  `Obsidian.toggleShown`.
+- Bundle integration pending: `components/bundle.css` and
+  `components/bundle.js` are hand-written single files, not
+  generated from the component folders, so they are left
+  untouched and the preview carries its own scoped styles and
+  a small wiring script until a bundle pass folds the
+  `.tree` classes in. No system-wide rule changed, so
+  README.md is untouched.
+- Verified in a real browser: a smoke page (tokens.css +
+  bundle.css + bundle.js + the preview, driven by a Playwright
+  script) passes 36/36 — the docs tree renders 4 top-level
+  items and 12 nodes with 10 visible rows while Arsip stays
+  collapsed, Aturan main selected with the status reading
+  "Dipilih: Aturan main", toggling Arsip opens it with the
+  chev rotated and 12 visible rows, picking Token moves the
+  selection and the status, collapsing Spesifikasi keeps the
+  selection on Token, ArrowDown moves focus to Aturan main
+  and Enter selects it, ArrowLeft returns to the parent
+  Panduan, ArrowRight on the expanded parent moves to the
+  first child, Home and End jump to the first and last
+  visible rows, type-ahead "s" jumps to Spesifikasi and
+  ArrowDown to Token, the files tree shows JS / CSS / MD /
+  ENV tiles with "2,1 KB" on board.js, clicking the disabled
+  rahasia.env keeps the selection, the docs folder stays
+  collapsed, main rows are 32px and compact rows 28px,
+  picking Demo updates the compact tree's status, and no
+  page or console errors. (The Google Fonts import cannot
+  load in the sandbox; the failed font fetch is environmental
+  and excluded from the error check.)
+
 ## [1.27.0] - 2026-11-29
 
 Twenty-seventh daily iteration after adoption. Added one component:

@@ -1,0 +1,407 @@
+<!-- @dsCard group="Panels" height=1150 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Dropzone</title>
+<style>
+  .dz-pad{padding:20px}
+  .dz-pad + .dz-pad{margin-top:16px}
+  .dz-sec{display:grid;gap:10px}
+  .dz-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .dz-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  .field-label{display:block;font:700 12px/1.45 var(--font-body);letter-spacing:.02em;color:var(--muted,#9a9dab)}
+  .dropzone{display:grid;place-items:center;gap:8px;min-height:132px;padding:20px;
+    border:1px dashed var(--line-chip,#ffffff1f);border-radius:12px;background:var(--fill,#ffffff0a);
+    text-align:center;cursor:pointer;transition:border-color var(--dl-dur,161ms) var(--v-ease,cubic-bezier(.25,1.08,.35,1)),background-color var(--dl-dur,161ms) var(--v-ease,cubic-bezier(.25,1.08,.35,1))}
+  .dropzone:hover{border-color:var(--item-hover-line,#e5c15866)}
+  .dropzone:hover .drop-title{color:var(--text,#f4f4f6)}
+  .dropzone:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .drop-ic{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line-strong,#ffffff1a);
+    border-radius:10px;background:var(--fill,#ffffff0a);color:var(--muted,#9a9dab);
+    transition:background var(--dl-dur,161ms) var(--v-ease,cubic-bezier(.25,1.08,.35,1)),color var(--dl-dur,161ms) var(--v-ease,cubic-bezier(.25,1.08,.35,1))}
+  .drop-ic .ic{width:20px;height:20px}
+  .drop-title{font:600 13px/1.2 var(--font-body);color:var(--text-dim,#c7c9d3)}
+  .drop-hint{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .drop-over{display:none;font:400 12px/1.45 var(--font-mono);color:var(--gold-pale,#fde68a)}
+  .dropzone.is-over{border-style:solid;border-color:var(--focus-line,#e5c15880);background:var(--item-hover-fill,#e5c1580f)}
+  .dropzone.is-over .drop-ic{background:linear-gradient(135deg,var(--gold-light,#f0d27a),var(--gold-deep,#c99e32));border-color:var(--gold-edge,#fff3c999);color:var(--on-gold,#0d0e12)}
+  .dropzone.is-over .drop-hint{display:none}
+  .dropzone.is-over .drop-over{display:block}
+  .dropzone.is-err{border-color:var(--error-line,#f87171b3);box-shadow:0 0 0 3px #f871711f}
+  .dropzone.is-disabled{color:var(--muted,#9a9dab);cursor:not-allowed}
+  .dropzone.is-disabled:hover{border-color:var(--line-chip,#ffffff1f)}
+  .dropzone.is-disabled:hover .drop-title{color:var(--text-dim,#c7c9d3)}
+  .dropzone.is-disabled .drop-ic{opacity:.6}
+  .dropzone.is-disabled .drop-pick{display:none}
+  .drop-pick{margin-top:4px}
+  .drop-compact{min-height:64px;padding:12px 16px;grid-template-columns:32px 1fr auto;place-items:center;gap:12px;text-align:left}
+  .drop-compact .drop-ic{width:32px;height:32px}
+  .drop-compact .drop-ic .ic{width:16px;height:16px}
+  .drop-compact .drop-text{display:grid;gap:2px;min-width:0}
+  .drop-compact .drop-pick{margin-top:0}
+  .drop-meta{display:grid;gap:6px}
+  .drop-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .field-err-wrap{min-height:18px}
+  .field-err{font:600 12px/1.45 var(--font-body);color:var(--danger,#fca5a5)}
+  .dz-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .dz-status b{color:var(--text,#f4f4f6);font-weight:600}
+  @media (prefers-reduced-motion: reduce){
+    .dropzone,.drop-ic{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface dz-pad">
+  <div class="dz-sec">
+    <span class="dz-cap">Kartu · dua lampiran</span>
+    <div class="drop-meta">
+      <div class="dropzone" id="dz1" role="button" tabindex="0" aria-label="Jatuhkan file di sini atau tekan Enter untuk memilih file">
+        <span class="drop-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+        <span class="drop-title">Seret file ke sini</span>
+        <span class="drop-hint">PDF, PNG, JPG · maks 10 MB per file</span>
+        <span class="drop-over">Lepaskan untuk mengunggah</span>
+        <button class="btn-2 btn-sm drop-pick" type="button" id="dz1Pick">Pilih file</button>
+        <input type="file" id="dz1Input" multiple hidden accept=".pdf,.png,.jpg,.jpeg">
+      </div>
+      <span class="drop-status" id="dz1Status" role="status">2 file · 3,0 MB</span>
+      <div class="field-err-wrap"><span class="field-err" id="dz1Err" hidden></span></div>
+    </div>
+    <ul class="attach-list" role="list" id="dz1List">
+      <li class="attach" role="listitem">
+        <span class="attach-ic" aria-hidden="true">PDF</span>
+        <div class="attach-body">
+          <a class="attach-name" href="#" data-name="Ringkasan riset pengguna.pdf">Ringkasan riset pengguna.pdf</a>
+          <span class="attach-meta">2,4 MB · 12 Nov · Aulia</span>
+        </div>
+        <div class="attach-actions">
+          <button class="attach-btn" type="button" aria-label="Unduh Ringkasan riset pengguna.pdf" data-act="dl" data-name="Ringkasan riset pengguna.pdf"><svg class="ic ic-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button class="attach-btn is-danger" type="button" aria-label="Hapus Ringkasan riset pengguna.pdf" data-act="rm" data-name="Ringkasan riset pengguna.pdf"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg></button>
+        </div>
+      </li>
+      <li class="attach" role="listitem">
+        <span class="attach-ic" aria-hidden="true">PNG</span>
+        <div class="attach-body">
+          <a class="attach-name" href="#" data-name="Mockup papan.png">Mockup papan.png</a>
+          <span class="attach-meta">640 KB · 11 Nov · Bagas</span>
+        </div>
+        <div class="attach-actions">
+          <button class="attach-btn" type="button" aria-label="Unduh Mockup papan.png" data-act="dl" data-name="Mockup papan.png"><svg class="ic ic-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button class="attach-btn is-danger" type="button" aria-label="Hapus Mockup papan.png" data-act="rm" data-name="Mockup papan.png"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg></button>
+        </div>
+      </li>
+    </ul>
+    <p class="dz-status" id="dz1Note" role="status">Lampiran: <b>Ringkasan riset pengguna.pdf, Mockup papan.png</b></p>
+  </div>
+  <p class="dz-note">Seret file ke zona atau klik untuk memilih; file yang diterima muncul sebagai baris lampiran di bawahnya.</p>
+</div>
+<div class="v-obsidian-surface dz-pad">
+  <div class="dz-sec">
+    <span class="dz-cap">Kartu · kosong</span>
+    <div class="drop-meta">
+      <div class="dropzone" id="dz2" role="button" tabindex="0" aria-label="Jatuhkan file di sini atau tekan Enter untuk memilih file">
+        <span class="drop-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+        <span class="drop-title">Seret file ke sini</span>
+        <span class="drop-hint">PDF, PNG, JPG · maks 10 MB per file</span>
+        <span class="drop-over">Lepaskan untuk mengunggah</span>
+        <button class="btn-2 btn-sm drop-pick" type="button" id="dz2Pick">Pilih file</button>
+        <input type="file" id="dz2Input" multiple hidden accept=".pdf,.png,.jpg,.jpeg">
+      </div>
+      <span class="drop-status" id="dz2Status" role="status">Belum ada file</span>
+      <div class="field-err-wrap"><span class="field-err" id="dz2Err" hidden></span></div>
+    </div>
+    <ul class="attach-list" role="list" id="dz2List"></ul>
+    <p class="dz-status" id="dz2Note" role="status">Belum ada file.</p>
+  </div>
+  <p class="dz-note">Zona kosong hanya menunjukkan permukaannya; daftar lampiran tidak dirender sebelum ada file.</p>
+</div>
+<div class="v-obsidian-surface dz-pad">
+  <div class="dz-sec">
+    <span class="dz-cap">Ringkas · galat · nonaktif</span>
+    <div class="drop-meta">
+      <div class="dropzone drop-compact" id="dz3" role="button" tabindex="0" aria-label="Jatuhkan file di sini atau tekan Enter untuk memilih file">
+        <span class="drop-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+        <span class="drop-text"><span class="drop-title">Seret file ke sini</span><span class="drop-hint">PDF, PNG, JPG · maks 10 MB per file</span><span class="drop-over">Lepaskan untuk mengunggah</span></span>
+        <button class="btn-2 btn-sm drop-pick" type="button" id="dz3Pick">Pilih file</button>
+        <input type="file" id="dz3Input" multiple hidden accept=".pdf,.png,.jpg,.jpeg">
+      </div>
+      <span class="drop-status" id="dz3Status" role="status">Belum ada file</span>
+      <div class="field-err-wrap"><span class="field-err" id="dz3Err" hidden></span></div>
+    </div>
+    <ul class="attach-list" role="list" id="dz3List"></ul>
+    <div class="drop-meta">
+      <div class="dropzone is-err" id="dz4" role="button" tabindex="0" aria-label="Jatuhkan file di sini atau tekan Enter untuk memilih file">
+        <span class="drop-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+        <span class="drop-title">Seret file ke sini</span>
+        <span class="drop-hint">PDF, PNG, JPG · maks 10 MB per file</span>
+        <span class="drop-over">Lepaskan untuk mengunggah</span>
+        <button class="btn-2 btn-sm drop-pick" type="button" id="dz4Pick">Pilih file</button>
+        <input type="file" id="dz4Input" multiple hidden accept=".pdf,.png,.jpg,.jpeg">
+      </div>
+      <span class="drop-status" id="dz4Status" role="status">Belum ada file</span>
+      <div class="field-err-wrap"><span class="field-err" id="dz4Err">Ringkasan.pdf terlalu besar (maks 10 MB).</span></div>
+    </div>
+    <ul class="attach-list" role="list" id="dz4List"></ul>
+    <div class="drop-meta">
+      <div class="dropzone is-disabled" id="dz5" role="button" tabindex="-1" aria-disabled="true" aria-label="Jatuhkan file di sini atau tekan Enter untuk memilih file">
+        <span class="drop-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+        <span class="drop-title">Seret file ke sini</span>
+        <span class="drop-hint">PDF, PNG, JPG · maks 10 MB per file</span>
+        <button class="btn-2 btn-sm drop-pick" type="button" id="dz5Pick" disabled>Pilih file</button>
+        <input type="file" id="dz5Input" multiple hidden accept=".pdf,.png,.jpg,.jpeg" disabled>
+      </div>
+      <span class="drop-status" id="dz5Status" role="status">Terkunci · butuh paket tim</span>
+      <div class="field-err-wrap"></div>
+    </div>
+    <ul class="attach-list" role="list" id="dz5List"></ul>
+  </div>
+  <p class="dz-note">Varian ringkas untuk panel sempit; galat memakai pola Input dan menyebut nama file yang ditolak; yang nonaktif tidak membuka pemilih dan mengabaikan seretan.</p>
+</div>
+</div>
+
+<script>
+(function(){
+  var O = window.Obsidian || null;
+  var MAX_BYTES = 10 * 1024 * 1024;
+  var ACCEPT = ['pdf', 'png', 'jpg', 'jpeg'];
+  var SVG = {
+    arrow: '<svg class="ic ic-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    trash: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg>',
+    x: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+  };
+  function icon(name){
+    if (O && O.icon) return O.icon(name);
+    return SVG[name] || '';
+  }
+  function extOf(name){
+    var i = name.lastIndexOf('.');
+    return i >= 0 ? name.slice(i + 1).toLowerCase() : '';
+  }
+  function fmtSize(bytes){
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(1).replace('.', ',') + ' MB';
+  }
+  function shortDate(d){
+    var months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+    return d.getDate() + ' ' + months[d.getMonth()];
+  }
+
+  function init(rootId, opts){
+    var zone = document.getElementById(rootId);
+    var input = document.getElementById(rootId + 'Input');
+    var pick = document.getElementById(rootId + 'Pick');
+    var list = document.getElementById(rootId + 'List');
+    var status = document.getElementById(rootId + 'Status');
+    var err = document.getElementById(rootId + 'Err');
+    var note = document.getElementById(rootId + 'Note');
+    var files = (opts.files || []).slice();
+    var locked = zone.classList.contains('is-disabled');
+    var dragDepth = 0;
+
+    function totalBytes(){
+      return files.reduce(function(s, f){ return s + f.size; }, 0);
+    }
+    function renderStatus(rejected, acceptedNow){
+      if (!status) return;
+      if (rejected){
+        status.textContent = acceptedNow + ' diterima · ' + rejected + ' ditolak';
+      } else if (!files.length){
+        status.textContent = 'Belum ada file';
+      } else {
+        status.textContent = files.length + ' file · ' + fmtSize(totalBytes());
+      }
+      if (note){
+        note.innerHTML = files.length
+          ? 'Lampiran: <b>' + files.map(function(f){ return f.name; }).join(', ') + '</b>'
+          : 'Belum ada file.';
+      }
+    }
+    function showErr(msg){
+      zone.classList.add('is-err');
+      if (err){ err.hidden = false; err.textContent = msg; }
+    }
+    function clearErr(){
+      zone.classList.remove('is-err');
+      if (err){ err.hidden = true; err.textContent = ''; }
+    }
+    function finishRow(li, file){
+      li.classList.remove('is-uploading');
+      var body = li.querySelector('.attach-body');
+      body.innerHTML = '';
+      var name = document.createElement('a');
+      name.className = 'attach-name';
+      name.href = '#';
+      name.setAttribute('data-name', file.name);
+      name.textContent = file.name;
+      var meta = document.createElement('span');
+      meta.className = 'attach-meta';
+      meta.textContent = fmtSize(file.size) + ' · ' + shortDate(new Date()) + ' · Kamu';
+      body.appendChild(name);
+      body.appendChild(meta);
+      var actions = li.querySelector('.attach-actions');
+      actions.innerHTML = '';
+      var dl = document.createElement('button');
+      dl.className = 'attach-btn'; dl.type = 'button';
+      dl.setAttribute('aria-label', 'Unduh ' + file.name);
+      dl.innerHTML = icon('arrow');
+      actions.appendChild(dl);
+      var rm = document.createElement('button');
+      rm.className = 'attach-btn is-danger'; rm.type = 'button';
+      rm.setAttribute('aria-label', 'Hapus ' + file.name);
+      rm.innerHTML = icon('trash');
+      rm.addEventListener('click', function(){ removeFile(file, li); });
+      actions.appendChild(rm);
+    }
+    function removeFile(file, li){
+      files = files.filter(function(f){ return f !== file; });
+      if (O && O.vanish){
+        O.vanish(li, {kind: 'dl'}).then(function(){ li.remove(); renderStatus(0); });
+      } else {
+        li.remove(); renderStatus(0);
+      }
+    }
+    function addUploadingRow(file){
+      var li = document.createElement('li');
+      li.className = 'attach is-uploading';
+      li.setAttribute('role', 'listitem');
+      var tile = document.createElement('span');
+      tile.className = 'attach-ic';
+      tile.setAttribute('aria-hidden', 'true');
+      tile.textContent = extOf(file.name).toUpperCase().slice(0, 4) || 'FILE';
+      var body = document.createElement('div');
+      body.className = 'attach-body';
+      var name = document.createElement('span');
+      name.className = 'attach-name';
+      name.textContent = file.name;
+      var meta = document.createElement('span');
+      meta.className = 'attach-meta';
+      meta.textContent = 'Mengunggah · 0%';
+      var bar = document.createElement('span');
+      bar.className = 'progress';
+      bar.setAttribute('role', 'progressbar');
+      bar.setAttribute('aria-valuemin', '0');
+      bar.setAttribute('aria-valuemax', '100');
+      bar.setAttribute('aria-valuenow', '0');
+      bar.setAttribute('aria-label', 'Mengunggah ' + file.name);
+      var fill = document.createElement('span');
+      fill.className = 'progress-fill';
+      bar.appendChild(fill);
+      body.appendChild(name); body.appendChild(meta); body.appendChild(bar);
+      var actions = document.createElement('div');
+      actions.className = 'attach-actions';
+      var cancel = document.createElement('button');
+      cancel.className = 'attach-btn'; cancel.type = 'button';
+      cancel.setAttribute('aria-label', 'Batalkan unggahan ' + file.name);
+      cancel.innerHTML = icon('x');
+      cancel.addEventListener('click', function(){ removeFile(file, li); });
+      actions.appendChild(cancel);
+      li.appendChild(tile); li.appendChild(body); li.appendChild(actions);
+      list.appendChild(li);
+      if (O && O.appear) O.appear(li, {kind: 'dl', glow: false});
+      var pct = 0;
+      var t = setInterval(function(){
+        pct = Math.min(100, pct + 20);
+        meta.textContent = 'Mengunggah · ' + pct + '%';
+        bar.setAttribute('aria-valuenow', String(pct));
+        fill.style.width = pct + '%';
+        if (pct >= 100){
+          clearInterval(t);
+          finishRow(li, file);
+        }
+      }, 120);
+    }
+    function receive(incoming){
+      if (locked) return;
+      var accepted = 0, rejected = 0, firstMsg = '';
+      Array.prototype.forEach.call(incoming, function(f){
+        var ext = extOf(f.name);
+        if (ACCEPT.indexOf(ext) < 0){
+          rejected++;
+          if (!firstMsg) firstMsg = f.name + ' bukan jenis yang diterima.';
+        } else if (f.size > MAX_BYTES){
+          rejected++;
+          if (!firstMsg) firstMsg = f.name + ' terlalu besar (maks 10 MB).';
+        } else {
+          accepted++;
+          var rec = {name: f.name, size: f.size};
+          files.push(rec);
+          addUploadingRow(rec);
+        }
+      });
+      if (rejected){
+        showErr(firstMsg);
+        renderStatus(rejected, accepted);
+      } else if (accepted){
+        clearErr();
+        renderStatus(0);
+      }
+    }
+
+    function openPicker(){
+      if (locked) return;
+      input.click();
+    }
+    zone.addEventListener('click', function(e){
+      if (e.target.closest('.drop-pick')) return;
+      openPicker();
+    });
+    if (pick) pick.addEventListener('click', function(e){
+      e.stopPropagation();
+      openPicker();
+    });
+    zone.addEventListener('keydown', function(e){
+      if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('.drop-pick')){
+        e.preventDefault();
+        openPicker();
+      }
+    });
+    input.addEventListener('change', function(){
+      receive(input.files);
+      input.value = '';
+    });
+    zone.addEventListener('dragenter', function(e){
+      if (locked) return;
+      e.preventDefault();
+      dragDepth++;
+      zone.classList.add('is-over');
+    });
+    zone.addEventListener('dragover', function(e){
+      if (locked) return;
+      e.preventDefault();
+    });
+    zone.addEventListener('dragleave', function(){
+      if (locked) return;
+      dragDepth = Math.max(0, dragDepth - 1);
+      if (!dragDepth) zone.classList.remove('is-over');
+    });
+    zone.addEventListener('drop', function(e){
+      if (locked) return;
+      e.preventDefault();
+      dragDepth = 0;
+      zone.classList.remove('is-over');
+      receive(e.dataTransfer.files);
+    });
+
+    list.addEventListener('click', function(e){
+      var rm = e.target.closest('[data-act="rm"]');
+      if (!rm) return;
+      var li = rm.closest('.attach');
+      var file = null;
+      files.forEach(function(f){ if (f.name === rm.getAttribute('data-name')) file = f; });
+      if (file) removeFile(file, li);
+    });
+    if (!locked) renderStatus(0);
+  }
+
+  init('dz1', {files: [
+    {name: 'Ringkasan riset pengguna.pdf', size: 2516582},
+    {name: 'Mockup papan.png', size: 655360}
+  ]});
+  init('dz2', {files: []});
+  init('dz3', {files: []});
+  init('dz4', {files: []});
+  init('dz5', {files: []});
+})();
+</script>
+</body>
+</html>

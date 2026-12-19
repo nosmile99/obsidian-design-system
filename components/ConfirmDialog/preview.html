@@ -1,0 +1,176 @@
+<!-- @dsCard group="Feedback" height=1400 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>ConfirmDialog</title>
+<style>
+  .cf-pad{padding:20px}
+  .cf-pad + .cf-pad{margin-top:16px}
+  .cf-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .cf-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  .cf-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:12px 0 0}
+  .cf-demo{display:flex;gap:8px;align-items:center;margin:16px 0 0}
+  .cf-stage{position:relative;margin-top:16px;border:1px solid var(--line,#ffffff14);
+    border-radius:var(--radius-12,12px);overflow:hidden;background:var(--bg,#08090c)}
+  .confirm-wrap{position:fixed;inset:0;z-index:var(--z-layer,70);display:flex;
+    align-items:center;justify-content:center;padding:16px}
+  .cf-stage .confirm-wrap{position:relative;inset:auto;z-index:auto;padding:28px 16px}
+  .confirm-backdrop{position:absolute;inset:0;background:var(--backdrop,#040508bd)}
+  .confirm{position:relative;width:min(420px,100%);padding:24px;
+    border-radius:var(--radius-18,18px);box-shadow:var(--shadow-modal)}
+  .confirm-ic{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--fill,#ffffff0a);border:1px solid var(--line-strong,#ffffff1a);
+    border-radius:var(--radius-10,10px);color:var(--muted,#9a9dab)}
+  .confirm-ic .ic{width:20px;height:20px}
+  .confirm-danger .confirm-ic{border-color:var(--danger-line,#f8717159);color:var(--danger,#fca5a5)}
+  .confirm-title{font:600 16px/1.45 var(--font-display);color:var(--text,#f4f4f6);margin:14px 0 0}
+  .confirm-title:first-child{margin-top:0}
+  .confirm-body{font:400 14px/1.45 var(--font-body);color:var(--muted,#9a9dab);margin:8px 0 0}
+  .confirm-body strong{font-weight:600;color:var(--text-soft,#d5d7df)}
+  .confirm-type{margin-top:16px}
+  .confirm-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+  .confirm-actions button:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .confirm-actions button:disabled{opacity:.45;cursor:not-allowed}
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface cf-pad">
+  <span class="cf-cap">Hapus · destruktif, fokus awal di Batal</span>
+  <div class="cf-stage">
+    <div class="confirm-wrap" id="cfWrap1">
+      <div class="confirm-backdrop" id="cfBack1"></div>
+      <div class="confirm confirm-danger v-obsidian-surface" id="cfDlg1" role="alertdialog" aria-modal="true" aria-labelledby="cfTitle1" aria-describedby="cfBody1">
+        <span class="confirm-ic" aria-hidden="true"><svg class="ic"><use href="#i-trash"/></svg></span>
+        <h2 class="confirm-title" id="cfTitle1">Hapus kartu ini</h2>
+        <p class="confirm-body" id="cfBody1">Kartu <strong>Migrasi database ke PostgreSQL 17</strong> dihapus dari Done. Tindakan ini tidak bisa dibatalkan.</p>
+        <div class="confirm-actions">
+          <button type="button" class="btn-2" id="cfCancel1">Batal</button>
+          <button type="button" class="btn-2 danger" id="cfOk1"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg>Hapus kartu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cf-demo">
+    <button type="button" class="btn-2 btn-sm" id="cfOpen1">Buka lagi</button>
+  </div>
+  <p class="cf-status" role="status"><span class="ml" id="cfStatus1"><span class="ml-cur">Status: Dialog tampil</span></span></p>
+  <p class="cf-note">Judul menyebut objeknya, tombol konfirmasi mengulang kata kerjanya, emas tidak dipakai untuk hapus. Escape dan klik latar sama dengan Batal.</p>
+</div>
+<div class="v-obsidian-surface cf-pad">
+  <span class="cf-cap">Arsipkan · bukan destruktif, konfirmasi emas</span>
+  <div class="cf-stage">
+    <div class="confirm-wrap" id="cfWrap2">
+      <div class="confirm-backdrop" id="cfBack2"></div>
+      <div class="confirm v-obsidian-surface" id="cfDlg2" role="alertdialog" aria-modal="true" aria-labelledby="cfTitle2" aria-describedby="cfBody2">
+        <span class="confirm-ic" aria-hidden="true"><svg class="ic"><use href="#i-checksq"/></svg></span>
+        <h2 class="confirm-title" id="cfTitle2">Arsipkan Sprint 14</h2>
+        <p class="confirm-body" id="cfBody2"><strong>24 kartu</strong> di Sprint 14 pindah ke arsip. Sprint bisa dibuka lagi dari pengaturan.</p>
+        <div class="confirm-actions">
+          <button type="button" class="btn-2" id="cfCancel2">Batal</button>
+          <button type="button" class="v-obsidian-btn" id="cfOk2">Arsipkan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cf-demo">
+    <button type="button" class="btn-2 btn-sm" id="cfOpen2">Buka lagi</button>
+  </div>
+  <p class="cf-status" role="status"><span class="ml" id="cfStatus2"><span class="ml-cur">Status: Dialog tampil</span></span></p>
+  <p class="cf-note">Yang bisa dibuka lagi boleh emas: emas adalah cahaya untuk aksi utama, bukan cat untuk hapus.</p>
+</div>
+<div class="v-obsidian-surface cf-pad">
+  <span class="cf-cap">Ketik nama · tidak bisa kembali</span>
+  <div class="cf-stage">
+    <div class="confirm-wrap" id="cfWrap3">
+      <div class="confirm-backdrop" id="cfBack3"></div>
+      <div class="confirm confirm-danger v-obsidian-surface" id="cfDlg3" role="alertdialog" aria-modal="true" aria-labelledby="cfTitle3" aria-describedby="cfBody3">
+        <span class="confirm-ic" aria-hidden="true"><svg class="ic"><use href="#i-trash"/></svg></span>
+        <h2 class="confirm-title" id="cfTitle3">Hapus workspace</h2>
+        <p class="confirm-body" id="cfBody3">Workspace <strong>Kasir Pro</strong> beserta semua papan dan kartunya dihapus permanen.</p>
+        <div class="field confirm-type">
+          <label class="m-lab" for="cfInput3">Ketik Kasir Pro untuk melanjutkan</label>
+          <input class="inp" id="cfInput3" type="text" autocomplete="off" placeholder="Kasir Pro">
+        </div>
+        <div class="confirm-actions">
+          <button type="button" class="btn-2" id="cfCancel3">Batal</button>
+          <button type="button" class="btn-2 danger" id="cfOk3" disabled><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg>Hapus workspace</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cf-demo">
+    <button type="button" class="btn-2 btn-sm" id="cfOpen3">Buka lagi</button>
+  </div>
+  <p class="cf-status" role="status"><span class="ml" id="cfStatus3"><span class="ml-cur">Status: Menunggu nama yang sama persis</span></span></p>
+  <p class="cf-note">Gesekan ini hanya untuk yang tidak bisa kembali. Hapus biasa tidak pernah meminta ketikan.</p>
+</div>
+</div>
+
+<script>
+(function(){
+  var O = window.Obsidian || null;
+
+  function setStatus(id, text){
+    var host = document.getElementById(id);
+    if (!host) return;
+    var inner = host.querySelector('.ml');
+    if (O && O.morph && inner) O.morph(inner, text, true);
+    else host.textContent = text;
+  }
+
+  function wire(n, opts){
+    var wrap = document.getElementById('cfWrap' + n);
+    var dlg = document.getElementById('cfDlg' + n);
+    var openBtn = document.getElementById('cfOpen' + n);
+    var cancelBtn = document.getElementById('cfCancel' + n);
+    var okBtn = document.getElementById('cfOk' + n);
+    var back = document.getElementById('cfBack' + n);
+    var input = opts.input ? document.getElementById(opts.input) : null;
+
+    function focusables(){
+      var els = dlg.querySelectorAll('button:not([disabled]), input');
+      return Array.prototype.slice.call(els);
+    }
+    function open(){
+      wrap.hidden = false;
+      if (O && O.appear) O.appear(dlg);
+      (input || cancelBtn).focus();
+      setStatus('cfStatus' + n, opts.openStatus);
+    }
+    function close(status){
+      wrap.hidden = true;
+      setStatus('cfStatus' + n, status);
+      openBtn.focus();
+    }
+    openBtn.addEventListener('click', open);
+    cancelBtn.addEventListener('click', function(){ close(opts.cancelStatus); });
+    back.addEventListener('click', function(){ close(opts.cancelStatus); });
+    okBtn.addEventListener('click', function(){
+      if (okBtn.disabled) return;
+      close(opts.okStatus);
+    });
+    dlg.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') { close(opts.cancelStatus); return; }
+      if (e.key !== 'Tab') return;
+      var els = focusables();
+      if (!els.length) return;
+      var first = els[0], last = els[els.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    if (input) {
+      input.addEventListener('input', function(){
+        var match = input.value.trim() === opts.expect;
+        okBtn.disabled = !match;
+        setStatus('cfStatus' + n, match ? 'Status: Nama sama, hapus aktif' : opts.openStatus);
+      });
+    }
+  }
+
+  wire(1, { openStatus: 'Status: Dialog tampil', cancelStatus: 'Status: Dibatalkan, kartu tetap di Done', okStatus: 'Status: Kartu dihapus' });
+  wire(2, { openStatus: 'Status: Dialog tampil', cancelStatus: 'Status: Dibatalkan, sprint tetap aktif', okStatus: 'Status: Sprint 14 diarsipkan' });
+  wire(3, { input: 'cfInput3', expect: 'Kasir Pro', openStatus: 'Status: Menunggu nama yang sama persis', cancelStatus: 'Status: Dibatalkan, workspace tetap ada', okStatus: 'Status: Workspace dihapus' });
+})();
+</script>
+</body>
+</html>

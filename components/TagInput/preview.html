@@ -1,0 +1,222 @@
+<!-- @dsCard group="Form" height=1200 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>TagInput</title>
+<style>
+  .ti-pad{padding:20px}
+  .ti-pad + .ti-pad{margin-top:16px}
+  .ti-sec{display:grid;gap:10px}
+  .ti-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .ti-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  .ti-row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+  .field-label{display:block;font:700 12px/1.45 var(--font-body);letter-spacing:.02em;color:var(--muted,#9a9dab)}
+  .tag-input{display:grid;gap:6px;min-width:280px;flex:1}
+  .tag-box{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:38px;padding:5px 6px;
+    border-radius:10px;border:1px solid var(--line-strong,#ffffff1a);background:var(--fill,#ffffff0a);cursor:text}
+  .tag-box:hover{background:var(--fill-hover,#ffffff1a)}
+  .tag-box:focus-within{border-color:var(--focus-line,#e5c15880)}
+  .tag-box .tag{gap:0;padding-right:4px}
+  .tag-x{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:4px;
+    padding:0;border:0;border-radius:6px;background:transparent;color:var(--muted,#9a9dab);cursor:pointer}
+  .tag-x:hover{color:var(--danger,#fca5a5)}
+  .tag-x:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .tag-x .ic{width:12px;height:12px}
+  @keyframes tag-pop{from{transform:scale(.9);opacity:.6}to{transform:scale(1);opacity:1}}
+  .tag.is-new{animation:tag-pop var(--dl-dur,161ms) var(--v-ease,cubic-bezier(.25,1.08,.35,1))}
+  .tag-type{flex:1;min-width:120px;height:26px;padding:0 6px;border:0;outline:0;background:transparent;
+    font:400 14px/1.45 var(--font-body);color:var(--text,#f4f4f6)}
+  .tag-type::placeholder{color:var(--faint,#8d909e)}
+  .tag-type:disabled{cursor:not-allowed}
+  .tag-hint{display:flex;justify-content:space-between;align-items:center;gap:12px;
+    font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .tag-hint .tag-count{white-space:nowrap}
+  .field-err-wrap{min-height:18px}
+  .field-err{font:600 12px/1.45 var(--font-body);color:var(--danger,#fca5a5)}
+  .tag-input.is-err .tag-box{border-color:var(--error-line,#f87171b3);box-shadow:0 0 0 3px #f871711f}
+  .tag-input.is-disabled .tag-box{color:var(--muted,#9a9dab);cursor:not-allowed}
+  .tag-input.is-disabled .tag-box:hover{background:var(--fill,#ffffff0a)}
+  .tag-input.is-disabled .tag-box .tag{opacity:.6}
+  .tag-input.is-disabled .tag-x{display:none}
+  .tag-input.is-disabled .tag-type{cursor:not-allowed}
+  .ti-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .ti-status b{color:var(--text,#f4f4f6);font-weight:600}
+  @media (prefers-reduced-motion: reduce){
+    .tag.is-new{animation:none}
+  }
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface ti-pad">
+  <div class="ti-sec">
+    <span class="ti-cap">Kartu · tiga label</span>
+    <div class="ti-row">
+      <div class="tag-input" id="ti1">
+        <label class="field-label" id="ti1Lab">Label</label>
+        <div class="tag-box" id="ti1Box" role="group" aria-labelledby="ti1Lab">
+          <span class="tags" id="ti1Tags" role="list" aria-label="Label kartu"></span>
+          <input class="tag-type" id="ti1Type" type="text" placeholder="Tambah label" aria-label="Tambah label" autocomplete="off">
+        </div>
+        <div class="tag-hint"><span id="ti1Hint">Enter menambah · Backspace menghapus label terakhir</span><span class="tag-count" id="ti1Count" role="status">3 label</span></div>
+        <div class="field-err-wrap"></div>
+      </div>
+    </div>
+    <p class="ti-status" id="ti1Status" role="status">Label: <b>Desain, Riset, Docs</b></p>
+  </div>
+  <p class="ti-note">Ketik kata lalu Enter atau koma untuk menambah label; tiap kata membawa nadanya sendiri. Klik di mana saja di dalam kotak untuk mengetik lagi.</p>
+</div>
+<div class="v-obsidian-surface ti-pad">
+  <div class="ti-sec">
+    <span class="ti-cap">Kartu · kosong</span>
+    <div class="ti-row">
+      <div class="tag-input" id="ti2">
+        <label class="field-label" id="ti2Lab">Label</label>
+        <div class="tag-box" id="ti2Box" role="group" aria-labelledby="ti2Lab">
+          <span class="tags" id="ti2Tags" role="list" aria-label="Label kartu"></span>
+          <input class="tag-type" id="ti2Type" type="text" placeholder="Tambah label" aria-label="Tambah label" autocomplete="off">
+        </div>
+        <div class="tag-hint"><span id="ti2Hint">Enter menambah · Backspace menghapus label terakhir</span><span class="tag-count" id="ti2Count" role="status">Belum ada label</span></div>
+        <div class="field-err-wrap"></div>
+      </div>
+    </div>
+    <p class="ti-status" id="ti2Status" role="status">Belum ada label.</p>
+  </div>
+  <p class="ti-note">Kotak kosong menunjukkan placeholder; label pertama yang ditambahkan langsung mengambil nadanya dari kata itu.</p>
+</div>
+<div class="v-obsidian-surface ti-pad">
+  <div class="ti-sec">
+    <span class="ti-cap">Galat · nonaktif</span>
+    <div class="ti-row">
+      <div class="tag-input is-err" id="ti3">
+        <label class="field-label" id="ti3Lab">Label</label>
+        <div class="tag-box" id="ti3Box" role="group" aria-labelledby="ti3Lab">
+          <span class="tags" id="ti3Tags" role="list" aria-label="Label kartu"></span>
+          <input class="tag-type" id="ti3Type" type="text" placeholder="Tambah label" aria-label="Tambah label" autocomplete="off">
+        </div>
+        <div class="tag-hint"><span id="ti3Hint">Enter menambah · Backspace menghapus label terakhir</span><span class="tag-count" id="ti3Count" role="status">Belum ada label</span></div>
+        <div class="field-err-wrap"><span class="field-err">Tambah minimal satu label.</span></div>
+      </div>
+      <div class="tag-input is-disabled" id="ti4">
+        <label class="field-label" id="ti4Lab">Label</label>
+        <div class="tag-box" id="ti4Box" role="group" aria-labelledby="ti4Lab">
+          <span class="tags" id="ti4Tags" role="list" aria-label="Label kartu"></span>
+          <input class="tag-type" id="ti4Type" type="text" placeholder="Tambah label" aria-label="Tambah label" autocomplete="off" disabled>
+        </div>
+        <div class="tag-hint"><span>Terkunci · butuh paket tim</span><span class="tag-count" role="status">2 label</span></div>
+        <div class="field-err-wrap"></div>
+      </div>
+    </div>
+  </div>
+  <p class="ti-note">Galat memakai pola Input: garis merah di kotak dan pesan di bawah, dalam bungkus tinggi tetap supaya formulir tidak melompat; menambah satu label menghapus galatnya. Yang nonaktif menyembunyikan tombol hapus dan tidak menerima ketikan.</p>
+</div>
+</div>
+
+<script>
+(function(){
+  var O = window.Obsidian || null;
+  var MAX = 8;
+  var TONES = ['tone-dev', 'tone-desain', 'tone-riset', 'tone-konten', 'tone-docs'];
+  var KNOWN = {dev: 'tone-dev', desain: 'tone-desain', riset: 'tone-riset', konten: 'tone-konten', docs: 'tone-docs'};
+
+  function icon(name){
+    return (O && O.icon) ? O.icon(name) : '';
+  }
+  function toneFor(word){
+    var key = word.toLowerCase();
+    if (KNOWN[key]) return KNOWN[key];
+    var sum = 0;
+    for (var i = 0; i < key.length; i++) sum += key.charCodeAt(i);
+    return TONES[sum % TONES.length];
+  }
+
+  function init(rootId, opts){
+    var root = document.getElementById(rootId);
+    var box = document.getElementById(rootId + 'Box');
+    var tagsEl = document.getElementById(rootId + 'Tags');
+    var type = document.getElementById(rootId + 'Type');
+    var hint = document.getElementById(rootId + 'Hint');
+    var count = document.getElementById(rootId + 'Count');
+    var status = document.getElementById(rootId + 'Status');
+    var tags = (opts.tags || []).slice();
+    var locked = root.classList.contains('is-disabled');
+    var hintBase = hint ? hint.textContent : '';
+    var hintTimer = null;
+
+    function sayHint(text){
+      if (!hint) return;
+      hint.textContent = text;
+      if (hintTimer) clearTimeout(hintTimer);
+      hintTimer = setTimeout(function(){ hint.textContent = tags.length >= MAX ? 'Maksimal 8 label.' : hintBase; }, 1600);
+    }
+    function render(newWord){
+      tagsEl.innerHTML = '';
+      tags.forEach(function(word){
+        var chip = document.createElement('span');
+        chip.className = 'tag ' + toneFor(word);
+        chip.setAttribute('role', 'listitem');
+        if (word === newWord) chip.classList.add('is-new');
+        chip.appendChild(document.createTextNode(word));
+        var x = document.createElement('button');
+        x.className = 'tag-x';
+        x.type = 'button';
+        x.setAttribute('aria-label', 'Hapus label ' + word);
+        x.innerHTML = icon('x');
+        x.querySelector('.ic, svg') && x.querySelector('.ic, svg').setAttribute('aria-hidden', 'true');
+        x.addEventListener('click', function(e){
+          e.stopPropagation();
+          remove(word);
+          type.focus();
+        });
+        chip.appendChild(x);
+        tagsEl.appendChild(chip);
+      });
+      if (count) count.textContent = tags.length ? tags.length + ' label' : 'Belum ada label';
+      if (status) status.innerHTML = tags.length ? 'Label: <b>' + tags.join(', ') + '</b>' : 'Belum ada label.';
+      type.disabled = locked || tags.length >= MAX;
+      if (hint && !hintTimer) hint.textContent = tags.length >= MAX ? 'Maksimal 8 label.' : hintBase;
+    }
+    function add(word){
+      word = (word || '').trim();
+      if (!word) return;
+      var dup = tags.some(function(t){ return t.toLowerCase() === word.toLowerCase(); });
+      if (dup){ sayHint(word + ' sudah ada.'); return; }
+      if (tags.length >= MAX){ sayHint('Maksimal 8 label.'); return; }
+      tags.push(word);
+      root.classList.remove('is-err');
+      var err = root.querySelector('.field-err');
+      if (err) err.remove();
+      type.value = '';
+      render(word);
+    }
+    function remove(word){
+      tags = tags.filter(function(t){ return t !== word; });
+      render(null);
+    }
+
+    box.addEventListener('click', function(e){
+      if (!e.target.closest('.tag-x')) type.focus();
+    });
+    type.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ','){
+        e.preventDefault();
+        add(type.value);
+      } else if (e.key === 'Backspace' && !type.value && tags.length){
+        e.preventDefault();
+        remove(tags[tags.length - 1]);
+        type.focus();
+      } else if (e.key === 'Escape'){
+        type.value = '';
+      }
+    });
+
+    render(null);
+  }
+
+  init('ti1', {tags: ['Desain', 'Riset', 'Docs']});
+  init('ti2', {tags: []});
+  init('ti3', {tags: []});
+  init('ti4', {tags: ['Desain', 'Riset']});
+})();
+</script>
+</body>
+</html>

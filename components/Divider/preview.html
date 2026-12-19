@@ -1,0 +1,77 @@
+<!-- @dsCard group="Layout" height=780 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Divider</title>
+<style>
+  .dv-pad{padding:20px}
+  .dv-pad + .dv-pad{margin-top:16px}
+  .dv-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .dv-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  .dv-title{font:600 14px/1.35 var(--font-body);color:var(--text,#f4f4f6);margin:0}
+  .dv-body{font:400 14px/1.45 var(--font-body);color:var(--text-soft,#d5d7df);margin:0}
+  .dv-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .dv-meta{font:400 11.5px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:0}
+  .dv-stack{display:grid;gap:16px}
+  .dv-row{display:flex;align-items:center;gap:12px}
+  .divider{border:0;border-top:1px solid var(--line,#ffffff14);margin:0;width:100%}
+  .divider-gold{border-top-color:var(--surface-line,#e5c15840)}
+  .divider-label{display:flex;align-items:center;gap:12px}
+  .divider-label .divider-line{flex:1;border-top:1px solid var(--line,#ffffff14)}
+  .divider-label.divider-gold .divider-line{border-top-color:var(--surface-line,#e5c15840)}
+  .divider-text{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e);white-space:nowrap}
+  .divider-v{width:1px;align-self:stretch;border:0;border-left:1px solid var(--line,#ffffff14);margin:0}
+  .divider-v.divider-gold{border-left-color:var(--surface-line,#e5c15840)}
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface dv-pad">
+  <span class="dv-cap">Antar bagian · garis biasa</span>
+  <div class="dv-stack" style="margin-top:12px">
+    <p class="dv-title">Ringkasan sprint</p>
+    <hr class="divider" id="dvPlain">
+    <p class="dv-body">Sprint 14 berjalan sesuai rencana. Dua kartu pindah ke Done minggu ini, satu kartu tertahan di Blocked menunggu sertifikat produksi.</p>
+    <hr class="divider">
+    <div class="dv-foot">
+      <p class="dv-meta">12 NOV · 2–13 NOV 2026</p>
+      <button type="button" class="btn-2 btn-sm">Lihat papan</button>
+    </div>
+  </div>
+  <p class="dv-note">Satu garis memisahkan judul, isi, dan kaki. Jaraknya datang dari gap tumpukan, bukan dari garisnya.</p>
+</div>
+<div class="v-obsidian-surface dv-pad">
+  <span class="dv-cap">Berlabel · garis berkata</span>
+  <div class="dv-stack" style="margin-top:12px">
+    <p class="dv-body">Masuk dengan akun tim, atau lanjutkan sebagai tamu.</p>
+    <div class="divider divider-label" role="separator" id="dvLabel"><span class="divider-line" aria-hidden="true"></span><span class="divider-text">Atau</span><span class="divider-line" aria-hidden="true"></span></div>
+    <p class="dv-body">Sebagai tamu kamu bisa melihat papan, tapi tidak bisa memindah kartu.</p>
+    <div class="divider divider-label" role="separator"><span class="divider-line" aria-hidden="true"></span><span class="divider-text">Lanjutan</span><span class="divider-line" aria-hidden="true"></span></div>
+    <p class="dv-body">Perubahan tamu tidak tersimpan. Masuk untuk menyimpan.</p>
+  </div>
+  <p class="dv-note">Labelnya satu kata overline. Garisnya disembunyikan dari pembaca layar, hanya katanya yang dibaca.</p>
+</div>
+<div class="v-obsidian-surface dv-pad">
+  <span class="dv-cap">Emas · satu garis besar</span>
+  <div class="dv-stack" style="margin-top:12px">
+    <p class="dv-title">Peluncuran <em style="color:var(--accent,#e5c158)">Kasir Pro</em></p>
+    <hr class="divider divider-gold" id="dvGold">
+    <p class="dv-body">Satu garis emas di bawah judul halaman. Garis kecil di bawahnya tetap garis biasa.</p>
+    <div class="divider divider-label divider-gold" role="separator" id="dvGoldLabel"><span class="divider-line" aria-hidden="true"></span><span class="divider-text">Selengkapnya</span><span class="divider-line" aria-hidden="true"></span></div>
+    <p class="dv-body">Rincian jadwal, pemilik, dan risiko ada di bawah garis ini.</p>
+  </div>
+  <p class="dv-note">Emas hanya untuk garis besar. Satu garis emas per tampilan, tidak lebih.</p>
+</div>
+<div class="v-obsidian-surface dv-pad">
+  <span class="dv-cap">Vertikal · antar kelompok</span>
+  <div class="dv-row" style="margin-top:12px" id="dvToolbar">
+    <button type="button" class="btn-2 btn-sm">Filter</button>
+    <span class="divider divider-v" role="separator" aria-orientation="vertical" aria-hidden="true"></span>
+    <button type="button" class="btn-2 btn-sm">Urutkan</button>
+    <span class="divider divider-v" role="separator" aria-orientation="vertical" aria-hidden="true"></span>
+    <button type="button" class="btn-2 btn-sm">Tampilan</button>
+  </div>
+  <p class="dv-note">Garis vertikal memisahkan kelompok tombol dalam satu baris. Tingginya mengikuti barisnya.</p>
+</div>
+</div>
+</body>
+</html>

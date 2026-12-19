@@ -1,0 +1,141 @@
+<!-- @dsCard group="Data" height=1100 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>PropertyList</title>
+<style>
+  .pl-pad{padding:20px}
+  .pl-pad + .pl-pad{margin-top:16px}
+  .pl-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .pl-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  .pl-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:12px 0 0}
+  .pl-narrow{max-width:260px;margin-top:8px}
+  .props{margin:8px 0 0}
+  .pv{margin:0;font:400 13px/1.45 var(--font-body);color:var(--text-soft,#d5d7df)}
+  .pk .ic{width:14px;height:14px;color:var(--faint,#8d909e)}
+  .pv-empty{color:var(--faint,#8d909e)}
+  .pv-mono{font-family:var(--font-mono);font-size:12.5px}
+  .prop-copy{border:0;background:none;padding:2px 4px;cursor:pointer;
+    font:600 12px/1.45 var(--font-body);color:var(--gold-pale,#fde68a);border-radius:var(--radius-6,6px)}
+  .prop-copy:hover{color:var(--text,#f4f4f6)}
+  .prop-copy:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .props-lines .prop{border-bottom:1px solid var(--line,#ffffff14)}
+  .props-lines .prop:last-child{border-bottom:0}
+  .props-stack .prop{grid-template-columns:minmax(0,1fr);gap:2px;padding:5px 0;min-height:0}
+  .props-stack .pk{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .props-stack .pk .ic{display:none}
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface pl-pad">
+  <span class="pl-cap">Detail kartu · bentuk modal, tanpa garis</span>
+  <dl class="props" id="plCard">
+    <div class="prop">
+      <dt class="pk"><svg class="ic" aria-hidden="true"><use href="#i-status"/></svg>Status</dt>
+      <dd class="pv"><span class="pill tone-done">Done</span></dd>
+    </div>
+    <div class="prop">
+      <dt class="pk"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>Penanggung jawab</dt>
+      <dd class="pv"><span class="avatar" style="--h:42" aria-hidden="true">AU</span>Aulia</dd>
+    </div>
+    <div class="prop">
+      <dt class="pk"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Tenggat</dt>
+      <dd class="pv pv-mono">12 Nov 2026 · 20:58</dd>
+    </div>
+    <div class="prop">
+      <dt class="pk"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>Label</dt>
+      <dd class="pv"><span class="tag tone-dev">Dev</span><span class="tag tone-docs">Docs</span></dd>
+    </div>
+    <div class="prop">
+      <dt class="pk">ID kartu</dt>
+      <dd class="pv"><span class="pv-mono" id="plId">KRT-2481</span><button type="button" class="prop-copy" id="plCopy" aria-label="Salin ID kartu">Salin</button></dd>
+    </div>
+  </dl>
+  <p class="pl-status" role="status"><span class="ml" id="plStatus"><span class="ml-cur">Status: Belum ada yang disalin</span></span></p>
+  <p class="pl-note">Satu fakta per baris. Nilai mono untuk id dan tanggal, tombol Salin hanya untuk nilai yang ditempel ke tempat lain.</p>
+</div>
+<div class="v-obsidian-surface pl-pad">
+  <span class="pl-cap">Bertumpuk · panel sempit</span>
+  <div class="pl-narrow">
+  <dl class="props props-stack" id="plStack">
+    <div class="prop">
+      <dt class="pk">Workspace</dt>
+      <dd class="pv">Kasir Pro</dd>
+    </div>
+    <div class="prop">
+      <dt class="pk">Paket</dt>
+      <dd class="pv">Tim · 6 anggota</dd>
+    </div>
+    <div class="prop">
+      <dt class="pk">Dibuat</dt>
+      <dd class="pv pv-mono">2 Nov 2026</dd>
+    </div>
+    <div class="prop">
+      <dt class="pk">Total tagihan</dt>
+      <dd class="pv pv-mono">Rp 1.250.000</dd>
+    </div>
+  </dl>
+  </div>
+  <p class="pl-note">Markup yang sama, satu kelas berubah: label pindah ke atas nilai untuk panel di bawah 300px.</p>
+</div>
+<div class="v-obsidian-surface pl-pad">
+  <span class="pl-cap">Nilai kosong · daftar panjang bergaris</span>
+  <dl class="props props-lines" id="plLines">
+    <div class="prop">
+      <dt class="pk"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>Penanggung jawab</dt>
+      <dd class="pv pv-empty">Belum diatur</dd>
+    </div>
+    <div class="prop">
+      <dt class="pk"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Tenggat</dt>
+      <dd class="pv pv-empty">Belum diatur</dd>
+    </div>
+    <div class="prop">
+      <dt class="pk">Sprint</dt>
+      <dd class="pv">Sprint 14</dd>
+    </div>
+    <div class="prop">
+      <dt class="pk">Estimasi</dt>
+      <dd class="pv pv-mono">3 poin</dd>
+    </div>
+  </dl>
+  <p class="pl-note">Baris kosong tetap tampil dengan "Belum diatur", supaya bentuk daftarnya tidak berubah saat nilai datang.</p>
+</div>
+</div>
+
+<script>
+(function(){
+  var O = window.Obsidian || null;
+  var btn = document.getElementById('plCopy');
+  var status = document.getElementById('plStatus');
+  var timer = null;
+
+  function setStatus(text){
+    var inner = status.querySelector('.ml') || status;
+    if (O && O.morph && status.querySelector('.ml-cur')) O.morph(status, text, true);
+    else status.textContent = text;
+  }
+
+  btn.addEventListener('click', function(){
+    var value = document.getElementById('plId').textContent.trim();
+    function done(){
+      btn.textContent = 'Disalin';
+      setStatus('Status: ID kartu disalin · ' + value);
+      clearTimeout(timer);
+      timer = setTimeout(function(){ btn.textContent = 'Salin'; }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(done, done);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = value;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+      done();
+    }
+  });
+})();
+</script>
+</body>
+</html>

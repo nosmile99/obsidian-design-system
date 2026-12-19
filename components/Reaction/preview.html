@@ -1,0 +1,250 @@
+<!-- @dsCard group="Feedback" height=720 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Reaction</title>
+<style>
+  .rx-pad{padding:20px}
+  .rx-pad + .rx-pad{margin-top:16px}
+  .rx-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .rx-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  .rx-title{font:600 14px/1.35 var(--font-body);color:var(--text,#f4f4f6);margin:0 0 12px}
+  .rx-meta{font:400 11.5px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:0 0 12px}
+  .reacts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .react{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+    border:1px solid var(--line-chip,#ffffff1f);background:var(--fill,#ffffff0a);color:var(--text-dim,#c7c9d3);
+    font:600 12px/1.45 var(--font-body);cursor:pointer;
+    transition:border-color var(--dl-dur,161ms) var(--v-ease,cubic-bezier(.25,1.08,.35,1)),background-color var(--dl-dur,161ms) var(--v-ease,cubic-bezier(.25,1.08,.35,1)),color var(--dl-dur,161ms) var(--v-ease,cubic-bezier(.25,1.08,.35,1))}
+  .react:hover{border-color:var(--item-hover-line,#e5c15866);background:var(--item-hover-fill,#e5c1580f);color:var(--text,#f4f4f6)}
+  .react .ic{width:14px;height:14px}
+  .react-count{font:600 12px/1.45 var(--font-mono)}
+  .react.is-mine{background:linear-gradient(135deg,var(--gold-light,#f0d27a),var(--gold-deep,#c99e32));border-color:var(--gold-edge,#fff3c999);color:var(--on-gold,#0d0e12)}
+  .react.is-mine:hover{background:linear-gradient(135deg,var(--gold-light,#f0d27a),var(--gold-deep,#c99e32));border-color:var(--gold-edge,#fff3c999);color:var(--on-gold,#0d0e12)}
+  .react.is-mine .ic{fill:currentColor}
+  .react:focus-visible,.react-add:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .react-add{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+    border:1px dashed var(--line-chip,#ffffff1f);background:transparent;color:var(--muted,#9a9dab);
+    font:600 12px/1.45 var(--font-body);cursor:pointer;
+    transition:border-color var(--dl-dur,161ms) var(--v-ease,cubic-bezier(.25,1.08,.35,1)),color var(--dl-dur,161ms) var(--v-ease,cubic-bezier(.25,1.08,.35,1))}
+  .react-add:hover{border-color:var(--item-hover-line,#e5c15866);color:var(--text,#f4f4f6)}
+  .react-add .ic{width:14px;height:14px}
+  .react-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:10px 0 0}
+  .react-menu{min-width:180px}
+  .react-menu .menu-item .ic{color:var(--muted,#9a9dab)}
+  .react-menu .menu-item.is-mine .ic:first-child{color:var(--text,#f4f4f6)}
+  .reacts.is-disabled .react,.reacts.is-disabled .react-add{cursor:not-allowed}
+  .react:disabled,.react-add:disabled{opacity:1}
+  .reacts.is-disabled .react{color:var(--muted,#9a9dab)}
+  .reacts.is-disabled .react:hover{border-color:var(--line-chip,#ffffff1f);background:var(--fill,#ffffff0a);color:var(--muted,#9a9dab)}
+  @media (prefers-reduced-motion: reduce){
+    .react,.react-add{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface rx-pad">
+  <span class="rx-cap">Komentar · 2 reaksi</span>
+  <div style="margin-top:12px">
+    <div class="cm" style="grid-template-columns:28px minmax(0,1fr)">
+      <span class="avatar" style="--h:42" title="Aulia" aria-hidden="true">AU</span>
+      <div class="cm-main">
+        <div class="cm-bubble v-obsidian-item">
+          <div class="cm-meta"><strong>Aulia</strong><time>09:40</time></div>
+          <p>Skenario uji refund di sandbox sudah siap. Tinggal tunggu sertifikat produksi keluar Kamis.</p>
+        </div>
+        <div class="reacts" id="rx1"></div>
+        <p class="react-status" id="rx1Status" role="status"></p>
+      </div>
+    </div>
+  </div>
+  <p class="rx-note">Suka sudah punyamu; klik Setuju menambahkan reaksimu, klik Suka melepasnya.</p>
+</div>
+<div class="v-obsidian-surface rx-pad">
+  <span class="rx-cap">Kartu · tambah reaksi</span>
+  <p class="rx-title" style="margin-top:12px">Migrasi database ke PostgreSQL 17</p>
+  <p class="rx-meta">12 NOV · 1/4 · 2 KOMENTAR</p>
+  <div class="reacts" id="rx2"></div>
+  <p class="react-status" id="rx2Status" role="status"></p>
+  <p class="rx-note">Belum ada reaksi. "Tambah reaksi" membuka menu dua jenis; memilih satu menambahkannya sebagai reaksimu.</p>
+</div>
+<div class="v-obsidian-surface rx-pad">
+  <span class="rx-cap">Nonaktif</span>
+  <p class="rx-title" style="margin-top:12px">Riset pengguna</p>
+  <div class="reacts is-disabled" id="rx3"></div>
+  <p class="react-status" id="rx3Status" role="status"></p>
+  <p class="rx-note">Terkunci · butuh paket tim. Baris nonaktif tidak bisa diklik dan tidak membuka menu.</p>
+</div>
+</div>
+
+<script>
+(function(){
+  var O = window.Obsidian || null;
+  var KINDS = {
+    suka:   { id: 'suka',   icon: 'heart', label: 'Suka',   verb: 'menyukai' },
+    setuju: { id: 'setuju', icon: 'check', label: 'Setuju', verb: 'menyetujui' }
+  };
+  var KIND_ORDER = ['suka', 'setuju'];
+
+  function namesText(names){
+    if (names.length === 0) return '';
+    if (names.length === 1) return names[0];
+    if (names.length === 2) return names[0] + ' dan ' + names[1];
+    return names[0] + ', ' + names[1] + ', dan ' + (names.length - 2) + ' lainnya';
+  }
+  function statusText(state){
+    var parts = KIND_ORDER.filter(function (k) { return state[k] && state[k].count > 0; })
+      .map(function (k) { return state[k].count + ' ' + KINDS[k].label.toLowerCase(); });
+    return parts.length ? parts.join(' · ') : 'Belum ada reaksi';
+  }
+  function pillLabel(kind, r){
+    var names = namesText(r.names);
+    var tail = r.mine ? 'kamu sudah ' + KINDS[kind].verb : 'kamu belum ' + KINDS[kind].verb;
+    return KINDS[kind].label + ', ' + r.count + ' reaksi' + (names ? ', ' + names : '') + ', ' + tail;
+  }
+
+  function init(rootId, statusId, initial, disabled){
+    var root = document.getElementById(rootId);
+    var status = document.getElementById(statusId);
+    var state = {};
+    KIND_ORDER.forEach(function (k) {
+      if (initial[k]) state[k] = { count: initial[k].count, mine: !!initial[k].mine, names: initial[k].names.slice() };
+    });
+    var rollers = {};
+    var addBtn = null;
+    var openMenu = null;
+
+    function setStatus(next){
+      var ml = status.querySelector('.ml');
+      var cur = status.querySelector('.ml-cur');
+      if (O && O.morph && ml) O.morph(ml, next);
+      else if (cur) cur.textContent = next;
+      else status.textContent = next;
+    }
+    function renderStatus(){ setStatus(statusText(state)); }
+
+    function buildPill(kind){
+      var r = state[kind];
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'react' + (r.mine ? ' is-mine' : '');
+      b.setAttribute('data-kind', kind);
+      b.setAttribute('aria-pressed', r.mine ? 'true' : 'false');
+      b.setAttribute('aria-label', pillLabel(kind, r));
+      b.disabled = !!disabled;
+      b.innerHTML = (O ? O.icon(KINDS[kind].icon) : '') + '<span class="react-count roller font-mono-tech"></span>';
+      var host = b.querySelector('.react-count');
+      rollers[kind] = O ? O.Roller(host) : null;
+      if (rollers[kind]) rollers[kind].set(r.count);
+      else host.textContent = String(r.count);
+      b.addEventListener('click', function () { toggle(kind, b); });
+      return b;
+    }
+    function toggle(kind, btn){
+      if (disabled) return;
+      var r = state[kind];
+      r.mine = !r.mine;
+      r.count += r.mine ? 1 : -1;
+      if (r.mine) r.names.unshift('Kamu');
+      else r.names = r.names.filter(function (n) { return n !== 'Kamu'; });
+      if (r.count <= 0) {
+        delete state[kind];
+        delete rollers[kind];
+        var done = function () { if (btn.parentNode) btn.parentNode.removeChild(btn); renderStatus(); };
+        if (O && O.vanish) { O.vanish(btn, { kind: 'dl' }); setTimeout(done, 160); }
+        else done();
+        return;
+      }
+      btn.classList.toggle('is-mine', r.mine);
+      btn.setAttribute('aria-pressed', r.mine ? 'true' : 'false');
+      btn.setAttribute('aria-label', pillLabel(kind, r));
+      if (rollers[kind]) rollers[kind].set(r.count);
+      if (O && O.pop) O.pop(btn.querySelector('.ic'), 0, 1.4);
+      renderStatus();
+    }
+    function closeMenu(refocus){
+      if (!openMenu) return;
+      var m = openMenu;
+      openMenu = null;
+      if (m.parentNode) m.parentNode.removeChild(m);
+      if (addBtn) addBtn.setAttribute('aria-expanded', 'false');
+      if (refocus && addBtn) addBtn.focus();
+    }
+    function openAddMenu(){
+      if (disabled || openMenu) return;
+      var menu = document.createElement('div');
+      menu.className = 'menu v-obsidian-surface react-menu';
+      menu.setAttribute('role', 'menu');
+      menu.setAttribute('aria-label', 'Tambah reaksi');
+      KIND_ORDER.forEach(function (k) {
+        var mine = !!(state[k] && state[k].mine);
+        var item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'menu-item' + (mine ? ' is-mine' : '');
+        item.setAttribute('role', 'menuitem');
+        item.setAttribute('aria-label', KINDS[k].label + (mine ? ', sudah reaksimu' : ''));
+        item.innerHTML = (O ? O.icon(KINDS[k].icon) : '') + '<span>' + KINDS[k].label + '</span>' + (mine ? (O ? O.icon('check') : '') : '');
+        item.addEventListener('click', function (e) {
+          e.preventDefault();
+          closeMenu(true);
+          if (!state[k]) {
+            state[k] = { count: 1, mine: true, names: ['Kamu'] };
+            var pill = buildPill(k);
+            root.insertBefore(pill, addBtn);
+            if (O && O.appear) O.appear(pill, { kind: 'hb', glow: true });
+            renderStatus();
+          } else {
+            toggle(k, root.querySelector('.react[data-kind="' + k + '"]'));
+          }
+        });
+        menu.appendChild(item);
+      });
+      document.body.appendChild(menu);
+      if (O && O.popover) O.popover(menu, addBtn);
+      openMenu = menu;
+      addBtn.setAttribute('aria-expanded', 'true');
+      var first = menu.querySelector('.menu-item');
+      if (first) first.focus();
+    }
+
+    KIND_ORDER.forEach(function (k) {
+      if (state[k]) {
+        var pill = buildPill(k);
+        root.appendChild(pill);
+      }
+    });
+    addBtn = document.createElement('button');
+    addBtn.type = 'button';
+    addBtn.className = 'react-add';
+    addBtn.setAttribute('aria-haspopup', 'menu');
+    addBtn.setAttribute('aria-expanded', 'false');
+    addBtn.setAttribute('aria-label', 'Tambah reaksi');
+    addBtn.disabled = !!disabled;
+    addBtn.innerHTML = (O ? O.icon('plus') : '') + '<span>Tambah reaksi</span>';
+    addBtn.addEventListener('click', function () {
+      if (openMenu) closeMenu(false); else openAddMenu();
+    });
+    root.appendChild(addBtn);
+    renderStatus();
+
+    document.addEventListener('pointerdown', function (e) {
+      if (openMenu && !root.contains(e.target) && !openMenu.contains(e.target)) closeMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && openMenu) { e.preventDefault(); closeMenu(true); }
+    });
+    return { root: root, state: state };
+  }
+
+  init('rx1', 'rx1Status', {
+    suka:   { count: 3, mine: true,  names: ['Kamu', 'Aulia', 'Bagas'] },
+    setuju: { count: 2, mine: false, names: ['Dimas', 'Citra'] }
+  }, false);
+  init('rx2', 'rx2Status', {}, false);
+  init('rx3', 'rx3Status', {
+    suka:   { count: 2, mine: false, names: ['Aulia', 'Bagas'] },
+    setuju: { count: 1, mine: false, names: ['Citra'] }
+  }, true);
+})();
+</script>
+</body>
+</html>

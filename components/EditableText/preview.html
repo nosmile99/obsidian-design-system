@@ -1,0 +1,199 @@
+<!-- @dsCard group="Forms" height=780 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>EditableText</title>
+<style>
+  .et-pad{padding:20px}
+  .et-pad + .et-pad{margin-top:16px}
+  .et-sec{display:grid;gap:10px}
+  .et-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .et-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  .editable{display:inline-block;max-width:100%}
+  .edit-text{display:inline-block;padding:2px 6px;margin:-2px -6px;border:1px solid transparent;border-radius:8px;
+    font:600 14px/1.35 var(--font-body);color:var(--text,#f4f4f6);cursor:text;white-space:nowrap;overflow:hidden;
+    text-overflow:ellipsis;max-width:100%;vertical-align:middle;
+    transition:border-color var(--dl-dur,161ms) var(--v-ease,cubic-bezier(.25,1.08,.35,1)),background-color var(--dl-dur,161ms) var(--v-ease,cubic-bezier(.25,1.08,.35,1))}
+  .edit-text:hover{border-color:var(--item-hover-line,#e5c15866);background:var(--item-hover-fill,#e5c1580f)}
+  .edit-text:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .edit-text.is-empty{color:var(--faint,#8d909e);font-weight:400}
+  .edit-lg .edit-text{font:700 24px/1.25 var(--font-body);letter-spacing:-0.005em;padding:4px 8px;margin:-4px -8px}
+  .edit-display .edit-text{font:600 14px/1.45 var(--font-display);letter-spacing:0.01em}
+  .edit-inp{height:auto;padding:2px 6px;font:600 14px/1.35 var(--font-body);min-width:120px}
+  .edit-lg .edit-inp{font:700 24px/1.25 var(--font-body);letter-spacing:-0.005em;padding:4px 8px}
+  .edit-display .edit-inp{font:600 14px/1.45 var(--font-display);letter-spacing:0.01em}
+  .edit-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .edit-status b{color:var(--text,#f4f4f6);font-weight:600}
+  .editable.is-disabled .edit-text{color:var(--muted,#9a9dab);cursor:not-allowed}
+  .editable.is-disabled .edit-text:hover{border-color:transparent;background:transparent}
+  .editable.is-disabled .edit-text:focus-visible{outline:none}
+  @media (prefers-reduced-motion: reduce){
+    .edit-text{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface et-pad">
+  <div class="et-sec">
+    <span class="et-cap">Kartu · judul</span>
+    <div class="editable" id="et1">
+      <span class="edit-text" id="et1Text" role="button" tabindex="0" aria-label="Ubah judul kartu"><span class="ml"><span class="ml-cur">Migrasi database ke PostgreSQL 17</span></span></span>
+      <input class="inp edit-inp" id="et1Input" type="text" aria-label="Ubah judul kartu" hidden>
+    </div>
+    <span class="edit-status" id="et1Status" role="status">Judul: <b>Migrasi database ke PostgreSQL 17</b></span>
+  </div>
+  <p class="et-note">Klik judul kartu untuk mengubahnya di tempat; Enter menyimpan, Escape membatalkan, keluar dari kolom menyimpan.</p>
+</div>
+<div class="v-obsidian-surface et-pad">
+  <div class="et-sec">
+    <span class="et-cap">Modal · judul besar</span>
+    <div class="editable edit-lg" id="et2">
+      <span class="edit-text" id="et2Text" role="button" tabindex="0" aria-label="Ubah judul kartu"><span class="ml"><span class="ml-cur">Integrasi gateway pembayaran QRIS</span></span></span>
+      <input class="inp edit-inp" id="et2Input" type="text" aria-label="Ubah judul kartu" hidden>
+    </div>
+    <span class="edit-status" id="et2Status" role="status">Judul: <b>Integrasi gateway pembayaran QRIS</b></span>
+  </div>
+  <p class="et-note">Ukuran besar untuk judul di dalam modal detail; kolom edit memakai huruf dan jarak yang sama dengan judulnya.</p>
+</div>
+<div class="v-obsidian-surface et-pad">
+  <div class="et-sec">
+    <span class="et-cap">Kolom · judul kolom</span>
+    <div class="editable edit-display" id="et3">
+      <span class="edit-text" id="et3Text" role="button" tabindex="0" aria-label="Ubah judul kolom"><span class="ml"><span class="ml-cur">In Progress</span></span></span>
+      <input class="inp edit-inp" id="et3Input" type="text" aria-label="Ubah judul kolom" hidden>
+    </div>
+    <span class="edit-status" id="et3Status" role="status">Kolom: <b>In Progress</b></span>
+  </div>
+  <p class="et-note">Judul kolom memakai Space Grotesk; mengganti nama kolom tidak memindahkan kartunya.</p>
+</div>
+<div class="v-obsidian-surface et-pad">
+  <div class="et-sec">
+    <span class="et-cap">Kosong · nonaktif</span>
+    <div class="editable" id="et4">
+      <span class="edit-text is-empty" id="et4Text" role="button" tabindex="0" aria-label="Ubah judul kartu"><span class="ml"><span class="ml-cur">Belum diatur</span></span></span>
+      <input class="inp edit-inp" id="et4Input" type="text" aria-label="Ubah judul kartu" hidden>
+    </div>
+    <span class="edit-status" id="et4Status" role="status">Belum diatur</span>
+    <div class="editable is-disabled" id="et5">
+      <span class="edit-text" id="et5Text" role="button" tabindex="-1" aria-disabled="true" aria-label="Ubah nama sprint"><span class="ml"><span class="ml-cur">Sprint 14</span></span></span>
+      <input class="inp edit-inp" id="et5Input" type="text" aria-label="Ubah nama sprint" hidden disabled>
+    </div>
+    <span class="edit-status" id="et5Status" role="status">Terkunci · butuh paket tim</span>
+  </div>
+  <p class="et-note">Nilai kosong menunjukkan "Belum diatur" dan tetap bisa diisi; yang nonaktif tidak pernah membuka kolom edit.</p>
+</div>
+</div>
+
+<script>
+(function(){
+  var O = window.Obsidian || null;
+
+  function init(rootId, opts){
+    var root = document.getElementById(rootId);
+    var text = document.getElementById(rootId + 'Text');
+    var input = document.getElementById(rootId + 'Input');
+    var status = document.getElementById(rootId + 'Status');
+    var locked = root.classList.contains('is-disabled');
+    var emptyText = opts.emptyText || 'Belum diatur';
+    var statusLabel = opts.statusLabel || 'Judul';
+    var value = opts.value || '';
+    var editing = false;
+    var closing = false;
+
+    function cur(){
+      var el = text.querySelector('.ml-cur');
+      return el ? el.textContent : text.textContent;
+    }
+    function renderStatus(){
+      if (!status) return;
+      if (!value){
+        status.textContent = emptyText;
+      } else {
+        status.innerHTML = '';
+        status.appendChild(document.createTextNode(statusLabel + ': '));
+        var b = document.createElement('b');
+        b.textContent = value;
+        status.appendChild(b);
+      }
+    }
+    function setText(next){
+      var ml = text.querySelector('.ml');
+      var el = text.querySelector('.ml-cur');
+      if (O && O.morph && ml){
+        O.morph(ml, next);
+      } else if (el){
+        el.textContent = next;
+      } else {
+        text.textContent = next;
+      }
+    }
+    function open(){
+      if (locked || editing) return;
+      editing = true;
+      var w = Math.max(120, text.offsetWidth + 2);
+      var max = root.parentElement ? root.parentElement.clientWidth : w;
+      input.style.width = Math.min(w, max) + 'px';
+      input.value = value;
+      text.hidden = true;
+      input.hidden = false;
+      if (O && O.appear) O.appear(input, {kind: 'dl', glow: false});
+      input.focus();
+      input.select();
+    }
+    function close(commit, refocus){
+      if (!editing || closing) return;
+      closing = true;
+      var next = input.value.trim();
+      if (commit && next && next !== value){
+        value = next;
+        setText(value);
+        text.classList.remove('is-empty');
+      } else if (commit && !next && value){
+        /* Empty commit reverts: the field can never be left blank. */
+        input.value = value;
+      } else if (!value){
+        setText(emptyText);
+        text.classList.add('is-empty');
+      }
+      renderStatus();
+      input.hidden = true;
+      text.hidden = false;
+      editing = false;
+      closing = false;
+      if (refocus) text.focus();
+    }
+    text.addEventListener('click', function(){
+      if (!locked) open();
+    });
+    text.addEventListener('keydown', function(e){
+      if (locked) return;
+      if (e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        open();
+      }
+    });
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){
+        e.preventDefault();
+        close(true, true);
+      } else if (e.key === 'Escape'){
+        e.preventDefault();
+        input.value = value;
+        close(false, true);
+      }
+    });
+    input.addEventListener('blur', function(){
+      close(true, false);
+    });
+    if (!locked) renderStatus();
+  }
+
+  init('et1', {value: 'Migrasi database ke PostgreSQL 17', statusLabel: 'Judul'});
+  init('et2', {value: 'Integrasi gateway pembayaran QRIS', statusLabel: 'Judul'});
+  init('et3', {value: 'In Progress', statusLabel: 'Kolom'});
+  init('et4', {value: '', statusLabel: 'Judul'});
+  init('et5', {value: 'Sprint 14', statusLabel: 'Nama'});
+})();
+</script>
+</body>
+</html>

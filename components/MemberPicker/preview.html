@@ -1,0 +1,329 @@
+<!-- @dsCard group="Form" height=1320 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>MemberPicker</title>
+<style>
+  .mp-pad{padding:20px}
+  .mp-pad + .mp-pad{margin-top:16px}
+  .mp-sec{display:grid;gap:10px}
+  .mp-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .mp-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  .mp-row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+  .field-label{display:block;font:700 12px/1.45 var(--font-body);letter-spacing:.02em;color:var(--muted,#9a9dab)}
+  .member-picker{display:grid;gap:6px}
+  .member-btn{display:inline-flex;align-items:center;gap:10px;height:38px;padding:0 12px;
+    border-radius:10px;border:1px solid var(--line-strong,#ffffff1a);background:var(--fill,#ffffff0a);
+    font:600 13px/1 var(--font-body);color:var(--text,#f4f4f6);cursor:pointer;text-align:left;white-space:nowrap}
+  .member-btn:hover{background:var(--fill-hover,#ffffff1a)}
+  .member-btn:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .member-btn[aria-expanded="true"]{border-color:var(--focus-line,#e5c15880)}
+  .member-btn.is-empty .ml{color:var(--faint,#8d909e);font-weight:400}
+  .member-btn.is-empty .avatar{background:var(--fill,#ffffff0a);border:1px dashed var(--line-strong,#ffffff1a);color:var(--faint,#8d909e)}
+  .member-btn .avatar .ic{width:14px;height:14px}
+  .member-btn .chev{margin-left:auto;color:var(--muted,#9a9dab);transform:rotate(90deg);
+    transition:transform var(--dl-dur,161ms) var(--v-ease,cubic-bezier(.25,1.08,.35,1))}
+  .member-btn[aria-expanded="true"] .chev{transform:rotate(-90deg)}
+  .member-pop{width:288px;max-width:calc(100vw - 32px);padding:12px;gap:8px}
+  .member-search{position:relative}
+  .member-search .ic{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted,#9a9dab);pointer-events:none}
+  .member-search .inp{height:34px;padding-left:34px}
+  .member-search .inp:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .member-list{display:grid;gap:4px}
+  .member-opt{display:flex;align-items:center;gap:10px;min-height:40px;padding:6px 10px;border:1px solid transparent}
+  .member-opt:hover{background:var(--item-hover-fill,#e5c1580f);border-color:var(--item-hover-line,#e5c15866)}
+  .member-opt.is-disabled .check-ic{display:none}
+  .member-opt .avatar{width:28px;height:28px;font-size:11px}
+  .member-text{display:grid;gap:1px;min-width:0}
+  .member-name{font:600 13px/1.2 var(--font-body);color:var(--text,#f4f4f6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .member-role{font:400 11.5px/1.45 var(--font-mono);color:var(--faint,#8d909e);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .member-opt.is-disabled{color:var(--muted,#9a9dab);cursor:not-allowed}
+  .member-opt.is-disabled:hover{background:none;border-color:transparent}
+  .member-opt.is-disabled .member-name{color:var(--muted,#9a9dab)}
+  .member-opt .check-ic{color:var(--accent,#e5c158);margin-left:auto;visibility:hidden}
+  .member-opt.is-selected .check-ic{visibility:visible}
+  .member-empty{padding:10px;font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);text-align:center}
+  .member-foot{display:flex;justify-content:space-between;align-items:center;margin-top:4px;padding-top:12px;border-top:1px solid var(--line,#ffffff14)}
+  .member-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .btn-2{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 14px;
+    border-radius:10px;border:1px solid var(--amber-line,#fbbf244d);background:var(--fill,#ffffff0a);
+    font:600 12.5px/1 var(--font-body);color:var(--gold-pale,#fde68a);cursor:pointer}
+  .btn-2:hover{background:var(--fill-hover,#ffffff1a)}
+  .btn-sm{height:30px;padding:0 10px;font-size:12px}
+  .field-err-wrap{min-height:18px}
+  .field-err{font:600 12px/1.45 var(--font-body);color:var(--danger,#fca5a5)}
+  .member-picker.is-err .member-btn{border-color:var(--error-line,#f87171b3);box-shadow:0 0 0 3px #f871711f}
+  .member-picker.is-disabled .member-btn{color:var(--muted,#9a9dab);cursor:not-allowed}
+  .member-picker.is-disabled .member-btn:hover{background:var(--fill,#ffffff0a)}
+  .mp-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .mp-status b{color:var(--text,#f4f4f6);font-weight:600}
+  @media (prefers-reduced-motion: reduce){
+    .member-btn .chev{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface mp-pad">
+  <div class="mp-sec">
+    <span class="mp-cap">Kartu · penanggung jawab sudah dipilih</span>
+    <div class="mp-row">
+      <div class="member-picker" id="mp1">
+        <label class="field-label" id="mp1Lab">Penanggung jawab</label>
+        <button class="member-btn" id="mp1Btn" type="button" aria-haspopup="dialog" aria-expanded="true" aria-labelledby="mp1Lab mp1Btn"><span class="avatar" style="--h:42">AU</span><span class="ml"><span class="ml-cur">Aulia</span></span><span class="chev" data-ic="chev"></span></button>
+      </div>
+      <div class="menu member-pop v-obsidian-surface" role="dialog" aria-label="Pilih anggota" style="position:relative" id="mp1Pop">
+        <div class="member-search"><span data-ic="search"></span><input class="inp" type="text" placeholder="Cari anggota" aria-label="Cari anggota"></div>
+        <div class="member-list" role="listbox" aria-label="Anggota tim"></div>
+        <div class="member-empty" hidden>Tidak ada anggota yang cocok.</div>
+        <div class="member-foot">
+          <button class="btn-2 btn-sm" type="button" data-act="clear">Hapus</button>
+          <span class="member-status" role="status">Anggota: Aulia</span>
+        </div>
+      </div>
+    </div>
+    <p class="mp-status" id="mp1Status" role="status">Dipilih: <b>Aulia</b> · Desain</p>
+  </div>
+  <p class="mp-note">Lima anggota tim, satu sedang cuti; klik sekali memilih sekaligus memastikan. Panel ditampilkan terbuka agar terlihat; di pemakaian nyata pemicu membuka dan menutupnya.</p>
+</div>
+<div class="v-obsidian-surface mp-pad">
+  <div class="mp-sec">
+    <span class="mp-cap">Kartu · kosong</span>
+    <div class="mp-row">
+      <div class="member-picker" id="mp2">
+        <label class="field-label" id="mp2Lab">Penanggung jawab</label>
+        <button class="member-btn is-empty" id="mp2Btn" type="button" aria-haspopup="dialog" aria-expanded="true" aria-labelledby="mp2Lab mp2Btn"><span class="avatar"></span><span class="ml"><span class="ml-cur">Pilih anggota</span></span><span class="chev" data-ic="chev"></span></button>
+      </div>
+      <div class="menu member-pop v-obsidian-surface" role="dialog" aria-label="Pilih anggota" style="position:relative" id="mp2Pop">
+        <div class="member-search"><span data-ic="search"></span><input class="inp" type="text" placeholder="Cari anggota" aria-label="Cari anggota"></div>
+        <div class="member-list" role="listbox" aria-label="Anggota tim"></div>
+        <div class="member-empty" hidden>Tidak ada anggota yang cocok.</div>
+        <div class="member-foot">
+          <button class="btn-2 btn-sm" type="button" data-act="clear">Hapus</button>
+          <span class="member-status" role="status">Belum dipilih</span>
+        </div>
+      </div>
+    </div>
+    <p class="mp-status" id="mp2Status" role="status">Belum ada anggota dipilih.</p>
+  </div>
+  <p class="mp-note">Ketik di kolom cari untuk menyaring berdasarkan nama atau peran; panah bawah dari kolom cari masuk ke daftar.</p>
+</div>
+<div class="v-obsidian-surface mp-pad">
+  <div class="mp-sec">
+    <span class="mp-cap">Galat · nonaktif</span>
+    <div class="mp-row">
+      <div class="member-picker is-err" id="mp3">
+        <label class="field-label" id="mp3Lab">Penanggung jawab</label>
+        <button class="member-btn is-empty" id="mp3Btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="mp3Lab mp3Btn"><span class="avatar"></span><span class="ml"><span class="ml-cur">Pilih anggota</span></span><span class="chev" data-ic="chev"></span></button>
+        <div class="field-err-wrap"><span class="field-err">Pilih penanggung jawab dulu.</span></div>
+      </div>
+      <div class="member-picker is-disabled" id="mp4">
+        <label class="field-label" id="mp4Lab">Penanggung jawab</label>
+        <button class="member-btn" id="mp4Btn" type="button" disabled aria-labelledby="mp4Lab mp4Btn"><span class="avatar" style="--h:150">DI</span><span class="ml"><span class="ml-cur">Dimas</span></span><span class="chev" data-ic="chev"></span></button>
+        <div class="field-err-wrap"><span class="field-err" style="color:var(--faint,#8d909e);font-weight:400">Terkunci · butuh paket tim</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="mp-note">Galat memakai pola Input: garis merah di pemicu dan pesan di bawah, dalam bungkus tinggi tetap supaya formulir tidak melompat. Yang nonaktif tidak pernah membuka panel.</p>
+</div>
+</div>
+
+<script>
+(function(){
+  var O = window.Obsidian || null;
+  var MEMBERS = [
+    {id: 'aulia', name: 'Aulia', role: 'Desain', initials: 'AU', hue: 42},
+    {id: 'bagas', name: 'Bagas', role: 'Backend', initials: 'BA', hue: 212},
+    {id: 'citra', name: 'Citra', role: 'PM', initials: 'CI', hue: 330, disabled: 'Cuti'},
+    {id: 'dimas', name: 'Dimas', role: 'Frontend', initials: 'DI', hue: 150},
+    {id: 'kamu', name: 'Kamu', role: 'QA', initials: 'KA', hue: 48}
+  ];
+
+  function icon(name){
+    return (O && O.icon) ? O.icon(name) : '';
+  }
+
+  function init(rootId, opts){
+    var root = document.getElementById(rootId);
+    var btn = document.getElementById(rootId + 'Btn');
+    var pop = document.getElementById(rootId + 'Pop');
+    var status = document.getElementById(rootId + 'Status');
+    var list = pop.querySelector('.member-list');
+    var empty = pop.querySelector('.member-empty');
+    var search = pop.querySelector('.member-search .inp');
+    var foot = pop.querySelector('.member-status');
+    var ava = btn.querySelector('.avatar');
+    var value = opts.value || null;
+
+    root.querySelectorAll('[data-ic]').forEach(function(el){
+      el.innerHTML = icon(el.dataset.ic);
+    });
+
+    MEMBERS.forEach(function(m){
+      var b = document.createElement('button');
+      b.className = 'menu-item member-opt';
+      b.type = 'button';
+      b.dataset.member = m.id;
+      b.setAttribute('role', 'option');
+      if (m.disabled){
+        b.classList.add('is-disabled');
+        b.setAttribute('aria-disabled', 'true');
+      }
+      var av = document.createElement('span');
+      av.className = 'avatar';
+      av.style.setProperty('--h', m.hue);
+      av.textContent = m.initials;
+      av.setAttribute('aria-hidden', 'true');
+      var tx = document.createElement('span');
+      tx.className = 'member-text';
+      var nm = document.createElement('span');
+      nm.className = 'member-name';
+      nm.textContent = m.name;
+      var rl = document.createElement('span');
+      rl.className = 'member-role';
+      rl.textContent = m.role;
+      tx.appendChild(nm);
+      tx.appendChild(rl);
+      b.appendChild(av);
+      b.appendChild(tx);
+      if (m.disabled){
+        var note = document.createElement('span');
+        note.className = 'menu-n';
+        note.textContent = m.disabled;
+        b.appendChild(note);
+      }
+      var ck = document.createElement('span');
+      ck.className = 'check-ic';
+      ck.innerHTML = icon('check');
+      ck.setAttribute('aria-hidden', 'true');
+      b.appendChild(ck);
+      list.appendChild(b);
+    });
+
+    function memberOf(id){
+      for (var i = 0; i < MEMBERS.length; i++) if (MEMBERS[i].id === id) return MEMBERS[i];
+      return null;
+    }
+    function visibleOpts(){
+      return Array.prototype.filter.call(list.querySelectorAll('.member-opt'), function(b){
+        return !b.hidden;
+      });
+    }
+    function setBtn(){
+      var m = memberOf(value);
+      btn.classList.toggle('is-empty', !m);
+      if (m){
+        ava.style.setProperty('--h', m.hue);
+        ava.textContent = m.initials;
+      } else {
+        ava.style.removeProperty('--h');
+        ava.textContent = '';
+        ava.innerHTML = icon('user');
+      }
+      var label = m ? m.name : 'Pilih anggota';
+      if (O && O.morph) O.morph(btn.querySelector('.ml'), label);
+      else btn.querySelector('.ml-cur').textContent = label;
+      if (status) status.innerHTML = m ? 'Dipilih: <b>' + m.name + '</b> · ' + m.role : 'Belum ada anggota dipilih.';
+      if (foot) foot.textContent = m ? 'Anggota: ' + m.name : 'Belum dipilih';
+    }
+    function mark(){
+      list.querySelectorAll('.member-opt').forEach(function(b){
+        var on = b.dataset.member === value;
+        b.classList.toggle('is-selected', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    }
+    function filter(){
+      var q = (search.value || '').trim().toLowerCase();
+      var shown = 0;
+      list.querySelectorAll('.member-opt').forEach(function(b){
+        var m = memberOf(b.dataset.member);
+        var hit = !q || m.name.toLowerCase().indexOf(q) >= 0 || m.role.toLowerCase().indexOf(q) >= 0;
+        b.hidden = !hit;
+        if (hit) shown++;
+      });
+      empty.hidden = shown > 0;
+    }
+    function focusOpt(b){
+      if (b) b.focus();
+    }
+    function firstVisible(){ return visibleOpts()[0] || null; }
+    function lastVisible(){ var v = visibleOpts(); return v[v.length - 1] || null; }
+    function stepOpt(cur, dir){
+      var v = visibleOpts().filter(function(b){ return !b.classList.contains('is-disabled'); });
+      if (!v.length) return null;
+      var i = v.indexOf(cur);
+      if (i < 0) return dir > 0 ? v[0] : v[v.length - 1];
+      return v[Math.min(v.length - 1, Math.max(0, i + dir))];
+    }
+    function confirm(){
+      root.classList.remove('is-err');
+      search.value = '';
+      filter();
+      setBtn();
+      mark();
+      btn.setAttribute('aria-expanded', 'false');
+      btn.focus();
+    }
+    function pick(id){
+      var m = memberOf(id);
+      if (!m || m.disabled) return;
+      value = id;
+      confirm();
+    }
+
+    search.addEventListener('input', filter);
+    search.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowDown'){ e.preventDefault(); focusOpt(firstVisible()); }
+      else if (e.key === 'Escape'){ e.preventDefault(); btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+    });
+    list.addEventListener('click', function(e){
+      var opt = e.target.closest('.member-opt');
+      if (opt) pick(opt.dataset.member);
+    });
+    list.addEventListener('keydown', function(e){
+      var opt = e.target.closest('.member-opt');
+      if (!opt) return;
+      var handled = true;
+      if (e.key === 'ArrowDown') focusOpt(stepOpt(opt, 1));
+      else if (e.key === 'ArrowUp') focusOpt(stepOpt(opt, -1));
+      else if (e.key === 'Home') focusOpt(firstVisible());
+      else if (e.key === 'End') focusOpt(lastVisible());
+      else if (e.key === 'Enter' || e.key === ' '){ pick(opt.dataset.member); }
+      else if (e.key === 'Escape'){ btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+      else handled = false;
+      if (handled) e.preventDefault();
+    });
+    pop.addEventListener('click', function(e){
+      var act = e.target.closest('[data-act]');
+      if (act && act.dataset.act === 'clear'){
+        value = null;
+        search.value = '';
+        filter();
+        setBtn();
+        mark();
+      }
+    });
+    btn.addEventListener('click', function(){
+      btn.setAttribute('aria-expanded', 'true');
+      search.focus();
+      search.select();
+    });
+
+    filter();
+    setBtn();
+    mark();
+  }
+
+  init('mp1', {value: 'aulia'});
+  init('mp2', {value: null});
+  // mp3 (error) and mp4 (disabled) are static: fill their empty avatar slots.
+  document.querySelectorAll('#mp3Btn .avatar, #mp4Btn .avatar').forEach(function(av){
+    if (!av.textContent.trim()) av.innerHTML = icon('user');
+  });
+  document.querySelectorAll('#mp1Btn .chev, #mp2Btn .chev, #mp3Btn .chev, #mp4Btn .chev').forEach(function(el){
+    el.innerHTML = icon('chev');
+  });
+})();
+</script>
+</body>
+</html>

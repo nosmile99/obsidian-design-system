@@ -1,0 +1,145 @@
+<!-- @dsCard group="Layout" height=1500 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>PageHead</title>
+<style>
+  .ph-pad{padding:20px}
+  .ph-pad + .ph-pad{margin-top:16px}
+  .ph-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .ph-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  .ph-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:12px 0 0}
+  .ph{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+  .ph-main{display:flex;flex-direction:column;min-width:0}
+  .ph-back{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-bottom:10px;
+    color:var(--muted,#9a9dab);font:600 13px/1.2 var(--font-body);text-decoration:none}
+  .ph-back:hover{color:var(--text,#f4f4f6)}
+  .ph-back:hover .ic{color:var(--accent,#e5c158)}
+  .ph-back .ic{width:14px;height:14px;rotate:180deg}
+  .ph-eyebrow{margin:0 0 8px;font:400 11px/1.45 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent,#e5c158)}
+  .ph-title{margin:0;font-family:var(--font-serif);font-weight:400;font-size:clamp(38px,6vw,60px);line-height:1;letter-spacing:-.01em}
+  .ph-title em{color:var(--accent,#e5c158)}
+  .ph-sub{margin:12px 0 0;max-width:46ch;color:var(--muted,#9a9dab);font:400 14px/1.45 var(--font-body)}
+  .ph-meta{margin:10px 0 0;font:400 11.5px/1.45 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .ph-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
+  .ph-compact{margin-bottom:16px}
+  .ph-compact .ph-title{font-family:var(--font-body);font-size:24px;line-height:1.25;font-weight:700;letter-spacing:-.005em}
+  .ph-compact .ph-meta{margin-top:6px}
+  .ph-back:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  @media (max-width: 760px){
+    .ph{margin-bottom:16px}
+    .ph-actions{flex:1 1 100%;margin-left:0}
+  }
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface ph-pad">
+  <span class="ph-cap">Lengkap · satu tombol emas</span>
+  <div style="margin-top:16px">
+    <header class="ph" id="phFull">
+      <div class="ph-main">
+        <a class="ph-back" href="#papan"><span data-icon="arrow" aria-hidden="true"></span>Kembali ke Papan</a>
+        <p class="ph-eyebrow">Sprint 14 · 2–13 Nov 2026</p>
+        <h1 class="ph-title">Peluncuran <em>Kasir Pro</em></h1>
+        <p class="ph-sub">Satu papan untuk semua kartu sprint ini, dari ide sampai rilis.</p>
+        <p class="ph-meta">24 kartu · 6 anggota · Terakhir diubah 20:58</p>
+      </div>
+      <div class="ph-actions">
+        <button type="button" class="btn-2">Bagikan</button>
+        <button type="button" class="v-obsidian-btn">Kartu baru</button>
+      </div>
+    </header>
+  </div>
+  <p class="ph-status" role="status"><span class="ml" id="phStatus1"><span class="ml-cur">Halaman: Peluncuran Kasir Pro</span></span></p>
+  <p class="ph-note">Satu h1, satu tombol emas, meta sesudah sub. Tautan kembali menamai tujuannya.</p>
+</div>
+<div class="v-obsidian-surface ph-pad">
+  <span class="ph-cap">Kompak · tampilan detail</span>
+  <div style="margin-top:16px">
+    <header class="ph ph-compact" id="phCompact">
+      <div class="ph-main">
+        <p class="ph-eyebrow">Kartu · Migrasi database</p>
+        <h2 class="ph-title">Migrasi database ke PostgreSQL 17</h2>
+        <p class="ph-meta">In Progress · Due 12 Nov · Aulia</p>
+      </div>
+      <div class="ph-actions">
+        <button type="button" class="btn-2">Bagikan</button>
+      </div>
+    </header>
+  </div>
+  <p class="ph-status" role="status"><span class="ml" id="phStatus2"><span class="ml-cur">Halaman: Migrasi database ke PostgreSQL 17</span></span></p>
+  <p class="ph-note">Judul 24px tanpa sub. Eyebrow yang membuatnya tetap kepala halaman, bukan judul seksi.</p>
+</div>
+<div class="v-obsidian-surface ph-pad">
+  <span class="ph-cap">Tanpa aksi · tampilan baca saja</span>
+  <div style="margin-top:16px">
+    <header class="ph" id="phPlain">
+      <div class="ph-main">
+        <p class="ph-eyebrow">Arsip · Sprint 12</p>
+        <h2 class="ph-title">Peluncuran <em>Kasir Lite</em></h2>
+        <p class="ph-sub">Semua kartu sprint ini sudah selesai dan terkunci.</p>
+        <p class="ph-meta">31 kartu · Selesai 28 Okt 2026</p>
+      </div>
+    </header>
+  </div>
+  <p class="ph-status" role="status"><span class="ml" id="phStatus3"><span class="ml-cur">Halaman: Peluncuran Kasir Lite</span></span></p>
+  <p class="ph-note">Tanpa slot aksi, kolom judul mengambil lebar penuh. Tidak ada tombol yang dihilangkan, slotnya memang tidak ada.</p>
+</div>
+<div class="v-obsidian-surface ph-pad">
+  <span class="ph-cap">Tanpa meta · pengaturan</span>
+  <div style="margin-top:16px">
+    <header class="ph" id="phSettings">
+      <div class="ph-main">
+        <p class="ph-eyebrow">Pengaturan · Proyek</p>
+        <h2 class="ph-title">Pengaturan <em>Kasir Pro</em></h2>
+        <p class="ph-sub">Nama, anggota, dan akses proyek ini.</p>
+      </div>
+      <div class="ph-actions">
+        <button type="button" class="btn-2">Batal</button>
+        <button type="button" class="v-obsidian-btn">Simpan perubahan</button>
+      </div>
+    </header>
+  </div>
+  <p class="ph-status" role="status"><span class="ml" id="phStatus4"><span class="ml-cur">Halaman: Pengaturan Kasir Pro</span></span></p>
+  <p class="ph-note">Meta tidak wajib. Pengaturan tidak punya jumlah kartu yang perlu dihitung.</p>
+</div>
+</div>
+
+<script>
+(function(){
+  var O = window.Obsidian || null;
+
+  document.querySelectorAll('[data-icon]').forEach(function (el) {
+    if (O && O.icon) el.innerHTML = O.icon(el.getAttribute('data-icon'));
+  });
+
+  function statusFor(head){
+    var id = head.id === 'phFull' ? 'phStatus1' : head.id === 'phCompact' ? 'phStatus2' : head.id === 'phPlain' ? 'phStatus3' : 'phStatus4';
+    return document.getElementById(id);
+  }
+  function setStatus(head, text){
+    var st = statusFor(head);
+    if (!st) return;
+    var host = st.querySelector('.ml');
+    if (O && O.morph && host) O.morph(host, text, true);
+    else st.textContent = text;
+  }
+
+  document.querySelectorAll('.ph').forEach(function (head) {
+    head.addEventListener('click', function (e) {
+      var back = e.target.closest('.ph-back');
+      if (back) {
+        e.preventDefault();
+        setStatus(head, 'Kembali ke ' + back.textContent.trim().replace(/^Kembali ke\s+/, ''));
+        return;
+      }
+      var btn = e.target.closest('.v-obsidian-btn');
+      if (btn) {
+        setStatus(head, 'Aksi terakhir: ' + btn.textContent.trim());
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

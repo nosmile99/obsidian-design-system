@@ -1,0 +1,291 @@
+<!-- @dsCard group="Navigation" height=980 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>TreeView</title>
+<style>
+  .tv-pad{padding:20px}
+  .tv-pad + .tv-pad{margin-top:16px}
+  .tv-sec{display:grid;gap:10px}
+  .tv-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .tv-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  .tv-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:2px 0 0}
+  .tv-status b{color:var(--text,#f4f4f6);font-weight:600}
+  .tree{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+  .tree ul{list-style:none;margin:0;padding:0}
+  .tree-row{display:flex;align-items:center;gap:8px;height:32px;padding:0 8px 0 4px;
+    border:1px solid transparent;border-radius:10px;cursor:pointer;min-width:0}
+  .tree-row:hover{background:var(--item-hover-fill,#e5c1580f);border-color:var(--item-hover-line,#e5c15866)}
+  .tree-row:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .tree-toggle{width:24px;height:24px;flex:none;display:grid;place-items:center;border:0;background:none;
+    cursor:pointer;color:var(--muted,#9a9dab);padding:0;border-radius:6px}
+  .tree-toggle:hover{color:var(--text,#f4f4f6)}
+  .tree-toggle .ic{width:16px;height:16px;transition:transform var(--dl-dur,161ms) var(--v-ease,cubic-bezier(.25,1.08,.35,1))}
+  .tree-item.is-open > .tree-row .tree-toggle .ic{transform:rotate(90deg)}
+  .tree-ext{width:24px;height:20px;flex:none;display:grid;place-items:center;background:var(--fill,#ffffff0a);
+    border:1px solid var(--line,#ffffff14);border-radius:6px;
+    font:700 9px/1 var(--font-mono);color:var(--muted,#9a9dab);letter-spacing:.02em}
+  .tree-spacer{width:24px;height:24px;flex:none}
+  .tree-label{font:600 13px/1.2 var(--font-body);color:var(--text,#f4f4f6);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .tree-item[data-kind="file"] .tree-label,.tree-item[data-kind="page"] .tree-label{font-weight:400}
+  .tree-item.is-selected > .tree-row{background:var(--item-hover-fill,#e5c1580f);border-color:var(--item-hover-line,#e5c15866);
+    box-shadow:inset 2px 0 0 var(--accent,#e5c158)}
+  .tree-item.is-selected .tree-label{font-weight:600}
+  .tree-meta{font:400 11.5px/1.45 var(--font-mono);color:var(--faint,#8d909e);flex:none}
+  .tree-children{margin:2px 0 2px 16px;padding-left:8px;border-left:1px solid var(--line,#ffffff14);display:grid;gap:2px}
+  .tree-item.is-disabled > .tree-row{cursor:not-allowed}
+  .tree-item.is-disabled > .tree-row:hover{background:transparent;border-color:transparent}
+  .tree-item.is-disabled .tree-label{color:var(--muted,#9a9dab)}
+  .tree-item.is-disabled .tree-ext{color:var(--faint,#8d909e)}
+  .tree-compact .tree-row{height:28px}
+  .tree-compact .tree-label{font-size:12.5px}
+  .tree-compact .tree-toggle,.tree-compact .tree-spacer{width:22px;height:22px}
+  .tree-compact .tree-ext{width:22px;height:18px;font-size:8.5px}
+  .tree-compact .tree-children{margin-left:15px}
+  @media (prefers-reduced-motion: reduce){
+    .tree-toggle .ic{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface tv-pad">
+  <div class="tv-sec">
+    <span class="tv-cap">Dokumen · satu dipilih</span>
+    <ul class="tree" id="tv1" role="tree" aria-label="Dokumen">
+      <li class="tree-item is-open" role="treeitem" aria-level="1" aria-expanded="true" aria-selected="false" data-kind="folder">
+        <div class="tree-row" tabindex="-1"><button class="tree-toggle" type="button" tabindex="-1" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><span class="tree-label">Panduan</span></div>
+        <ul class="tree-children" role="group">
+          <li class="tree-item" role="treeitem" aria-level="2" aria-selected="false" data-kind="page">
+            <div class="tree-row" tabindex="-1"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Mulai cepat</span></div>
+          </li>
+          <li class="tree-item is-selected" role="treeitem" aria-level="2" aria-selected="true" data-kind="page">
+            <div class="tree-row" tabindex="0"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Aturan main</span></div>
+          </li>
+          <li class="tree-item" role="treeitem" aria-level="2" aria-selected="false" data-kind="page">
+            <div class="tree-row" tabindex="-1"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Pintasan</span></div>
+          </li>
+        </ul>
+      </li>
+      <li class="tree-item is-open" role="treeitem" aria-level="1" aria-expanded="true" aria-selected="false" data-kind="folder">
+        <div class="tree-row" tabindex="-1"><button class="tree-toggle" type="button" tabindex="-1" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><span class="tree-label">Spesifikasi</span></div>
+        <ul class="tree-children" role="group">
+          <li class="tree-item" role="treeitem" aria-level="2" aria-selected="false" data-kind="page">
+            <div class="tree-row" tabindex="-1"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Token</span></div>
+          </li>
+          <li class="tree-item" role="treeitem" aria-level="2" aria-selected="false" data-kind="page">
+            <div class="tree-row" tabindex="-1"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Gerakan</span></div>
+          </li>
+          <li class="tree-item" role="treeitem" aria-level="2" aria-selected="false" data-kind="page">
+            <div class="tree-row" tabindex="-1"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Aksesibilitas</span></div>
+          </li>
+        </ul>
+      </li>
+      <li class="tree-item" role="treeitem" aria-level="1" aria-expanded="false" aria-selected="false" data-kind="folder">
+        <div class="tree-row" tabindex="-1"><button class="tree-toggle" type="button" tabindex="-1" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><span class="tree-label">Arsip</span></div>
+        <ul class="tree-children" role="group" hidden>
+          <li class="tree-item" role="treeitem" aria-level="2" aria-selected="false" data-kind="page">
+            <div class="tree-row" tabindex="-1"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Sprint 12</span></div>
+          </li>
+          <li class="tree-item" role="treeitem" aria-level="2" aria-selected="false" data-kind="page">
+            <div class="tree-row" tabindex="-1"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Sprint 13</span></div>
+          </li>
+        </ul>
+      </li>
+      <li class="tree-item" role="treeitem" aria-level="1" aria-selected="false" data-kind="page">
+        <div class="tree-row" tabindex="-1"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Catatan rilis</span></div>
+      </li>
+    </ul>
+    <p class="tv-status" id="tv1Status" role="status"><span class="ml"><span class="ml-cur">Dipilih: Aturan main</span></span></p>
+  </div>
+  <p class="tv-note">Klik baris memilih, klik chev membuka atau menutup folder. Panah bergerak antar baris yang terlihat; panah kanan membuka folder atau masuk ke anak pertama, panah kiri menutup atau naik ke induk.</p>
+</div>
+<div class="v-obsidian-surface tv-pad">
+  <div class="tv-sec">
+    <span class="tv-cap">Berkas proyek · berkas dan folder</span>
+    <ul class="tree" id="tv2" role="tree" aria-label="Berkas proyek">
+      <li class="tree-item is-open" role="treeitem" aria-level="1" aria-expanded="true" aria-selected="false" data-kind="folder">
+        <div class="tree-row" tabindex="-1"><button class="tree-toggle" type="button" tabindex="-1" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><span class="tree-label">src</span></div>
+        <ul class="tree-children" role="group">
+          <li class="tree-item is-selected" role="treeitem" aria-level="2" aria-selected="true" data-kind="file">
+            <div class="tree-row" tabindex="0"><span class="tree-ext" aria-hidden="true">JS</span><span class="tree-label">board.js</span><span class="tree-meta" aria-hidden="true">2,1 KB</span></div>
+          </li>
+          <li class="tree-item" role="treeitem" aria-level="2" aria-selected="false" data-kind="file">
+            <div class="tree-row" tabindex="-1"><span class="tree-ext" aria-hidden="true">CSS</span><span class="tree-label">token.css</span><span class="tree-meta" aria-hidden="true">4,8 KB</span></div>
+          </li>
+          <li class="tree-item" role="treeitem" aria-level="2" aria-selected="false" data-kind="file">
+            <div class="tree-row" tabindex="-1"><span class="tree-ext" aria-hidden="true">SVG</span><span class="tree-label">ikon.svg</span><span class="tree-meta" aria-hidden="true">1,1 KB</span></div>
+          </li>
+        </ul>
+      </li>
+      <li class="tree-item" role="treeitem" aria-level="1" aria-expanded="false" aria-selected="false" data-kind="folder">
+        <div class="tree-row" tabindex="-1"><button class="tree-toggle" type="button" tabindex="-1" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><span class="tree-label">docs</span></div>
+        <ul class="tree-children" role="group" hidden>
+          <li class="tree-item" role="treeitem" aria-level="2" aria-selected="false" data-kind="file">
+            <div class="tree-row" tabindex="-1"><span class="tree-ext" aria-hidden="true">MD</span><span class="tree-label">panduan.md</span><span class="tree-meta" aria-hidden="true">0,9 KB</span></div>
+          </li>
+        </ul>
+      </li>
+      <li class="tree-item" role="treeitem" aria-level="1" aria-selected="false" data-kind="file">
+        <div class="tree-row" tabindex="-1"><span class="tree-ext" aria-hidden="true">MD</span><span class="tree-label">README.md</span><span class="tree-meta" aria-hidden="true">1,2 KB</span></div>
+      </li>
+      <li class="tree-item is-disabled" role="treeitem" aria-level="1" aria-selected="false" aria-disabled="true" data-kind="file">
+        <div class="tree-row" tabindex="-1"><span class="tree-ext" aria-hidden="true">ENV</span><span class="tree-label">rahasia.env</span><span class="tree-meta">Terkunci</span></div>
+      </li>
+    </ul>
+    <p class="tv-status" id="tv2Status" role="status"><span class="ml"><span class="ml-cur">Dipilih: board.js</span></span></p>
+  </div>
+  <p class="tv-note">Berkas membawa ubin ekstensi ala Attachment dan ukuran di ujung baris; halaman membawa spasi kosong supaya semua label mulai di kolom yang sama. Berkas yang terkunci tidak bisa dipilih dan dilewati keyboard.</p>
+</div>
+<div class="v-obsidian-surface tv-pad">
+  <div class="tv-sec">
+    <span class="tv-cap">Rapat · varian rapat</span>
+    <ul class="tree tree-compact" id="tv3" role="tree" aria-label="Rapat">
+      <li class="tree-item is-open" role="treeitem" aria-level="1" aria-expanded="true" aria-selected="false" data-kind="folder">
+        <div class="tree-row" tabindex="-1"><button class="tree-toggle" type="button" tabindex="-1" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><span class="tree-label">Sprint 14</span></div>
+        <ul class="tree-children" role="group">
+          <li class="tree-item is-selected" role="treeitem" aria-level="2" aria-selected="true" data-kind="page">
+            <div class="tree-row" tabindex="0"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Rencana</span></div>
+          </li>
+          <li class="tree-item" role="treeitem" aria-level="2" aria-selected="false" data-kind="page">
+            <div class="tree-row" tabindex="-1"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Retrospektif</span></div>
+          </li>
+          <li class="tree-item" role="treeitem" aria-level="2" aria-selected="false" data-kind="page">
+            <div class="tree-row" tabindex="-1"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Demo</span></div>
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <p class="tv-status" id="tv3Status" role="status"><span class="ml"><span class="ml-cur">Dipilih: Rencana</span></span></p>
+  </div>
+  <p class="tv-note">Varian rapat: baris 28px untuk panel sempit atau side sheet. Rel panduan tetap di bawah tengah chev induknya.</p>
+</div>
+</div>
+
+<script>
+(function(){
+  var O = window.Obsidian || null;
+
+  function init(treeId, statusId){
+    var tree = document.getElementById(treeId);
+    var status = document.getElementById(statusId);
+    var typeTimer = null, typeBuf = '';
+
+    function rows(){
+      return Array.prototype.slice.call(tree.querySelectorAll('.tree-row'));
+    }
+    function itemOf(row){ return row.closest('.tree-item'); }
+    function kidsOf(item){ return item.querySelector(':scope > .tree-children'); }
+    function isLeaf(item){ return !kidsOf(item); }
+    function visibleRows(){
+      return rows().filter(function(r){ return !r.closest('.tree-children[hidden]'); });
+    }
+    function navRows(){
+      return visibleRows().filter(function(r){
+        var it = itemOf(r);
+        return !it.classList.contains('is-disabled') || !isLeaf(it);
+      });
+    }
+    function focusRow(row){
+      rows().forEach(function(r){ r.tabIndex = -1; });
+      row.tabIndex = 0;
+      row.focus();
+    }
+    function labelOf(row){
+      return row.querySelector('.tree-label').textContent;
+    }
+    function select(row, focus){
+      var item = itemOf(row);
+      if (item.classList.contains('is-disabled')) return;
+      rows().forEach(function(r){
+        var it = itemOf(r);
+        it.classList.remove('is-selected');
+        it.setAttribute('aria-selected', 'false');
+        r.tabIndex = -1;
+      });
+      item.classList.add('is-selected');
+      item.setAttribute('aria-selected', 'true');
+      row.tabIndex = 0;
+      if (focus) row.focus();
+      if (status){
+        var ml = status.querySelector('.ml');
+        if (O && O.morph && ml) O.morph(ml, 'Dipilih: ' + labelOf(row));
+        else status.querySelector('.ml-cur').textContent = 'Dipilih: ' + labelOf(row);
+      }
+    }
+    function setOpen(item, open){
+      var kids = kidsOf(item);
+      if (!kids) return;
+      item.classList.toggle('is-open', open);
+      item.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (O && O.toggleShown) O.toggleShown(kids, open);
+      else kids.hidden = !open;
+      if (!open){
+        var active = document.activeElement;
+        if (active && active.closest && active.closest('.tree-row') && kids.contains(active.closest('.tree-row'))){
+          focusRow(item.querySelector(':scope > .tree-row'));
+        }
+      }
+    }
+
+    tree.addEventListener('click', function(e){
+      var tog = e.target.closest('.tree-toggle');
+      if (tog){
+        var it = tog.closest('.tree-item');
+        setOpen(it, !it.classList.contains('is-open'));
+        return;
+      }
+      var row = e.target.closest('.tree-row');
+      if (row) select(row, false);
+    });
+    tree.addEventListener('keydown', function(e){
+      var row = e.target.closest('.tree-row');
+      if (!row) return;
+      var nav = navRows();
+      var idx = nav.indexOf(row);
+      if (idx < 0) return;
+      var item = itemOf(row);
+      var handled = true;
+      if (e.key === 'ArrowDown'){ var n = nav[idx + 1]; if (n) focusRow(n); }
+      else if (e.key === 'ArrowUp'){ var p = nav[idx - 1]; if (p) focusRow(p); }
+      else if (e.key === 'ArrowRight'){
+        if (!isLeaf(item) && !item.classList.contains('is-open')) setOpen(item, true);
+        else if (!isLeaf(item)){
+          var first = nav.filter(function(r){ return item.contains(r) && r !== row; })[0];
+          if (first) focusRow(first);
+        }
+      }
+      else if (e.key === 'ArrowLeft'){
+        if (!isLeaf(item) && item.classList.contains('is-open')) setOpen(item, false);
+        else {
+          var parent = item.parentElement.closest('.tree-item');
+          if (parent) focusRow(parent.querySelector(':scope > .tree-row'));
+        }
+      }
+      else if (e.key === 'Home'){ focusRow(nav[0]); }
+      else if (e.key === 'End'){ focusRow(nav[nav.length - 1]); }
+      else if (e.key === 'Enter' || e.key === ' '){ select(row, true); }
+      else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey){
+        typeBuf += e.key.toLowerCase();
+        clearTimeout(typeTimer);
+        typeTimer = setTimeout(function(){ typeBuf = ''; }, 800);
+        var after = nav.slice(idx + 1).concat(nav.slice(0, idx + 1));
+        var hit = null;
+        after.some(function(r){
+          if (labelOf(r).toLowerCase().indexOf(typeBuf) === 0){ hit = r; return true; }
+          return false;
+        });
+        if (hit) focusRow(hit);
+      }
+      else handled = false;
+      if (handled) e.preventDefault();
+    });
+  }
+
+  init('tv1', 'tv1Status');
+  init('tv2', 'tv2Status');
+  init('tv3', 'tv3Status');
+})();
+</script>
+</body>
+</html>

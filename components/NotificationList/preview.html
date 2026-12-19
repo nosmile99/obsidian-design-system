@@ -1,0 +1,236 @@
+<!-- @dsCard group="Panels" height=720 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>NotificationList</title>
+<style>
+  .nt-pad{padding:20px}
+  .nt-pad + .nt-pad{margin-top:16px}
+  .nt-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .nt-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  .nt-sim{margin-top:12px}
+  .notif{padding:20px;width:360px;max-width:100%}
+  .notif-head{display:flex;align-items:center;gap:8px}
+  .notif-title{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .notif-read-all{margin-left:auto}
+  .notif-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+  .notif-row{display:grid;grid-template-columns:24px 1fr auto;gap:12px;align-items:start;width:100%;text-align:left;
+    padding:10px 12px;border:1px solid transparent;border-radius:12px;cursor:pointer;
+    background:linear-gradient(180deg,var(--item-top,#ffffff0d),var(--item-bottom,#ffffff05));color:var(--text,#f4f4f6);
+    transition:border-color var(--dl-dur,161ms) var(--v-ease,cubic-bezier(.25,1.08,.35,1)),background-color var(--dl-dur,161ms) var(--v-ease,cubic-bezier(.25,1.08,.35,1))}
+  .notif-row:hover{border-color:var(--item-hover-line,#e5c15866);background:var(--item-hover-fill,#e5c1580f)}
+  .notif-row:hover .notif-object{color:var(--gold-pale,#fde68a)}
+  .notif-row:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .notif-item.is-unread .notif-row{background:var(--item-hover-fill,#e5c1580f);border-color:var(--item-hover-line,#e5c15866)}
+  .notif-marker{width:24px;height:24px;display:grid;place-items:center}
+  .notif-sys{width:24px;height:24px;border-radius:50%;background:var(--fill,#ffffff0a);border:1px solid var(--line-chip,#ffffff1f);display:grid;place-items:center}
+  .notif-sys i{width:8px;height:8px;border-radius:50%;background:var(--tone,var(--faint,#8d909e))}
+  .notif-text{font:400 12.5px/1.45 var(--font-body);color:var(--text-soft,#d5d7df)}
+  .notif-text strong{font-weight:600;color:var(--text,#f4f4f6)}
+  .notif-object{font-weight:600;font-size:12px;color:var(--muted,#9a9dab)}
+  .notif-tone{white-space:nowrap}
+  .notif-tone i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--tone,var(--faint,#8d909e));margin-right:4px;vertical-align:1px}
+  .notif-side{display:grid;gap:6px;justify-items:end}
+  .notif-time{font:400 11.5px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .notif-dot{width:8px;height:8px;border-radius:50%;background:var(--accent,#e5c158)}
+  .notif-foot{margin-top:12px;padding-top:12px;border-top:1px solid var(--line,#ffffff14)}
+  .notif-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .notif-compact .notif-row{padding:8px 10px}
+  .notif-compact .notif-text{font-size:12px}
+  @media (prefers-reduced-motion: reduce){
+    .notif-row{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface nt-pad">
+  <span class="nt-cap">Campuran · 2 belum dibaca</span>
+  <div class="notif" id="nt1" style="padding:20px 0 0;width:100%">
+    <div class="notif-head">
+      <span class="notif-title">Notifikasi</span>
+      <span class="badge font-mono-tech" id="nt1Badge"><span class="ml"><span class="ml-cur">2</span></span></span>
+      <button class="btn-2 btn-sm notif-read-all" type="button" id="nt1ReadAll">Tandai semua dibaca</button>
+    </div>
+    <ul class="notif-list" id="nt1List">
+      <li class="notif-item is-unread">
+        <button type="button" class="notif-row" aria-label="Aulia memindahkan Migrasi database ke PostgreSQL 17 ke Done, 20:58, belum dibaca">
+          <span class="notif-marker"><span class="avatar" style="--h:42" title="Aulia" aria-hidden="true">AU</span></span>
+          <span class="notif-text"><strong>Aulia</strong> memindahkan <span class="notif-object">Migrasi database ke PostgreSQL 17</span> ke <span class="notif-tone" style="--tone:var(--status-done)"><i aria-hidden="true"></i>Done</span></span>
+          <span class="notif-side"><time class="notif-time" datetime="2026-12-05T20:58">20:58</time><span class="notif-dot" aria-hidden="true"></span></span>
+        </button>
+      </li>
+      <li class="notif-item is-unread">
+        <button type="button" class="notif-row" aria-label="Sprint 14 ditutup, 12 kartu selesai, Kemarin, belum dibaca">
+          <span class="notif-marker"><span class="notif-sys" style="--tone:var(--status-done)" aria-hidden="true"><i></i></span></span>
+          <span class="notif-text"><strong>Sprint 14</strong> ditutup. 12 kartu selesai.</span>
+          <span class="notif-side"><time class="notif-time" datetime="2026-12-04">Kemarin</time><span class="notif-dot" aria-hidden="true"></span></span>
+        </button>
+      </li>
+      <li class="notif-item">
+        <button type="button" class="notif-row" aria-label="Bagas mengomentari Integrasi gateway pembayaran QRIS, 12 Nov, sudah dibaca">
+          <span class="notif-marker"><span class="avatar" style="--h:212" title="Bagas" aria-hidden="true">BA</span></span>
+          <span class="notif-text"><strong>Bagas</strong> mengomentari <span class="notif-object">Integrasi gateway pembayaran QRIS</span></span>
+          <span class="notif-side"><time class="notif-time" datetime="2026-11-12">12 Nov</time></span>
+        </button>
+      </li>
+      <li class="notif-item">
+        <button type="button" class="notif-row" aria-label="Citra menambahkan label Desain ke Riset pengguna, 11 Nov, sudah dibaca">
+          <span class="notif-marker"><span class="avatar" style="--h:330" title="Citra" aria-hidden="true">CI</span></span>
+          <span class="notif-text"><strong>Citra</strong> menambahkan label <span class="notif-tone" style="--tone:var(--label-desain)"><i aria-hidden="true"></i>Desain</span> ke <span class="notif-object">Riset pengguna</span></span>
+          <span class="notif-side"><time class="notif-time" datetime="2026-11-11">11 Nov</time></span>
+        </button>
+      </li>
+    </ul>
+    <div class="notif-foot">
+      <span class="notif-status" id="nt1Status" role="status"><span class="ml"><span class="ml-cur">2 belum dibaca</span></span></span>
+    </div>
+  </div>
+  <button class="btn-2 btn-sm nt-sim" type="button" id="nt1Sim">Simulasikan notifikasi baru</button>
+  <p class="nt-note">Klik baris menandai dibaca sekaligus membuka kartunya; "Tandai semua dibaca" menandai semua dengan stagger.</p>
+</div>
+<div class="v-obsidian-surface nt-pad">
+  <span class="nt-cap">Semua dibaca</span>
+  <div class="notif" id="nt2" style="padding:20px 0 0;width:100%">
+    <div class="notif-head">
+      <span class="notif-title">Notifikasi</span>
+    </div>
+    <ul class="notif-list" id="nt2List">
+      <li class="notif-item">
+        <button type="button" class="notif-row" aria-label="Dimas menyebut kamu di Audit aksesibilitas papan, 09:12, sudah dibaca">
+          <span class="notif-marker"><span class="avatar" style="--h:150" title="Dimas" aria-hidden="true">DI</span></span>
+          <span class="notif-text"><strong>Dimas</strong> menyebut kamu di <span class="notif-object">Audit aksesibilitas papan</span></span>
+          <span class="notif-side"><time class="notif-time" datetime="2026-12-05T09:12">09:12</time></span>
+        </button>
+      </li>
+      <li class="notif-item">
+        <button type="button" class="notif-row" aria-label="Sprint 15 dibuat, Kemarin, sudah dibaca">
+          <span class="notif-marker"><span class="notif-sys" style="--tone:var(--status-doing)" aria-hidden="true"><i></i></span></span>
+          <span class="notif-text"><strong>Sprint 15</strong> dibuat.</span>
+          <span class="notif-side"><time class="notif-time" datetime="2026-12-04">Kemarin</time></span>
+        </button>
+      </li>
+      <li class="notif-item">
+        <button type="button" class="notif-row" aria-label="Aulia mengubah tenggat Riset pengguna menjadi 12 Des, 10 Nov, sudah dibaca">
+          <span class="notif-marker"><span class="avatar" style="--h:42" title="Aulia" aria-hidden="true">AU</span></span>
+          <span class="notif-text"><strong>Aulia</strong> mengubah tenggat <span class="notif-object">Riset pengguna</span> menjadi 12 Des</span>
+          <span class="notif-side"><time class="notif-time" datetime="2026-11-10">10 Nov</time></span>
+        </button>
+      </li>
+    </ul>
+    <div class="notif-foot">
+      <span class="notif-status" id="nt2Status" role="status">Semua sudah dibaca</span>
+    </div>
+  </div>
+  <p class="nt-note">Tanpa yang belum dibaca, badge dan tombol "Tandai semua dibaca" tidak tampil.</p>
+</div>
+<div class="v-obsidian-surface nt-pad">
+  <span class="nt-cap">Kosong · ringkas</span>
+  <div class="notif notif-compact" id="nt3" style="padding:20px 0 0;width:100%">
+    <div class="empty" style="padding:8px 0 0">
+      <p class="empty-title">Belum ada notifikasi</p>
+      <p class="empty-body">Notifikasi akan muncul di sini saat ada perubahan pada kartu yang kamu ikuti.</p>
+    </div>
+  </div>
+  <p class="nt-note">Daftar kosong tidak pernah dirender; panel menampilkan EmptyState. Varian ringkas untuk panel sempit.</p>
+</div>
+</div>
+
+<script>
+(function(){
+  var O = window.Obsidian || null;
+
+  function setText(host, next){
+    var ml = host.querySelector('.ml');
+    var cur = host.querySelector('.ml-cur');
+    if (O && O.morph && ml) O.morph(ml, next);
+    else if (cur) cur.textContent = next;
+    else host.textContent = next;
+  }
+
+  function init(rootId){
+    var root = document.getElementById(rootId);
+    var list = root.querySelector('.notif-list');
+    var badge = root.querySelector('.badge');
+    var readAll = root.querySelector('.notif-read-all');
+    var status = root.querySelector('.notif-status');
+    if (!list) return { root: root };
+    var unread = list.querySelectorAll('.notif-item.is-unread').length;
+
+    function renderHead(){
+      var label = unread === 0 ? 'Semua sudah dibaca' : (unread === 1 ? '1 belum dibaca' : unread + ' belum dibaca');
+      setText(status, label);
+      if (badge){
+        setText(badge, String(unread));
+        if (O && O.pop) O.pop(badge);
+        if (O && O.toggleShown) O.toggleShown(badge, unread > 0);
+        else badge.hidden = unread === 0;
+      }
+      if (readAll){
+        if (O && O.toggleShown) O.toggleShown(readAll, unread > 0);
+        else readAll.hidden = unread === 0;
+      }
+    }
+    function markRead(item, stagger){
+      if (!item.classList.contains('is-unread')) return;
+      var done = function(){
+        item.classList.remove('is-unread');
+        var row = item.querySelector('.notif-row');
+        var label = row.getAttribute('aria-label') || '';
+        row.setAttribute('aria-label', label.replace(', belum dibaca', ', sudah dibaca'));
+        unread = Math.max(0, unread - 1);
+        renderHead();
+      };
+      var dot = item.querySelector('.notif-dot');
+      if (stagger) setTimeout(function(){
+        if (dot && O && O.vanish) O.vanish(dot, {kind: 'dl'});
+        setTimeout(done, 60);
+      }, stagger);
+      else {
+        if (dot && O && O.vanish) O.vanish(dot, {kind: 'dl'});
+        setTimeout(done, 60);
+      }
+    }
+    list.addEventListener('click', function(e){
+      var row = e.target.closest('.notif-row');
+      if (!row) return;
+      var item = row.closest('.notif-item');
+      markRead(item, 0);
+    });
+    if (readAll) readAll.addEventListener('click', function(){
+      var items = list.querySelectorAll('.notif-item.is-unread');
+      items.forEach(function(item, i){ markRead(item, i * 43); });
+    });
+    return {
+      root: root, list: list,
+      getUnread: function(){ return unread; },
+      prepend: function(html, label){
+        var li = document.createElement('li');
+        li.className = 'notif-item is-unread';
+        li.innerHTML = html;
+        li.querySelector('.notif-row').setAttribute('aria-label', label);
+        list.insertBefore(li, list.firstChild);
+        if (O && O.appear) O.appear(li, {kind: 'hb', glow: true});
+        unread += 1;
+        renderHead();
+        return li;
+      }
+    };
+  }
+
+  var p1 = init('nt1');
+  init('nt2');
+  document.getElementById('nt1Sim').addEventListener('click', function(){
+    p1.prepend(
+      '<button type="button" class="notif-row">' +
+      '<span class="notif-marker"><span class="avatar" style="--h:150" title="Dimas" aria-hidden="true">DI</span></span>' +
+      '<span class="notif-text"><strong>Dimas</strong> menyebut kamu di <span class="notif-object">Audit aksesibilitas papan</span></span>' +
+      '<span class="notif-side"><time class="notif-time" datetime="2026-12-05T09:40">Baru saja</time><span class="notif-dot" aria-hidden="true"></span></span>' +
+      '</button>',
+      'Dimas menyebut kamu di Audit aksesibilitas papan, Baru saja, belum dibaca');
+    this.disabled = true;
+    this.textContent = 'Notifikasi ditambahkan';
+  });
+})();
+</script>
+</body>
+</html>
