@@ -6,6 +6,126 @@ tokens.json, tokens.css, components/, assets/) is Ryuki's Claude
 artifact export, imported 2026-11-02; entries below record what
 changed after import, not the import's own contents.
 
+## [1.48.0] - 2026-12-20
+
+Forty-eighth daily iteration after adoption. Added one
+portability mapping step: the Android motion token
+mapping (`portability/android-motion-tokens.md`), the
+sixth portability item, following color, type, spacing,
+radius, and shadow, and the last token set: every set
+now has an Android spelling.
+
+- How the two motion presets are named and valued on
+  Android, where the numbers convert trivially and the
+  decisions are everything around them. Durations stay
+  milliseconds, unchanged (Dark Luxe 161, enter 175,
+  exit 137, Honey Bubble 616, toast hold 3200, confirm
+  hold 1600), and the derived durations are the web
+  factors applied and rounded to the nearest
+  millisecond, moved 665 from 616 times 1.08, stagger
+  43 from 616 times 0.07, half stagger 22 for menu
+  items and modal details, expander opacity 524 from
+  0.85 of 616, the factor being the identity so a
+  changed `--hb-dur` recomputes them rather than anyone
+  editing them by hand. One token, three spellings:
+  web `var(--hb-dur)`, Compose
+  `ObsidianMotion.HoneyBubbleMs` with
+  `ObsidianMotion.HoneyBubbleEasing` a
+  `CubicBezierEasing` carrying the web control points
+  unchanged, y above 1 included, Views
+  `@integer/obsidian_motion_honey_bubble_ms` with
+  `@interpolator/obsidian_honey_bubble` a
+  `pathInterpolator` of the same four points; all five
+  curves and all eight durations are tabled with both
+  names, and the unitless scalars (blur 12dp, swell
+  1.1, overshoot 1.38, pop 1.34, the two factors) are
+  named so nobody re-derives them, with the warning
+  that overshoot already lives inside the easing and is
+  never applied as a scale. Honey Bubble is not a
+  spring: its overshoot is a y control point and its
+  duration is fixed at 616ms at any distance, so
+  `spring()` and Material motion tokens are never
+  substituted, physics belonging only to the finger
+  during a drag, the release returning to the moved
+  tween, and system transitions, predictive back, and
+  the keyboard staying the platform's. Overshoot
+  belongs to movement, never to alpha: translation,
+  scale, rotation, and size take the preset easing,
+  while alpha, blur radius, and color take
+  `SoftEasing` in and `ExitEasing` out over the same
+  duration, the split the web runtime already makes in
+  `appear`, because an overshooting alpha clamps, an
+  overshooting blur radius goes negative, and an
+  overshooting color extrapolates past its token. The
+  recipes travel whole: appear scale 0.92 at -10dp
+  sharpening from 12dp blur with the gold glow on
+  created things, vanish scale 0.9 drifting -16dp and
+  removed only after the exit, interruptions
+  retargeting from current values, press swell 1.1 at
+  opacity 0.86 with no Material ripple and no blur,
+  reflow as placement only, stagger 43ms for siblings
+  appearing together and never for items scrolled into
+  view, numbers rolling on pop easing, a changed count
+  popping to 1.28 at a quarter of the moved duration,
+  and the flight at 665ms peaking at 1.045 under
+  `shadow-lift`, squashing 1.05 by 0.95 on landing,
+  the column flash and count roll at the landing
+  moment. The blur is a real blur of the element,
+  `Modifier.blur` or a `RenderEffect`, unbounded edge
+  treatment, one or two elements entering or leaving,
+  never a scrolling list, and it exists only from
+  API 31; below that the platform ignores it and that
+  absence is the fallback, accepted whole, never faked
+  with a scaled copy or a snapshot. Reduced motion is
+  the animator duration scale, the Android spelling of
+  `--speed-multiplier`, already applied by Compose and
+  View animators and never multiplied a second time by
+  hand; at scale 0, read through
+  `ValueAnimator.areAnimatorsEnabled()` or
+  `Settings.Global.ANIMATOR_DURATION_SCALE`, only the
+  values Obsidian sets itself change, blur 0dp, swell
+  1, stagger delays 0, while the holds stay 3200ms and
+  1600ms because a toast vanishing instantly is a
+  missing message, not reduced motion. Durations are
+  milliseconds, never frames, so a 120Hz display
+  changes nothing. Haptics are not motion tokens and
+  stay undecided.
+- Rationale: color was the identity, type the voice,
+  spacing the rhythm, radius the silhouette, and shadow
+  the light, and motion is the temperament, the set a
+  port is most tempted to replace wholesale because
+  Android ships a complete motion language of its own
+  and every default, spring, emphasized easing, ripple,
+  moves like every other app. The mapping keeps the
+  curves as curves and decides the three things that
+  have no web spelling, blur below API 31, the platform
+  scale, and overshoot on alpha, before a port
+  improvises them screen by screen. It changes nothing
+  about Obsidian's dark web look and implements into no
+  project: it is a document under this home, adopted by
+  an Android project only on Ryuki's word.
+- Bundle untouched: `components/bundle.css` and
+  `components/bundle.js` carry the web presets and a
+  mapping document adds no classes to fold in. No
+  system-wide web rule changed, so README.md is
+  untouched.
+- Verified against the source by script and in a real
+  browser: a checker compares the mapping with
+  `bundle.css` and `bundle.js`, 79/79, every duration,
+  derived rounding, curve control point (leading zeros
+  normalised), scalar, and recipe constant exact, every
+  Compose name present, the not-a-spring, API 31 blur,
+  animator scale, holds-unchanged, and
+  not-an-implementation rules all stated, no
+  exclamation marks; a headless Chromium smoke page
+  loading tokens.css, bundle.css, and bundle.js passes
+  11/11, `Obsidian.motion()` returning 616, moved
+  665.28, stagger 43.12, blur 12px, swell 1.1, Dark
+  Luxe 161, 175, and 137, holds 3200 and 1600, and the
+  overshoot, pop, soft, and Dark Luxe curves as
+  tabled. (The Google Fonts import cannot load in the
+  sandbox; the failed font fetch is environmental.)
+
 ## [1.47.0] - 2026-12-19
 
 Forty-seventh daily iteration after adoption. Added one
