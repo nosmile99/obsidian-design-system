@@ -98,6 +98,48 @@ export interface EditableTextHandle { value(): string; set(v: string): void; ope
 export interface NotificationListConfig { onOpen?(item: HTMLElement, row: HTMLElement): void; onRead?(item: HTMLElement): void }
 export interface NotificationListHandle { unread(): number; markAllRead(): void; /** row markup plus its aria-label; null when the panel has no list (EmptyState) */ prepend(html: string, label: string): HTMLElement | null }
 
+/** Reaction wiring: two kinds only (suka, setuju); names newest first, "Kamu" first when mine. */
+export interface ReactionState { count: number; mine: boolean; names: string[] }
+export interface ReactionConfig {
+  reactions?: Partial<Record<'suka' | 'setuju', ReactionState>>;
+  disabled?: boolean; status?: HTMLElement;
+  onToggle?(kind: 'suka' | 'setuju', mine: boolean, value: Partial<Record<'suka' | 'setuju', ReactionState>>): void;
+}
+export interface ReactionHandle {
+  value(): Partial<Record<'suka' | 'setuju', ReactionState>>;
+  toggle(kind: 'suka' | 'setuju'): boolean;
+  set(reactions: Partial<Record<'suka' | 'setuju', ReactionState>>): void;
+}
+/** Sidebar wiring: one active item; onNavigate preventDefaults and the consumer routes. */
+export interface SidebarConfig { status?: HTMLElement; onNavigate?(label: string, item: HTMLElement): void; onCollapse?(collapsed: boolean): void }
+export interface SidebarHandle { active(): string | null; setActive(item: HTMLElement | string): boolean; collapse(on?: boolean): boolean; collapsed(): boolean }
+/** PageHead wiring: onBack preventDefaults and the consumer routes; every action button reports. */
+export interface PageHeadConfig { status?: HTMLElement; onBack?(destination: string, link: HTMLElement): void; onAction?(label: string, btn: HTMLElement): void }
+export interface PageHeadHandle { title(): string }
+/** StatusBar wiring: sync state read from the markup; set swaps class and words together. */
+export type SyncState = 'saved' | 'saving' | 'error' | 'offline';
+export interface StatusBarConfig { status?: HTMLElement; onChange?(state: SyncState, text: string): void }
+export interface StatusBarHandle { state(): SyncState; set(state: SyncState, text?: string): boolean; setCounts(text: string): void }
+/** Banner wiring: role follows the tone (error is alert); close dismisses, show restores. */
+export type BannerTone = 'info' | 'success' | 'warning' | 'error';
+export interface BannerConfig { status?: HTMLElement; returnFocus?: HTMLElement; onAction?(label: string, btn: HTMLElement): void; onDismiss?(): void }
+export interface BannerHandle { tone(): BannerTone; setTone(tone: BannerTone): boolean; dismiss(): boolean; show(): void; visible(): boolean }
+/** ConfirmDialog wiring: one at a time; expect arms the type-to-confirm input, reset on every open. */
+export interface ConfirmDialogConfig {
+  /** exact text the .confirm-type input must match (trimmed, case-sensitive) */
+  expect?: string;
+  status?: HTMLElement; returnFocus?: HTMLElement;
+  openStatus?: string; cancelStatus?: string; okStatus?: string;
+  onConfirm?(): void; onCancel?(): void;
+}
+export interface ConfirmDialogHandle { open(trigger?: HTMLElement): void; close(): void; isOpen(): boolean }
+/** PropertyList wiring: Salin buttons copy data-copy, else the row's .pv-mono, else the value text. */
+export interface PropertyListConfig { status?: HTMLElement; onCopy?(value: string, ok: boolean): void }
+export interface PropertyListHandle { copy(): Promise<boolean> }
+/** CodeBlock wiring: Salin copies source, else the .code-line texts, else the code text. */
+export interface CodeBlockConfig { /** exact copy string when it differs from the visible text */ source?: string; status?: HTMLElement; onCopy?(value: string, ok: boolean): void }
+export interface CodeBlockHandle { source(): string; copy(): Promise<boolean> }
+
 export interface ObsidianRuntime {
   motion(): MotionPreset;
   appear(el: Element, o?: AppearOptions): Promise<void>;
@@ -166,6 +208,22 @@ export interface ObsidianRuntime {
   editabletext(root: HTMLElement, cfg?: EditableTextConfig): EditableTextHandle;
   /** NotificationList wiring on a `.notif` panel; newest first, at most 20 rows. */
   notificationlist(root: HTMLElement, cfg?: NotificationListConfig): NotificationListHandle;
+  /** Reaction wiring on a `.reacts` row; renders pills and the add menu from cfg.reactions. */
+  reaction(root: HTMLElement, cfg?: ReactionConfig): ReactionHandle;
+  /** Sidebar wiring on a `.sidebar` nav; collapse keeps item names in aria-label. */
+  sidebar(root: HTMLElement, cfg?: SidebarConfig): SidebarHandle;
+  /** PageHead wiring on a `.ph` header; back link plus the action row. */
+  pagehead(root: HTMLElement, cfg?: PageHeadConfig): PageHeadHandle;
+  /** StatusBar wiring on a `.statusbar` footer; one sync state at a time. */
+  statusbar(root: HTMLElement, cfg?: StatusBarConfig): StatusBarHandle;
+  /** Banner wiring on a `.banner` strip; one per view, never stacked. */
+  banner(root: HTMLElement, cfg?: BannerConfig): BannerHandle;
+  /** ConfirmDialog wiring on a `.confirm-wrap`; focus trapped, returned to the trigger. */
+  confirmdialog(wrap: HTMLElement, cfg?: ConfirmDialogConfig): ConfirmDialogHandle;
+  /** PropertyList wiring on a `.props` list; wires every `.prop-copy` button. */
+  propertylist(root: HTMLElement, cfg?: PropertyListConfig): PropertyListHandle;
+  /** CodeBlock wiring on a `.codeblock`; wires the `.code-copy` button when present. */
+  codeblock(root: HTMLElement, cfg?: CodeBlockConfig): CodeBlockHandle;
   /** Place a `.menu` under (or above) an anchor and animate it in. */
   popover(menu: HTMLElement, anchor: Element, o?: { gap?: number; minWidth?: number; layer?: HTMLElement }): HTMLElement;
   /** `<svg class="ic"><use href="#i-NAME"/></svg>` markup. */

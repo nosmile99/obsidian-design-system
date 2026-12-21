@@ -6,6 +6,95 @@ tokens.json, tokens.css, components/, assets/) is Ryuki's Claude
 artifact export, imported 2026-11-02; entries below record what
 changed after import, not the import's own contents.
 
+## Bundle catch-up - 2026-12-21 (no version bump)
+
+Integration pass, not a new component: the head stays [1.48.0].
+Folded the last 9 pending components (v1.34.0-v1.42.0) into the
+shippable single-file bundle `components/bundle.css` (1399 -> 1644
+lines) and `components/bundle.js` (2678 -> 3318 lines), finishing
+the catch-up that folded v1.26.0-v1.33.0 earlier the same day.
+Bundle integration is no longer pending for any component: every
+component through v1.42.0 is in the bundle, and v1.43.0-v1.48.0
+added only the Android portability mappings, which carry no
+component code.
+
+- Styles: the nine components' scoped rules folded into
+  bundle.css in version order, before the tones section so tones
+  still win over defaults. Preview-only scaffolding is not folded
+  in, and rules that already exist (.props/.prop/.pk/.pv base rows,
+  .btn-2, .btn-sm, .avatar, .menu, .menu-item, .tag, .pill, .inp,
+  .field, .m-lab, .kbd) are not duplicated. Three rules adjusted
+  to the READMEs over the previews: the Sidebar 760px rule hides
+  the sidebar itself (the preview scoped it to its demo frame),
+  `.props` takes margin 0 (the preview's 8px top margin was demo
+  spacing), and `.codeblock` drops its 8px top margin the same
+  way. A disabled Reaction row keeps the on-gold text on a mine
+  pill instead of muted on gold, and a Banner close button sits
+  at the right edge even without an action beside it. No token
+  changes, no README changes.
+- Behaviour: bundle.js gains `reaction`, `sidebar`, `pagehead`,
+  `statusbar`, `banner`, `confirmdialog`, `propertylist`, and
+  `codeblock` on `window.Obsidian`, typed in `index.d.ts`,
+  mirroring the per-component preview scripts; Divider is static
+  markup and gets a no-hook comment, the RadioGroup precedent.
+  Preview bugs fixed during the fold: Reaction's menu promised
+  role="menu" but had no arrow keys and Tab stranded it open, a
+  vanishing pill was removed on a hardcoded 160ms timer instead
+  of the vanish itself, and seed names could disagree with the
+  mine flag the label reads; Sidebar let a disabled item's click
+  fall through to its href, and collapsing hid the labels without
+  naming the items, so the hook manages aria-labels across the
+  collapse; PageHead only reported the gold action, so every
+  action button now reports; StatusBar's cycle assumed the bar
+  started saved, so the state is read from the markup; Banner
+  never synced its role to its tone and dismissing stranded
+  focus inside the hidden strip; ConfirmDialog listened for
+  Escape and Tab on the dialog only, so both died when focus sat
+  outside it, the type-to-confirm input kept its value across
+  opens so a reopened dialog started armed, and nothing stopped
+  two dialogs opening at once; PropertyList and CodeBlock
+  claimed "Disalin" when the clipboard write was rejected
+  (CodeBlock also after a 500ms timer), so both now share one
+  copy path that falls back to a textarea and only claims
+  success when the copy landed, with the label hold read from
+  the confirm-hold token instead of a hardcoded 1600ms.
+- Verified in a real browser: a smoke page (tokens.css +
+  bundle.css + bundle.js, driven by a Playwright script) passes
+  all 100 checks. The eight hooks exist; Reaction seeds pills
+  with normalized names, toggles both kinds with counts, names,
+  aria-pressed, status, and onToggle in sync, the menu opens
+  focused, arrows move, Escape closes and refocuses, a menu pick
+  toggles, an empty row gains a pill from the menu and loses it
+  to the vanish, and a disabled row refuses toggles with its
+  mine pill still readable; Divider plain, gold, labelled, and
+  vertical rules measure as specified; Sidebar fills its icons,
+  activates on click with aria-current and status, a disabled
+  item neither navigates nor activates, collapse reaches 64px
+  with labels hidden and aria-labels set, expanding removes
+  them, and setActive works by label and refuses disabled items;
+  PageHead reports its title, the back destination, and both
+  action buttons; StatusBar reads its initial error state from
+  the markup, swaps class, words, dot pulse, and status on set,
+  refuses an unknown state, and rewrites the counts; Banner
+  corrects a mismatched role to alert, setTone syncs role and
+  status, the action reports, dismiss hides without stranding
+  focus, and show restores; ConfirmDialog focuses Batal on open,
+  Tab wraps both ways and pulls outside focus back in, Escape
+  and backdrop cancel with focus returned to the trigger, the
+  confirm button confirms, type-to-confirm stays disabled on a
+  case mismatch, enables on a trimmed match, Enter confirms,
+  reopening resets the input, and opening a second dialog closes
+  the first; PropertyList copies the mono value and a data-copy
+  value to the real clipboard, morphs the status, restores the
+  Salin label after the hold, and a forced clipboard failure
+  reports Gagal menyalin instead of claiming success; CodeBlock
+  joins its lines as the copy source, copies them exactly,
+  counts them in the status, and numbers, highlights, and wraps
+  as specified; no page or console errors, and the docs site
+  and kitchen sink still load clean on the enlarged bundle.
+  (The Google Fonts import cannot load in the sandbox; the failed
+  font fetch is environmental and excluded from the error check.)
+
 ## Bundle catch-up — 2026-12-21 (no version bump)
 
 Integration pass, not a new component: the head stays [1.48.0].

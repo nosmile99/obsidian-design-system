@@ -2663,6 +2663,644 @@
     };
   }
 
+  /* ---- bundle catch-up 2026-12-21: v1.34.0-v1.42.0 ---- */
+  /* Shared by the hooks below: status lines morph through their .ml host
+     when they have one; copy buttons share one honest clipboard path. */
+  function statusSay(status, text) {
+    if (!status) return;
+    var host = status.classList && status.classList.contains('ml') ? status : status.querySelector('.ml');
+    if (host) morph(host, text, true);
+    else status.textContent = text;
+  }
+  function statusEl(root, cfg) {
+    return cfg.status || (root.id && document.getElementById(root.id + 'Status')) || null;
+  }
+  function fillIcons(root) {
+    Array.prototype.forEach.call(root.querySelectorAll('[data-icon]'), function (el) {
+      if (!el.firstChild) el.innerHTML = icon(el.getAttribute('data-icon'));
+    });
+  }
+  /* Resolves true only when the copy actually landed: the async clipboard
+     first, the textarea fallback on rejection or absence. The previews
+     claimed success on rejection (and CodeBlock after a 500ms timer). */
+  function copyText(value) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = value;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove();
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(value).then(function () { return true; }, fallback);
+    }
+    return Promise.resolve(fallback());
+  }
+  /* Salin -> Disalin for the confirm hold, then back; a failed copy keeps
+     the label and says so in the status instead of claiming success. */
+  function wireCopy(btn, getValue, cfg, okText, failText) {
+    var timer = null;
+    function copy() {
+      var value = getValue();
+      return copyText(value).then(function (ok) {
+        if (ok) {
+          btn.textContent = 'Disalin';
+          statusSay(cfg.status, okText(value));
+          if (timer) clearTimeout(timer);
+          timer = setTimeout(function () { btn.textContent = 'Salin'; }, motion().confirmHold || 1600);
+        } else {
+          statusSay(cfg.status, failText(value));
+        }
+        if (cfg.onCopy) cfg.onCopy(value, ok);
+        return ok;
+      });
+    }
+    btn.addEventListener('click', copy);
+    return copy;
+  }
+
+  /* reaction: two toggleable kinds (suka, setuju) plus the add menu.
+     cfg.reactions seeds {suka: {count, mine, names}, setuju: {...}};
+     names are newest first and start with "Kamu" when mine. A disabled
+     row (.is-disabled or cfg.disabled) never toggles and never opens the
+     menu. onToggle(kind, mine, value) fires after every toggle. */
+  function reaction(root, cfg) {
+    cfg = cfg || {};
+    var KINDS = {
+      suka: { id: 'suka', icon: 'heart', label: 'Suka', verb: 'menyukai' },
+      setuju: { id: 'setuju', icon: 'check', label: 'Setuju', verb: 'menyetujui' }
+    };
+    var ORDER = ['suka', 'setuju'];
+    var disabled = !!cfg.disabled || root.classList.contains('is-disabled');
+    var status = statusEl(root, cfg);
+    var state = {};
+    var rollers = {};
+    var addBtn = null;
+    var openMenu = null;
+
+    function seed(initial) {
+      state = {};
+      ORDER.forEach(function (k) {
+        var r = initial && initial[k];
+        if (!r || !(r.count > 0)) return;
+        var names = (r.names || []).slice();
+        /* Keep names and mine in agreement: the label reads both. */
+        names = names.filter(function (n) { return n !== 'Kamu'; });
+        if (r.mine) names.unshift('Kamu');
+        state[k] = { count: r.count, mine: !!r.mine, names: names };
+      });
+    }
+    function value() {
+      var out = {};
+      ORDER.forEach(function (k) {
+        if (state[k]) out[k] = { count: state[k].count, mine: state[k].mine, names: state[k].names.slice() };
+      });
+      return out;
+    }
+    function namesText(names) {
+      if (names.length === 0) return '';
+      if (names.length === 1) return names[0];
+      if (names.length === 2) return names[0] + ' dan ' + names[1];
+      return names[0] + ', ' + names[1] + ', dan ' + (names.length - 2) + ' lainnya';
+    }
+    function pillLabel(kind, r) {
+      var names = namesText(r.names);
+      var tail = r.mine ? 'kamu sudah ' + KINDS[kind].verb : 'kamu belum ' + KINDS[kind].verb;
+      return KINDS[kind].label + ', ' + r.count + ' reaksi' + (names ? ', ' + names : '') + ', ' + tail;
+    }
+    function renderStatus() {
+      var parts = ORDER.filter(function (k) { return state[k] && state[k].count > 0; })
+        .map(function (k) { return state[k].count + ' ' + KINDS[k].label.toLowerCase(); });
+      statusSay(status, parts.length ? parts.join(' · ') : 'Belum ada reaksi');
+    }
+    function buildPill(kind) {
+      var r = state[kind];
+      var b = h('button', 'react' + (r.mine ? ' is-mine' : ''),
+        icon(KINDS[kind].icon) + '<span class="react-count roller font-mono-tech"></span>');
+      b.type = 'button';
+      b.setAttribute('data-kind', kind);
+      b.setAttribute('aria-pressed', r.mine ? 'true' : 'false');
+      b.setAttribute('aria-label', pillLabel(kind, r));
+      b.disabled = disabled;
+      rollers[kind] = Roller(b.querySelector('.react-count'));
+      rollers[kind].set(r.count);
+      b.addEventListener('click', function () { toggle(kind); });
+      return b;
+    }
+    function pillFor(kind) { return root.querySelector('.react[data-kind="' + kind + '"]'); }
+    function toggle(kind) {
+      if (disabled || !KINDS[kind]) return false;
+      if (!state[kind]) {
+        state[kind] = { count: 1, mine: true, names: ['Kamu'] };
+        var pill = buildPill(kind);
+        root.insertBefore(pill, addBtn);
+        appear(pill, { kind: 'hb', glow: true });
+        renderStatus();
+        if (cfg.onToggle) cfg.onToggle(kind, true, value());
+        return true;
+      }
+      var r = state[kind];
+      var btn = pillFor(kind);
+      r.mine = !r.mine;
+      r.count += r.mine ? 1 : -1;
+      if (r.mine) r.names.unshift('Kamu');
+      else r.names = r.names.filter(function (n) { return n !== 'Kamu'; });
+      if (r.count <= 0) {
+        delete state[kind];
+        delete rollers[kind];
+        /* Removal follows the vanish itself, not a hardcoded timer, so a
+           re-added pill is never the node that gets removed. */
+        if (btn) vanish(btn, { kind: 'dl' });
+        renderStatus();
+        if (cfg.onToggle) cfg.onToggle(kind, false, value());
+        return true;
+      }
+      if (btn) {
+        btn.classList.toggle('is-mine', r.mine);
+        btn.setAttribute('aria-pressed', r.mine ? 'true' : 'false');
+        btn.setAttribute('aria-label', pillLabel(kind, r));
+        if (rollers[kind]) rollers[kind].set(r.count);
+        pop(btn.querySelector('.ic'), 0, 1.4);
+      }
+      renderStatus();
+      if (cfg.onToggle) cfg.onToggle(kind, r.mine, value());
+      return true;
+    }
+    function closeMenu(refocus) {
+      if (!openMenu) return;
+      var m = openMenu;
+      openMenu = null;
+      m.remove();
+      if (addBtn) addBtn.setAttribute('aria-expanded', 'false');
+      if (refocus && addBtn) addBtn.focus();
+    }
+    function openAddMenu() {
+      if (disabled || openMenu) return;
+      var menu = h('div', 'menu v-obsidian-surface react-menu');
+      menu.setAttribute('role', 'menu');
+      menu.setAttribute('aria-label', 'Tambah reaksi');
+      ORDER.forEach(function (k) {
+        var mine = !!(state[k] && state[k].mine);
+        var item = h('button', 'menu-item' + (mine ? ' is-mine' : ''),
+          icon(KINDS[k].icon) + '<span>' + KINDS[k].label + '</span>' + (mine ? icon('check') : ''));
+        item.type = 'button';
+        item.setAttribute('role', 'menuitem');
+        item.setAttribute('aria-label', KINDS[k].label + (mine ? ', sudah reaksimu' : ''));
+        item.addEventListener('click', function (e) {
+          e.preventDefault();
+          closeMenu(true);
+          toggle(k);
+        });
+        menu.appendChild(item);
+      });
+      /* role="menu" promises arrow keys; the preview only focused the
+         first row and let Tab strand the open menu. */
+      menu.addEventListener('keydown', function (e) {
+        var items = Array.prototype.slice.call(menu.querySelectorAll('.menu-item'));
+        var i = items.indexOf(document.activeElement);
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          var next = e.key === 'ArrowDown' ? (i + 1) % items.length : (i - 1 + items.length) % items.length;
+          items[next].focus();
+        } else if (e.key === 'Home') { e.preventDefault(); items[0].focus(); }
+        else if (e.key === 'End') { e.preventDefault(); items[items.length - 1].focus(); }
+        else if (e.key === 'Tab') { closeMenu(false); }
+      });
+      document.body.appendChild(menu);
+      popover(menu, addBtn);
+      openMenu = menu;
+      addBtn.setAttribute('aria-expanded', 'true');
+      var first = menu.querySelector('.menu-item');
+      if (first) first.focus();
+    }
+    function render() {
+      closeMenu(false);
+      root.innerHTML = '';
+      rollers = {};
+      ORDER.forEach(function (k) { if (state[k]) root.appendChild(buildPill(k)); });
+      addBtn = h('button', 'react-add', icon('plus') + '<span>Tambah reaksi</span>');
+      addBtn.type = 'button';
+      addBtn.setAttribute('aria-haspopup', 'menu');
+      addBtn.setAttribute('aria-expanded', 'false');
+      addBtn.setAttribute('aria-label', 'Tambah reaksi');
+      addBtn.disabled = disabled;
+      addBtn.addEventListener('click', function () {
+        if (openMenu) closeMenu(false); else openAddMenu();
+      });
+      root.appendChild(addBtn);
+      renderStatus();
+    }
+    document.addEventListener('pointerdown', function (e) {
+      if (openMenu && !root.contains(e.target) && !openMenu.contains(e.target)) closeMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && openMenu) { e.preventDefault(); closeMenu(true); }
+    });
+    seed(cfg.reactions);
+    render();
+    return {
+      value: value,
+      toggle: toggle,
+      set: function (reactions) { seed(reactions); render(); }
+    };
+  }
+
+  /* divider: no behaviour hook. A plain, gold, labelled, or vertical
+     rule is static markup; the stack gap is its spacing. See the
+     Divider README. */
+
+  /* sidebar: one active destination, a collapse toggle, disabled items
+     that never activate. With cfg.onNavigate(label, item) the click is
+     preventDefaulted and the consumer routes; without it the link
+     navigates normally. cfg.status morphs "Aktif: <label>" (prefixed
+     "Diciutkan · " while collapsed); onCollapse(collapsed) fires on
+     toggle. [data-icon] slots are filled at install. */
+  function sidebar(root, cfg) {
+    cfg = cfg || {};
+    var status = statusEl(root, cfg);
+    fillIcons(root);
+    function labelOf(item) {
+      var l = item && item.querySelector('.side-label');
+      return l ? l.textContent.trim() : '';
+    }
+    function activeItem() { return root.querySelector('.side-item.is-active'); }
+    function renderStatus() {
+      var a = activeItem();
+      statusSay(status, (root.classList.contains('is-collapsed') ? 'Diciutkan · ' : '') +
+        'Aktif: ' + (a ? labelOf(a) : ''));
+    }
+    /* Collapsed, the label and count are display:none, so each item
+       carries its name in aria-label; expanded, the visible text names
+       it again. Only labels this hook set are removed. */
+    function syncItemLabels() {
+      var collapsed = root.classList.contains('is-collapsed');
+      Array.prototype.forEach.call(root.querySelectorAll('.side-item'), function (item) {
+        if (collapsed) {
+          if (!item.hasAttribute('aria-label')) {
+            var count = item.querySelector('.side-count');
+            item.setAttribute('aria-label', labelOf(item) + (count ? ', ' + count.textContent.trim() : ''));
+            item._sideLabel = true;
+          }
+        } else if (item._sideLabel) {
+          item.removeAttribute('aria-label');
+          delete item._sideLabel;
+        }
+      });
+    }
+    function syncToggle() {
+      var toggle = root.querySelector('.side-collapse');
+      if (!toggle) return;
+      var collapsed = root.classList.contains('is-collapsed');
+      toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      toggle.setAttribute('aria-label', collapsed ? 'Bentangkan navigasi' : 'Ciutkan navigasi');
+      var label = toggle.querySelector('.side-collapse-label');
+      if (label) label.textContent = collapsed ? 'Bentangkan' : 'Ciutkan';
+    }
+    function setActive(item) {
+      if (typeof item === 'string') {
+        item = Array.prototype.filter.call(root.querySelectorAll('.side-item'), function (a) {
+          return labelOf(a) === item || a.getAttribute('href') === item;
+        })[0];
+      }
+      if (!item || item.classList.contains('is-disabled')) return false;
+      Array.prototype.forEach.call(root.querySelectorAll('.side-item.is-active'), function (a) {
+        a.classList.remove('is-active');
+        a.removeAttribute('aria-current');
+      });
+      item.classList.add('is-active');
+      item.setAttribute('aria-current', 'page');
+      renderStatus();
+      return true;
+    }
+    function collapse(on) {
+      var collapsed = on == null ? !root.classList.contains('is-collapsed') : !!on;
+      root.classList.toggle('is-collapsed', collapsed);
+      syncToggle();
+      syncItemLabels();
+      renderStatus();
+      if (cfg.onCollapse) cfg.onCollapse(collapsed);
+      return collapsed;
+    }
+    root.addEventListener('click', function (e) {
+      var item = e.target.closest('.side-item');
+      if (item) {
+        /* A disabled item must not navigate either; the preview let the
+           click fall through to the href. */
+        if (item.classList.contains('is-disabled')) { e.preventDefault(); return; }
+        if (setActive(item) && cfg.onNavigate) {
+          e.preventDefault();
+          cfg.onNavigate(labelOf(item), item);
+        }
+        return;
+      }
+      if (e.target.closest('.side-collapse')) collapse();
+    });
+    syncToggle();
+    syncItemLabels();
+    renderStatus();
+    return {
+      active: function () { var a = activeItem(); return a ? labelOf(a) : null; },
+      setActive: setActive,
+      collapse: collapse,
+      collapsed: function () { return root.classList.contains('is-collapsed'); }
+    };
+  }
+
+  /* pagehead: the back link and the action row. With cfg.onBack(label)
+     the back click is preventDefaulted and the consumer routes; without
+     it the link navigates normally. Every .ph-actions button reports
+     through onAction(label, btn), not only the gold one. cfg.status
+     morphs the preview's status lines. [data-icon] slots are filled. */
+  function pagehead(root, cfg) {
+    cfg = cfg || {};
+    var status = statusEl(root, cfg);
+    fillIcons(root);
+    root.addEventListener('click', function (e) {
+      var back = e.target.closest('.ph-back');
+      if (back) {
+        var dest = back.textContent.trim().replace(/^Kembali ke\s+/, '');
+        statusSay(status, 'Kembali ke ' + dest);
+        if (cfg.onBack) { e.preventDefault(); cfg.onBack(dest, back); }
+        return;
+      }
+      var btn = e.target.closest('.ph-actions button');
+      if (btn) {
+        var label = btn.textContent.trim();
+        statusSay(status, 'Aksi terakhir: ' + label);
+        if (cfg.onAction) cfg.onAction(label, btn);
+      }
+    });
+    return {
+      title: function () {
+        var t = root.querySelector('.ph-title');
+        return t ? t.textContent.trim() : '';
+      }
+    };
+  }
+
+  /* statusbar: the sync state is one of saved, saving, error, offline,
+     read from the markup at install (the preview's cycle assumed it
+     started saved). set(state, text) swaps class and words together;
+     cfg.status morphs "Status: <text>"; onChange(state, text) fires. */
+  function statusbar(root, cfg) {
+    cfg = cfg || {};
+    var status = statusEl(root, cfg);
+    var sync = root.querySelector('.sb-sync');
+    var syncText = root.querySelector('.sb-sync-text');
+    var STATES = {
+      saved: 'Tersimpan',
+      saving: 'Menyimpan',
+      error: 'Sinkronisasi gagal',
+      offline: 'Luring · perubahan tersimpan di perangkat'
+    };
+    var current = 'saved';
+    Object.keys(STATES).forEach(function (k) {
+      if (sync && sync.classList.contains('sb-' + k)) current = k;
+    });
+    function set(state, text) {
+      if (!STATES[state] || !sync) return false;
+      Object.keys(STATES).forEach(function (k) { sync.classList.remove('sb-' + k); });
+      sync.classList.add('sb-' + state);
+      current = state;
+      var words = text || STATES[state];
+      if (syncText) syncText.textContent = words;
+      statusSay(status, 'Status: ' + words);
+      if (cfg.onChange) cfg.onChange(state, words);
+      return true;
+    }
+    return {
+      state: function () { return current; },
+      set: set,
+      setCounts: function (text) {
+        var counts = root.querySelector('.sb-counts');
+        if (counts) counts.textContent = text;
+      }
+    };
+  }
+
+  /* banner: one strip, four tones. The role follows the tone (error is
+     alert, the rest status) at install and on setTone, so markup that
+     disagrees with its tone class is corrected. The close button
+     dismisses with the exit motion; show() brings it back. cfg.status
+     morphs the preview's status lines; onAction(label, btn) and
+     onDismiss() fire. */
+  function banner(root, cfg) {
+    cfg = cfg || {};
+    var status = statusEl(root, cfg);
+    var TONES = { info: 'info', success: 'berhasil', warning: 'peringatan', error: 'galat' };
+    function tone() {
+      var found = 'info';
+      Object.keys(TONES).forEach(function (k) {
+        if (root.classList.contains('banner-' + k)) found = k;
+      });
+      return found;
+    }
+    function syncRole() {
+      root.setAttribute('role', tone() === 'error' ? 'alert' : 'status');
+    }
+    function setTone(next) {
+      if (!TONES[next]) return false;
+      Object.keys(TONES).forEach(function (k) { root.classList.remove('banner-' + k); });
+      root.classList.add('banner-' + next);
+      syncRole();
+      statusSay(status, 'Status: Nada ' + TONES[next]);
+      return true;
+    }
+    function dismiss() {
+      if (root.hidden) return false;
+      /* Focus must not be stranded inside the hidden strip. */
+      if (root.contains(document.activeElement)) {
+        if (cfg.returnFocus) cfg.returnFocus.focus();
+        else document.activeElement.blur();
+      }
+      toggleShown(root, false);
+      statusSay(status, 'Status: Pengumuman ditutup');
+      if (cfg.onDismiss) cfg.onDismiss();
+      return true;
+    }
+    function show() {
+      toggleShown(root, true);
+      statusSay(status, 'Status: Pengumuman tampil');
+    }
+    root.addEventListener('click', function (e) {
+      if (e.target.closest('.banner-close')) { dismiss(); return; }
+      var btn = e.target.closest('.banner-action');
+      if (btn) {
+        var label = btn.textContent.trim();
+        statusSay(status, 'Status: Aksi terakhir: ' + label);
+        if (cfg.onAction) cfg.onAction(label, btn);
+      }
+    });
+    syncRole();
+    return {
+      tone: tone,
+      setTone: setTone,
+      dismiss: dismiss,
+      show: show,
+      visible: function () { return !root.hidden; }
+    };
+  }
+
+  /* confirmdialog: one dialog at a time, Escape and backdrop cancel,
+     focus trapped and returned to the trigger. cfg.expect turns on the
+     type-to-confirm input (.confirm-type input): the confirm button
+     stays disabled until the trimmed value matches exactly, and the
+     input resets on every open so a reopened dialog never starts
+     armed. Buttons are [data-act="cancel"]/["ok"] when marked, else
+     the first and last .confirm-actions buttons. cfg.status morphs
+     openStatus/cancelStatus/okStatus; onConfirm/onCancel fire. */
+  var __confirmOpen = null;
+  function confirmdialog(wrap, cfg) {
+    cfg = cfg || {};
+    var status = statusEl(wrap, cfg);
+    var dlg = wrap.querySelector('.confirm') || wrap;
+    var back = wrap.querySelector('.confirm-backdrop');
+    var actions = Array.prototype.slice.call(wrap.querySelectorAll('.confirm-actions button'));
+    var cancelBtn = wrap.querySelector('[data-act="cancel"]') || actions[0];
+    var okBtn = wrap.querySelector('[data-act="ok"]') || actions[actions.length - 1];
+    var input = wrap.querySelector('.confirm-type input') || wrap.querySelector('.confirm input');
+    var expect = cfg.expect || null;
+    var open = !wrap.hidden;
+    var trigger = null;
+    var api = null;
+
+    function openText() {
+      return cfg.openStatus || (expect ? 'Status: Menunggu nama yang sama persis' : 'Status: Dialog tampil');
+    }
+    function syncType() {
+      if (!input || !expect || !okBtn) return;
+      var match = input.value.trim() === expect;
+      okBtn.disabled = !match;
+      statusSay(status, match ? 'Status: Nama sama, hapus aktif' : openText());
+    }
+    function focusables() {
+      return Array.prototype.slice.call(
+        dlg.querySelectorAll('button:not([disabled]), input:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'));
+    }
+    function show(from) {
+      if (__confirmOpen && __confirmOpen !== api) __confirmOpen.close();
+      trigger = from || document.activeElement;
+      open = true;
+      __confirmOpen = api;
+      wrap.hidden = false;
+      if (input && expect) { input.value = ''; if (okBtn) okBtn.disabled = true; }
+      appear(dlg);
+      (input || cancelBtn || dlg).focus();
+      statusSay(status, openText());
+    }
+    function hide(result) {
+      if (!open) return;
+      open = false;
+      if (__confirmOpen === api) __confirmOpen = null;
+      wrap.hidden = true;
+      if (result === 'ok') {
+        statusSay(status, cfg.okStatus || 'Status: Dikonfirmasi');
+        if (cfg.onConfirm) cfg.onConfirm();
+      } else if (result === 'cancel') {
+        statusSay(status, cfg.cancelStatus || 'Status: Dibatalkan');
+        if (cfg.onCancel) cfg.onCancel();
+      }
+      var back2 = cfg.returnFocus || trigger;
+      if (back2 && back2.focus && document.contains(back2)) back2.focus();
+    }
+    if (cancelBtn) cancelBtn.addEventListener('click', function () { hide('cancel'); });
+    if (back) back.addEventListener('click', function () { hide('cancel'); });
+    if (okBtn) okBtn.addEventListener('click', function () { if (!okBtn.disabled) hide('ok'); });
+    if (input && expect) {
+      input.addEventListener('input', syncType);
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && okBtn && !okBtn.disabled) { e.preventDefault(); hide('ok'); }
+      });
+    }
+    /* Document-level while open: the preview listened on the dialog, so
+       Escape and the trap died whenever focus sat outside it. */
+    document.addEventListener('keydown', function (e) {
+      if (!open || __confirmOpen !== api) return;
+      if (e.key === 'Escape') { e.preventDefault(); hide('cancel'); return; }
+      if (e.key !== 'Tab') return;
+      var els = focusables();
+      if (!els.length) return;
+      var first = els[0], last = els[els.length - 1];
+      if (!dlg.contains(document.activeElement)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      } else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    api = {
+      open: show,
+      close: function () { hide('cancel'); },
+      isOpen: function () { return open; }
+    };
+    if (open) __confirmOpen = api;
+    return api;
+  }
+
+  /* propertylist: the Salin buttons. The copied value is the button's
+     data-copy when present, else the row's .pv-mono text, else the
+     value text without the button. cfg.status morphs
+     "Status: <label> disalin · <value>", the label read from the
+     button's aria-label ("Salin ID kartu" -> "ID kartu"). */
+  function propertylist(root, cfg) {
+    cfg = cfg || {};
+    cfg = Object.assign({}, cfg, { status: statusEl(root, cfg) });
+    var copies = [];
+    Array.prototype.forEach.call(root.querySelectorAll('.prop-copy'), function (btn) {
+      var label = (btn.getAttribute('aria-label') || 'Salin').replace(/^Salin\s+/, '');
+      copies.push(wireCopy(btn, function () {
+        if (btn.hasAttribute('data-copy')) return btn.getAttribute('data-copy');
+        var pv = btn.closest('.pv');
+        var mono = pv && pv.querySelector('.pv-mono');
+        if (mono) return mono.textContent.trim();
+        if (!pv) return '';
+        var clone = pv.cloneNode(true);
+        Array.prototype.forEach.call(clone.querySelectorAll('.prop-copy'), function (b) { b.remove(); });
+        return clone.textContent.trim();
+      }, cfg,
+      function (value) { return 'Status: ' + label + ' disalin · ' + value; },
+      function (value) { return 'Status: Gagal menyalin ' + label + ' · ' + value; }));
+    });
+    return { copy: function () { return copies.length ? copies[0]() : Promise.resolve(false); } };
+  }
+
+  /* codeblock: the Salin button copies cfg.source when given, else the
+     .code-line texts joined by newline, else the code text. cfg.status
+     morphs "Status: Kode <file> disalin · N baris". */
+  function codeblock(root, cfg) {
+    cfg = cfg || {};
+    cfg = Object.assign({}, cfg, { status: statusEl(root, cfg) });
+    function source() {
+      if (cfg.source != null) return cfg.source;
+      var lines = root.querySelectorAll('.code-line');
+      if (lines.length) {
+        return Array.prototype.map.call(lines, function (l) { return l.textContent; }).join('\n');
+      }
+      var code = root.querySelector('.code-body code') || root.querySelector('code');
+      return code ? code.textContent.replace(/\n$/, '') : '';
+    }
+    var btn = root.querySelector('.code-copy');
+    var copy = null;
+    if (btn) {
+      var file = root.querySelector('.code-file');
+      var name = file ? file.textContent.trim() : '';
+      copy = wireCopy(btn, source, cfg,
+        function (value) {
+          return 'Status: Kode' + (name ? ' ' + name : '') + ' disalin · ' +
+            value.split('\n').length + ' baris';
+        },
+        function () { return 'Status: Gagal menyalin kode' + (name ? ' ' + name : ''); });
+    }
+    return {
+      source: source,
+      copy: function () { return copy ? copy() : Promise.resolve(false); }
+    };
+  }
+
   window.Obsidian = Object.assign(window.Obsidian || {}, {
     motion: motion, appear: appear, vanish: vanish, toggleShown: toggleShown, pop: pop, morph: morph,
     snap: snap, play: play, Roller: Roller, grow: grow, toast: toast, segmented: segmented, popover: popover,
@@ -2673,6 +3311,8 @@
     slider: slider, stepper: stepper, calendar: calendar,
     checkbox: checkbox, timepicker: timepicker, table: table,
     daterange: daterange, colorpicker: colorpicker, treeview: treeview, memberpicker: memberpicker,
-    taginput: taginput, dropzone: dropzone, editabletext: editabletext, notificationlist: notificationlist
+    taginput: taginput, dropzone: dropzone, editabletext: editabletext, notificationlist: notificationlist,
+    reaction: reaction, sidebar: sidebar, pagehead: pagehead, statusbar: statusbar,
+    banner: banner, confirmdialog: confirmdialog, propertylist: propertylist, codeblock: codeblock
   });
 })();
