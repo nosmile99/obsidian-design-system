@@ -63,6 +63,22 @@ export interface TableConfig {
 }
 export interface TableHandle { setRows(rows: TableRow[]): void; clearSelection(): void; selected(): string[]; sort(key: string): void }
 
+/** DateRangePicker wiring: two month grids; first pick sets the start, second confirms and closes. */
+export interface DateRange { start: Date; end: Date | null }
+export interface DateRangeConfig { value?: DateRange | null; /** left month shown first */ view?: Date; onPick?(range: DateRange | null): void }
+export interface DateRangeHandle { value(): DateRange | null; set(v: DateRange | null): void; open(): void; close(): void }
+/** ColorPicker wiring: the five label tones plus no colour; one click confirms. */
+export interface ColorTone { id: string; name: string; /** token reference, e.g. "var(--label-dev)"; null is no colour */ token: string | null }
+export interface ColorPickerConfig { value?: string | null; tones?: ColorTone[]; onPick?(toneId: string | null): void }
+export interface ColorPickerHandle { value(): string | null; set(v: string | null): void; open(): void; close(): void }
+/** TreeView wiring: roving tabindex over visible rows, arrows, Home/End, type-ahead. */
+export interface TreeViewConfig { status?: HTMLElement; onSelect?(label: string, item: HTMLElement): void; onToggle?(item: HTMLElement, open: boolean): void }
+export interface TreeViewHandle { selected(): string | null }
+/** MemberPicker wiring: searchable member list; one click confirms. */
+export interface Member { id: string; name: string; role: string; initials: string; hue: number; /** reason shown instead of the check, e.g. "Cuti" */ disabled?: string }
+export interface MemberPickerConfig { members: Member[]; value?: string | null; onPick?(memberId: string | null): void }
+export interface MemberPickerHandle { value(): string | null; set(v: string | null): void; open(): void; close(): void }
+
 export interface ObsidianRuntime {
   motion(): MotionPreset;
   appear(el: Element, o?: AppearOptions): Promise<void>;
@@ -115,6 +131,14 @@ export interface ObsidianRuntime {
   timepicker(root: HTMLElement, cfg?: TimePickerConfig): TimePickerHandle;
   /** Table wiring: renders rows from cfg.rows; consumer owns order, selection, and bar actions. */
   table(root: HTMLElement, cfg?: TableConfig): TableHandle;
+  /** DateRangePicker wiring on a `.range-picker` root; popover placed with Obsidian.popover. */
+  daterange(root: HTMLElement, cfg?: DateRangeConfig): DateRangeHandle;
+  /** ColorPicker wiring on a `.color-picker` root; popover placed with Obsidian.popover. */
+  colorpicker(root: HTMLElement, cfg?: ColorPickerConfig): ColorPickerHandle;
+  /** TreeView wiring on a `.tree` list; one tab stop, disabled leaves skipped. */
+  treeview(tree: HTMLElement, cfg?: TreeViewConfig): TreeViewHandle;
+  /** MemberPicker wiring on a `.member-picker` root; popover placed with Obsidian.popover. */
+  memberpicker(root: HTMLElement, cfg?: MemberPickerConfig): MemberPickerHandle;
   /** Place a `.menu` under (or above) an anchor and animate it in. */
   popover(menu: HTMLElement, anchor: Element, o?: { gap?: number; minWidth?: number; layer?: HTMLElement }): HTMLElement;
   /** `<svg class="ic"><use href="#i-NAME"/></svg>` markup. */

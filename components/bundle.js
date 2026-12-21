@@ -1512,6 +1512,621 @@
      the group, Tab enters and leaves it). The consumer reads the checked
      input and clears .is-err on change; see the RadioGroup README. */
 
+
+  /* ---- bundle catch-up 2026-12-21: v1.26.0-v1.29.0 ---- */
+  /* One popover open at a time across the picker hooks below: opening one
+     closes whichever of them is open. Each hook detaches its popover at
+     install (the previews author it in place so the static demo shows it)
+     and places it with popover() on open, clearing the preview's inline
+     position:relative once, the same fix the TimePicker fold needed. */
+  var __popOpen = null;
+  function popWire(root, btn, pop, api, onOpen) {
+    pop.style.position = '';
+    function open() {
+      if (root.classList.contains('is-disabled') || btn.disabled) return;
+      if (__popOpen && __popOpen !== api) __popOpen.close(false);
+      pop.hidden = false;
+      popover(pop, btn);
+      btn.setAttribute('aria-expanded', 'true');
+      __popOpen = api;
+      if (onOpen) onOpen();
+    }
+    function close(refocus) {
+      if (__popOpen === api) __popOpen = null;
+      pop.remove();
+      pop.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      if (refocus) btn.focus();
+    }
+    btn.addEventListener('click', function () {
+      if (__popOpen === api) close(false); else open();
+    });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+    });
+    document.addEventListener('pointerdown', function (e) {
+      if (__popOpen === api && !root.contains(e.target) && !pop.contains(e.target)) close(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && __popOpen === api) { e.preventDefault(); close(true); }
+    });
+    pop.remove();
+    pop.hidden = true;
+    return { open: open, close: close };
+  }
+  function clearFieldErr(root) {
+    if (!root.classList.contains('is-err')) return;
+    root.classList.remove('is-err');
+    var err = root.querySelector('.field-err');
+    if (err) err.hidden = true;
+  }
+  function seedMl(btn) {
+    var ml = btn.querySelector('.ml');
+    if (ml && !ml.querySelector('.ml-cur')) {
+      var initial = ml.textContent.trim();
+      ml.textContent = '';
+      morph(ml, initial, false);
+    }
+    return ml;
+  }
+
+  /* daterange: two month grids, first pick sets the start, second confirms
+     and closes. cfg.value is {start, end} Dates or null; cfg.view the left
+     month; onPick(range|null) fires on confirm and on Hapus. */
+  function daterange(root, cfg) {
+    cfg = cfg || {};
+    var btn = root.querySelector('.range-btn');
+    var pop = document.getElementById(root.id + 'Pop') || root.parentElement.querySelector('.range-pop');
+    var status = document.getElementById(root.id + 'Status');
+    var title = pop.querySelector('.range-title .ml');
+    var count = pop.querySelector('.range-count');
+    var bodies = pop.querySelectorAll('.range-body');
+    var MONTHS = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var atMidnight = function (d) { var c = new Date(d); c.setHours(0, 0, 0, 0); return c; };
+    var key = function (d) { return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+    var short = function (d) { return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }); };
+    var long = function (d) { return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }); };
+    function fmtRange(s, e) {
+      if (!s) return 'Pilih rentang';
+      if (!e || +s === +e) return long(s);
+      if (s.getMonth() === e.getMonth() && s.getFullYear() === e.getFullYear()) return s.getDate() + '–' + long(e);
+      if (s.getFullYear() === e.getFullYear()) return short(s) + '–' + long(e);
+      return long(s) + '–' + long(e);
+    }
+    var dayCount = function (s, e) { return Math.round((e - s) / 86400000) + 1; };
+    var view0 = cfg.view || (cfg.value && cfg.value.start) || today;
+    var view = new Date(view0.getFullYear(), view0.getMonth(), 1);
+    var sel = cfg.value ? { start: atMidnight(cfg.value.start), end: cfg.value.end ? atMidnight(cfg.value.end) : null } : { start: null, end: null };
+    var navs = pop.querySelectorAll('.range-nav');
+    if (navs[0] && !navs[0].querySelector('.ic')) navs[0].innerHTML = icon('chev', 'flip');
+    if (navs[1] && !navs[1].querySelector('.ic')) navs[1].innerHTML = icon('chev');
+    if (!btn.querySelector('.ic')) btn.insertAdjacentHTML('afterbegin', icon('cal'));
+    var btnMl = seedMl(btn);
+    function titleText() {
+      var m1 = view, m2 = new Date(view.getFullYear(), view.getMonth() + 1, 1);
+      if (m1.getFullYear() === m2.getFullYear()) return MONTHS[m1.getMonth()] + ' – ' + MONTHS[m2.getMonth()] + ' ' + m1.getFullYear();
+      return MONTHS[m1.getMonth()] + ' ' + m1.getFullYear() + ' – ' + MONTHS[m2.getMonth()] + ' ' + m2.getFullYear();
+    }
+    function render(dir) {
+      var months = [view, new Date(view.getFullYear(), view.getMonth() + 1, 1)];
+      var hadOld = !!bodies[0].querySelector('.range-grid');
+      morph(title, titleText(), hadOld);
+      months.forEach(function (m, mi) {
+        var first = new Date(m.getFullYear(), m.getMonth(), 1);
+        var start = new Date(first); start.setDate(1 - ((first.getDay() + 6) % 7));
+        var g = h('div', 'range-grid');
+        for (var i = 0; i < 42; i++) {
+          var d = new Date(start); d.setDate(start.getDate() + i);
+          var b = h('button', 'range-day no-swell', String(d.getDate()));
+          b.className = 'range-day no-swell' + (d.getMonth() !== m.getMonth() ? ' is-out' : '') + (+d === +today ? ' is-today' : '');
+          b.type = 'button'; b._d = d; b.dataset.date = key(d);
+          b.setAttribute('aria-label', long(d));
+          g.appendChild(b);
+        }
+        var body = bodies[mi];
+        var old = body.querySelector('.range-grid');
+        if (old) {
+          old.classList.add('range-old'); old.inert = true;
+          vanish(old, { kind: 'dl', dir: -dir * 14 });
+          body.appendChild(g);
+          appear(g, { kind: 'dl', glow: false });
+        } else body.appendChild(g);
+      });
+      mark();
+    }
+    function mark() {
+      pop.querySelectorAll('.range-day').forEach(function (b) {
+        var d = b._d, s = sel.start, e = sel.end;
+        var on = !!(s && e && +d > +s && +d < +e);
+        b.classList.toggle('is-in-range', on);
+        b.classList.toggle('is-start', !!s && +d === +s);
+        b.classList.toggle('is-end', !!e && +d === +e);
+        var state = '';
+        if (s && +d === +s) state = ', awal rentang';
+        else if (e && +d === +e) state = ', akhir rentang';
+        else if (on) state = ', dalam rentang';
+        b.setAttribute('aria-label', long(d) + state);
+      });
+    }
+    function preview(to) {
+      pop.querySelectorAll('.range-day.is-preview').forEach(function (b) { b.classList.remove('is-preview'); });
+      if (!sel.start || sel.end || !to) return;
+      var lo = to < sel.start ? to : sel.start, hi = to < sel.start ? sel.start : to;
+      pop.querySelectorAll('.range-day').forEach(function (b) {
+        if (+b._d > +lo && +b._d < +hi) b.classList.add('is-preview');
+      });
+    }
+    function setBtn() {
+      btn.classList.toggle('is-empty', !sel.start);
+      var label = fmtRange(sel.start, sel.end);
+      if (btnMl) morph(btnMl, label); else btn.textContent = label;
+      if (status) status.innerHTML = sel.start
+        ? 'Dipilih: <b>' + label + (sel.end ? ' · ' + dayCount(sel.start, sel.end) + ' hari' : '') + '</b>'
+        : 'Belum ada rentang dipilih.';
+      if (count) count.textContent = !sel.start ? '—' : (!sel.end ? 'Pilih tanggal akhir.' : dayCount(sel.start, sel.end) + ' hari');
+    }
+    function confirm() {
+      clearFieldErr(root);
+      setBtn();
+      if (cfg.onPick) cfg.onPick({ start: sel.start, end: sel.end });
+      wire.close(true);
+    }
+    function pick(d) {
+      d = atMidnight(d);
+      if (sel.start && sel.end) sel = { start: d, end: null };
+      else if (!sel.start) sel.start = d;
+      else if (+d === +sel.start) sel.start = null;
+      else if (d < sel.start) sel.start = d;
+      else sel.end = d;
+      preview(null);
+      mark();
+      if (sel.start && sel.end) confirm(); else setBtn();
+    }
+    function focusDay(d) {
+      d = atMidnight(d);
+      var b = pop.querySelector('[data-date="' + key(d) + '"]');
+      if (!b) {
+        /* Arrowed past the two visible months: shift the view so the
+           focused day's month is the left grid, then focus it. The
+           preview left focus stranded on the old day here. */
+        view = new Date(d.getFullYear(), d.getMonth(), 1);
+        render(0);
+        b = pop.querySelector('[data-date="' + key(d) + '"]');
+      }
+      if (b) b.focus();
+    }
+    pop.addEventListener('click', function (e) {
+      var n = e.target.closest('[data-nav]'), day = e.target.closest('.range-day'),
+        preset = e.target.closest('[data-preset]'), act = e.target.closest('[data-act]');
+      if (n) { view.setMonth(view.getMonth() + (+n.dataset.nav)); render(+n.dataset.nav); }
+      else if (day) pick(day._d);
+      else if (preset) {
+        var s, en;
+        if (preset.dataset.preset === 'week') {
+          s = new Date(today); s.setDate(today.getDate() - ((today.getDay() + 6) % 7));
+          en = new Date(s); en.setDate(s.getDate() + 6);
+        } else {
+          s = new Date(today.getFullYear(), today.getMonth(), 1);
+          en = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+        }
+        sel = { start: s, end: en };
+        mark();
+        confirm();
+      } else if (act) {
+        sel = { start: null, end: null };
+        preview(null);
+        mark();
+        setBtn();
+        if (cfg.onPick) cfg.onPick(null);
+      }
+    });
+    pop.addEventListener('mouseover', function (e) {
+      var day = e.target.closest('.range-day');
+      preview(day ? day._d : null);
+    });
+    pop.addEventListener('mouseleave', function () { preview(null); });
+    pop.addEventListener('keydown', function (e) {
+      var day = e.target.closest('.range-day');
+      if (!day) return;
+      var d = day._d, handled = true;
+      if (e.key === 'ArrowRight') d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+      else if (e.key === 'ArrowLeft') d = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1);
+      else if (e.key === 'ArrowDown') d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 7);
+      else if (e.key === 'ArrowUp') d = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 7);
+      else if (e.key === 'Home') d = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7));
+      else if (e.key === 'End') d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + (6 - ((d.getDay() + 6) % 7)));
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(d); return; }
+      else if (e.key === 'Escape') { e.preventDefault(); wire.close(true); return; }
+      else handled = false;
+      if (!handled) return;
+      e.preventDefault();
+      focusDay(d);
+    });
+    var api = {
+      value: function () { return sel.start ? { start: sel.start, end: sel.end } : null; },
+      set: function (v) {
+        sel = v ? { start: atMidnight(v.start), end: v.end ? atMidnight(v.end) : null } : { start: null, end: null };
+        mark(); setBtn();
+      },
+      open: function () { wire.open(); },
+      close: function () { wire.close(false); }
+    };
+    var wire = popWire(root, btn, pop, api, function () { focusDay(sel.start || today); });
+    render(0);
+    setBtn();
+    return api;
+  }
+
+  /* colorpicker: five label tones plus no colour, one click confirms.
+     cfg.value is a tone id or null; cfg.tones may override the palette;
+     onPick(id|null). */
+  function colorpicker(root, cfg) {
+    cfg = cfg || {};
+    var TONES = cfg.tones || [
+      { id: 'dev', name: 'Dev', token: 'var(--label-dev)' },
+      { id: 'desain', name: 'Desain', token: 'var(--label-desain)' },
+      { id: 'riset', name: 'Riset', token: 'var(--label-riset)' },
+      { id: 'konten', name: 'Konten', token: 'var(--label-konten)' },
+      { id: 'docs', name: 'Docs', token: 'var(--label-docs)' },
+      { id: 'none', name: 'Tanpa warna', token: null }
+    ];
+    var btn = root.querySelector('.color-btn');
+    var pop = document.getElementById(root.id + 'Pop') || root.parentElement.querySelector('.color-pop');
+    var status = document.getElementById(root.id + 'Status');
+    var grid = pop.querySelector('.color-grid');
+    var foot = pop.querySelector('.color-status');
+    var dot = btn.querySelector('.color-dot');
+    var value = cfg.value || null;
+    var btnMl = seedMl(btn);
+    TONES.forEach(function (t) {
+      var b = h('button', 'color-opt');
+      b.type = 'button';
+      b.dataset.tone = t.id;
+      b.setAttribute('role', 'option');
+      b.setAttribute('aria-label', t.name);
+      var sw = h('span', 'color-sw');
+      if (t.token) sw.style.setProperty('--tone', t.token);
+      if (t.id === 'none') sw.innerHTML = icon('minus');
+      var nm = h('span', 'color-name', esc(t.name));
+      b.appendChild(sw); b.appendChild(nm);
+      grid.appendChild(b);
+    });
+    function toneOf(id) {
+      for (var i = 0; i < TONES.length; i++) if (TONES[i].id === id) return TONES[i];
+      return null;
+    }
+    function setBtn() {
+      var t = toneOf(value);
+      btn.classList.toggle('is-empty', !t);
+      if (t && t.token) dot.style.setProperty('--tone', t.token); else dot.style.removeProperty('--tone');
+      var label = t ? t.name : 'Pilih warna';
+      if (btnMl) morph(btnMl, label); else btn.textContent = label;
+      if (status) status.innerHTML = t ? 'Dipilih: <b>' + esc(t.name) + '</b>' : 'Belum ada warna dipilih.';
+      if (foot) foot.textContent = t ? 'Warna: ' + t.name : 'Tanpa warna';
+    }
+    function mark() {
+      grid.querySelectorAll('.color-opt').forEach(function (b) {
+        var on = (value === null && b.dataset.tone === 'none') || b.dataset.tone === value;
+        b.classList.toggle('is-selected', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    }
+    function focusOpt(id) {
+      var b = grid.querySelector('[data-tone="' + id + '"]');
+      if (b) b.focus();
+    }
+    function confirm() {
+      clearFieldErr(root);
+      setBtn(); mark();
+      if (cfg.onPick) cfg.onPick(value);
+      wire.close(true);
+    }
+    function pick(id) { value = id === 'none' ? null : id; confirm(); }
+    pop.addEventListener('click', function (e) {
+      var opt = e.target.closest('.color-opt'), act = e.target.closest('[data-act]');
+      if (opt) pick(opt.dataset.tone);
+      else if (act) { value = null; setBtn(); mark(); if (cfg.onPick) cfg.onPick(null); }
+    });
+    pop.addEventListener('keydown', function (e) {
+      var opt = e.target.closest('.color-opt');
+      if (!opt) return;
+      var idx = TONES.findIndex(function (t) { return t.id === opt.dataset.tone; });
+      var handled = true, next = idx;
+      if (e.key === 'ArrowRight') next = Math.min(TONES.length - 1, idx + 1);
+      else if (e.key === 'ArrowLeft') next = Math.max(0, idx - 1);
+      else if (e.key === 'ArrowDown') next = Math.min(TONES.length - 1, idx + 3);
+      else if (e.key === 'ArrowUp') next = Math.max(0, idx - 3);
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = TONES.length - 1;
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(opt.dataset.tone); return; }
+      else if (e.key === 'Escape') { e.preventDefault(); wire.close(true); return; }
+      else handled = false;
+      if (!handled) return;
+      e.preventDefault();
+      focusOpt(TONES[next].id);
+    });
+    var api = {
+      value: function () { return value; },
+      set: function (v) { value = v || null; setBtn(); mark(); },
+      open: function () { wire.open(); },
+      close: function () { wire.close(false); }
+    };
+    var wire = popWire(root, btn, pop, api, function () { focusOpt(value || TONES[0].id); });
+    setBtn(); mark();
+    return api;
+  }
+
+  /* treeview: wire one .tree (roving tabindex, arrows, type-ahead).
+     cfg.onSelect(label, item), cfg.onToggle(item, open); the status line
+     is the element with id <tree id>Status, when present. */
+  function treeview(tree, cfg) {
+    cfg = cfg || {};
+    var status = cfg.status || document.getElementById(tree.id + 'Status');
+    var typeTimer = null, typeBuf = '';
+    function rows() { return Array.prototype.slice.call(tree.querySelectorAll('.tree-row')); }
+    function itemOf(row) { return row.closest('.tree-item'); }
+    function kidsOf(item) { return item.querySelector(':scope > .tree-children'); }
+    function isLeaf(item) { return !kidsOf(item); }
+    function visibleRows() {
+      return rows().filter(function (r) { return !r.closest('.tree-children[hidden]'); });
+    }
+    function navRows() {
+      return visibleRows().filter(function (r) {
+        var it = itemOf(r);
+        return !it.classList.contains('is-disabled') || !isLeaf(it);
+      });
+    }
+    function focusRow(row) {
+      rows().forEach(function (r) { r.tabIndex = -1; });
+      row.tabIndex = 0;
+      row.focus();
+    }
+    function labelOf(row) { return row.querySelector('.tree-label').textContent; }
+    function select(row, focus) {
+      var item = itemOf(row);
+      if (item.classList.contains('is-disabled')) return;
+      rows().forEach(function (r) {
+        var it = itemOf(r);
+        it.classList.remove('is-selected');
+        it.setAttribute('aria-selected', 'false');
+        r.tabIndex = -1;
+      });
+      item.classList.add('is-selected');
+      item.setAttribute('aria-selected', 'true');
+      row.tabIndex = 0;
+      if (focus) row.focus();
+      if (status) {
+        var ml = status.querySelector('.ml');
+        if (ml) morph(ml, 'Dipilih: ' + labelOf(row));
+        else status.textContent = 'Dipilih: ' + labelOf(row);
+      }
+      if (cfg.onSelect) cfg.onSelect(labelOf(row), item);
+    }
+    function setOpen(item, open) {
+      var kids = kidsOf(item);
+      if (!kids) return;
+      item.classList.toggle('is-open', open);
+      item.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggleShown(kids, open);
+      if (!open) {
+        var active = document.activeElement;
+        if (active && active.closest && active.closest('.tree-row') && kids.contains(active.closest('.tree-row'))) {
+          focusRow(item.querySelector(':scope > .tree-row'));
+        }
+      }
+      if (cfg.onToggle) cfg.onToggle(item, open);
+    }
+    tree.addEventListener('click', function (e) {
+      var tog = e.target.closest('.tree-toggle');
+      if (tog) {
+        var it = tog.closest('.tree-item');
+        setOpen(it, !it.classList.contains('is-open'));
+        return;
+      }
+      var row = e.target.closest('.tree-row');
+      if (row) select(row, false);
+    });
+    tree.addEventListener('keydown', function (e) {
+      var row = e.target.closest('.tree-row');
+      if (!row) return;
+      var nav = navRows();
+      var idx = nav.indexOf(row);
+      if (idx < 0) return;
+      var item = itemOf(row);
+      var handled = true;
+      if (e.key === 'ArrowDown') { var n = nav[idx + 1]; if (n) focusRow(n); }
+      else if (e.key === 'ArrowUp') { var p = nav[idx - 1]; if (p) focusRow(p); }
+      else if (e.key === 'ArrowRight') {
+        if (!isLeaf(item) && !item.classList.contains('is-open')) setOpen(item, true);
+        else if (!isLeaf(item)) {
+          var first = nav.filter(function (r) { return item.contains(r) && r !== row; })[0];
+          if (first) focusRow(first);
+        }
+      } else if (e.key === 'ArrowLeft') {
+        if (!isLeaf(item) && item.classList.contains('is-open')) setOpen(item, false);
+        else {
+          var parent = item.parentElement.closest('.tree-item');
+          if (parent) focusRow(parent.querySelector(':scope > .tree-row'));
+        }
+      }
+      else if (e.key === 'Home') focusRow(nav[0]);
+      else if (e.key === 'End') focusRow(nav[nav.length - 1]);
+      else if (e.key === 'Enter' || e.key === ' ') select(row, true);
+      else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        typeBuf += e.key.toLowerCase();
+        clearTimeout(typeTimer);
+        typeTimer = setTimeout(function () { typeBuf = ''; }, 800);
+        var after = nav.slice(idx + 1).concat(nav.slice(0, idx + 1));
+        var hit = null;
+        after.some(function (r) {
+          if (labelOf(r).toLowerCase().indexOf(typeBuf) === 0) { hit = r; return true; }
+          return false;
+        });
+        if (hit) focusRow(hit);
+      }
+      else handled = false;
+      if (handled) e.preventDefault();
+    });
+    return {
+      selected: function () {
+        var it = tree.querySelector('.tree-item.is-selected > .tree-row');
+        return it ? labelOf(it) : null;
+      }
+    };
+  }
+
+  /* memberpicker: searchable member list, one click confirms.
+     cfg.members is [{id, name, role, initials, hue, disabled?}];
+     cfg.value a member id or null; onPick(id|null). */
+  function memberpicker(root, cfg) {
+    cfg = cfg || {};
+    var MEMBERS = cfg.members || [];
+    var btn = root.querySelector('.member-btn');
+    var pop = document.getElementById(root.id + 'Pop') || root.parentElement.querySelector('.member-pop');
+    var status = document.getElementById(root.id + 'Status');
+    var list = pop.querySelector('.member-list');
+    var empty = pop.querySelector('.member-empty');
+    var search = pop.querySelector('.member-search .inp');
+    var foot = pop.querySelector('.member-status');
+    var ava = btn.querySelector('.avatar');
+    var value = cfg.value || null;
+    var btnMl = seedMl(btn);
+    root.querySelectorAll('[data-ic]').forEach(function (el) { el.innerHTML = icon(el.dataset.ic); });
+    pop.querySelectorAll('[data-ic]').forEach(function (el) { el.innerHTML = icon(el.dataset.ic); });
+    MEMBERS.forEach(function (m) {
+      var b = h('button', 'menu-item member-opt');
+      b.type = 'button';
+      b.dataset.member = m.id;
+      b.setAttribute('role', 'option');
+      if (m.disabled) {
+        b.classList.add('is-disabled');
+        b.setAttribute('aria-disabled', 'true');
+      }
+      var av = h('span', 'avatar', esc(m.initials));
+      av.style.setProperty('--h', m.hue);
+      av.setAttribute('aria-hidden', 'true');
+      var tx = h('span', 'member-text');
+      tx.appendChild(h('span', 'member-name', esc(m.name)));
+      tx.appendChild(h('span', 'member-role', esc(m.role)));
+      b.appendChild(av); b.appendChild(tx);
+      if (m.disabled) b.appendChild(h('span', 'menu-n', esc(m.disabled)));
+      var ck = h('span', 'check-ic', icon('check'));
+      ck.setAttribute('aria-hidden', 'true');
+      b.appendChild(ck);
+      list.appendChild(b);
+    });
+    function memberOf(id) {
+      for (var i = 0; i < MEMBERS.length; i++) if (MEMBERS[i].id === id) return MEMBERS[i];
+      return null;
+    }
+    function visibleOpts() {
+      return Array.prototype.filter.call(list.querySelectorAll('.member-opt'), function (b) { return !b.hidden; });
+    }
+    function navOpts() {
+      return visibleOpts().filter(function (b) { return !b.classList.contains('is-disabled'); });
+    }
+    function setBtn() {
+      var m = memberOf(value);
+      btn.classList.toggle('is-empty', !m);
+      if (m) {
+        ava.style.setProperty('--h', m.hue);
+        ava.textContent = m.initials;
+      } else {
+        ava.style.removeProperty('--h');
+        ava.innerHTML = icon('user');
+      }
+      var label = m ? m.name : 'Pilih anggota';
+      if (btnMl) morph(btnMl, label); else btn.textContent = label;
+      if (status) status.innerHTML = m ? 'Dipilih: <b>' + esc(m.name) + '</b> · ' + esc(m.role) : 'Belum ada anggota dipilih.';
+      if (foot) foot.textContent = m ? 'Anggota: ' + m.name : 'Belum dipilih';
+    }
+    function mark() {
+      list.querySelectorAll('.member-opt').forEach(function (b) {
+        var on = b.dataset.member === value;
+        b.classList.toggle('is-selected', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    }
+    function filter() {
+      var q = (search.value || '').trim().toLowerCase();
+      var shown = 0;
+      list.querySelectorAll('.member-opt').forEach(function (b) {
+        var m = memberOf(b.dataset.member);
+        var hit = !q || m.name.toLowerCase().indexOf(q) >= 0 || m.role.toLowerCase().indexOf(q) >= 0;
+        b.hidden = !hit;
+        if (hit) shown++;
+      });
+      if (empty) empty.hidden = shown > 0;
+    }
+    function firstNav() { return navOpts()[0] || null; }
+    function lastNav() { var v = navOpts(); return v[v.length - 1] || null; }
+    function stepOpt(cur, dir) {
+      var v = navOpts();
+      if (!v.length) return null;
+      var i = v.indexOf(cur);
+      if (i < 0) return dir > 0 ? v[0] : v[v.length - 1];
+      return v[Math.min(v.length - 1, Math.max(0, i + dir))];
+    }
+    function confirm() {
+      clearFieldErr(root);
+      search.value = '';
+      filter();
+      setBtn(); mark();
+      if (cfg.onPick) cfg.onPick(value);
+      wire.close(true);
+    }
+    function pick(id) {
+      var m = memberOf(id);
+      if (!m || m.disabled) return;
+      value = id;
+      confirm();
+    }
+    search.addEventListener('input', filter);
+    search.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); var f = firstNav(); if (f) f.focus(); }
+      else if (e.key === 'Escape') { e.preventDefault(); wire.close(true); }
+    });
+    list.addEventListener('click', function (e) {
+      var opt = e.target.closest('.member-opt');
+      if (opt) pick(opt.dataset.member);
+    });
+    list.addEventListener('keydown', function (e) {
+      var opt = e.target.closest('.member-opt');
+      if (!opt) return;
+      var handled = true, target = null;
+      if (e.key === 'ArrowDown') target = stepOpt(opt, 1);
+      else if (e.key === 'ArrowUp') target = stepOpt(opt, -1);
+      else if (e.key === 'Home') target = firstNav();
+      else if (e.key === 'End') target = lastNav();
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(opt.dataset.member); return; }
+      else if (e.key === 'Escape') { e.preventDefault(); wire.close(true); return; }
+      else handled = false;
+      if (!handled) return;
+      e.preventDefault();
+      if (target) target.focus();
+    });
+    pop.addEventListener('click', function (e) {
+      var act = e.target.closest('[data-act]');
+      if (act && act.dataset.act === 'clear') {
+        value = null;
+        search.value = '';
+        filter();
+        setBtn(); mark();
+        if (cfg.onPick) cfg.onPick(null);
+      }
+    });
+    var api = {
+      value: function () { return value; },
+      set: function (v) { value = v || null; setBtn(); mark(); },
+      open: function () { wire.open(); },
+      close: function () { wire.close(false); }
+    };
+    var wire = popWire(root, btn, pop, api, function () { search.focus(); search.select(); });
+    filter(); setBtn(); mark();
+    return api;
+  }
+
   window.Obsidian = Object.assign(window.Obsidian || {}, {
     motion: motion, appear: appear, vanish: vanish, toggleShown: toggleShown, pop: pop, morph: morph,
     snap: snap, play: play, Roller: Roller, grow: grow, toast: toast, segmented: segmented, popover: popover,
@@ -1520,6 +2135,7 @@
     pring: pring, notice: notice, breadcrumb: breadcrumb, kbd: kbd,
     drawer: drawer, palette: palette, filterbar: filterbar,
     slider: slider, stepper: stepper, calendar: calendar,
-    checkbox: checkbox, timepicker: timepicker, table: table
+    checkbox: checkbox, timepicker: timepicker, table: table,
+    daterange: daterange, colorpicker: colorpicker, treeview: treeview, memberpicker: memberpicker
   });
 })();

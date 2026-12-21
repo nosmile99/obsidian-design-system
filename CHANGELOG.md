@@ -6,6 +6,67 @@ tokens.json, tokens.css, components/, assets/) is Ryuki's Claude
 artifact export, imported 2026-11-02; entries below record what
 changed after import, not the import's own contents.
 
+## Bundle catch-up — 2026-12-21 (no version bump)
+
+Integration pass, not a new component: the head stays [1.48.0].
+Folded the next 4 pending components (v1.26.0–v1.29.0) into the
+shippable single-file bundle `components/bundle.css` (1121 → 1268
+lines) and `components/bundle.js` (1525 → 2141 lines), which had
+frozen at v1.25.0 since the 2026-11-27 pass while the daily
+iterations added components and then the six Android portability
+mappings. Bundle integration is no longer pending for
+DateRangePicker, ColorPicker, TreeView, or MemberPicker; the
+remaining pending set is v1.30.0–v1.42.0.
+
+- Styles: the four components' scoped rules folded into
+  bundle.css in version order, before the tones section so tones
+  still win over defaults. Preview-only scaffolding is not folded
+  in, and rules that already exist (.field-label, .btn-2, .btn-sm,
+  .field-err, .avatar, .menu, .menu-item, .menu-n, .inp, .ic) are
+  not duplicated. One rule added beyond the preview:
+  `.member-list` now caps at 348px with its own scroll, the
+  eight-members-before-scrolling limit the MemberPicker README
+  states and the preview never enforced. No token changes, no
+  README changes.
+- Behaviour: bundle.js gains `daterange`, `colorpicker`,
+  `treeview`, and `memberpicker` on `window.Obsidian`, typed in
+  `index.d.ts`, mirroring the per-component preview scripts. The
+  three pickers share one popover wire (detach at install, place
+  with `Obsidian.popover`, outside pointerdown and Escape close,
+  one of the three open at a time) and clear the previews' inline
+  `position:relative` once at install, the same fix the TimePicker
+  fold needed. Two preview bugs fixed during the fold:
+  DateRangePicker arrowing past the two visible months left focus
+  stranded because the target day was not rendered, so the hook
+  shifts the view to the focused day's month and then focuses it;
+  MemberPicker ArrowDown from the search (and Home/End in the
+  list) could land on a disabled member, so keyboard navigation
+  now skips disabled options the way the README states. Enter and
+  Space picks preventDefault before confirming, so returning focus
+  to the trigger cannot reopen the popover, the TimePicker lesson.
+- Verified in a real browser: a smoke page (tokens.css +
+  bundle.css + bundle.js, driven by a Playwright script) passes
+  all 34 checks — the four hooks exist and detach their popovers
+  at install; DateRangePicker opens fixed with 84 days and the
+  start, end, and in-range span marked, first pick stays open,
+  hover previews the span, second pick confirms, closes, and
+  fires onPick, arrowing ten days left past the view shifts the
+  months and keeps focus, Escape closes with focus back on the
+  trigger, the Bulan ini preset confirms, and Hapus clears while
+  staying open; ColorPicker renders six options with the picked
+  tone selected, arrows move, Enter picks and closes without
+  reopening, and Tanpa warna clears to the empty state;
+  MemberPicker focuses the search on open, typing filters by
+  role, ArrowDown enters the list, Enter picks and closes,
+  reopening shows the cleared search and full list, a disabled
+  member cannot be picked, and opening ColorPicker closes
+  MemberPicker; TreeView selects on click, arrows move over
+  visible rows only, End skips the disabled leaf, ArrowRight
+  expands and then enters the first child, Enter selects, and
+  type-ahead jumps; no page or console errors. (The Google Fonts
+  import cannot load in the sandbox; the failed font fetch is
+  environmental and excluded from the error check.)
+
 ## [1.48.0] - 2026-12-20
 
 Forty-eighth daily iteration after adoption. Added one
