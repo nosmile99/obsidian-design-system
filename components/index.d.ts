@@ -78,6 +78,25 @@ export interface TreeViewHandle { selected(): string | null }
 export interface Member { id: string; name: string; role: string; initials: string; hue: number; /** reason shown instead of the check, e.g. "Cuti" */ disabled?: string }
 export interface MemberPickerConfig { members: Member[]; value?: string | null; onPick?(memberId: string | null): void }
 export interface MemberPickerHandle { value(): string | null; set(v: string | null): void; open(): void; close(): void }
+/** TagInput wiring: Enter or comma adds, Backspace on empty removes the last tag; tone fixed by the word. */
+export interface TagInputConfig { tags?: string[]; /** label cap, default 8 */ max?: number; status?: HTMLElement; onChange?(tags: string[]): void }
+export interface TagInputHandle { value(): string[]; set(tags: string[]): void; add(word: string): boolean; remove(word: string): boolean }
+/** Dropzone wiring: drop or pick files into an Attachment list; refused files are named, accepted ones still land. */
+export interface DropFile { name: string; size: number }
+export interface DropzoneConfig {
+  /** seed records matching the rows already rendered */ files?: DropFile[];
+  /** accepted extensions without dots, default pdf/png/jpg/jpeg */ accept?: string[];
+  /** per-file limit in bytes, default 10 MB */ maxBytes?: number;
+  list?: HTMLElement; status?: HTMLElement; err?: HTMLElement; note?: HTMLElement;
+  onChange?(files: DropFile[]): void; onOpen?(name: string, row: HTMLElement): void; onDownload?(name: string, row: HTMLElement): void;
+}
+export interface DropzoneHandle { value(): DropFile[]; receive(files: Iterable<{ name: string; size: number }>): { accepted: number; rejected: number }; remove(name: string): void }
+/** EditableText wiring: click to edit; Enter or blur commits, Escape reverts, empty commit reverts. */
+export interface EditableTextConfig { value?: string; /** empty-state text, default "Belum diatur" */ emptyText?: string; /** status line label, default "Judul" */ statusLabel?: string; status?: HTMLElement; onCommit?(value: string): void }
+export interface EditableTextHandle { value(): string; set(v: string): void; open(): void; editing(): boolean }
+/** NotificationList wiring: row click marks read and opens; badge and status track the unread count. */
+export interface NotificationListConfig { onOpen?(item: HTMLElement, row: HTMLElement): void; onRead?(item: HTMLElement): void }
+export interface NotificationListHandle { unread(): number; markAllRead(): void; /** row markup plus its aria-label; null when the panel has no list (EmptyState) */ prepend(html: string, label: string): HTMLElement | null }
 
 export interface ObsidianRuntime {
   motion(): MotionPreset;
@@ -139,6 +158,14 @@ export interface ObsidianRuntime {
   treeview(tree: HTMLElement, cfg?: TreeViewConfig): TreeViewHandle;
   /** MemberPicker wiring on a `.member-picker` root; popover placed with Obsidian.popover. */
   memberpicker(root: HTMLElement, cfg?: MemberPickerConfig): MemberPickerHandle;
+  /** TagInput wiring on a `.tag-input` root; one field edits one label list. */
+  taginput(root: HTMLElement, cfg?: TagInputConfig): TagInputHandle;
+  /** Dropzone wiring on a `.dropzone` zone; one zone feeds one Attachment list. */
+  dropzone(zone: HTMLElement, cfg?: DropzoneConfig): DropzoneHandle;
+  /** EditableText wiring on an `.editable` wrapper; one editable per heading. */
+  editabletext(root: HTMLElement, cfg?: EditableTextConfig): EditableTextHandle;
+  /** NotificationList wiring on a `.notif` panel; newest first, at most 20 rows. */
+  notificationlist(root: HTMLElement, cfg?: NotificationListConfig): NotificationListHandle;
   /** Place a `.menu` under (or above) an anchor and animate it in. */
   popover(menu: HTMLElement, anchor: Element, o?: { gap?: number; minWidth?: number; layer?: HTMLElement }): HTMLElement;
   /** `<svg class="ic"><use href="#i-NAME"/></svg>` markup. */

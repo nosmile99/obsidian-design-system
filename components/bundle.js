@@ -2127,6 +2127,542 @@
     return api;
   }
 
+  /* taginput: label list in a field; Enter or comma adds, Backspace on an
+     empty input removes the last tag, Escape clears the draft. cfg.tags
+     seeds the list, cfg.max caps it (8), onChange(tags) fires on add and
+     remove. Tone is fixed by the word: known label words keep theirs, any
+     other word hashes into the five label tones. */
+  function taginput(root, cfg) {
+    cfg = cfg || {};
+    var MAX = cfg.max || 8;
+    var TONES = ['tone-dev', 'tone-desain', 'tone-riset', 'tone-konten', 'tone-docs'];
+    var KNOWN = { dev: 'tone-dev', desain: 'tone-desain', riset: 'tone-riset', konten: 'tone-konten', docs: 'tone-docs' };
+    var box = root.querySelector('.tag-box');
+    var tagsEl = root.querySelector('.tags');
+    var type = root.querySelector('.tag-type');
+    var hint = root.querySelector('.tag-hint > span:not(.tag-count)');
+    var count = root.querySelector('.tag-count');
+    var status = cfg.status || (root.id && document.getElementById(root.id + 'Status'));
+    var tags = (cfg.tags || []).slice();
+    var locked = root.classList.contains('is-disabled');
+    var hintBase = hint ? hint.textContent : '';
+    var hintTimer = null;
+    /* The duplicate/limit note lives in the hint; announce it. */
+    if (hint && !hint.hasAttribute('aria-live')) hint.setAttribute('aria-live', 'polite');
+    function toneFor(word) {
+      var key = word.toLowerCase();
+      if (KNOWN[key]) return KNOWN[key];
+      var sum = 0;
+      for (var i = 0; i < key.length; i++) sum += key.charCodeAt(i);
+      return TONES[sum % TONES.length];
+    }
+    function sayHint(text) {
+      if (!hint) return;
+      hint.textContent = text;
+      if (hintTimer) clearTimeout(hintTimer);
+      hintTimer = setTimeout(function () {
+        hintTimer = null;
+        hint.textContent = tags.length >= MAX ? 'Maksimal ' + MAX + ' label.' : hintBase;
+      }, 1600);
+    }
+    function render(newWord) {
+      tagsEl.innerHTML = '';
+      tags.forEach(function (word) {
+        var chip = h('span', 'tag ' + toneFor(word));
+        chip.setAttribute('role', 'listitem');
+        if (word === newWord) chip.classList.add('is-new');
+        chip.appendChild(document.createTextNode(word));
+        var x = h('button', 'tag-x', icon('x'));
+        x.type = 'button';
+        x.setAttribute('aria-label', 'Hapus label ' + word);
+        x.addEventListener('click', function (e) {
+          e.stopPropagation();
+          remove(word);
+          type.focus();
+        });
+        chip.appendChild(x);
+        tagsEl.appendChild(chip);
+      });
+      if (count) count.textContent = tags.length ? tags.length + ' label' : 'Belum ada label';
+      if (status) status.innerHTML = tags.length ? 'Label: <b>' + tags.map(esc).join(', ') + '</b>' : 'Belum ada label.';
+      type.disabled = locked || tags.length >= MAX;
+      if (hint && !hintTimer) hint.textContent = tags.length >= MAX ? 'Maksimal ' + MAX + ' label.' : hintBase;
+    }
+    function changed() { if (cfg.onChange) cfg.onChange(tags.slice()); }
+    function add(word) {
+      if (locked) return false;
+      word = (word || '').trim();
+      if (!word) return false;
+      var dup = tags.some(function (t) { return t.toLowerCase() === word.toLowerCase(); });
+      if (dup) { sayHint(word + ' sudah ada.'); return false; }
+      if (tags.length >= MAX) { sayHint('Maksimal ' + MAX + ' label.'); return false; }
+      tags.push(word);
+      clearFieldErr(root);
+      type.value = '';
+      render(word);
+      changed();
+      return true;
+    }
+    function remove(word) {
+      if (locked) return false;
+      var i = tags.indexOf(word);
+      if (i < 0) return false;
+      tags.splice(i, 1);
+      render(null);
+      changed();
+      return true;
+    }
+    box.addEventListener('click', function (e) {
+      if (!e.target.closest('.tag-x')) type.focus();
+    });
+    type.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ',') {
+        e.preventDefault();
+        add(type.value);
+      } else if (e.key === 'Backspace' && !type.value && tags.length) {
+        e.preventDefault();
+        remove(tags[tags.length - 1]);
+        type.focus();
+      } else if (e.key === 'Escape') {
+        type.value = '';
+      }
+    });
+    render(null);
+    return {
+      value: function () { return tags.slice(); },
+      set: function (v) { tags = (v || []).slice(); render(null); },
+      add: add,
+      remove: remove
+    };
+  }
+
+  /* dropzone: drop or pick files into an Attachment list. cfg.files seeds
+     records matching the rows already rendered; cfg.accept is the
+     extension list (pdf, png, jpg, jpeg), cfg.maxBytes the per-file limit
+     (10 MB). Accepted files land as uploading rows and settle at 100%;
+     refused files are named in the error line. onChange(files) fires on
+     accept and remove; list, status, err, and note default to the
+     <id>List/<id>Status/<id>Err/<id>Note siblings. */
+  function dropzone(zone, cfg) {
+    cfg = cfg || {};
+    var MAX_BYTES = cfg.maxBytes || 10 * 1024 * 1024;
+    var ACCEPT = cfg.accept || ['pdf', 'png', 'jpg', 'jpeg'];
+    var input = zone.querySelector('input[type="file"]');
+    var pick = zone.querySelector('.drop-pick');
+    var base = zone.id || '';
+    var list = cfg.list || (base && document.getElementById(base + 'List'));
+    var status = cfg.status || (base && document.getElementById(base + 'Status'));
+    var err = cfg.err || (base && document.getElementById(base + 'Err'));
+    var note = cfg.note || (base && document.getElementById(base + 'Note'));
+    var files = (cfg.files || []).slice();
+    var locked = zone.classList.contains('is-disabled');
+    var dragDepth = 0;
+    if (cfg.accept && input) input.setAttribute('accept', ACCEPT.map(function (e) { return '.' + e; }).join(','));
+    if (list) Array.prototype.forEach.call(list.children, function (li, i) { if (files[i]) li._dzFile = files[i]; });
+    function extOf(name) {
+      var i = name.lastIndexOf('.');
+      return i >= 0 ? name.slice(i + 1).toLowerCase() : '';
+    }
+    function fmtSize(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(1).replace('.', ',') + ' MB';
+    }
+    function fmtLimit(bytes) {
+      return bytes % (1024 * 1024) === 0 ? (bytes / (1024 * 1024)) + ' MB' : fmtSize(bytes);
+    }
+    function shortDate(d) {
+      var months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      return d.getDate() + ' ' + months[d.getMonth()];
+    }
+    function totalBytes() {
+      return files.reduce(function (s, f) { return s + f.size; }, 0);
+    }
+    function renderStatus(rejected, acceptedNow) {
+      if (status) {
+        if (rejected) status.textContent = acceptedNow + ' diterima · ' + rejected + ' ditolak';
+        else if (!files.length) status.textContent = 'Belum ada file';
+        else status.textContent = files.length + ' file · ' + fmtSize(totalBytes());
+      }
+      if (note) {
+        note.innerHTML = files.length
+          ? 'Lampiran: <b>' + files.map(function (f) { return esc(f.name); }).join(', ') + '</b>'
+          : 'Belum ada file.';
+      }
+    }
+    function showErr(msg) {
+      zone.classList.add('is-err');
+      if (err) { err.hidden = false; err.textContent = msg; }
+    }
+    function clearErr() {
+      zone.classList.remove('is-err');
+      if (err) { err.hidden = true; err.textContent = ''; }
+    }
+    function changed() { if (cfg.onChange) cfg.onChange(files.slice()); }
+    function finishRow(li, file) {
+      li.classList.remove('is-uploading');
+      var body = li.querySelector('.attach-body');
+      body.innerHTML = '';
+      var name = h('a', 'attach-name', esc(file.name));
+      name.href = '#';
+      name.setAttribute('data-name', file.name);
+      var meta = h('span', 'attach-meta', esc(fmtSize(file.size) + ' · ' + shortDate(new Date()) + ' · Kamu'));
+      body.appendChild(name);
+      body.appendChild(meta);
+      var actions = li.querySelector('.attach-actions');
+      actions.innerHTML = '';
+      var dl = h('button', 'attach-btn', icon('arrow', 'ic-down'));
+      dl.type = 'button';
+      dl.setAttribute('aria-label', 'Unduh ' + file.name);
+      dl.setAttribute('data-act', 'dl');
+      dl.setAttribute('data-name', file.name);
+      actions.appendChild(dl);
+      var rm = h('button', 'attach-btn is-danger', icon('trash'));
+      rm.type = 'button';
+      rm.setAttribute('aria-label', 'Hapus ' + file.name);
+      rm.setAttribute('data-act', 'rm');
+      rm.setAttribute('data-name', file.name);
+      actions.appendChild(rm);
+    }
+    function removeFile(file, li) {
+      if (!file || !li || li._dzGone) return;
+      li._dzGone = true;
+      if (li._dzTimer) { clearInterval(li._dzTimer); li._dzTimer = null; }
+      files = files.filter(function (f) { return f !== file; });
+      vanish(li, { kind: 'dl' }).then(function () { li.remove(); renderStatus(0); changed(); });
+    }
+    function addUploadingRow(file) {
+      var li = h('li', 'attach is-uploading');
+      li.setAttribute('role', 'listitem');
+      li._dzFile = file;
+      var tile = h('span', 'attach-ic', esc(extOf(file.name).toUpperCase().slice(0, 4) || 'FILE'));
+      tile.setAttribute('aria-hidden', 'true');
+      var body = h('div', 'attach-body');
+      var name = h('span', 'attach-name', esc(file.name));
+      var meta = h('span', 'attach-meta', 'Mengunggah · 0%');
+      var bar = h('span', 'progress');
+      bar.setAttribute('role', 'progressbar');
+      bar.setAttribute('aria-valuemin', '0');
+      bar.setAttribute('aria-valuemax', '100');
+      bar.setAttribute('aria-valuenow', '0');
+      bar.setAttribute('aria-label', 'Mengunggah ' + file.name);
+      var fill = h('span', 'progress-fill');
+      bar.appendChild(fill);
+      body.appendChild(name); body.appendChild(meta); body.appendChild(bar);
+      var actions = h('div', 'attach-actions');
+      var cancel = h('button', 'attach-btn', icon('x'));
+      cancel.type = 'button';
+      cancel.setAttribute('aria-label', 'Batalkan unggahan ' + file.name);
+      cancel.addEventListener('click', function () { removeFile(file, li); });
+      actions.appendChild(cancel);
+      li.appendChild(tile); li.appendChild(body); li.appendChild(actions);
+      list.appendChild(li);
+      appear(li, { kind: 'dl', glow: false });
+      var pct = 0;
+      li._dzTimer = setInterval(function () {
+        pct = Math.min(100, pct + 20);
+        meta.textContent = 'Mengunggah · ' + pct + '%';
+        bar.setAttribute('aria-valuenow', String(pct));
+        fill.style.width = pct + '%';
+        if (pct >= 100) {
+          clearInterval(li._dzTimer);
+          li._dzTimer = null;
+          finishRow(li, file);
+        }
+      }, 120);
+    }
+    function receive(incoming) {
+      var accepted = 0, rejected = 0, firstMsg = '';
+      if (locked) return { accepted: 0, rejected: 0 };
+      Array.prototype.forEach.call(incoming, function (f) {
+        var ext = extOf(f.name);
+        if (ACCEPT.indexOf(ext) < 0) {
+          rejected++;
+          if (!firstMsg) firstMsg = f.name + ' bukan jenis yang diterima.';
+        } else if (f.size > MAX_BYTES) {
+          rejected++;
+          if (!firstMsg) firstMsg = f.name + ' terlalu besar (maks ' + fmtLimit(MAX_BYTES) + ').';
+        } else {
+          accepted++;
+          var rec = { name: f.name, size: f.size };
+          files.push(rec);
+          if (list) addUploadingRow(rec);
+        }
+      });
+      if (rejected) {
+        showErr(firstMsg);
+        renderStatus(rejected, accepted);
+      } else if (accepted) {
+        clearErr();
+        renderStatus(0);
+      }
+      if (accepted) changed();
+      return { accepted: accepted, rejected: rejected };
+    }
+    function openPicker() {
+      if (locked || !input) return;
+      input.click();
+    }
+    zone.addEventListener('click', function (e) {
+      if (e.target === input || e.target.closest('.drop-pick')) return;
+      openPicker();
+    });
+    if (pick) pick.addEventListener('click', function (e) {
+      e.stopPropagation();
+      openPicker();
+    });
+    zone.addEventListener('keydown', function (e) {
+      if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('.drop-pick')) {
+        e.preventDefault();
+        openPicker();
+      }
+    });
+    if (input) input.addEventListener('change', function () {
+      receive(input.files);
+      input.value = '';
+    });
+    /* Always preventDefault, even locked: an ignored drop must not let
+       the browser navigate to the dropped file. */
+    zone.addEventListener('dragenter', function (e) {
+      e.preventDefault();
+      if (locked) return;
+      dragDepth++;
+      zone.classList.add('is-over');
+    });
+    zone.addEventListener('dragover', function (e) { e.preventDefault(); });
+    zone.addEventListener('dragleave', function () {
+      if (locked) return;
+      dragDepth = Math.max(0, dragDepth - 1);
+      if (!dragDepth) zone.classList.remove('is-over');
+    });
+    zone.addEventListener('drop', function (e) {
+      e.preventDefault();
+      dragDepth = 0;
+      zone.classList.remove('is-over');
+      if (!locked && e.dataTransfer) receive(e.dataTransfer.files);
+    });
+    if (list) list.addEventListener('click', function (e) {
+      var li = e.target.closest('.attach');
+      var name = e.target.closest('.attach-name');
+      if (name && name.tagName === 'A') {
+        e.preventDefault();
+        if (cfg.onOpen) cfg.onOpen(name.getAttribute('data-name') || name.textContent, li);
+        return;
+      }
+      var btn = e.target.closest('[data-act]');
+      if (!btn || !li) return;
+      if (btn.getAttribute('data-act') === 'rm') removeFile(li._dzFile, li);
+      else if (btn.getAttribute('data-act') === 'dl' && cfg.onDownload) cfg.onDownload(btn.getAttribute('data-name'), li);
+    });
+    if (!locked) renderStatus(0);
+    return {
+      value: function () { return files.slice(); },
+      receive: receive,
+      remove: function (name) {
+        if (!list) return;
+        Array.prototype.forEach.call(list.children, function (li) {
+          if (li._dzFile && li._dzFile.name === name && !li._dzGone) removeFile(li._dzFile, li);
+        });
+      }
+    };
+  }
+
+  /* editabletext: click-to-edit text. Enter or blur commits, Escape
+     reverts, an empty commit reverts. cfg.value seeds the text (default:
+     the rendered text, empty while .is-empty), cfg.emptyText and
+     cfg.statusLabel name the empty state and the status line,
+     onCommit(value) fires when a commit changes the value. */
+  function editabletext(root, cfg) {
+    cfg = cfg || {};
+    var text = root.querySelector('.edit-text');
+    var input = root.querySelector('.edit-inp');
+    var status = cfg.status || (root.id && document.getElementById(root.id + 'Status'));
+    var locked = root.classList.contains('is-disabled');
+    var emptyText = cfg.emptyText || 'Belum diatur';
+    var statusLabel = cfg.statusLabel || 'Judul';
+    function curText() {
+      var el = text.querySelector('.ml-cur:not(.ml-old)');
+      return el ? el.textContent : text.textContent;
+    }
+    var value = cfg.value != null ? cfg.value : (text.classList.contains('is-empty') ? '' : curText());
+    var editing = false;
+    var closing = false;
+    function renderStatus() {
+      if (!status) return;
+      if (!value) {
+        status.textContent = emptyText;
+      } else {
+        status.innerHTML = '';
+        status.appendChild(document.createTextNode(statusLabel + ': '));
+        var b = document.createElement('b');
+        b.textContent = value;
+        status.appendChild(b);
+      }
+    }
+    function paint(animate) {
+      var next = value || emptyText;
+      text.classList.toggle('is-empty', !value);
+      var ml = text.querySelector('.ml');
+      if (ml) morph(ml, next, animate);
+      else text.textContent = next;
+    }
+    function open() {
+      if (locked || editing) return;
+      editing = true;
+      var w = Math.max(120, text.offsetWidth + 2);
+      var max = root.parentElement ? root.parentElement.clientWidth : 0;
+      input.style.width = Math.min(w, max || w) + 'px';
+      input.value = value;
+      text.hidden = true;
+      input.hidden = false;
+      appear(input, { kind: 'dl', glow: false });
+      input.focus();
+      input.select();
+    }
+    function close(commit, refocus) {
+      if (!editing || closing) return;
+      closing = true;
+      var next = input.value.trim();
+      var changedValue = false;
+      if (commit && next && next !== value) {
+        value = next;
+        changedValue = true;
+        paint(true);
+      } else if (commit && !next && value) {
+        /* Empty commit reverts: the field can never be left blank. */
+        input.value = value;
+      } else if (!value) {
+        paint(true);
+      }
+      renderStatus();
+      input.hidden = true;
+      text.hidden = false;
+      editing = false;
+      closing = false;
+      if (refocus) text.focus();
+      if (changedValue && cfg.onCommit) cfg.onCommit(value);
+    }
+    text.addEventListener('click', function () { open(); });
+    text.addEventListener('keydown', function (e) {
+      if (locked) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        open();
+      }
+    });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        close(true, true);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        input.value = value;
+        close(false, true);
+      }
+    });
+    input.addEventListener('blur', function () { close(true, false); });
+    if (cfg.value != null) paint(false);
+    if (!locked) renderStatus();
+    return {
+      value: function () { return value; },
+      set: function (v) {
+        value = (v || '').trim();
+        if (editing) input.value = value;
+        paint(false);
+        renderStatus();
+      },
+      open: open,
+      editing: function () { return editing; }
+    };
+  }
+
+  /* notificationlist: unread rows clear on click; the badge, read-all
+     button, and status line track the unread count. onOpen(item, row)
+     fires on every row click, onRead(item) when a row turns read.
+     prepend(html, label) adds a new unread row at the top. */
+  function notificationlist(root, cfg) {
+    cfg = cfg || {};
+    var list = root.querySelector('.notif-list');
+    var badge = root.querySelector('.badge');
+    var readAll = root.querySelector('.notif-read-all');
+    var status = root.querySelector('.notif-status');
+    var marking = new Set();
+    function setText(host, next) {
+      var ml = host.querySelector('.ml');
+      var cur = host.querySelector('.ml-cur:not(.ml-old)');
+      if (ml) morph(ml, next);
+      else if (cur) cur.textContent = next;
+      else host.textContent = next;
+    }
+    function unread() {
+      return list ? list.querySelectorAll('.notif-item.is-unread').length : 0;
+    }
+    function renderHead(initial) {
+      var n = unread();
+      var label = n === 0 ? 'Semua sudah dibaca' : (n === 1 ? '1 belum dibaca' : n + ' belum dibaca');
+      if (status) setText(status, label);
+      if (badge) {
+        setText(badge, String(n));
+        if (initial) { badge.hidden = n === 0; badge._on = n > 0; }
+        else { pop(badge); toggleShown(badge, n > 0); }
+      }
+      if (readAll) {
+        if (initial) { readAll.hidden = n === 0; readAll._on = n > 0; }
+        else toggleShown(readAll, n > 0);
+      }
+    }
+    function markRead(item, stagger) {
+      if (!item || !item.classList.contains('is-unread') || marking.has(item)) return;
+      marking.add(item);
+      var done = function () {
+        marking.delete(item);
+        item.classList.remove('is-unread');
+        var row = item.querySelector('.notif-row');
+        if (row) {
+          var label = row.getAttribute('aria-label') || '';
+          row.setAttribute('aria-label', label.replace(', belum dibaca', ', sudah dibaca'));
+        }
+        renderHead(false);
+        if (cfg.onRead) cfg.onRead(item);
+      };
+      var dot = item.querySelector('.notif-dot');
+      var run = function () {
+        if (dot) vanish(dot, { kind: 'dl' });
+        setTimeout(done, 60);
+      };
+      if (stagger) setTimeout(run, stagger);
+      else run();
+    }
+    function markAllRead() {
+      if (!list) return;
+      var step = Math.round(motion().stagger);
+      list.querySelectorAll('.notif-item.is-unread').forEach(function (item, i) { markRead(item, i * step); });
+    }
+    if (list) list.addEventListener('click', function (e) {
+      var row = e.target.closest('.notif-row');
+      if (!row) return;
+      var item = row.closest('.notif-item');
+      markRead(item, 0);
+      if (cfg.onOpen) cfg.onOpen(item, row);
+    });
+    if (readAll) readAll.addEventListener('click', markAllRead);
+    if (list) renderHead(true);
+    return {
+      unread: unread,
+      markAllRead: markAllRead,
+      prepend: function (html, label) {
+        if (!list) return null;
+        var li = h('li', 'notif-item is-unread', html);
+        var row = li.querySelector('.notif-row');
+        if (row && label) row.setAttribute('aria-label', label);
+        list.insertBefore(li, list.firstChild);
+        appear(li, { kind: 'hb', glow: true });
+        renderHead(false);
+        return li;
+      }
+    };
+  }
+
   window.Obsidian = Object.assign(window.Obsidian || {}, {
     motion: motion, appear: appear, vanish: vanish, toggleShown: toggleShown, pop: pop, morph: morph,
     snap: snap, play: play, Roller: Roller, grow: grow, toast: toast, segmented: segmented, popover: popover,
@@ -2136,6 +2672,7 @@
     drawer: drawer, palette: palette, filterbar: filterbar,
     slider: slider, stepper: stepper, calendar: calendar,
     checkbox: checkbox, timepicker: timepicker, table: table,
-    daterange: daterange, colorpicker: colorpicker, treeview: treeview, memberpicker: memberpicker
+    daterange: daterange, colorpicker: colorpicker, treeview: treeview, memberpicker: memberpicker,
+    taginput: taginput, dropzone: dropzone, editabletext: editabletext, notificationlist: notificationlist
   });
 })();

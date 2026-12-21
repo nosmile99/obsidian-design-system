@@ -9,6 +9,77 @@ changed after import, not the import's own contents.
 ## Bundle catch-up — 2026-12-21 (no version bump)
 
 Integration pass, not a new component: the head stays [1.48.0].
+Folded the next 4 pending components (v1.30.0–v1.33.0) into the
+shippable single-file bundle `components/bundle.css` (1268 → 1399
+lines) and `components/bundle.js` (2141 → 2678 lines), continuing
+the catch-up that folded v1.26.0–v1.29.0 earlier the same day.
+Bundle integration is no longer pending for TagInput, Dropzone,
+EditableText, or NotificationList; the remaining pending set is
+v1.34.0–v1.42.0 (9 components).
+
+- Styles: the four components' scoped rules folded into
+  bundle.css in version order, before the tones section so tones
+  still win over defaults. Preview-only scaffolding is not folded
+  in, and rules that already exist (.field-label, .field-err-wrap,
+  .field-err, .tag, .tags, .btn-2, .btn-sm, .attach-list and the
+  .attach rows, .progress, .inp, .badge, .avatar, .empty) are not
+  duplicated. No token changes, no README changes.
+- Behaviour: bundle.js gains `taginput`, `dropzone`,
+  `editabletext`, and `notificationlist` on `window.Obsidian`,
+  typed in `index.d.ts`, mirroring the per-component preview
+  scripts. Preview bugs fixed during the fold: TagInput's hint
+  timer was never reset, so after the first duplicate note the
+  hint stopped tracking the eight-label limit, and the duplicate
+  note was never announced, so the hint is now `aria-live` as the
+  README states; Dropzone let a drop on a disabled zone fall
+  through to the browser (which would navigate to the file), the
+  picker click bubbled from the hidden input back into the zone
+  handler, cancelling an upload left its progress timer running,
+  removing one of two same-name files removed the first record
+  instead of the clicked row's, finished rows carried no
+  `data-act` for the consumer's download/remove handlers, and
+  file and tag names reached `innerHTML` unescaped in both
+  Dropzone's note and TagInput's status; NotificationList kept a
+  hand-counted unread total that a double "Tandai semua dibaca"
+  (or a row click during the stagger) decremented twice, never
+  hid the badge and read-all button when a panel started all-read,
+  and its prepend crashed on the empty panel, so the count now
+  reads from the DOM, the head renders at install, and prepend
+  returns null without a list.
+- Verified in a real browser: a smoke page (tokens.css +
+  bundle.css + bundle.js, driven by a Playwright script) passes
+  all 59 checks — the four hooks exist and their scoped styles
+  apply; TagInput seeds chips with known tones, box click focuses
+  the typing input, Enter and comma add, a duplicate is refused
+  with the hint announced, Escape clears the draft, Backspace
+  removes the last tag, the hash tone is stable across re-render,
+  the remove button refocuses the input, adding clears the error,
+  a disabled field refuses adds, and the eighth label disables
+  the input until one is removed; Dropzone shows the seeded count
+  and total, a mixed receive accepts one and names the first
+  refusal, the uploading row settles with download/remove actions,
+  accepting clears the error, cancelling mid-upload removes the
+  row for good, drag-over shows and clears, a real drop lands,
+  zone click, pick button, and Enter each open the picker exactly
+  once, name and download clicks reach their handlers without
+  navigating, seeded and duplicate-name removals drop the right
+  record, and a disabled zone ignores drag, drop, and picker;
+  EditableText derives its value from the markup, click and Space
+  open with the value selected, Enter and blur commit with
+  onCommit and the label morph, Escape and empty commits revert,
+  the empty state fills, and a disabled editable never opens;
+  NotificationList tracks the unread count and badge, an all-read
+  panel starts with badge and read-all hidden, a row click marks
+  read with the aria-label in sync and the dot gone, a read row
+  only opens, prepend lands unread at the top, a double read-all
+  zeroes the count once and hides badge and button, and prepend
+  on the empty panel returns null; no page or console errors.
+  (The Google Fonts import cannot load in the sandbox; the failed
+  font fetch is environmental and excluded from the error check.)
+
+## Bundle catch-up — 2026-12-21 (no version bump)
+
+Integration pass, not a new component: the head stays [1.48.0].
 Folded the next 4 pending components (v1.26.0–v1.29.0) into the
 shippable single-file bundle `components/bundle.css` (1121 → 1268
 lines) and `components/bundle.js` (1525 → 2141 lines), which had
