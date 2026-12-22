@@ -140,6 +140,17 @@ export interface PropertyListHandle { copy(): Promise<boolean> }
 export interface CodeBlockConfig { /** exact copy string when it differs from the visible text */ source?: string; status?: HTMLElement; onCopy?(value: string, ok: boolean): void }
 export interface CodeBlockHandle { source(): string; copy(): Promise<boolean> }
 
+/** Sparkline wiring: values from cfg or data-values, names from cfg.labels or data-labels; goodWhen colors the delta. */
+export interface SparklineConfig {
+  label?: string; values?: number[]; labels?: string[]; unit?: string;
+  goodWhen?: 'up' | 'down'; format?(value: number): string; status?: HTMLElement;
+  onScrub?(index: number, value: number): void; onChange?(values: number[]): void;
+}
+export interface SparklineHandle {
+  set(values: number[], labels?: string[]): boolean; values(): number[];
+  delta(): { dir: 'up' | 'down' | 'flat'; text: string; spoken: string } | null;
+  scrub(index: number): boolean;
+}
 export interface ObsidianRuntime {
   motion(): MotionPreset;
   appear(el: Element, o?: AppearOptions): Promise<void>;
@@ -224,6 +235,8 @@ export interface ObsidianRuntime {
   propertylist(root: HTMLElement, cfg?: PropertyListConfig): PropertyListHandle;
   /** CodeBlock wiring on a `.codeblock`; wires the `.code-copy` button when present. */
   codeblock(root: HTMLElement, cfg?: CodeBlockConfig): CodeBlockHandle;
+  /** Sparkline wiring on a `.spark` figure; hover and arrows scrub one point. */
+  sparkline(root: HTMLElement, cfg?: SparklineConfig): SparklineHandle;
   /** Place a `.menu` under (or above) an anchor and animate it in. */
   popover(menu: HTMLElement, anchor: Element, o?: { gap?: number; minWidth?: number; layer?: HTMLElement }): HTMLElement;
   /** `<svg class="ic"><use href="#i-NAME"/></svg>` markup. */

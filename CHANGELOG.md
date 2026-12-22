@@ -6,6 +6,91 @@ tokens.json, tokens.css, components/, assets/) is Ryuki's Claude
 artifact export, imported 2026-11-02; entries below record what
 changed after import, not the import's own contents.
 
+## [1.49.0] - 2026-12-22
+
+Forty-ninth daily iteration after adoption. Added one
+component: Sparkline (`components/Sparkline/`, README.md +
+preview.html), folded into the bundle and the docs site in
+the same run.
+
+- The trend inside a number (`.spark`, a real `<figure>`,
+  `--spark-h` 36px, `.spark-sm` 24px, `.spark-lg` 56px;
+  values in `data-values` or `cfg.values`, point names in
+  `data-labels` or `cfg.labels`, at most 24 points). The
+  hook draws one inline SVG: straight segments only, never
+  a smoothed curve, because a curve invents values between
+  the points; `.spark-line` 2px in `--tone` (gold `accent`
+  at rest, a `tone-*` class recolors it), `.spark-area`
+  the same tone at a 14% tint, the tag tint rule, never a
+  solid fill; a 1px `line` baseline; `.spark-last` the
+  final point ringed in `bg`, "sekarang" against the line.
+  `.spark-meta` carries `.spark-label` (`type-overline`,
+  `faint`), `.spark-delta` in mono naming the move in
+  words ("naik 38%", "turun 12%", "tetap", first to last;
+  a first value of 0 names the absolute move with its unit
+  instead of a percentage), and `.spark-read` at the right
+  for the scrubbed point. The delta is colored by whether
+  the move is good, not by its direction: `cfg.goodWhen`
+  is `"up"` by default and `"down"` for counts that should
+  fall, good `status-done`, bad `status-blocked`, flat
+  `faint`, the word always carrying the meaning. Hover,
+  touch, and arrow keys (Left, Right, Home, End, Escape)
+  scrub one point, snapping a hollow cursor and dashed
+  guide to it and writing it into the readout; no values
+  draws the dashed baseline and "Belum ada data", one
+  value its single dot with no delta, a flat series runs
+  the midline, and `set()` refuses non-finite values and
+  keeps the old series. The line draws itself in once on
+  the Honey Bubble duration and `set()` redraws without
+  replaying it; the figure's `aria-label` stays in sync
+  ("Kartu selesai, 7 titik, naik 100 persen, terakhir 18
+  kartu") so the trend is never shape or color alone.
+- Rationale: Metric owns the tile and its progress bar and
+  Table owns the exact rows, but nothing owned the shape
+  of the last few values, so every dashboard tile that
+  wanted "ke arah mana" would have improvised its own tiny
+  chart, its own smoothing, and its own delta colors, most
+  of them coloring a falling blocked count red for falling.
+  Sparkline names that pattern without changing Metric's,
+  ProgressBar's, or Table's contract; the tint is the tag
+  rule, the tone is the tone system, and the goodWhen rule
+  is new.
+- Bundle integration done in the same run, not pending:
+  the `.spark` rules folded into `components/bundle.css`
+  before the tones section, `Obsidian.sparkline` added to
+  `components/bundle.js` and typed in `index.d.ts`, and a
+  live demo section added to the docs site
+  (`kitchen-sink.html`, copied byte-identical to
+  `index.html`; sidebar entry under Papan & Data, group
+  count 8 to 9, search finds it). No token changes, no
+  system-wide rule changed, so README.md is untouched.
+- Verified in a real browser: a smoke page (tokens.css +
+  bundle.css + bundle.js, driven by a Playwright script)
+  passes 29/29 checks plus 6/6 on the preview with its
+  demo buttons. The hook exists; the gold series renders
+  line, tinted area, and last dot with delta "naik 100%"
+  in `is-good`, readout "Min · 18 kartu", the synced
+  aria-label, focusability, and the accent stroke; the
+  blocked series reads "turun 64%" in `is-good` under
+  `goodWhen: "down"` with the blocked tone on the line;
+  the flat series reads "tetap" on the midline with no
+  good or bad class; the empty figure draws the dashed
+  baseline and "Belum ada data" and is not focusable;
+  ArrowLeft scrubs to "Sab · 15 kartu" and morphs the
+  status, Home jumps to the first point, Escape clears
+  back to the last, pointer hover scrubs the middle point
+  and leaving clears it; `set()` refuses a non-finite
+  series and keeps the old one, names an absolute move
+  from zero ("naik 5 kartu"), caps at 24 points, and a
+  single value draws its dot with no delta; the preview's
+  data button flips the blocked delta to "naik 80%" in
+  `is-bad` and its empty toggle swaps "Belum ada data"
+  and "tetap"; the docs site section, sidebar link, group
+  count, both wired demos, and sidebar search all check
+  out with no page errors. (The Google Fonts import cannot
+  load in the sandbox; the failed font fetch is
+  environmental and excluded from the error check.)
+
 ## Bundle catch-up - 2026-12-21 (no version bump)
 
 Integration pass, not a new component: the head stays [1.48.0].

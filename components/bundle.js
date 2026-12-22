@@ -3301,6 +3301,201 @@
     };
   }
 
+  /* sparkline: the trend inside a number. Values from cfg.values or
+     data-values, names from cfg.labels or data-labels ("Sen|Sel|Rab").
+     Straight segments only; the area is the tone at a 14% tint; the
+     delta names the move in words and is colored by cfg.goodWhen
+     ("up" default, "down" when falling is good), never by direction
+     alone. Hover, touch, and arrow keys scrub one point into
+     .spark-read; the aria-label always carries the summary. */
+  function sparkline(root, cfg) {
+    cfg = cfg || {};
+    var status = statusEl(root, cfg);
+    var W = 100, H = 36, PAD = 2;
+    var unit = cfg.unit || '';
+    var goodWhen = cfg.goodWhen === 'down' ? 'down' : 'up';
+    var fmt = cfg.format || function (v) {
+      return String(Math.round(v * 100) / 100).replace('.', ',');
+    };
+    function parseValues(raw) {
+      if (!raw) return [];
+      return String(raw).split(',').map(function (x) { return Number(x.trim()); })
+        .filter(function (x) { return isFinite(x); });
+    }
+    function valid(list) {
+      return Array.isArray(list) && list.every(function (x) {
+        return typeof x === 'number' && isFinite(x);
+      });
+    }
+    var values = (valid(cfg.values) ? cfg.values.slice() : parseValues(root.getAttribute('data-values'))).slice(0, 24);
+    var labels = cfg.labels || (root.getAttribute('data-labels') || '').split('|').filter(Boolean);
+    var name = cfg.label || 'Tren';
+    var scrubIdx = -1;
+
+    var plot = root.querySelector('.spark-plot');
+    if (!plot) {
+      plot = document.createElement('div');
+      plot.className = 'spark-plot';
+      root.insertBefore(plot, root.firstChild);
+    }
+    var meta = root.querySelector('.spark-meta');
+    if (!meta) {
+      meta = document.createElement('figcaption');
+      meta.className = 'spark-meta';
+      root.appendChild(meta);
+    }
+    var deltaEl = meta.querySelector('.spark-delta');
+    if (!deltaEl) {
+      deltaEl = document.createElement('span');
+      deltaEl.className = 'spark-delta';
+      meta.appendChild(deltaEl);
+    }
+    var readEl = meta.querySelector('.spark-read');
+    if (!readEl) {
+      readEl = document.createElement('span');
+      readEl.className = 'spark-read';
+      readEl.setAttribute('aria-live', 'polite');
+      meta.appendChild(readEl);
+    }
+
+    function points() {
+      var min = Math.min.apply(null, values), max = Math.max.apply(null, values);
+      var span = max - min;
+      return values.map(function (v, i) {
+        var x = values.length === 1 ? W / 2
+          : PAD + (W - PAD * 2) * i / (values.length - 1);
+        var y = span === 0 ? H / 2
+          : (H - PAD) - (H - PAD * 2) * (v - min) / span;
+        return { x: x, y: y, v: v };
+      });
+    }
+    function delta() {
+      if (values.length < 2) return null;
+      var first = values[0], last = values[values.length - 1], diff = last - first;
+      if (diff === 0) return { dir: 'flat', text: 'tetap', spoken: 'tetap' };
+      var word = diff > 0 ? 'naik' : 'turun';
+      var amount = first !== 0
+        ? Math.round(Math.abs(diff / first) * 100) + '%'
+        : fmt(Math.abs(diff)) + (unit ? ' ' + unit : '');
+      return {
+        dir: diff > 0 ? 'up' : 'down',
+        text: word + ' ' + amount,
+        spoken: word + ' ' + amount.replace('%', ' persen')
+      };
+    }
+    function readText(i) {
+      var v = fmt(values[i]) + (unit ? ' ' + unit : '');
+      return labels[i] ? labels[i] + ' · ' + v : v;
+    }
+    function render(animate) {
+      scrubIdx = -1;
+      root.classList.remove('is-scrub');
+      var d = delta();
+      if (!values.length) {
+        plot.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
+          '<line class="spark-base is-empty" x1="0" y1="' + (H - 1) + '" x2="' + W + '" y2="' + (H - 1) + '"/></svg>';
+        deltaEl.textContent = 'Belum ada data';
+        deltaEl.className = 'spark-delta';
+        readEl.textContent = '';
+        root.removeAttribute('tabindex');
+        root.setAttribute('aria-label', name + ', belum ada data');
+        return;
+      }
+      var pts = points();
+      var line = pts.map(function (p, i) {
+        return (i === 0 ? 'M' : 'L') + p.x.toFixed(2) + ' ' + p.y.toFixed(2);
+      }).join(' ');
+      var area = line + ' L' + pts[pts.length - 1].x.toFixed(2) + ' ' + H +
+        ' L' + pts[0].x.toFixed(2) + ' ' + H + ' Z';
+      var last = pts[pts.length - 1];
+      plot.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
+        (values.length > 1 ? '<path class="spark-area" d="' + area + '"/>' : '') +
+        '<line class="spark-base" x1="0" y1="' + (H - 1) + '" x2="' + W + '" y2="' + (H - 1) + '"/>' +
+        (values.length > 1 ? '<path class="spark-line" d="' + line + '"/>' : '') +
+        '<line class="spark-guide" y1="0" y2="' + H + '"/>' +
+        '<circle class="spark-cursor" r="3"/>' +
+        '<circle class="spark-last" cx="' + last.x.toFixed(2) + '" cy="' + last.y.toFixed(2) + '" r="2.5"/>' +
+        '</svg>';
+      if (animate && values.length > 1) {
+        var path = plot.querySelector('.spark-line');
+        var len = path.getTotalLength();
+        path.style.strokeDasharray = len;
+        path.style.strokeDashoffset = len;
+        path.getBoundingClientRect();
+        path.style.transition = 'stroke-dashoffset var(--hb-dur) var(--hb-ease-soft)';
+        path.style.strokeDashoffset = '0';
+      }
+      if (d) {
+        deltaEl.textContent = d.text;
+        deltaEl.className = 'spark-delta' +
+          (d.dir === 'flat' ? '' : (d.dir === goodWhen ? ' is-good' : ' is-bad'));
+      } else {
+        deltaEl.textContent = '';
+        deltaEl.className = 'spark-delta';
+      }
+      readEl.textContent = readText(values.length - 1);
+      if (values.length > 1) root.setAttribute('tabindex', '0');
+      else root.removeAttribute('tabindex');
+      root.setAttribute('aria-label', name + ', ' + values.length + ' titik' +
+        (d ? ', ' + d.spoken : '') + ', terakhir ' +
+        fmt(values[values.length - 1]) + (unit ? ' ' + unit : ''));
+    }
+    function scrub(i) {
+      if (values.length < 2) return false;
+      i = Math.max(0, Math.min(values.length - 1, i));
+      var pts = points(), p = pts[i];
+      var cursor = plot.querySelector('.spark-cursor');
+      var guide = plot.querySelector('.spark-guide');
+      if (cursor) { cursor.setAttribute('cx', p.x); cursor.setAttribute('cy', p.y); }
+      if (guide) { guide.setAttribute('x1', p.x); guide.setAttribute('x2', p.x); }
+      scrubIdx = i;
+      root.classList.add('is-scrub');
+      readEl.textContent = readText(i);
+      statusSay(status, 'Status: ' + readText(i));
+      if (cfg.onScrub) cfg.onScrub(i, values[i]);
+      return true;
+    }
+    function clearScrub() {
+      if (scrubIdx < 0) return;
+      scrubIdx = -1;
+      root.classList.remove('is-scrub');
+      if (values.length) readEl.textContent = readText(values.length - 1);
+    }
+    plot.addEventListener('pointermove', function (e) {
+      if (values.length < 2) return;
+      var r = plot.getBoundingClientRect();
+      if (!r.width) return;
+      var ratio = (e.clientX - r.left) / r.width;
+      scrub(Math.round(ratio * (values.length - 1)));
+    });
+    plot.addEventListener('pointerleave', clearScrub);
+    root.addEventListener('keydown', function (e) {
+      if (values.length < 2) return;
+      var cur = scrubIdx < 0 ? values.length - 1 : scrubIdx;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); scrub(cur - 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); scrub(cur + 1); }
+      else if (e.key === 'Home') { e.preventDefault(); scrub(0); }
+      else if (e.key === 'End') { e.preventDefault(); scrub(values.length - 1); }
+      else if (e.key === 'Escape') { clearScrub(); }
+    });
+    root.addEventListener('blur', clearScrub);
+
+    render(true);
+    return {
+      set: function (next, nextLabels) {
+        if (!valid(next)) return false;
+        values = next.slice(0, 24);
+        if (nextLabels) labels = nextLabels.slice();
+        render(false);
+        if (cfg.onChange) cfg.onChange(values.slice());
+        return true;
+      },
+      values: function () { return values.slice(); },
+      delta: delta,
+      scrub: scrub
+    };
+  }
+
   window.Obsidian = Object.assign(window.Obsidian || {}, {
     motion: motion, appear: appear, vanish: vanish, toggleShown: toggleShown, pop: pop, morph: morph,
     snap: snap, play: play, Roller: Roller, grow: grow, toast: toast, segmented: segmented, popover: popover,
@@ -3313,6 +3508,7 @@
     daterange: daterange, colorpicker: colorpicker, treeview: treeview, memberpicker: memberpicker,
     taginput: taginput, dropzone: dropzone, editabletext: editabletext, notificationlist: notificationlist,
     reaction: reaction, sidebar: sidebar, pagehead: pagehead, statusbar: statusbar,
-    banner: banner, confirmdialog: confirmdialog, propertylist: propertylist, codeblock: codeblock
+    banner: banner, confirmdialog: confirmdialog, propertylist: propertylist, codeblock: codeblock,
+    sparkline: sparkline
   });
 })();

@@ -1089,6 +1089,13 @@
 #ks-tooltip .tp-pad{padding:20px}
 #ks-tooltip .tp-cap{color:var(--muted);margin-top:12px}
 #ks-tooltip .tp-pad + .tp-pad{margin-top:16px}
+#ks-sparkline .spk-pad{padding:20px}
+#ks-sparkline .spk-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+#ks-sparkline .spk-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+#ks-sparkline .spk-tiles{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+#ks-sparkline .spk-tile{flex:1 1 240px;max-width:320px;padding:12px 16px;background:var(--fill,#ffffff0a);border:1px solid var(--line-strong,#ffffff1a);border-radius:var(--radius-12,12px)}
+#ks-sparkline .spk-tile-label{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+#ks-sparkline .spk-tile-value{font:600 30px/1.2 var(--font-mono);color:var(--text,#f4f4f6);margin:2px 0 8px}
 </style>
 </head>
 <body>
@@ -1149,13 +1156,14 @@
       </div>
     </div>
     <div class="docs-group" data-group="Papan &amp; Data">
-      <button class="docs-group-head" type="button" aria-expanded="true"><svg class="ic docs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="docs-group-name">Papan &amp; Data</span><span class="badge ks-count" data-total="8">8</span></button>
+      <button class="docs-group-head" type="button" aria-expanded="true"><svg class="ic docs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="docs-group-name">Papan &amp; Data</span><span class="badge ks-count" data-total="9">9</span></button>
       <div class="docs-group-links">
         <a class="drawer-row docs-link" href="#ks-boardcolumn" data-nav>BoardColumn</a>
         <a class="drawer-row docs-link" href="#ks-calendar" data-nav>Calendar</a>
         <a class="drawer-row docs-link" href="#ks-chip" data-nav>Chip</a>
         <a class="drawer-row docs-link" href="#ks-kanbancard" data-nav>KanbanCard</a>
         <a class="drawer-row docs-link" href="#ks-metric" data-nav>Metric</a>
+        <a class="drawer-row docs-link" href="#ks-sparkline" data-nav>Sparkline</a>
         <a class="drawer-row docs-link" href="#ks-statuspill" data-nav>StatusPill</a>
         <a class="drawer-row docs-link" href="#ks-table" data-nav>Table</a>
         <a class="drawer-row docs-link" href="#ks-tablerow" data-nav>TableRow</a>
@@ -2652,6 +2660,34 @@
     <div><button class="btn-2" id="minSave" type="button">Simpan</button></div>
   </div>
   <p class="sl-note">Galat muncul saat menyimpan di bawah batas, dan hilang begitu nilai kembali ke rentang yang diizinkan. Formulir tidak pernah melompat.</p>
+</div>
+</div>
+  </div>
+</section>
+
+<section class="ks-section" id="ks-sparkline" data-component="Sparkline">
+  <h2 class="ks-heading"><a class="ks-anchor" href="#ks-sparkline">#</a> Sparkline</h2>
+  <div class="ks-demo">
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface spk-pad">
+  <span class="spk-cap">Tren di dalam tile Metric</span>
+  <div class="spk-tiles">
+    <div class="spk-tile">
+      <div class="spk-tile-label">Kartu selesai</div>
+      <div class="spk-tile-value">18</div>
+      <figure class="spark" id="ksSparkUp" data-values="9,11,10,13,12,15,18" data-labels="Sen|Sel|Rab|Kam|Jum|Sab|Min">
+        <figcaption class="spark-meta"><span class="spark-label">7 hari terakhir</span></figcaption>
+      </figure>
+    </div>
+    <div class="spk-tile">
+      <div class="spk-tile-label">Kartu blocked</div>
+      <div class="spk-tile-value">5</div>
+      <figure class="spark tone-blocked" id="ksSparkDown" data-values="14,12,13,9,8,6,5" data-labels="Sen|Sel|Rab|Kam|Jum|Sab|Min">
+        <figcaption class="spark-meta"><span class="spark-label">7 hari terakhir</span></figcaption>
+      </figure>
+    </div>
+  </div>
+  <p class="spk-note">Arahkan ke garis atau fokus lalu pakai tombol panah untuk membaca satu titik. Delta berwarna menurut bagus atau tidak, dan katanya selalu tertulis.</p>
 </div>
 </div>
   </div>
@@ -5099,6 +5135,12 @@ document.getElementById('add--topbar').innerHTML=I('plus')+'<span>Kartu baru</sp
     });
   });
   safe('notice', function () { each('#ks-notice .notice', function (el) { O.notice(el); }); });
+  safe('sparkline', function () {
+    var up = document.getElementById('ksSparkUp');
+    if (up) O.sparkline(up, { label: 'Kartu selesai', unit: 'kartu' });
+    var down = document.getElementById('ksSparkDown');
+    if (down) O.sparkline(down, { label: 'Kartu blocked', unit: 'kartu', goodWhen: 'down' });
+  });
   safe('breadcrumb', function () { each('#ks-breadcrumb .crumbs', function (el) { O.breadcrumb(el); }); });
   safe('kbd', function () { O.kbd(); });
   safe('drawer', function () { O.drawer(); });
