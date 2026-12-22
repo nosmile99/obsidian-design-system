@@ -218,6 +218,14 @@
 #ks-avatarstack .as-btn[disabled]{cursor:default;opacity:.5}
 #ks-avatarstack button.avatar-stack{border:0;background:none;padding:0;cursor:pointer;font:inherit}
 #ks-avatarstack button.avatar-stack:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px;border-radius:999px}
+/* ---- Banner ---- */
+#ks-banner .bn-pad{padding:20px}
+#ks-banner .bn-pad + .bn-pad{margin-top:16px}
+#ks-banner .bn-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+#ks-banner .bn-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+#ks-banner .bn-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:12px 0 0}
+#ks-banner .bn-demo{display:flex;gap:8px;align-items:center;margin:16px 0 0}
+#ks-banner .bn-bleed{margin:0 -20px}
 /* ---- Breadcrumb ---- */
 #ks-breadcrumb .crumbs{display:flex;align-items:center;gap:8px;list-style:none;margin:0;padding:0;white-space:nowrap;overflow:hidden}
 #ks-breadcrumb .crumbs li{display:flex;align-items:center;gap:8px;min-width:0}
@@ -338,6 +346,22 @@
 @media (prefers-reduced-motion: reduce){
 #ks-checkbox .check-box .check-mark, #ks-checkbox .check-box .check-dash{transition:none}
 }
+/* ---- CodeBlock ---- */
+#ks-codeblock .cb-pad{padding:20px}
+#ks-codeblock .cb-pad + .cb-pad{margin-top:16px}
+#ks-codeblock .cb-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+#ks-codeblock .cb-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+#ks-codeblock .cb-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:12px 0 0}
+#ks-codeblock .cb-text{color:var(--text-soft,#d5d7df);font:400 14px/1.45 var(--font-body);margin:8px 0 0}
+/* ---- ColorPicker ---- */
+#ks-colorpicker .cp-pad{padding:20px}
+#ks-colorpicker .cp-pad + .cp-pad{margin-top:16px}
+#ks-colorpicker .cp-sec{display:grid;gap:10px}
+#ks-colorpicker .cp-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+#ks-colorpicker .cp-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+#ks-colorpicker .cp-row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+#ks-colorpicker .cp-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+#ks-colorpicker .cp-status b{color:var(--text,#f4f4f6);font-weight:600}
 /* ---- CommandPalette ---- */
 #ks-commandpalette .palette-backdrop{position:fixed;inset:0;background:var(--backdrop,#040508bd);
     opacity:0;pointer-events:none;transition:opacity 161ms cubic-bezier(.25,1.08,.35,1);z-index:60}
@@ -410,6 +434,16 @@
     opacity:0;pointer-events:none;transition:opacity 175ms cubic-bezier(.25,1.08,.35,1),transform 175ms cubic-bezier(.25,1.08,.35,1)}
 #ks-commandpalette .toast.is-show{opacity:1;transform:translate(-50%,0)}
 #ks-commandpalette .toast .t-dot{width:8px;height:8px;border-radius:50%;background:var(--status-done,#34d399);flex:none}
+/* ---- ConfirmDialog ---- */
+#ks-confirmdialog .cf-pad{padding:20px}
+#ks-confirmdialog .cf-pad + .cf-pad{margin-top:16px}
+#ks-confirmdialog .cf-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+#ks-confirmdialog .cf-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+#ks-confirmdialog .cf-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:12px 0 0}
+#ks-confirmdialog .cf-demo{display:flex;gap:8px;align-items:center;margin:16px 0 0}
+#ks-confirmdialog .cf-stage{position:relative;margin-top:16px;border:1px solid var(--line,#ffffff14);
+    border-radius:var(--radius-12,12px);overflow:hidden;background:var(--bg,#08090c)}
+#ks-confirmdialog .cf-stage .confirm-wrap{position:relative;inset:auto;z-index:auto;padding:28px 16px}
 /* ---- Cover ---- */
 #ks-cover .cover{ position:relative; height:288px; width:960px; overflow:hidden; }
 #ks-cover .art{ position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
@@ -431,6 +465,26 @@
 #ks-cover .words{ position:absolute; left:var(--space-28); bottom:var(--space-28); max-width:440px; }
 #ks-cover .name{ margin:0; font-family:var(--font-serif); font-weight:400; font-size:96px; line-height:.92; letter-spacing:-.01em; color:var(--text); }
 #ks-cover .tagline{ margin:var(--space-10) 0 0 4px; font-size:14px; line-height:20px; color:var(--muted); }
+/* ---- DateRangePicker ---- */
+#ks-daterangepicker .rp-pad{padding:20px}
+#ks-daterangepicker .rp-pad + .rp-pad{margin-top:16px}
+#ks-daterangepicker .rp-sec{display:grid;gap:10px}
+#ks-daterangepicker .rp-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+#ks-daterangepicker .rp-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+#ks-daterangepicker .rp-row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+#ks-daterangepicker .rp-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+#ks-daterangepicker .rp-status b{color:var(--text,#f4f4f6);font-weight:600}
+/* ---- Divider ---- */
+#ks-divider .dv-pad{padding:20px}
+#ks-divider .dv-pad + .dv-pad{margin-top:16px}
+#ks-divider .dv-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+#ks-divider .dv-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+#ks-divider .dv-title{font:600 14px/1.35 var(--font-body);color:var(--text,#f4f4f6);margin:0}
+#ks-divider .dv-body{font:400 14px/1.45 var(--font-body);color:var(--text-soft,#d5d7df);margin:0}
+#ks-divider .dv-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#ks-divider .dv-meta{font:400 11.5px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:0}
+#ks-divider .dv-stack{display:grid;gap:16px}
+#ks-divider .dv-row{display:flex;align-items:center;gap:12px}
 /* ---- Drawer ---- */
 #ks-drawer .drawer-backdrop{position:fixed;inset:0;background:var(--backdrop,#040508bd);
     opacity:0;pointer-events:none;transition:opacity 161ms cubic-bezier(.25,1.08,.35,1);z-index:60}
@@ -484,6 +538,20 @@
 #ks-drawer .dr-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
 #ks-drawer .dr-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
 #ks-drawer .dr-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+/* ---- Dropzone ---- */
+#ks-dropzone .dz-pad{padding:20px}
+#ks-dropzone .dz-pad + .dz-pad{margin-top:16px}
+#ks-dropzone .dz-sec{display:grid;gap:10px}
+#ks-dropzone .dz-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+#ks-dropzone .dz-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+#ks-dropzone .dz-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+#ks-dropzone .dz-status b{color:var(--text,#f4f4f6);font-weight:600}
+/* ---- EditableText ---- */
+#ks-editabletext .et-pad{padding:20px}
+#ks-editabletext .et-pad + .et-pad{margin-top:16px}
+#ks-editabletext .et-sec{display:grid;gap:10px}
+#ks-editabletext .et-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+#ks-editabletext .et-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
 /* ---- EmptyState ---- */
 #ks-emptystate .empty{display:grid;justify-items:center;text-align:center;padding:28px 20px;gap:8px;max-width:420px;margin:0 auto}
 #ks-emptystate .empty-title{margin:0;font-family:var(--font-display);font-size:16px;font-weight:600;line-height:1.45;color:var(--text)}
@@ -571,6 +639,15 @@
     font:400 14px/1.45 var(--font-body);color:var(--text,#f4f4f6)}
 #ks-kbd .kb-search input::placeholder{color:var(--faint,#8d909e)}
 #ks-kbd .kb-demo{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+/* ---- MemberPicker ---- */
+#ks-memberpicker .mp-pad{padding:20px}
+#ks-memberpicker .mp-pad + .mp-pad{margin-top:16px}
+#ks-memberpicker .mp-sec{display:grid;gap:10px}
+#ks-memberpicker .mp-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+#ks-memberpicker .mp-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+#ks-memberpicker .mp-row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+#ks-memberpicker .mp-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+#ks-memberpicker .mp-status b{color:var(--text,#f4f4f6);font-weight:600}
 /* ---- Notice ---- */
 #ks-notice .notice{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;
     background:linear-gradient(180deg,var(--item-top),var(--item-bottom)),color-mix(in srgb,var(--tone) 12%,transparent);
@@ -592,6 +669,18 @@
 #ks-notice .nt-pad{padding:20px}
 #ks-notice .nt-pad + .nt-pad{margin-top:16px}
 #ks-notice .nt-cap{color:var(--muted);margin-top:12px}
+/* ---- NotificationList ---- */
+#ks-notificationlist .nt-pad{padding:20px}
+#ks-notificationlist .nt-pad + .nt-pad{margin-top:16px}
+#ks-notificationlist .nt-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+#ks-notificationlist .nt-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+#ks-notificationlist .nt-sim{margin-top:12px}
+/* ---- PageHead ---- */
+#ks-pagehead .ph-pad{padding:20px}
+#ks-pagehead .ph-pad + .ph-pad{margin-top:16px}
+#ks-pagehead .ph-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+#ks-pagehead .ph-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+#ks-pagehead .ph-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:12px 0 0}
 /* ---- Pagination ---- */
 #ks-pagination .pagination{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
     padding-top:16px}
@@ -657,6 +746,13 @@
 #ks-progressring .pr-btn:hover{background:var(--fill-hover,#ffffff1a)}
 #ks-progressring .pr-btn:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
 #ks-progressring .pr-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+/* ---- PropertyList ---- */
+#ks-propertylist .pl-pad{padding:20px}
+#ks-propertylist .pl-pad + .pl-pad{margin-top:16px}
+#ks-propertylist .pl-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+#ks-propertylist .pl-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+#ks-propertylist .pl-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:12px 0 0}
+#ks-propertylist .pl-narrow{max-width:260px;margin-top:8px}
 /* ---- RadioGroup ---- */
 #ks-radiogroup .rg-pad{padding:20px}
 #ks-radiogroup .rg-pad + .rg-pad{margin-top:16px}
@@ -703,6 +799,13 @@
 @media (prefers-reduced-motion: reduce){
 #ks-radiogroup .radio-dot::after{transition:none}
 }
+/* ---- Reaction ---- */
+#ks-reaction .rx-pad{padding:20px}
+#ks-reaction .rx-pad + .rx-pad{margin-top:16px}
+#ks-reaction .rx-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+#ks-reaction .rx-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+#ks-reaction .rx-title{font:600 14px/1.35 var(--font-body);color:var(--text,#f4f4f6);margin:0 0 12px}
+#ks-reaction .rx-meta{font:400 11.5px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:0 0 12px}
 /* ---- Select ---- */
 #ks-select .avatar{--h:42;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;
     font-size:9px;font-weight:800;color:var(--on-gold,#0d0e12);flex:none;
@@ -770,6 +873,18 @@
 #ks-select .sl-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
 #ks-select .sl-cap{color:var(--muted,#9a9dab);margin:12px 0 0}
 #ks-select .sl-stack{display:grid;gap:16px}
+/* ---- Sidebar ---- */
+#ks-sidebar .sb-pad{padding:20px}
+#ks-sidebar .sb-pad + .sb-pad{margin-top:16px}
+#ks-sidebar .sb-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+#ks-sidebar .sb-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+#ks-sidebar .sb-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:12px 0 0}
+#ks-sidebar .sb-frame{display:flex;min-height:560px;border:1px solid var(--line,#ffffff14);border-radius:18px;overflow:hidden;background:var(--bg,#08090c);margin-top:12px}
+#ks-sidebar .sb-main{flex:1;display:grid;place-items:center;min-width:0}
+#ks-sidebar .sb-main span{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+@media (max-width: 760px){
+#ks-sidebar .sb-frame .sidebar{display:none}
+}
 /* ---- Skeleton ---- */
 #ks-skeleton .skel{background:var(--fill);animation:skeleton-skel-pulse 1.6s ease-in-out infinite}
 @keyframes skel-pulse{0%,100%{opacity:1}50%{opacity:.55}}
@@ -873,6 +988,13 @@
 #ks-spinner .sp-btn[aria-disabled="true"]{cursor:default;opacity:.86}
 #ks-spinner .sp-btn-gold{background:linear-gradient(135deg,var(--gold-light,#f0d27a),var(--gold-deep,#c99e32));
     border-color:var(--gold-edge,#fff3c999);color:var(--on-gold,#0d0e12)}
+/* ---- StatusBar ---- */
+#ks-statusbar .sb-pad{padding:20px}
+#ks-statusbar .sb-pad + .sb-pad{margin-top:16px}
+#ks-statusbar .sb-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+#ks-statusbar .sb-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+#ks-statusbar .sb-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:12px 0 0}
+#ks-statusbar .sb-demo{display:flex;gap:8px;align-items:center;margin:16px 0 0}
 /* ---- Stepper ---- */
 #ks-stepper .st-pad{padding:20px}
 #ks-stepper .st-pad + .st-pad{margin-top:16px}
@@ -1012,6 +1134,15 @@
 #ks-tabs .tp-pad{padding:20px}
 #ks-tabs .tp-cap{color:var(--muted,#9a9dab);margin-top:12px}
 #ks-tabs .tp-pad + .tp-pad{margin-top:16px}
+/* ---- TagInput ---- */
+#ks-taginput .ti-pad{padding:20px}
+#ks-taginput .ti-pad + .ti-pad{margin-top:16px}
+#ks-taginput .ti-sec{display:grid;gap:10px}
+#ks-taginput .ti-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+#ks-taginput .ti-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+#ks-taginput .ti-row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+#ks-taginput .ti-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+#ks-taginput .ti-status b{color:var(--text,#f4f4f6);font-weight:600}
 /* ---- TimePicker ---- */
 #ks-timepicker .tp-pad{padding:20px}
 #ks-timepicker .tp-pad + .tp-pad{margin-top:16px}
@@ -1096,6 +1227,14 @@
 #ks-sparkline .spk-tile{flex:1 1 240px;max-width:320px;padding:12px 16px;background:var(--fill,#ffffff0a);border:1px solid var(--line-strong,#ffffff1a);border-radius:var(--radius-12,12px)}
 #ks-sparkline .spk-tile-label{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
 #ks-sparkline .spk-tile-value{font:600 30px/1.2 var(--font-mono);color:var(--text,#f4f4f6);margin:2px 0 8px}
+/* ---- TreeView ---- */
+#ks-treeview .tv-pad{padding:20px}
+#ks-treeview .tv-pad + .tv-pad{margin-top:16px}
+#ks-treeview .tv-sec{display:grid;gap:10px}
+#ks-treeview .tv-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+#ks-treeview .tv-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+#ks-treeview .tv-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:2px 0 0}
+#ks-treeview .tv-status b{color:var(--text,#f4f4f6);font-weight:600}
 </style>
 </head>
 <body>
@@ -1116,53 +1255,66 @@
       <a class="drawer-row docs-link docs-intro-link" href="#ks-introduction" data-nav>Introduction</a>
     </div>
     <div class="docs-group" data-group="Fondasi">
-      <button class="docs-group-head" type="button" aria-expanded="true"><svg class="ic docs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="docs-group-name">Fondasi</span><span class="badge ks-count" data-total="8">8</span></button>
+      <button class="docs-group-head" type="button" aria-expanded="true"><svg class="ic docs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="docs-group-name">Fondasi</span><span class="badge ks-count" data-total="9">9</span></button>
       <div class="docs-group-links">
         <a class="drawer-row docs-link" href="#ks-avatar" data-nav>Avatar</a>
         <a class="drawer-row docs-link" href="#ks-avatarstack" data-nav>AvatarStack</a>
         <a class="drawer-row docs-link" href="#ks-badge" data-nav>Badge</a>
         <a class="drawer-row docs-link" href="#ks-button" data-nav>Button</a>
         <a class="drawer-row docs-link" href="#ks-cover" data-nav>Cover</a>
+        <a class="drawer-row docs-link" href="#ks-divider" data-nav>Divider</a>
         <a class="drawer-row docs-link" href="#ks-kbd" data-nav>Kbd</a>
         <a class="drawer-row docs-link" href="#ks-surface" data-nav>Surface</a>
         <a class="drawer-row docs-link" href="#ks-tag" data-nav>Tag</a>
       </div>
     </div>
     <div class="docs-group" data-group="Formulir">
-      <button class="docs-group-head" type="button" aria-expanded="true"><svg class="ic docs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="docs-group-name">Formulir</span><span class="badge ks-count" data-total="10">10</span></button>
+      <button class="docs-group-head" type="button" aria-expanded="true"><svg class="ic docs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="docs-group-name">Formulir</span><span class="badge ks-count" data-total="16">16</span></button>
       <div class="docs-group-links">
         <a class="drawer-row docs-link" href="#ks-checkbox" data-nav>Checkbox</a>
         <a class="drawer-row docs-link" href="#ks-checklist" data-nav>Checklist</a>
+        <a class="drawer-row docs-link" href="#ks-colorpicker" data-nav>ColorPicker</a>
         <a class="drawer-row docs-link" href="#ks-datepicker" data-nav>DatePicker</a>
+        <a class="drawer-row docs-link" href="#ks-daterangepicker" data-nav>DateRangePicker</a>
+        <a class="drawer-row docs-link" href="#ks-dropzone" data-nav>Dropzone</a>
+        <a class="drawer-row docs-link" href="#ks-editabletext" data-nav>EditableText</a>
         <a class="drawer-row docs-link" href="#ks-filterbar" data-nav>FilterBar</a>
         <a class="drawer-row docs-link" href="#ks-input" data-nav>Input</a>
+        <a class="drawer-row docs-link" href="#ks-memberpicker" data-nav>MemberPicker</a>
         <a class="drawer-row docs-link" href="#ks-radiogroup" data-nav>RadioGroup</a>
         <a class="drawer-row docs-link" href="#ks-select" data-nav>Select</a>
         <a class="drawer-row docs-link" href="#ks-slider" data-nav>Slider</a>
         <a class="drawer-row docs-link" href="#ks-switch" data-nav>Switch</a>
+        <a class="drawer-row docs-link" href="#ks-taginput" data-nav>TagInput</a>
         <a class="drawer-row docs-link" href="#ks-timepicker" data-nav>TimePicker</a>
       </div>
     </div>
     <div class="docs-group" data-group="Navigasi">
-      <button class="docs-group-head" type="button" aria-expanded="true"><svg class="ic docs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="docs-group-name">Navigasi</span><span class="badge ks-count" data-total="7">7</span></button>
+      <button class="docs-group-head" type="button" aria-expanded="true"><svg class="ic docs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="docs-group-name">Navigasi</span><span class="badge ks-count" data-total="11">11</span></button>
       <div class="docs-group-links">
         <a class="drawer-row docs-link" href="#ks-breadcrumb" data-nav>Breadcrumb</a>
         <a class="drawer-row docs-link" href="#ks-commandpalette" data-nav>CommandPalette</a>
         <a class="drawer-row docs-link" href="#ks-menu" data-nav>Menu</a>
+        <a class="drawer-row docs-link" href="#ks-pagehead" data-nav>PageHead</a>
         <a class="drawer-row docs-link" href="#ks-pagination" data-nav>Pagination</a>
         <a class="drawer-row docs-link" href="#ks-segmentedcontrol" data-nav>SegmentedControl</a>
+        <a class="drawer-row docs-link" href="#ks-sidebar" data-nav>Sidebar</a>
+        <a class="drawer-row docs-link" href="#ks-statusbar" data-nav>StatusBar</a>
         <a class="drawer-row docs-link" href="#ks-tabs" data-nav>Tabs</a>
         <a class="drawer-row docs-link" href="#ks-topbar" data-nav>TopBar</a>
+        <a class="drawer-row docs-link" href="#ks-treeview" data-nav>TreeView</a>
       </div>
     </div>
     <div class="docs-group" data-group="Papan &amp; Data">
-      <button class="docs-group-head" type="button" aria-expanded="true"><svg class="ic docs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="docs-group-name">Papan &amp; Data</span><span class="badge ks-count" data-total="9">9</span></button>
+      <button class="docs-group-head" type="button" aria-expanded="true"><svg class="ic docs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="docs-group-name">Papan &amp; Data</span><span class="badge ks-count" data-total="11">11</span></button>
       <div class="docs-group-links">
         <a class="drawer-row docs-link" href="#ks-boardcolumn" data-nav>BoardColumn</a>
         <a class="drawer-row docs-link" href="#ks-calendar" data-nav>Calendar</a>
         <a class="drawer-row docs-link" href="#ks-chip" data-nav>Chip</a>
+        <a class="drawer-row docs-link" href="#ks-codeblock" data-nav>CodeBlock</a>
         <a class="drawer-row docs-link" href="#ks-kanbancard" data-nav>KanbanCard</a>
         <a class="drawer-row docs-link" href="#ks-metric" data-nav>Metric</a>
+        <a class="drawer-row docs-link" href="#ks-propertylist" data-nav>PropertyList</a>
         <a class="drawer-row docs-link" href="#ks-sparkline" data-nav>Sparkline</a>
         <a class="drawer-row docs-link" href="#ks-statuspill" data-nav>StatusPill</a>
         <a class="drawer-row docs-link" href="#ks-table" data-nav>Table</a>
@@ -1170,25 +1322,29 @@
       </div>
     </div>
     <div class="docs-group" data-group="Tampilan &amp; Gerak">
-      <button class="docs-group-head" type="button" aria-expanded="true"><svg class="ic docs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="docs-group-name">Tampilan &amp; Gerak</span><span class="badge ks-count" data-total="8">8</span></button>
+      <button class="docs-group-head" type="button" aria-expanded="true"><svg class="ic docs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="docs-group-name">Tampilan &amp; Gerak</span><span class="badge ks-count" data-total="9">9</span></button>
       <div class="docs-group-links">
         <a class="drawer-row docs-link" href="#ks-accordion" data-nav>Accordion</a>
         <a class="drawer-row docs-link" href="#ks-activityfeed" data-nav>ActivityFeed</a>
         <a class="drawer-row docs-link" href="#ks-attachment" data-nav>Attachment</a>
         <a class="drawer-row docs-link" href="#ks-commentthread" data-nav>CommentThread</a>
         <a class="drawer-row docs-link" href="#ks-morphinglabel" data-nav>MorphingLabel</a>
+        <a class="drawer-row docs-link" href="#ks-reaction" data-nav>Reaction</a>
         <a class="drawer-row docs-link" href="#ks-roller" data-nav>Roller</a>
         <a class="drawer-row docs-link" href="#ks-skeleton" data-nav>Skeleton</a>
         <a class="drawer-row docs-link" href="#ks-stepper" data-nav>Stepper</a>
       </div>
     </div>
     <div class="docs-group" data-group="Umpan Balik">
-      <button class="docs-group-head" type="button" aria-expanded="true"><svg class="ic docs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="docs-group-name">Umpan Balik</span><span class="badge ks-count" data-total="9">9</span></button>
+      <button class="docs-group-head" type="button" aria-expanded="true"><svg class="ic docs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="docs-group-name">Umpan Balik</span><span class="badge ks-count" data-total="12">12</span></button>
       <div class="docs-group-links">
+        <a class="drawer-row docs-link" href="#ks-banner" data-nav>Banner</a>
+        <a class="drawer-row docs-link" href="#ks-confirmdialog" data-nav>ConfirmDialog</a>
         <a class="drawer-row docs-link" href="#ks-drawer" data-nav>Drawer</a>
         <a class="drawer-row docs-link" href="#ks-emptystate" data-nav>EmptyState</a>
         <a class="drawer-row docs-link" href="#ks-modal" data-nav>Modal</a>
         <a class="drawer-row docs-link" href="#ks-notice" data-nav>Notice</a>
+        <a class="drawer-row docs-link" href="#ks-notificationlist" data-nav>NotificationList</a>
         <a class="drawer-row docs-link" href="#ks-progressbar" data-nav>ProgressBar</a>
         <a class="drawer-row docs-link" href="#ks-progressring" data-nav>ProgressRing</a>
         <a class="drawer-row docs-link" href="#ks-spinner" data-nav>Spinner</a>
@@ -1198,7 +1354,7 @@
     </div>
     <p class="docs-no-results" id="docsNoResults" hidden>Nothing matches that search.</p>
   </nav>
-  <div class="docs-side-foot">Obsidian v1.27.0 &middot; Dark, gold-lit, built from tokens.</div>
+  <div class="docs-side-foot">Obsidian v1.49.0 &middot; Dark, gold-lit, built from tokens.</div>
 </aside>
 <button class="v-obsidian-btn docs-reopen" type="button" id="docsReopen">Components</button>
 <nav class="docs-rail" aria-label="On this page">
@@ -1209,11 +1365,11 @@
   <a href="#ks-breadcrumb" data-rail="ks-breadcrumb">Navigasi</a>
   <a href="#ks-boardcolumn" data-rail="ks-boardcolumn">Papan &amp; Data</a>
   <a href="#ks-accordion" data-rail="ks-accordion">Tampilan &amp; Gerak</a>
-  <a href="#ks-drawer" data-rail="ks-drawer">Umpan Balik</a>
+  <a href="#ks-banner" data-rail="ks-banner">Umpan Balik</a>
 </nav>
 <main class="ks-main">
 <section class="ks-section ks-intro" id="ks-introduction" data-component="Introduction">
-  <p class="ks-eyebrow">Obsidian &middot; v1.27.0</p>
+  <p class="ks-eyebrow">Obsidian &middot; v1.49.0</p>
   <h1 class="page-title">Obsidian</h1>
   <p class="ks-lead">Obsidian is a dark, gold-lit workspace UI, a kanban board for a product team, built from two presets: <strong>Dark Luxe</strong>, the look, polished obsidian slabs with gold light, and <strong>Honey Bubble</strong>, the motion, slow, viscous, slightly overshooting, everything sharpening out of blur.</p>
   <h3>Principles</h3>
@@ -1478,6 +1634,56 @@
   </div>
 </section>
 
+<section class="ks-section" id="ks-banner" data-component="Banner">
+  <h2 class="ks-heading"><a class="ks-anchor" href="#ks-banner">#</a> Banner</h2>
+  <div class="ks-demo">
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface bn-pad">
+  <span class="bn-cap">Info · aksi dan tombol tutup</span>
+  <div class="bn-bleed" style="margin-top:16px">
+    <div class="banner banner-info" id="bnInfo" role="status">
+      <span class="banner-dot" aria-hidden="true"></span>
+      <span class="banner-text">Pemeliharaan terjadwal <strong>Sabtu 02.00–04.00</strong></span>
+      <button type="button" class="btn-2 btn-sm banner-action" id="bnAction">Lihat jadwal</button>
+      <button type="button" class="banner-close" id="bnClose" aria-label="Tutup pengumuman"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+  </div>
+  <div class="bn-demo">
+    <button type="button" class="btn-2 btn-sm" id="bnRestore">Tampilkan lagi</button>
+  </div>
+  <p class="bn-status" role="status"><span class="ml" id="bnStatus1"><span class="ml-cur">Status: Pengumuman tampil</span></span></p>
+  <p class="bn-note">Satu baris di atas PageHead untuk satu tampilan: fakta, satu aksi, satu tombol tutup. Tombol di bawah hanya demo, bukan bagian strip.</p>
+</div>
+<div class="v-obsidian-surface bn-pad">
+  <span class="bn-cap">Peringatan · nada berganti, tanpa aksi</span>
+  <div class="bn-bleed" style="margin-top:16px">
+    <div class="banner banner-warning" id="bnTone" role="status">
+      <span class="banner-dot" aria-hidden="true"></span>
+      <span class="banner-text">Mode baca saja · <strong>perubahan tidak disimpan</strong></span>
+      <button type="button" class="banner-close" aria-label="Tutup pengumuman"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+  </div>
+  <div class="bn-demo">
+    <button type="button" class="btn-2 btn-sm" id="bnCycle">Ubah nada</button>
+  </div>
+  <p class="bn-status" role="status"><span class="ml" id="bnStatus2"><span class="ml-cur">Status: Nada peringatan</span></span></p>
+  <p class="bn-note">Nada hanya mengganti titik dan peran: galat memakai role alert, yang lain role status.</p>
+</div>
+<div class="v-obsidian-surface bn-pad">
+  <span class="bn-cap">Galat · tanpa tombol tutup, tanpa aksi</span>
+  <div class="bn-bleed" style="margin-top:16px">
+    <div class="banner banner-error" id="bnError" role="alert">
+      <span class="banner-dot" aria-hidden="true"></span>
+      <span class="banner-text">Sinkronisasi gagal · <strong>coba lagi dari pemberitahuan</strong></span>
+    </div>
+  </div>
+  <p class="bn-status" role="status"><span class="ml" id="bnStatus3"><span class="ml-cur">Status: Galat tanpa jalan keluar di strip</span></span></p>
+  <p class="bn-note">Galat yang belum selesai tidak bisa ditutup: perbaikan tinggal di Notice, strip hanya melaporkan.</p>
+</div>
+</div>
+  </div>
+</section>
+
 <section class="ks-section" id="ks-boardcolumn" data-component="BoardColumn">
   <h2 class="ks-heading"><a class="ks-anchor" href="#ks-boardcolumn">#</a> BoardColumn</h2>
   <div class="ks-demo">
@@ -1700,6 +1906,111 @@
   </div>
 </section>
 
+<section class="ks-section" id="ks-codeblock" data-component="CodeBlock">
+  <h2 class="ks-heading"><a class="ks-anchor" href="#ks-codeblock">#</a> CodeBlock</h2>
+  <div class="ks-demo">
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface cb-pad">
+  <span class="cb-cap">Berkas · nomor baris, satu baris disorot</span>
+  <div class="codeblock" role="region" aria-label="Kode: migrasi-017.sql">
+    <div class="code-head">
+      <span class="code-file">migrasi-017.sql</span>
+      <span class="code-lang">SQL</span>
+      <button type="button" class="code-copy" id="cbCopy" aria-label="Salin kode migrasi-017.sql">Salin</button>
+    </div>
+    <pre class="code-body code-lines" tabindex="0"><code id="cbSource"><span class="code-line"><span class="tok-c">-- tambah kolom tenggat ke kartu</span></span><span class="code-line"><span class="tok-k">alter table</span> kartu</span><span class="code-line">  <span class="tok-k">add column</span> tenggat timestamptz;</span><span class="code-line is-hl"><span class="tok-k">update</span> kartu <span class="tok-k">set</span> tenggat = <span class="tok-s">'2026-11-12 20:58'</span></span><span class="code-line">  <span class="tok-k">where</span> sprint_id = <span class="tok-n">14</span>;</span></code></pre>
+  </div>
+  <p class="cb-status" role="status"><span class="ml" id="cbStatus"><span class="ml-cur">Status: Belum ada yang disalin</span></span></p>
+  <p class="cb-note">Baris 4 yang disorot: tenggat lama diisi sekali untuk Sprint 14, sesudah itu kolomnya diisi dari kartu.</p>
+</div>
+<div class="v-obsidian-surface cb-pad">
+  <span class="cb-cap">Perintah · tanpa kepala, tanpa nomor</span>
+  <div class="codeblock" role="region" aria-label="Kode: perintah deploy">
+    <pre class="code-body" tabindex="0"><code>npm run build &amp;&amp; npm run deploy -- --env produksi</code></pre>
+  </div>
+  <p class="cb-note">Perintah yang ditempel apa adanya tidak diberi nomor baris dan tidak diberi kepala berkas.</p>
+</div>
+<div class="v-obsidian-surface cb-pad">
+  <span class="cb-cap">Di dalam kalimat · log yang membungkus</span>
+  <p class="cb-text">Jalankan <code class="code-inline">npm run build</code> lalu muat ulang halamannya. Kalau gagal, log terakhirnya seperti ini.</p>
+  <div class="codeblock code-wrap" role="region" aria-label="Kode: log build">
+    <div class="code-head">
+      <span class="code-file">build.log</span>
+    </div>
+    <pre class="code-body" tabindex="0"><code>[20:58:11] build gagal: berkas src/kartu/tenggat.ts tidak ditemukan saat menyusun bundel produksi untuk workspace Kasir Pro</code></pre>
+  </div>
+  <p class="cb-note">Log membungkus karena barisnya tidak punya jeda yang berarti; kode sumber tidak pernah membungkus, ia bergeser ke samping.</p>
+</div>
+</div>
+  </div>
+</section>
+
+<section class="ks-section" id="ks-colorpicker" data-component="ColorPicker">
+  <h2 class="ks-heading"><a class="ks-anchor" href="#ks-colorpicker">#</a> ColorPicker</h2>
+  <div class="ks-demo">
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface cp-pad">
+  <div class="cp-sec">
+    <span class="cp-cap">Label baru · warna sudah dipilih</span>
+    <div class="cp-row">
+      <div class="color-picker" id="cp1">
+        <label class="field-label" id="cp1Lab">Warna label</label>
+        <button class="color-btn" id="cp1Btn" type="button" aria-haspopup="dialog" aria-expanded="true" aria-labelledby="cp1Lab cp1Btn"><span class="color-dot" style="--tone:var(--label-desain)"></span><span class="ml"><span class="ml-cur">Desain</span></span></button>
+      </div>
+      <div class="menu color-pop v-obsidian-surface" role="dialog" aria-label="Pilih warna label" style="position:relative" id="cp1Pop">
+        <div class="color-grid" role="listbox" aria-label="Warna label"></div>
+        <div class="color-foot">
+          <button class="btn-2 btn-sm" type="button" data-act="clear">Hapus</button>
+          <span class="color-status" role="status">Warna: Desain</span>
+        </div>
+      </div>
+    </div>
+    <p class="cp-status" id="cp1Status" role="status">Dipilih: <b>Desain</b></p>
+  </div>
+  <p class="cp-note">Lima warna label dan satu tanpa warna; klik sekali memilih sekaligus memastikan. Panel ditampilkan terbuka agar terlihat; di pemakaian nyata pemicu membuka dan menutupnya.</p>
+</div>
+<div class="v-obsidian-surface cp-pad">
+  <div class="cp-sec">
+    <span class="cp-cap">Label baru · kosong</span>
+    <div class="cp-row">
+      <div class="color-picker" id="cp2">
+        <label class="field-label" id="cp2Lab">Warna label</label>
+        <button class="color-btn is-empty" id="cp2Btn" type="button" aria-haspopup="dialog" aria-expanded="true" aria-labelledby="cp2Lab cp2Btn"><span class="color-dot"></span><span class="ml"><span class="ml-cur">Pilih warna</span></span></button>
+      </div>
+      <div class="menu color-pop v-obsidian-surface" role="dialog" aria-label="Pilih warna label" style="position:relative" id="cp2Pop">
+        <div class="color-grid" role="listbox" aria-label="Warna label"></div>
+        <div class="color-foot">
+          <button class="btn-2 btn-sm" type="button" data-act="clear">Hapus</button>
+          <span class="color-status" role="status">Tanpa warna</span>
+        </div>
+      </div>
+    </div>
+    <p class="cp-status" id="cp2Status" role="status">Belum ada warna dipilih.</p>
+  </div>
+  <p class="cp-note">Arahkan kursor ke lingkaran untuk melihat namanya menyala; panah keyboard bergerak satu opsi atau satu baris.</p>
+</div>
+<div class="v-obsidian-surface cp-pad">
+  <div class="cp-sec">
+    <span class="cp-cap">Galat · nonaktif</span>
+    <div class="cp-row">
+      <div class="color-picker is-err" id="cp3">
+        <label class="field-label" id="cp3Lab">Warna label</label>
+        <button class="color-btn is-empty" id="cp3Btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="cp3Lab cp3Btn"><span class="color-dot"></span><span class="ml"><span class="ml-cur">Pilih warna</span></span></button>
+        <div class="field-err-wrap"><span class="field-err">Pilih warna label dulu.</span></div>
+      </div>
+      <div class="color-picker is-disabled" id="cp4">
+        <label class="field-label" id="cp4Lab">Warna label</label>
+        <button class="color-btn" id="cp4Btn" type="button" disabled aria-labelledby="cp4Lab cp4Btn"><span class="color-dot" style="--tone:var(--label-riset)"></span><span class="ml"><span class="ml-cur">Riset</span></span></button>
+        <div class="field-err-wrap"><span class="field-err" style="color:var(--faint,#8d909e);font-weight:400">Terkunci · butuh paket tim</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="cp-note">Galat memakai pola Input: garis merah di pemicu dan pesan di bawah, dalam bungkus tinggi tetap supaya formulir tidak melompat. Yang nonaktif tidak pernah membuka panel.</p>
+</div>
+</div>
+  </div>
+</section>
+
 <section class="ks-section" id="ks-commandpalette" data-component="CommandPalette">
   <h2 class="ks-heading"><a class="ks-anchor" href="#ks-commandpalette">#</a> CommandPalette</h2>
   <div class="ks-demo">
@@ -1810,6 +2121,84 @@
   </div>
 </section>
 
+<section class="ks-section" id="ks-confirmdialog" data-component="ConfirmDialog">
+  <h2 class="ks-heading"><a class="ks-anchor" href="#ks-confirmdialog">#</a> ConfirmDialog</h2>
+  <div class="ks-demo">
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface cf-pad">
+  <span class="cf-cap">Hapus · destruktif, fokus awal di Batal</span>
+  <div class="cf-stage">
+    <div class="confirm-wrap" id="cfWrap1">
+      <div class="confirm-backdrop" id="cfBack1"></div>
+      <div class="confirm confirm-danger v-obsidian-surface" id="cfDlg1" role="alertdialog" aria-modal="true" aria-labelledby="cfTitle1" aria-describedby="cfBody1">
+        <span class="confirm-ic" aria-hidden="true"><svg class="ic"><use href="#i-trash"/></svg></span>
+        <h2 class="confirm-title" id="cfTitle1">Hapus kartu ini</h2>
+        <p class="confirm-body" id="cfBody1">Kartu <strong>Migrasi database ke PostgreSQL 17</strong> dihapus dari Done. Tindakan ini tidak bisa dibatalkan.</p>
+        <div class="confirm-actions">
+          <button type="button" class="btn-2" id="cfCancel1">Batal</button>
+          <button type="button" class="btn-2 danger" id="cfOk1"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg>Hapus kartu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cf-demo">
+    <button type="button" class="btn-2 btn-sm" id="cfOpen1">Buka lagi</button>
+  </div>
+  <p class="cf-status" role="status"><span class="ml" id="cfStatus1"><span class="ml-cur">Status: Dialog tampil</span></span></p>
+  <p class="cf-note">Judul menyebut objeknya, tombol konfirmasi mengulang kata kerjanya, emas tidak dipakai untuk hapus. Escape dan klik latar sama dengan Batal.</p>
+</div>
+<div class="v-obsidian-surface cf-pad">
+  <span class="cf-cap">Arsipkan · bukan destruktif, konfirmasi emas</span>
+  <div class="cf-stage">
+    <div class="confirm-wrap" id="cfWrap2">
+      <div class="confirm-backdrop" id="cfBack2"></div>
+      <div class="confirm v-obsidian-surface" id="cfDlg2" role="alertdialog" aria-modal="true" aria-labelledby="cfTitle2" aria-describedby="cfBody2">
+        <span class="confirm-ic" aria-hidden="true"><svg class="ic"><use href="#i-checksq"/></svg></span>
+        <h2 class="confirm-title" id="cfTitle2">Arsipkan Sprint 14</h2>
+        <p class="confirm-body" id="cfBody2"><strong>24 kartu</strong> di Sprint 14 pindah ke arsip. Sprint bisa dibuka lagi dari pengaturan.</p>
+        <div class="confirm-actions">
+          <button type="button" class="btn-2" id="cfCancel2">Batal</button>
+          <button type="button" class="v-obsidian-btn" id="cfOk2">Arsipkan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cf-demo">
+    <button type="button" class="btn-2 btn-sm" id="cfOpen2">Buka lagi</button>
+  </div>
+  <p class="cf-status" role="status"><span class="ml" id="cfStatus2"><span class="ml-cur">Status: Dialog tampil</span></span></p>
+  <p class="cf-note">Yang bisa dibuka lagi boleh emas: emas adalah cahaya untuk aksi utama, bukan cat untuk hapus.</p>
+</div>
+<div class="v-obsidian-surface cf-pad">
+  <span class="cf-cap">Ketik nama · tidak bisa kembali</span>
+  <div class="cf-stage">
+    <div class="confirm-wrap" id="cfWrap3">
+      <div class="confirm-backdrop" id="cfBack3"></div>
+      <div class="confirm confirm-danger v-obsidian-surface" id="cfDlg3" role="alertdialog" aria-modal="true" aria-labelledby="cfTitle3" aria-describedby="cfBody3">
+        <span class="confirm-ic" aria-hidden="true"><svg class="ic"><use href="#i-trash"/></svg></span>
+        <h2 class="confirm-title" id="cfTitle3">Hapus workspace</h2>
+        <p class="confirm-body" id="cfBody3">Workspace <strong>Kasir Pro</strong> beserta semua papan dan kartunya dihapus permanen.</p>
+        <div class="field confirm-type">
+          <label class="m-lab" for="cfInput3">Ketik Kasir Pro untuk melanjutkan</label>
+          <input class="inp" id="cfInput3" type="text" autocomplete="off" placeholder="Kasir Pro">
+        </div>
+        <div class="confirm-actions">
+          <button type="button" class="btn-2" id="cfCancel3">Batal</button>
+          <button type="button" class="btn-2 danger" id="cfOk3" disabled><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg>Hapus workspace</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cf-demo">
+    <button type="button" class="btn-2 btn-sm" id="cfOpen3">Buka lagi</button>
+  </div>
+  <p class="cf-status" role="status"><span class="ml" id="cfStatus3"><span class="ml-cur">Status: Menunggu nama yang sama persis</span></span></p>
+  <p class="cf-note">Gesekan ini hanya untuk yang tidak bisa kembali. Hapus biasa tidak pernah meminta ketikan.</p>
+</div>
+</div>
+  </div>
+</section>
+
 <section class="ks-section" id="ks-cover" data-component="Cover">
   <h2 class="ks-heading"><a class="ks-anchor" href="#ks-cover">#</a> Cover</h2>
   <div class="ks-demo">
@@ -1856,6 +2245,151 @@
 <div class="cal-body" id="body--datepicker"></div>
 <div class="cal-foot"><button class="btn-2 btn-sm" type="button" data-act="today">Hari ini</button><button class="btn-2 btn-sm" type="button" data-act="clear">Hapus</button></div></div>
 <div class="field" style="width:240px"><span class="m-lab" id="dl">Tenggat</span><button class="inp date-btn no-swell is-empty" id="db" type="button" aria-labelledby="dl db"></button></div></div>
+  </div>
+</section>
+
+<section class="ks-section" id="ks-daterangepicker" data-component="DateRangePicker">
+  <h2 class="ks-heading"><a class="ks-anchor" href="#ks-daterangepicker">#</a> DateRangePicker</h2>
+  <div class="ks-demo">
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface rp-pad">
+  <div class="rp-sec">
+    <span class="rp-cap">Sprint 14 · rentang sudah dipilih</span>
+    <div class="rp-row">
+      <div class="range-picker" id="rp1">
+        <label class="field-label" id="rp1Lab">Rentang sprint</label>
+        <button class="range-btn" id="rp1Btn" type="button" aria-haspopup="dialog" aria-expanded="true" aria-labelledby="rp1Lab rp1Btn"><span class="ml"><span class="ml-cur">2–13 Nov 2026</span></span></button>
+      </div>
+      <div class="menu range-pop v-obsidian-surface" role="dialog" aria-label="Pilih rentang tanggal" style="position:relative" id="rp1Pop">
+        <div class="range-head">
+          <button class="btn-2 icon-btn range-nav" type="button" data-nav="-1" aria-label="Bulan sebelumnya"></button>
+          <span class="range-title"><span class="ml"><span class="ml-cur"></span></span></span>
+          <button class="btn-2 icon-btn range-nav" type="button" data-nav="1" aria-label="Bulan berikutnya"></button>
+        </div>
+        <div class="range-months">
+          <div class="range-month"><div class="range-dow" aria-hidden="true"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div><div class="range-body"></div></div>
+          <div class="range-month"><div class="range-dow" aria-hidden="true"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div><div class="range-body"></div></div>
+        </div>
+        <div class="range-presets">
+          <button class="btn-2 btn-sm" type="button" data-preset="week">Minggu ini</button>
+          <button class="btn-2 btn-sm" type="button" data-preset="month">Bulan ini</button>
+        </div>
+        <div class="range-foot">
+          <button class="btn-2 btn-sm" type="button" data-act="clear">Hapus</button>
+          <span class="range-count" role="status">12 hari</span>
+        </div>
+      </div>
+    </div>
+    <p class="rp-status" id="rp1Status" role="status">Dipilih: <b>2–13 Nov 2026 · 12 hari</b></p>
+  </div>
+  <p class="rp-note">Dua bulan berdampingan supaya ujung rentang selalu terlihat; klik pertama menandai awal, klik kedua menandai akhir dan memastikan rentang. Panel ditampilkan terbuka agar terlihat; di pemakaian nyata pemicu membuka dan menutupnya.</p>
+</div>
+<div class="v-obsidian-surface rp-pad">
+  <div class="rp-sec">
+    <span class="rp-cap">Rentang lintas bulan · kosong</span>
+    <div class="rp-row">
+      <div class="range-picker" id="rp2">
+        <label class="field-label" id="rp2Lab">Rentang laporan</label>
+        <button class="range-btn is-empty" id="rp2Btn" type="button" aria-haspopup="dialog" aria-expanded="true" aria-labelledby="rp2Lab rp2Btn"><span class="ml"><span class="ml-cur">Pilih rentang</span></span></button>
+      </div>
+      <div class="menu range-pop v-obsidian-surface" role="dialog" aria-label="Pilih rentang tanggal" style="position:relative" id="rp2Pop">
+        <div class="range-head">
+          <button class="btn-2 icon-btn range-nav" type="button" data-nav="-1" aria-label="Bulan sebelumnya"></button>
+          <span class="range-title"><span class="ml"><span class="ml-cur"></span></span></span>
+          <button class="btn-2 icon-btn range-nav" type="button" data-nav="1" aria-label="Bulan berikutnya"></button>
+        </div>
+        <div class="range-months">
+          <div class="range-month"><div class="range-dow" aria-hidden="true"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div><div class="range-body"></div></div>
+          <div class="range-month"><div class="range-dow" aria-hidden="true"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div><div class="range-body"></div></div>
+        </div>
+        <div class="range-presets">
+          <button class="btn-2 btn-sm" type="button" data-preset="week">Minggu ini</button>
+          <button class="btn-2 btn-sm" type="button" data-preset="month">Bulan ini</button>
+        </div>
+        <div class="range-foot">
+          <button class="btn-2 btn-sm" type="button" data-act="clear">Hapus</button>
+          <span class="range-count" role="status">—</span>
+        </div>
+      </div>
+    </div>
+    <p class="rp-status" id="rp2Status" role="status">Belum ada rentang dipilih.</p>
+  </div>
+  <p class="rp-note">Arahkan kursor dari tanggal awal ke tanggal akhir untuk melihat pratinjau span sebelum klik kedua. Klik sebelum tanggal awal memulai ulang rentang dari hari itu.</p>
+</div>
+<div class="v-obsidian-surface rp-pad">
+  <div class="rp-sec">
+    <span class="rp-cap">Galat · nonaktif</span>
+    <div class="rp-row">
+      <div class="range-picker is-err" id="rp3">
+        <label class="field-label" id="rp3Lab">Tanggal akhir</label>
+        <button class="range-btn" id="rp3Btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="rp3Lab rp3Btn"><span class="ml"><span class="ml-cur">20–10 Nov 2026</span></span></button>
+        <div class="field-err-wrap"><span class="field-err">Tanggal akhir harus setelah tanggal mulai.</span></div>
+      </div>
+      <div class="range-picker is-disabled" id="rp4">
+        <label class="field-label" id="rp4Lab">Rentang sprint</label>
+        <button class="range-btn" id="rp4Btn" type="button" disabled aria-labelledby="rp4Lab rp4Btn"><span class="ml"><span class="ml-cur">8–19 Des 2026</span></span></button>
+        <div class="field-err-wrap"><span class="field-err" style="color:var(--faint,#8d909e);font-weight:400">Terkunci · butuh paket tim</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="rp-note">Galat memakai pola Input: garis merah di pemicu dan pesan di bawah, dalam bungkus tinggi tetap supaya formulir tidak melompat. Yang nonaktif tidak pernah membuka panel.</p>
+</div>
+</div>
+  </div>
+</section>
+
+<section class="ks-section" id="ks-divider" data-component="Divider">
+  <h2 class="ks-heading"><a class="ks-anchor" href="#ks-divider">#</a> Divider</h2>
+  <div class="ks-demo">
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface dv-pad">
+  <span class="dv-cap">Antar bagian · garis biasa</span>
+  <div class="dv-stack" style="margin-top:12px">
+    <p class="dv-title">Ringkasan sprint</p>
+    <hr class="divider" id="dvPlain">
+    <p class="dv-body">Sprint 14 berjalan sesuai rencana. Dua kartu pindah ke Done minggu ini, satu kartu tertahan di Blocked menunggu sertifikat produksi.</p>
+    <hr class="divider">
+    <div class="dv-foot">
+      <p class="dv-meta">12 NOV · 2–13 NOV 2026</p>
+      <button type="button" class="btn-2 btn-sm">Lihat papan</button>
+    </div>
+  </div>
+  <p class="dv-note">Satu garis memisahkan judul, isi, dan kaki. Jaraknya datang dari gap tumpukan, bukan dari garisnya.</p>
+</div>
+<div class="v-obsidian-surface dv-pad">
+  <span class="dv-cap">Berlabel · garis berkata</span>
+  <div class="dv-stack" style="margin-top:12px">
+    <p class="dv-body">Masuk dengan akun tim, atau lanjutkan sebagai tamu.</p>
+    <div class="divider divider-label" role="separator" id="dvLabel"><span class="divider-line" aria-hidden="true"></span><span class="divider-text">Atau</span><span class="divider-line" aria-hidden="true"></span></div>
+    <p class="dv-body">Sebagai tamu kamu bisa melihat papan, tapi tidak bisa memindah kartu.</p>
+    <div class="divider divider-label" role="separator"><span class="divider-line" aria-hidden="true"></span><span class="divider-text">Lanjutan</span><span class="divider-line" aria-hidden="true"></span></div>
+    <p class="dv-body">Perubahan tamu tidak tersimpan. Masuk untuk menyimpan.</p>
+  </div>
+  <p class="dv-note">Labelnya satu kata overline. Garisnya disembunyikan dari pembaca layar, hanya katanya yang dibaca.</p>
+</div>
+<div class="v-obsidian-surface dv-pad">
+  <span class="dv-cap">Emas · satu garis besar</span>
+  <div class="dv-stack" style="margin-top:12px">
+    <p class="dv-title">Peluncuran <em style="color:var(--accent,#e5c158)">Kasir Pro</em></p>
+    <hr class="divider divider-gold" id="dvGold">
+    <p class="dv-body">Satu garis emas di bawah judul halaman. Garis kecil di bawahnya tetap garis biasa.</p>
+    <div class="divider divider-label divider-gold" role="separator" id="dvGoldLabel"><span class="divider-line" aria-hidden="true"></span><span class="divider-text">Selengkapnya</span><span class="divider-line" aria-hidden="true"></span></div>
+    <p class="dv-body">Rincian jadwal, pemilik, dan risiko ada di bawah garis ini.</p>
+  </div>
+  <p class="dv-note">Emas hanya untuk garis besar. Satu garis emas per tampilan, tidak lebih.</p>
+</div>
+<div class="v-obsidian-surface dv-pad">
+  <span class="dv-cap">Vertikal · antar kelompok</span>
+  <div class="dv-row" style="margin-top:12px" id="dvToolbar">
+    <button type="button" class="btn-2 btn-sm">Filter</button>
+    <span class="divider divider-v" role="separator" aria-orientation="vertical" aria-hidden="true"></span>
+    <button type="button" class="btn-2 btn-sm">Urutkan</button>
+    <span class="divider divider-v" role="separator" aria-orientation="vertical" aria-hidden="true"></span>
+    <button type="button" class="btn-2 btn-sm">Tampilan</button>
+  </div>
+  <p class="dv-note">Garis vertikal memisahkan kelompok tombol dalam satu baris. Tingginya mengikuti barisnya.</p>
+</div>
+</div>
   </div>
 </section>
 
@@ -1974,6 +2508,176 @@
     <button class="btn btn-primary" type="button" data-close>Simpan perubahan</button>
   </div>
 </aside>
+  </div>
+</section>
+
+<section class="ks-section" id="ks-dropzone" data-component="Dropzone">
+  <h2 class="ks-heading"><a class="ks-anchor" href="#ks-dropzone">#</a> Dropzone</h2>
+  <div class="ks-demo">
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface dz-pad">
+  <div class="dz-sec">
+    <span class="dz-cap">Kartu · dua lampiran</span>
+    <div class="drop-meta">
+      <div class="dropzone" id="dz1" role="button" tabindex="0" aria-label="Jatuhkan file di sini atau tekan Enter untuk memilih file">
+        <span class="drop-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+        <span class="drop-title">Seret file ke sini</span>
+        <span class="drop-hint">PDF, PNG, JPG · maks 10 MB per file</span>
+        <span class="drop-over">Lepaskan untuk mengunggah</span>
+        <button class="btn-2 btn-sm drop-pick" type="button" id="dz1Pick">Pilih file</button>
+        <input type="file" id="dz1Input" multiple hidden accept=".pdf,.png,.jpg,.jpeg">
+      </div>
+      <span class="drop-status" id="dz1Status" role="status">2 file · 3,0 MB</span>
+      <div class="field-err-wrap"><span class="field-err" id="dz1Err" hidden></span></div>
+    </div>
+    <ul class="attach-list" role="list" id="dz1List">
+      <li class="attach" role="listitem">
+        <span class="attach-ic" aria-hidden="true">PDF</span>
+        <div class="attach-body">
+          <a class="attach-name" href="#" data-name="Ringkasan riset pengguna.pdf">Ringkasan riset pengguna.pdf</a>
+          <span class="attach-meta">2,4 MB · 12 Nov · Aulia</span>
+        </div>
+        <div class="attach-actions">
+          <button class="attach-btn" type="button" aria-label="Unduh Ringkasan riset pengguna.pdf" data-act="dl" data-name="Ringkasan riset pengguna.pdf"><svg class="ic ic-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button class="attach-btn is-danger" type="button" aria-label="Hapus Ringkasan riset pengguna.pdf" data-act="rm" data-name="Ringkasan riset pengguna.pdf"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg></button>
+        </div>
+      </li>
+      <li class="attach" role="listitem">
+        <span class="attach-ic" aria-hidden="true">PNG</span>
+        <div class="attach-body">
+          <a class="attach-name" href="#" data-name="Mockup papan.png">Mockup papan.png</a>
+          <span class="attach-meta">640 KB · 11 Nov · Bagas</span>
+        </div>
+        <div class="attach-actions">
+          <button class="attach-btn" type="button" aria-label="Unduh Mockup papan.png" data-act="dl" data-name="Mockup papan.png"><svg class="ic ic-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button class="attach-btn is-danger" type="button" aria-label="Hapus Mockup papan.png" data-act="rm" data-name="Mockup papan.png"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg></button>
+        </div>
+      </li>
+    </ul>
+    <p class="dz-status" id="dz1Note" role="status">Lampiran: <b>Ringkasan riset pengguna.pdf, Mockup papan.png</b></p>
+  </div>
+  <p class="dz-note">Seret file ke zona atau klik untuk memilih; file yang diterima muncul sebagai baris lampiran di bawahnya.</p>
+</div>
+<div class="v-obsidian-surface dz-pad">
+  <div class="dz-sec">
+    <span class="dz-cap">Kartu · kosong</span>
+    <div class="drop-meta">
+      <div class="dropzone" id="dz2" role="button" tabindex="0" aria-label="Jatuhkan file di sini atau tekan Enter untuk memilih file">
+        <span class="drop-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+        <span class="drop-title">Seret file ke sini</span>
+        <span class="drop-hint">PDF, PNG, JPG · maks 10 MB per file</span>
+        <span class="drop-over">Lepaskan untuk mengunggah</span>
+        <button class="btn-2 btn-sm drop-pick" type="button" id="dz2Pick">Pilih file</button>
+        <input type="file" id="dz2Input" multiple hidden accept=".pdf,.png,.jpg,.jpeg">
+      </div>
+      <span class="drop-status" id="dz2Status" role="status">Belum ada file</span>
+      <div class="field-err-wrap"><span class="field-err" id="dz2Err" hidden></span></div>
+    </div>
+    <ul class="attach-list" role="list" id="dz2List"></ul>
+    <p class="dz-status" id="dz2Note" role="status">Belum ada file.</p>
+  </div>
+  <p class="dz-note">Zona kosong hanya menunjukkan permukaannya; daftar lampiran tidak dirender sebelum ada file.</p>
+</div>
+<div class="v-obsidian-surface dz-pad">
+  <div class="dz-sec">
+    <span class="dz-cap">Ringkas · galat · nonaktif</span>
+    <div class="drop-meta">
+      <div class="dropzone drop-compact" id="dz3" role="button" tabindex="0" aria-label="Jatuhkan file di sini atau tekan Enter untuk memilih file">
+        <span class="drop-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+        <span class="drop-text"><span class="drop-title">Seret file ke sini</span><span class="drop-hint">PDF, PNG, JPG · maks 10 MB per file</span><span class="drop-over">Lepaskan untuk mengunggah</span></span>
+        <button class="btn-2 btn-sm drop-pick" type="button" id="dz3Pick">Pilih file</button>
+        <input type="file" id="dz3Input" multiple hidden accept=".pdf,.png,.jpg,.jpeg">
+      </div>
+      <span class="drop-status" id="dz3Status" role="status">Belum ada file</span>
+      <div class="field-err-wrap"><span class="field-err" id="dz3Err" hidden></span></div>
+    </div>
+    <ul class="attach-list" role="list" id="dz3List"></ul>
+    <div class="drop-meta">
+      <div class="dropzone is-err" id="dz4" role="button" tabindex="0" aria-label="Jatuhkan file di sini atau tekan Enter untuk memilih file">
+        <span class="drop-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+        <span class="drop-title">Seret file ke sini</span>
+        <span class="drop-hint">PDF, PNG, JPG · maks 10 MB per file</span>
+        <span class="drop-over">Lepaskan untuk mengunggah</span>
+        <button class="btn-2 btn-sm drop-pick" type="button" id="dz4Pick">Pilih file</button>
+        <input type="file" id="dz4Input" multiple hidden accept=".pdf,.png,.jpg,.jpeg">
+      </div>
+      <span class="drop-status" id="dz4Status" role="status">Belum ada file</span>
+      <div class="field-err-wrap"><span class="field-err" id="dz4Err">Ringkasan.pdf terlalu besar (maks 10 MB).</span></div>
+    </div>
+    <ul class="attach-list" role="list" id="dz4List"></ul>
+    <div class="drop-meta">
+      <div class="dropzone is-disabled" id="dz5" role="button" tabindex="-1" aria-disabled="true" aria-label="Jatuhkan file di sini atau tekan Enter untuk memilih file">
+        <span class="drop-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+        <span class="drop-title">Seret file ke sini</span>
+        <span class="drop-hint">PDF, PNG, JPG · maks 10 MB per file</span>
+        <button class="btn-2 btn-sm drop-pick" type="button" id="dz5Pick" disabled>Pilih file</button>
+        <input type="file" id="dz5Input" multiple hidden accept=".pdf,.png,.jpg,.jpeg" disabled>
+      </div>
+      <span class="drop-status" id="dz5Status" role="status">Terkunci · butuh paket tim</span>
+      <div class="field-err-wrap"></div>
+    </div>
+    <ul class="attach-list" role="list" id="dz5List"></ul>
+  </div>
+  <p class="dz-note">Varian ringkas untuk panel sempit; galat memakai pola Input dan menyebut nama file yang ditolak; yang nonaktif tidak membuka pemilih dan mengabaikan seretan.</p>
+</div>
+</div>
+  </div>
+</section>
+
+<section class="ks-section" id="ks-editabletext" data-component="EditableText">
+  <h2 class="ks-heading"><a class="ks-anchor" href="#ks-editabletext">#</a> EditableText</h2>
+  <div class="ks-demo">
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface et-pad">
+  <div class="et-sec">
+    <span class="et-cap">Kartu · judul</span>
+    <div class="editable" id="et1">
+      <span class="edit-text" id="et1Text" role="button" tabindex="0" aria-label="Ubah judul kartu"><span class="ml"><span class="ml-cur">Migrasi database ke PostgreSQL 17</span></span></span>
+      <input class="inp edit-inp" id="et1Input" type="text" aria-label="Ubah judul kartu" hidden>
+    </div>
+    <span class="edit-status" id="et1Status" role="status">Judul: <b>Migrasi database ke PostgreSQL 17</b></span>
+  </div>
+  <p class="et-note">Klik judul kartu untuk mengubahnya di tempat; Enter menyimpan, Escape membatalkan, keluar dari kolom menyimpan.</p>
+</div>
+<div class="v-obsidian-surface et-pad">
+  <div class="et-sec">
+    <span class="et-cap">Modal · judul besar</span>
+    <div class="editable edit-lg" id="et2">
+      <span class="edit-text" id="et2Text" role="button" tabindex="0" aria-label="Ubah judul kartu"><span class="ml"><span class="ml-cur">Integrasi gateway pembayaran QRIS</span></span></span>
+      <input class="inp edit-inp" id="et2Input" type="text" aria-label="Ubah judul kartu" hidden>
+    </div>
+    <span class="edit-status" id="et2Status" role="status">Judul: <b>Integrasi gateway pembayaran QRIS</b></span>
+  </div>
+  <p class="et-note">Ukuran besar untuk judul di dalam modal detail; kolom edit memakai huruf dan jarak yang sama dengan judulnya.</p>
+</div>
+<div class="v-obsidian-surface et-pad">
+  <div class="et-sec">
+    <span class="et-cap">Kolom · judul kolom</span>
+    <div class="editable edit-display" id="et3">
+      <span class="edit-text" id="et3Text" role="button" tabindex="0" aria-label="Ubah judul kolom"><span class="ml"><span class="ml-cur">In Progress</span></span></span>
+      <input class="inp edit-inp" id="et3Input" type="text" aria-label="Ubah judul kolom" hidden>
+    </div>
+    <span class="edit-status" id="et3Status" role="status">Kolom: <b>In Progress</b></span>
+  </div>
+  <p class="et-note">Judul kolom memakai Space Grotesk; mengganti nama kolom tidak memindahkan kartunya.</p>
+</div>
+<div class="v-obsidian-surface et-pad">
+  <div class="et-sec">
+    <span class="et-cap">Kosong · nonaktif</span>
+    <div class="editable" id="et4">
+      <span class="edit-text is-empty" id="et4Text" role="button" tabindex="0" aria-label="Ubah judul kartu"><span class="ml"><span class="ml-cur">Belum diatur</span></span></span>
+      <input class="inp edit-inp" id="et4Input" type="text" aria-label="Ubah judul kartu" hidden>
+    </div>
+    <span class="edit-status" id="et4Status" role="status">Belum diatur</span>
+    <div class="editable is-disabled" id="et5">
+      <span class="edit-text" id="et5Text" role="button" tabindex="-1" aria-disabled="true" aria-label="Ubah nama sprint"><span class="ml"><span class="ml-cur">Sprint 14</span></span></span>
+      <input class="inp edit-inp" id="et5Input" type="text" aria-label="Ubah nama sprint" hidden disabled>
+    </div>
+    <span class="edit-status" id="et5Status" role="status">Terkunci · butuh paket tim</span>
+  </div>
+  <p class="et-note">Nilai kosong menunjukkan "Belum diatur" dan tetap bisa diisi; yang nonaktif tidak pernah membuka kolom edit.</p>
+</div>
+</div>
   </div>
 </section>
 
@@ -2153,6 +2857,76 @@
   </div>
 </section>
 
+<section class="ks-section" id="ks-memberpicker" data-component="MemberPicker">
+  <h2 class="ks-heading"><a class="ks-anchor" href="#ks-memberpicker">#</a> MemberPicker</h2>
+  <div class="ks-demo">
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface mp-pad">
+  <div class="mp-sec">
+    <span class="mp-cap">Kartu · penanggung jawab sudah dipilih</span>
+    <div class="mp-row">
+      <div class="member-picker" id="mp1">
+        <label class="field-label" id="mp1Lab">Penanggung jawab</label>
+        <button class="member-btn" id="mp1Btn" type="button" aria-haspopup="dialog" aria-expanded="true" aria-labelledby="mp1Lab mp1Btn"><span class="avatar" style="--h:42">AU</span><span class="ml"><span class="ml-cur">Aulia</span></span><span class="chev" data-ic="chev"></span></button>
+      </div>
+      <div class="menu member-pop v-obsidian-surface" role="dialog" aria-label="Pilih anggota" style="position:relative" id="mp1Pop">
+        <div class="member-search"><span data-ic="search"></span><input class="inp" type="text" placeholder="Cari anggota" aria-label="Cari anggota"></div>
+        <div class="member-list" role="listbox" aria-label="Anggota tim"></div>
+        <div class="member-empty" hidden>Tidak ada anggota yang cocok.</div>
+        <div class="member-foot">
+          <button class="btn-2 btn-sm" type="button" data-act="clear">Hapus</button>
+          <span class="member-status" role="status">Anggota: Aulia</span>
+        </div>
+      </div>
+    </div>
+    <p class="mp-status" id="mp1Status" role="status">Dipilih: <b>Aulia</b> · Desain</p>
+  </div>
+  <p class="mp-note">Lima anggota tim, satu sedang cuti; klik sekali memilih sekaligus memastikan. Panel ditampilkan terbuka agar terlihat; di pemakaian nyata pemicu membuka dan menutupnya.</p>
+</div>
+<div class="v-obsidian-surface mp-pad">
+  <div class="mp-sec">
+    <span class="mp-cap">Kartu · kosong</span>
+    <div class="mp-row">
+      <div class="member-picker" id="mp2">
+        <label class="field-label" id="mp2Lab">Penanggung jawab</label>
+        <button class="member-btn is-empty" id="mp2Btn" type="button" aria-haspopup="dialog" aria-expanded="true" aria-labelledby="mp2Lab mp2Btn"><span class="avatar"></span><span class="ml"><span class="ml-cur">Pilih anggota</span></span><span class="chev" data-ic="chev"></span></button>
+      </div>
+      <div class="menu member-pop v-obsidian-surface" role="dialog" aria-label="Pilih anggota" style="position:relative" id="mp2Pop">
+        <div class="member-search"><span data-ic="search"></span><input class="inp" type="text" placeholder="Cari anggota" aria-label="Cari anggota"></div>
+        <div class="member-list" role="listbox" aria-label="Anggota tim"></div>
+        <div class="member-empty" hidden>Tidak ada anggota yang cocok.</div>
+        <div class="member-foot">
+          <button class="btn-2 btn-sm" type="button" data-act="clear">Hapus</button>
+          <span class="member-status" role="status">Belum dipilih</span>
+        </div>
+      </div>
+    </div>
+    <p class="mp-status" id="mp2Status" role="status">Belum ada anggota dipilih.</p>
+  </div>
+  <p class="mp-note">Ketik di kolom cari untuk menyaring berdasarkan nama atau peran; panah bawah dari kolom cari masuk ke daftar.</p>
+</div>
+<div class="v-obsidian-surface mp-pad">
+  <div class="mp-sec">
+    <span class="mp-cap">Galat · nonaktif</span>
+    <div class="mp-row">
+      <div class="member-picker is-err" id="mp3">
+        <label class="field-label" id="mp3Lab">Penanggung jawab</label>
+        <button class="member-btn is-empty" id="mp3Btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="mp3Lab mp3Btn"><span class="avatar"></span><span class="ml"><span class="ml-cur">Pilih anggota</span></span><span class="chev" data-ic="chev"></span></button>
+        <div class="field-err-wrap"><span class="field-err">Pilih penanggung jawab dulu.</span></div>
+      </div>
+      <div class="member-picker is-disabled" id="mp4">
+        <label class="field-label" id="mp4Lab">Penanggung jawab</label>
+        <button class="member-btn" id="mp4Btn" type="button" disabled aria-labelledby="mp4Lab mp4Btn"><span class="avatar" style="--h:150">DI</span><span class="ml"><span class="ml-cur">Dimas</span></span><span class="chev" data-ic="chev"></span></button>
+        <div class="field-err-wrap"><span class="field-err" style="color:var(--faint,#8d909e);font-weight:400">Terkunci · butuh paket tim</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="mp-note">Galat memakai pola Input: garis merah di pemicu dan pesan di bawah, dalam bungkus tinggi tetap supaya formulir tidak melompat. Yang nonaktif tidak pernah membuka panel.</p>
+</div>
+</div>
+  </div>
+</section>
+
 <section class="ks-section" id="ks-menu" data-component="Menu">
   <h2 class="ks-heading"><a class="ks-anchor" href="#ks-menu">#</a> Menu</h2>
   <div class="ks-demo">
@@ -2242,6 +3016,182 @@
     </div>
   </div>
   <p class="type-body nt-cap">Info, isi saja tanpa judul. Nada biru menandakan keterangan, bukan masalah.</p>
+</div>
+</div>
+  </div>
+</section>
+
+<section class="ks-section" id="ks-notificationlist" data-component="NotificationList">
+  <h2 class="ks-heading"><a class="ks-anchor" href="#ks-notificationlist">#</a> NotificationList</h2>
+  <div class="ks-demo">
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface nt-pad">
+  <span class="nt-cap">Campuran · 2 belum dibaca</span>
+  <div class="notif" id="nt1" style="padding:20px 0 0;width:100%">
+    <div class="notif-head">
+      <span class="notif-title">Notifikasi</span>
+      <span class="badge font-mono-tech" id="nt1Badge"><span class="ml"><span class="ml-cur">2</span></span></span>
+      <button class="btn-2 btn-sm notif-read-all" type="button" id="nt1ReadAll">Tandai semua dibaca</button>
+    </div>
+    <ul class="notif-list" id="nt1List">
+      <li class="notif-item is-unread">
+        <button type="button" class="notif-row" aria-label="Aulia memindahkan Migrasi database ke PostgreSQL 17 ke Done, 20:58, belum dibaca">
+          <span class="notif-marker"><span class="avatar" style="--h:42" title="Aulia" aria-hidden="true">AU</span></span>
+          <span class="notif-text"><strong>Aulia</strong> memindahkan <span class="notif-object">Migrasi database ke PostgreSQL 17</span> ke <span class="notif-tone" style="--tone:var(--status-done)"><i aria-hidden="true"></i>Done</span></span>
+          <span class="notif-side"><time class="notif-time" datetime="2026-12-05T20:58">20:58</time><span class="notif-dot" aria-hidden="true"></span></span>
+        </button>
+      </li>
+      <li class="notif-item is-unread">
+        <button type="button" class="notif-row" aria-label="Sprint 14 ditutup, 12 kartu selesai, Kemarin, belum dibaca">
+          <span class="notif-marker"><span class="notif-sys" style="--tone:var(--status-done)" aria-hidden="true"><i></i></span></span>
+          <span class="notif-text"><strong>Sprint 14</strong> ditutup. 12 kartu selesai.</span>
+          <span class="notif-side"><time class="notif-time" datetime="2026-12-04">Kemarin</time><span class="notif-dot" aria-hidden="true"></span></span>
+        </button>
+      </li>
+      <li class="notif-item">
+        <button type="button" class="notif-row" aria-label="Bagas mengomentari Integrasi gateway pembayaran QRIS, 12 Nov, sudah dibaca">
+          <span class="notif-marker"><span class="avatar" style="--h:212" title="Bagas" aria-hidden="true">BA</span></span>
+          <span class="notif-text"><strong>Bagas</strong> mengomentari <span class="notif-object">Integrasi gateway pembayaran QRIS</span></span>
+          <span class="notif-side"><time class="notif-time" datetime="2026-11-12">12 Nov</time></span>
+        </button>
+      </li>
+      <li class="notif-item">
+        <button type="button" class="notif-row" aria-label="Citra menambahkan label Desain ke Riset pengguna, 11 Nov, sudah dibaca">
+          <span class="notif-marker"><span class="avatar" style="--h:330" title="Citra" aria-hidden="true">CI</span></span>
+          <span class="notif-text"><strong>Citra</strong> menambahkan label <span class="notif-tone" style="--tone:var(--label-desain)"><i aria-hidden="true"></i>Desain</span> ke <span class="notif-object">Riset pengguna</span></span>
+          <span class="notif-side"><time class="notif-time" datetime="2026-11-11">11 Nov</time></span>
+        </button>
+      </li>
+    </ul>
+    <div class="notif-foot">
+      <span class="notif-status" id="nt1Status" role="status"><span class="ml"><span class="ml-cur">2 belum dibaca</span></span></span>
+    </div>
+  </div>
+  <button class="btn-2 btn-sm nt-sim" type="button" id="nt1Sim">Simulasikan notifikasi baru</button>
+  <p class="nt-note">Klik baris menandai dibaca sekaligus membuka kartunya; "Tandai semua dibaca" menandai semua dengan stagger.</p>
+</div>
+<div class="v-obsidian-surface nt-pad">
+  <span class="nt-cap">Semua dibaca</span>
+  <div class="notif" id="nt2" style="padding:20px 0 0;width:100%">
+    <div class="notif-head">
+      <span class="notif-title">Notifikasi</span>
+    </div>
+    <ul class="notif-list" id="nt2List">
+      <li class="notif-item">
+        <button type="button" class="notif-row" aria-label="Dimas menyebut kamu di Audit aksesibilitas papan, 09:12, sudah dibaca">
+          <span class="notif-marker"><span class="avatar" style="--h:150" title="Dimas" aria-hidden="true">DI</span></span>
+          <span class="notif-text"><strong>Dimas</strong> menyebut kamu di <span class="notif-object">Audit aksesibilitas papan</span></span>
+          <span class="notif-side"><time class="notif-time" datetime="2026-12-05T09:12">09:12</time></span>
+        </button>
+      </li>
+      <li class="notif-item">
+        <button type="button" class="notif-row" aria-label="Sprint 15 dibuat, Kemarin, sudah dibaca">
+          <span class="notif-marker"><span class="notif-sys" style="--tone:var(--status-doing)" aria-hidden="true"><i></i></span></span>
+          <span class="notif-text"><strong>Sprint 15</strong> dibuat.</span>
+          <span class="notif-side"><time class="notif-time" datetime="2026-12-04">Kemarin</time></span>
+        </button>
+      </li>
+      <li class="notif-item">
+        <button type="button" class="notif-row" aria-label="Aulia mengubah tenggat Riset pengguna menjadi 12 Des, 10 Nov, sudah dibaca">
+          <span class="notif-marker"><span class="avatar" style="--h:42" title="Aulia" aria-hidden="true">AU</span></span>
+          <span class="notif-text"><strong>Aulia</strong> mengubah tenggat <span class="notif-object">Riset pengguna</span> menjadi 12 Des</span>
+          <span class="notif-side"><time class="notif-time" datetime="2026-11-10">10 Nov</time></span>
+        </button>
+      </li>
+    </ul>
+    <div class="notif-foot">
+      <span class="notif-status" id="nt2Status" role="status">Semua sudah dibaca</span>
+    </div>
+  </div>
+  <p class="nt-note">Tanpa yang belum dibaca, badge dan tombol "Tandai semua dibaca" tidak tampil.</p>
+</div>
+<div class="v-obsidian-surface nt-pad">
+  <span class="nt-cap">Kosong · ringkas</span>
+  <div class="notif notif-compact" id="nt3" style="padding:20px 0 0;width:100%">
+    <div class="empty" style="padding:8px 0 0">
+      <p class="empty-title">Belum ada notifikasi</p>
+      <p class="empty-body">Notifikasi akan muncul di sini saat ada perubahan pada kartu yang kamu ikuti.</p>
+    </div>
+  </div>
+  <p class="nt-note">Daftar kosong tidak pernah dirender; panel menampilkan EmptyState. Varian ringkas untuk panel sempit.</p>
+</div>
+</div>
+  </div>
+</section>
+
+<section class="ks-section" id="ks-pagehead" data-component="PageHead">
+  <h2 class="ks-heading"><a class="ks-anchor" href="#ks-pagehead">#</a> PageHead</h2>
+  <div class="ks-demo">
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface ph-pad">
+  <span class="ph-cap">Lengkap · satu tombol emas</span>
+  <div style="margin-top:16px">
+    <header class="ph" id="phFull">
+      <div class="ph-main">
+        <a class="ph-back" href="#papan"><span data-icon="arrow" aria-hidden="true"></span>Kembali ke Papan</a>
+        <p class="ph-eyebrow">Sprint 14 · 2–13 Nov 2026</p>
+        <h1 class="ph-title">Peluncuran <em>Kasir Pro</em></h1>
+        <p class="ph-sub">Satu papan untuk semua kartu sprint ini, dari ide sampai rilis.</p>
+        <p class="ph-meta">24 kartu · 6 anggota · Terakhir diubah 20:58</p>
+      </div>
+      <div class="ph-actions">
+        <button type="button" class="btn-2">Bagikan</button>
+        <button type="button" class="v-obsidian-btn">Kartu baru</button>
+      </div>
+    </header>
+  </div>
+  <p class="ph-status" role="status"><span class="ml" id="phStatus1"><span class="ml-cur">Halaman: Peluncuran Kasir Pro</span></span></p>
+  <p class="ph-note">Satu h1, satu tombol emas, meta sesudah sub. Tautan kembali menamai tujuannya.</p>
+</div>
+<div class="v-obsidian-surface ph-pad">
+  <span class="ph-cap">Kompak · tampilan detail</span>
+  <div style="margin-top:16px">
+    <header class="ph ph-compact" id="phCompact">
+      <div class="ph-main">
+        <p class="ph-eyebrow">Kartu · Migrasi database</p>
+        <h2 class="ph-title">Migrasi database ke PostgreSQL 17</h2>
+        <p class="ph-meta">In Progress · Due 12 Nov · Aulia</p>
+      </div>
+      <div class="ph-actions">
+        <button type="button" class="btn-2">Bagikan</button>
+      </div>
+    </header>
+  </div>
+  <p class="ph-status" role="status"><span class="ml" id="phStatus2"><span class="ml-cur">Halaman: Migrasi database ke PostgreSQL 17</span></span></p>
+  <p class="ph-note">Judul 24px tanpa sub. Eyebrow yang membuatnya tetap kepala halaman, bukan judul seksi.</p>
+</div>
+<div class="v-obsidian-surface ph-pad">
+  <span class="ph-cap">Tanpa aksi · tampilan baca saja</span>
+  <div style="margin-top:16px">
+    <header class="ph" id="phPlain">
+      <div class="ph-main">
+        <p class="ph-eyebrow">Arsip · Sprint 12</p>
+        <h2 class="ph-title">Peluncuran <em>Kasir Lite</em></h2>
+        <p class="ph-sub">Semua kartu sprint ini sudah selesai dan terkunci.</p>
+        <p class="ph-meta">31 kartu · Selesai 28 Okt 2026</p>
+      </div>
+    </header>
+  </div>
+  <p class="ph-status" role="status"><span class="ml" id="phStatus3"><span class="ml-cur">Halaman: Peluncuran Kasir Lite</span></span></p>
+  <p class="ph-note">Tanpa slot aksi, kolom judul mengambil lebar penuh. Tidak ada tombol yang dihilangkan, slotnya memang tidak ada.</p>
+</div>
+<div class="v-obsidian-surface ph-pad">
+  <span class="ph-cap">Tanpa meta · pengaturan</span>
+  <div style="margin-top:16px">
+    <header class="ph" id="phSettings">
+      <div class="ph-main">
+        <p class="ph-eyebrow">Pengaturan · Proyek</p>
+        <h2 class="ph-title">Pengaturan <em>Kasir Pro</em></h2>
+        <p class="ph-sub">Nama, anggota, dan akses proyek ini.</p>
+      </div>
+      <div class="ph-actions">
+        <button type="button" class="btn-2">Batal</button>
+        <button type="button" class="v-obsidian-btn">Simpan perubahan</button>
+      </div>
+    </header>
+  </div>
+  <p class="ph-status" role="status"><span class="ml" id="phStatus4"><span class="ml-cur">Halaman: Pengaturan Kasir Pro</span></span></p>
+  <p class="ph-note">Meta tidak wajib. Pengaturan tidak punya jumlah kartu yang perlu dihitung.</p>
 </div>
 </div>
   </div>
@@ -2363,6 +3313,87 @@
   </div>
 </section>
 
+<section class="ks-section" id="ks-propertylist" data-component="PropertyList">
+  <h2 class="ks-heading"><a class="ks-anchor" href="#ks-propertylist">#</a> PropertyList</h2>
+  <div class="ks-demo">
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface pl-pad">
+  <span class="pl-cap">Detail kartu · bentuk modal, tanpa garis</span>
+  <dl class="props" id="plCard">
+    <div class="prop">
+      <dt class="pk"><svg class="ic" aria-hidden="true"><use href="#i-status"/></svg>Status</dt>
+      <dd class="pv"><span class="pill tone-done">Done</span></dd>
+    </div>
+    <div class="prop">
+      <dt class="pk"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>Penanggung jawab</dt>
+      <dd class="pv"><span class="avatar" style="--h:42" aria-hidden="true">AU</span>Aulia</dd>
+    </div>
+    <div class="prop">
+      <dt class="pk"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Tenggat</dt>
+      <dd class="pv pv-mono">12 Nov 2026 · 20:58</dd>
+    </div>
+    <div class="prop">
+      <dt class="pk"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>Label</dt>
+      <dd class="pv"><span class="tag tone-dev">Dev</span><span class="tag tone-docs">Docs</span></dd>
+    </div>
+    <div class="prop">
+      <dt class="pk">ID kartu</dt>
+      <dd class="pv"><span class="pv-mono" id="plId">KRT-2481</span><button type="button" class="prop-copy" id="plCopy" aria-label="Salin ID kartu">Salin</button></dd>
+    </div>
+  </dl>
+  <p class="pl-status" role="status"><span class="ml" id="plStatus"><span class="ml-cur">Status: Belum ada yang disalin</span></span></p>
+  <p class="pl-note">Satu fakta per baris. Nilai mono untuk id dan tanggal, tombol Salin hanya untuk nilai yang ditempel ke tempat lain.</p>
+</div>
+<div class="v-obsidian-surface pl-pad">
+  <span class="pl-cap">Bertumpuk · panel sempit</span>
+  <div class="pl-narrow">
+  <dl class="props props-stack" id="plStack">
+    <div class="prop">
+      <dt class="pk">Workspace</dt>
+      <dd class="pv">Kasir Pro</dd>
+    </div>
+    <div class="prop">
+      <dt class="pk">Paket</dt>
+      <dd class="pv">Tim · 6 anggota</dd>
+    </div>
+    <div class="prop">
+      <dt class="pk">Dibuat</dt>
+      <dd class="pv pv-mono">2 Nov 2026</dd>
+    </div>
+    <div class="prop">
+      <dt class="pk">Total tagihan</dt>
+      <dd class="pv pv-mono">Rp 1.250.000</dd>
+    </div>
+  </dl>
+  </div>
+  <p class="pl-note">Markup yang sama, satu kelas berubah: label pindah ke atas nilai untuk panel di bawah 300px.</p>
+</div>
+<div class="v-obsidian-surface pl-pad">
+  <span class="pl-cap">Nilai kosong · daftar panjang bergaris</span>
+  <dl class="props props-lines" id="plLines">
+    <div class="prop">
+      <dt class="pk"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>Penanggung jawab</dt>
+      <dd class="pv pv-empty">Belum diatur</dd>
+    </div>
+    <div class="prop">
+      <dt class="pk"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Tenggat</dt>
+      <dd class="pv pv-empty">Belum diatur</dd>
+    </div>
+    <div class="prop">
+      <dt class="pk">Sprint</dt>
+      <dd class="pv">Sprint 14</dd>
+    </div>
+    <div class="prop">
+      <dt class="pk">Estimasi</dt>
+      <dd class="pv pv-mono">3 poin</dd>
+    </div>
+  </dl>
+  <p class="pl-note">Baris kosong tetap tampil dengan "Belum diatur", supaya bentuk daftarnya tidak berubah saat nilai datang.</p>
+</div>
+</div>
+  </div>
+</section>
+
 <section class="ks-section" id="ks-radiogroup" data-component="RadioGroup">
   <h2 class="ks-heading"><a class="ks-anchor" href="#ks-radiogroup">#</a> RadioGroup</h2>
   <div class="ks-demo">
@@ -2452,6 +3483,46 @@
   </div>
 </section>
 
+<section class="ks-section" id="ks-reaction" data-component="Reaction">
+  <h2 class="ks-heading"><a class="ks-anchor" href="#ks-reaction">#</a> Reaction</h2>
+  <div class="ks-demo">
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface rx-pad">
+  <span class="rx-cap">Komentar · 2 reaksi</span>
+  <div style="margin-top:12px">
+    <div class="cm" style="grid-template-columns:28px minmax(0,1fr)">
+      <span class="avatar" style="--h:42" title="Aulia" aria-hidden="true">AU</span>
+      <div class="cm-main">
+        <div class="cm-bubble v-obsidian-item">
+          <div class="cm-meta"><strong>Aulia</strong><time>09:40</time></div>
+          <p>Skenario uji refund di sandbox sudah siap. Tinggal tunggu sertifikat produksi keluar Kamis.</p>
+        </div>
+        <div class="reacts" id="rx1"></div>
+        <p class="react-status" id="rx1Status" role="status"></p>
+      </div>
+    </div>
+  </div>
+  <p class="rx-note">Suka sudah punyamu; klik Setuju menambahkan reaksimu, klik Suka melepasnya.</p>
+</div>
+<div class="v-obsidian-surface rx-pad">
+  <span class="rx-cap">Kartu · tambah reaksi</span>
+  <p class="rx-title" style="margin-top:12px">Migrasi database ke PostgreSQL 17</p>
+  <p class="rx-meta">12 NOV · 1/4 · 2 KOMENTAR</p>
+  <div class="reacts" id="rx2"></div>
+  <p class="react-status" id="rx2Status" role="status"></p>
+  <p class="rx-note">Belum ada reaksi. "Tambah reaksi" membuka menu dua jenis; memilih satu menambahkannya sebagai reaksimu.</p>
+</div>
+<div class="v-obsidian-surface rx-pad">
+  <span class="rx-cap">Nonaktif</span>
+  <p class="rx-title" style="margin-top:12px">Riset pengguna</p>
+  <div class="reacts is-disabled" id="rx3"></div>
+  <p class="react-status" id="rx3Status" role="status"></p>
+  <p class="rx-note">Terkunci · butuh paket tim. Baris nonaktif tidak bisa diklik dan tidak membuka menu.</p>
+</div>
+</div>
+  </div>
+</section>
+
 <section class="ks-section" id="ks-roller" data-component="Roller">
   <h2 class="ks-heading"><a class="ks-anchor" href="#ks-roller">#</a> Roller</h2>
   <div class="ks-demo">
@@ -2535,6 +3606,112 @@
     </div>
   </div>
   <p class="type-body sl-cap">Status statis: placeholder, error, dan field nonaktif. Error hilang begitu nilai dipilih.</p>
+</div>
+</div>
+  </div>
+</section>
+
+<section class="ks-section" id="ks-sidebar" data-component="Sidebar">
+  <h2 class="ks-heading"><a class="ks-anchor" href="#ks-sidebar">#</a> Sidebar</h2>
+  <div class="ks-demo">
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface sb-pad">
+  <span class="sb-cap">Lengkap · 240px</span>
+  <div class="sb-frame">
+    <nav class="sidebar" id="sbFull" aria-label="Navigasi utama">
+      <div class="side-section">
+        <p class="side-head">Menu</p>
+        <ul class="side-list">
+          <li><a class="side-item is-active" href="#papan" aria-current="page"><span data-icon="checksq" aria-hidden="true"></span><span class="side-label">Papan</span></a></li>
+          <li><a class="side-item" href="#kalender"><span data-icon="cal" aria-hidden="true"></span><span class="side-label">Kalender</span></a></li>
+          <li><a class="side-item" href="#aktivitas"><span data-icon="status" aria-hidden="true"></span><span class="side-label">Aktivitas</span></a></li>
+        </ul>
+      </div>
+      <div class="side-section">
+        <p class="side-head">Tim</p>
+        <ul class="side-list">
+          <li><a class="side-item" href="#anggota"><span data-icon="user" aria-hidden="true"></span><span class="side-label">Anggota</span></a></li>
+          <li><a class="side-item" href="#diskusi"><span data-icon="msg" aria-hidden="true"></span><span class="side-label">Diskusi</span><span class="side-count is-alert">3</span></a></li>
+        </ul>
+      </div>
+      <div class="side-section">
+        <p class="side-head">Proyek</p>
+        <ul class="side-list">
+          <li><a class="side-item" href="#kasir-pro"><span data-icon="tag" aria-hidden="true"></span><span class="side-label">Kasir Pro</span><span class="side-count">12</span></a></li>
+          <li><a class="side-item" href="#migrasi-db"><span data-icon="tag" aria-hidden="true"></span><span class="side-label">Migrasi DB</span><span class="side-count">4</span></a></li>
+        </ul>
+      </div>
+      <div class="side-foot">
+        <hr class="sb-rule" aria-hidden="true">
+        <button type="button" class="side-user" aria-label="Akun: Aulia, Desainer">
+          <span class="avatar" style="--h:42" aria-hidden="true">AU</span>
+          <span class="side-user-text"><span class="side-user-name">Aulia</span><span class="side-user-role">Desainer</span></span>
+          <span data-icon="chev" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="side-collapse" aria-expanded="true" aria-label="Ciutkan navigasi"><span data-icon="chev" aria-hidden="true"></span><span class="side-collapse-label">Ciutkan</span></button>
+      </div>
+    </nav>
+    <div class="sb-main"><span>Konten papan di sini</span></div>
+  </div>
+  <p class="sb-status" id="sbStatus1" role="status">Aktif: Papan</p>
+  <p class="sb-note">Satu tujuan aktif, emas hanya garis 2px dan ikon. Kaki menempel di bawah lewat margin-top auto.</p>
+</div>
+<div class="v-obsidian-surface sb-pad">
+  <span class="sb-cap">Diciutkan · 64px</span>
+  <div class="sb-frame">
+    <nav class="sidebar is-collapsed" id="sbMini" aria-label="Navigasi utama">
+      <div class="side-section">
+        <p class="side-head">Menu</p>
+        <ul class="side-list">
+          <li><a class="side-item is-active" href="#papan" aria-current="page" aria-label="Papan"><span data-icon="checksq" aria-hidden="true"></span><span class="side-label">Papan</span></a></li>
+          <li><a class="side-item" href="#kalender" aria-label="Kalender"><span data-icon="cal" aria-hidden="true"></span><span class="side-label">Kalender</span></a></li>
+          <li><a class="side-item" href="#aktivitas" aria-label="Aktivitas"><span data-icon="status" aria-hidden="true"></span><span class="side-label">Aktivitas</span></a></li>
+        </ul>
+      </div>
+      <div class="side-section">
+        <p class="side-head">Tim</p>
+        <ul class="side-list">
+          <li><a class="side-item" href="#anggota" aria-label="Anggota"><span data-icon="user" aria-hidden="true"></span><span class="side-label">Anggota</span></a></li>
+          <li><a class="side-item" href="#diskusi" aria-label="Diskusi, 3 belum dibaca"><span data-icon="msg" aria-hidden="true"></span><span class="side-label">Diskusi</span><span class="side-count is-alert">3</span></a></li>
+        </ul>
+      </div>
+      <div class="side-section">
+        <p class="side-head">Proyek</p>
+        <ul class="side-list">
+          <li><a class="side-item" href="#kasir-pro" aria-label="Kasir Pro, 12 kartu"><span data-icon="tag" aria-hidden="true"></span><span class="side-label">Kasir Pro</span><span class="side-count">12</span></a></li>
+          <li><a class="side-item" href="#migrasi-db" aria-label="Migrasi DB, 4 kartu"><span data-icon="tag" aria-hidden="true"></span><span class="side-label">Migrasi DB</span><span class="side-count">4</span></a></li>
+        </ul>
+      </div>
+      <div class="side-foot">
+        <hr class="sb-rule" aria-hidden="true">
+        <button type="button" class="side-user" aria-label="Akun: Aulia, Desainer">
+          <span class="avatar" style="--h:42" aria-hidden="true">AU</span>
+          <span class="side-user-text"><span class="side-user-name">Aulia</span><span class="side-user-role">Desainer</span></span>
+          <span data-icon="chev" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="side-collapse" aria-expanded="false" aria-label="Bentangkan navigasi"><span data-icon="chev" aria-hidden="true"></span><span class="side-collapse-label">Bentangkan</span></button>
+      </div>
+    </nav>
+    <div class="sb-main"><span>Konten papan di sini</span></div>
+  </div>
+  <p class="sb-status" id="sbStatus2" role="status">Diciutkan · Aktif: Papan</p>
+  <p class="sb-note">Label dan jumlah hilang, ikon tetap. Tanpa label, tiap item membawa aria-label sendiri.</p>
+</div>
+<div class="v-obsidian-surface sb-pad">
+  <span class="sb-cap">Nonaktif</span>
+  <div style="display:flex;gap:16px;margin-top:12px;align-items:flex-start">
+    <nav class="sidebar" id="sbLock" aria-label="Navigasi utama" style="width:240px;border:1px solid var(--surface-line,#e5c15840);border-radius:12px;height:auto">
+      <div class="side-section">
+        <p class="side-head">Menu</p>
+        <ul class="side-list">
+          <li><a class="side-item is-active" href="#papan" aria-current="page"><span data-icon="checksq" aria-hidden="true"></span><span class="side-label">Papan</span></a></li>
+          <li><a class="side-item is-disabled" href="#arsip" tabindex="-1" aria-disabled="true"><span data-icon="tag" aria-hidden="true"></span><span class="side-label">Arsip lama</span></a></li>
+        </ul>
+      </div>
+    </nav>
+    <p class="sb-note" style="margin:0;max-width:280px">Terkunci · butuh paket tim. Item nonaktif tidak bisa diklik, tidak pernah menjadi aktif, dan dilewati keyboard.</p>
+  </div>
+  <p class="sb-status" id="sbStatus3" role="status">Aktif: Papan</p>
 </div>
 </div>
   </div>
@@ -2719,6 +3896,62 @@
 <div class="v-obsidian-surface sp-pad">
   <p class="spin-line" role="status"><span class="spinner" aria-hidden="true"></span><span>Memuat kartu</span></p>
   <p class="type-body sp-cap">Baris status: spinner plus satu kalimat yang menyebut apa yang sedang terjadi. Cincinnya disembunyikan dari pembaca layar, kalimatnya yang diumumkan.</p>
+</div>
+</div>
+  </div>
+</section>
+
+<section class="ks-section" id="ks-statusbar" data-component="StatusBar">
+  <h2 class="ks-heading"><a class="ks-anchor" href="#ks-statusbar">#</a> StatusBar</h2>
+  <div class="ks-demo">
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface sb-pad">
+  <span class="sb-cap">Lengkap · tersimpan, jumlah, pintasan, versi</span>
+  <div style="margin-top:16px">
+    <footer class="statusbar" id="sbFull--statusbar">
+      <span class="sb-sync sb-saved" role="status"><span class="sb-dot" aria-hidden="true"></span><span class="sb-sync-text">Tersimpan · 20:58</span></span>
+      <span class="sb-counts">24 kartu · 6 anggota · Sprint 14</span>
+      <span class="sb-right">
+        <span class="sb-keys">
+          <span class="sb-key"><span class="kbd-combo"><kbd class="kbd kbd-sm">Ctrl</kbd><span class="kb-plus" aria-hidden="true">+</span><kbd class="kbd kbd-sm">K</kbd></span> Cari</span>
+          <span class="sb-key"><kbd class="kbd kbd-sm">N</kbd> Kartu baru</span>
+        </span>
+        <span class="sb-ver">v0.1.0-dev.20261210</span>
+      </span>
+    </footer>
+  </div>
+  <div class="sb-demo">
+    <button type="button" class="btn-2 btn-sm" id="sbCycle--statusbar">Ubah status sinkron</button>
+  </div>
+  <p class="sb-status" role="status"><span class="ml" id="sbStatus1--statusbar"><span class="ml-cur">Status: Tersimpan · 20:58</span></span></p>
+  <p class="sb-note">Satu baris bawah untuk satu tampilan: sinkron, jumlah, pintasan, versi. Tombol di atas hanya demo, bukan bagian bar.</p>
+</div>
+<div class="v-obsidian-surface sb-pad">
+  <span class="sb-cap">Gagal · sinkronisasi gagal, tanpa tombol coba lagi</span>
+  <div style="margin-top:16px">
+    <footer class="statusbar" id="sbError--statusbar">
+      <span class="sb-sync sb-error" role="status"><span class="sb-dot" aria-hidden="true"></span><span class="sb-sync-text">Sinkronisasi gagal</span></span>
+      <span class="sb-counts">24 kartu · 6 anggota</span>
+      <span class="sb-right">
+        <span class="sb-keys">
+          <span class="sb-key"><span class="kbd-combo"><kbd class="kbd kbd-sm">Ctrl</kbd><span class="kb-plus" aria-hidden="true">+</span><kbd class="kbd kbd-sm">K</kbd></span> Cari</span>
+        </span>
+      </span>
+    </footer>
+  </div>
+  <p class="sb-status" role="status"><span class="ml" id="sbStatus2--statusbar"><span class="ml-cur">Status: Sinkronisasi gagal</span></span></p>
+  <p class="sb-note">Kegagalan dinamai dengan kata, bukan hanya titik merah. Perbaikan tinggal di Notice, bukan di bar.</p>
+</div>
+<div class="v-obsidian-surface sb-pad">
+  <span class="sb-cap">Luring · tanpa pintasan, tanpa versi</span>
+  <div style="margin-top:16px">
+    <footer class="statusbar" id="sbOffline--statusbar">
+      <span class="sb-sync sb-offline" role="status"><span class="sb-dot" aria-hidden="true"></span><span class="sb-sync-text">Luring · perubahan tersimpan di perangkat</span></span>
+      <span class="sb-counts">0 kartu · 1 anggota</span>
+    </footer>
+  </div>
+  <p class="sb-status" role="status"><span class="ml" id="sbStatus3--statusbar"><span class="ml-cur">Status: Luring · perubahan tersimpan di perangkat</span></span></p>
+  <p class="sb-note">Tanpa slot kanan, bar tetap satu baris: sinkron di kiri, jumlah di sebelahnya. Nol ditulis, bukan disembunyikan.</p>
 </div>
 </div>
   </div>
@@ -2940,6 +4173,76 @@
   </div>
 </section>
 
+<section class="ks-section" id="ks-taginput" data-component="TagInput">
+  <h2 class="ks-heading"><a class="ks-anchor" href="#ks-taginput">#</a> TagInput</h2>
+  <div class="ks-demo">
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface ti-pad">
+  <div class="ti-sec">
+    <span class="ti-cap">Kartu · tiga label</span>
+    <div class="ti-row">
+      <div class="tag-input" id="ti1">
+        <label class="field-label" id="ti1Lab">Label</label>
+        <div class="tag-box" id="ti1Box" role="group" aria-labelledby="ti1Lab">
+          <span class="tags" id="ti1Tags" role="list" aria-label="Label kartu"></span>
+          <input class="tag-type" id="ti1Type" type="text" placeholder="Tambah label" aria-label="Tambah label" autocomplete="off">
+        </div>
+        <div class="tag-hint"><span id="ti1Hint">Enter menambah · Backspace menghapus label terakhir</span><span class="tag-count" id="ti1Count" role="status">3 label</span></div>
+        <div class="field-err-wrap"></div>
+      </div>
+    </div>
+    <p class="ti-status" id="ti1Status" role="status">Label: <b>Desain, Riset, Docs</b></p>
+  </div>
+  <p class="ti-note">Ketik kata lalu Enter atau koma untuk menambah label; tiap kata membawa nadanya sendiri. Klik di mana saja di dalam kotak untuk mengetik lagi.</p>
+</div>
+<div class="v-obsidian-surface ti-pad">
+  <div class="ti-sec">
+    <span class="ti-cap">Kartu · kosong</span>
+    <div class="ti-row">
+      <div class="tag-input" id="ti2">
+        <label class="field-label" id="ti2Lab">Label</label>
+        <div class="tag-box" id="ti2Box" role="group" aria-labelledby="ti2Lab">
+          <span class="tags" id="ti2Tags" role="list" aria-label="Label kartu"></span>
+          <input class="tag-type" id="ti2Type" type="text" placeholder="Tambah label" aria-label="Tambah label" autocomplete="off">
+        </div>
+        <div class="tag-hint"><span id="ti2Hint">Enter menambah · Backspace menghapus label terakhir</span><span class="tag-count" id="ti2Count" role="status">Belum ada label</span></div>
+        <div class="field-err-wrap"></div>
+      </div>
+    </div>
+    <p class="ti-status" id="ti2Status" role="status">Belum ada label.</p>
+  </div>
+  <p class="ti-note">Kotak kosong menunjukkan placeholder; label pertama yang ditambahkan langsung mengambil nadanya dari kata itu.</p>
+</div>
+<div class="v-obsidian-surface ti-pad">
+  <div class="ti-sec">
+    <span class="ti-cap">Galat · nonaktif</span>
+    <div class="ti-row">
+      <div class="tag-input is-err" id="ti3">
+        <label class="field-label" id="ti3Lab">Label</label>
+        <div class="tag-box" id="ti3Box" role="group" aria-labelledby="ti3Lab">
+          <span class="tags" id="ti3Tags" role="list" aria-label="Label kartu"></span>
+          <input class="tag-type" id="ti3Type" type="text" placeholder="Tambah label" aria-label="Tambah label" autocomplete="off">
+        </div>
+        <div class="tag-hint"><span id="ti3Hint">Enter menambah · Backspace menghapus label terakhir</span><span class="tag-count" id="ti3Count" role="status">Belum ada label</span></div>
+        <div class="field-err-wrap"><span class="field-err">Tambah minimal satu label.</span></div>
+      </div>
+      <div class="tag-input is-disabled" id="ti4">
+        <label class="field-label" id="ti4Lab">Label</label>
+        <div class="tag-box" id="ti4Box" role="group" aria-labelledby="ti4Lab">
+          <span class="tags" id="ti4Tags" role="list" aria-label="Label kartu"></span>
+          <input class="tag-type" id="ti4Type" type="text" placeholder="Tambah label" aria-label="Tambah label" autocomplete="off" disabled>
+        </div>
+        <div class="tag-hint"><span>Terkunci · butuh paket tim</span><span class="tag-count" role="status">2 label</span></div>
+        <div class="field-err-wrap"></div>
+      </div>
+    </div>
+  </div>
+  <p class="ti-note">Galat memakai pola Input: garis merah di kotak dan pesan di bawah, dalam bungkus tinggi tetap supaya formulir tidak melompat; menambah satu label menghapus galatnya. Yang nonaktif menyembunyikan tombol hapus dan tidak menerima ketikan.</p>
+</div>
+</div>
+  </div>
+</section>
+
 <section class="ks-section" id="ks-timepicker" data-component="TimePicker">
   <h2 class="ks-heading"><a class="ks-anchor" href="#ks-timepicker">#</a> TimePicker</h2>
   <div class="ks-demo">
@@ -3081,6 +4384,125 @@
 <div class="top-actions"><button class="v-obsidian-btn" id="add--topbar" type="button"></button></div></header>
   </div>
 </section>
+<section class="ks-section" id="ks-treeview" data-component="TreeView">
+  <h2 class="ks-heading"><a class="ks-anchor" href="#ks-treeview">#</a> TreeView</h2>
+  <div class="ks-demo">
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface tv-pad">
+  <div class="tv-sec">
+    <span class="tv-cap">Dokumen · satu dipilih</span>
+    <ul class="tree" id="tv1" role="tree" aria-label="Dokumen">
+      <li class="tree-item is-open" role="treeitem" aria-level="1" aria-expanded="true" aria-selected="false" data-kind="folder">
+        <div class="tree-row" tabindex="-1"><button class="tree-toggle" type="button" tabindex="-1" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><span class="tree-label">Panduan</span></div>
+        <ul class="tree-children" role="group">
+          <li class="tree-item" role="treeitem" aria-level="2" aria-selected="false" data-kind="page">
+            <div class="tree-row" tabindex="-1"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Mulai cepat</span></div>
+          </li>
+          <li class="tree-item is-selected" role="treeitem" aria-level="2" aria-selected="true" data-kind="page">
+            <div class="tree-row" tabindex="0"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Aturan main</span></div>
+          </li>
+          <li class="tree-item" role="treeitem" aria-level="2" aria-selected="false" data-kind="page">
+            <div class="tree-row" tabindex="-1"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Pintasan</span></div>
+          </li>
+        </ul>
+      </li>
+      <li class="tree-item is-open" role="treeitem" aria-level="1" aria-expanded="true" aria-selected="false" data-kind="folder">
+        <div class="tree-row" tabindex="-1"><button class="tree-toggle" type="button" tabindex="-1" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><span class="tree-label">Spesifikasi</span></div>
+        <ul class="tree-children" role="group">
+          <li class="tree-item" role="treeitem" aria-level="2" aria-selected="false" data-kind="page">
+            <div class="tree-row" tabindex="-1"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Token</span></div>
+          </li>
+          <li class="tree-item" role="treeitem" aria-level="2" aria-selected="false" data-kind="page">
+            <div class="tree-row" tabindex="-1"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Gerakan</span></div>
+          </li>
+          <li class="tree-item" role="treeitem" aria-level="2" aria-selected="false" data-kind="page">
+            <div class="tree-row" tabindex="-1"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Aksesibilitas</span></div>
+          </li>
+        </ul>
+      </li>
+      <li class="tree-item" role="treeitem" aria-level="1" aria-expanded="false" aria-selected="false" data-kind="folder">
+        <div class="tree-row" tabindex="-1"><button class="tree-toggle" type="button" tabindex="-1" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><span class="tree-label">Arsip</span></div>
+        <ul class="tree-children" role="group" hidden>
+          <li class="tree-item" role="treeitem" aria-level="2" aria-selected="false" data-kind="page">
+            <div class="tree-row" tabindex="-1"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Sprint 12</span></div>
+          </li>
+          <li class="tree-item" role="treeitem" aria-level="2" aria-selected="false" data-kind="page">
+            <div class="tree-row" tabindex="-1"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Sprint 13</span></div>
+          </li>
+        </ul>
+      </li>
+      <li class="tree-item" role="treeitem" aria-level="1" aria-selected="false" data-kind="page">
+        <div class="tree-row" tabindex="-1"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Catatan rilis</span></div>
+      </li>
+    </ul>
+    <p class="tv-status" id="tv1Status" role="status"><span class="ml"><span class="ml-cur">Dipilih: Aturan main</span></span></p>
+  </div>
+  <p class="tv-note">Klik baris memilih, klik chev membuka atau menutup folder. Panah bergerak antar baris yang terlihat; panah kanan membuka folder atau masuk ke anak pertama, panah kiri menutup atau naik ke induk.</p>
+</div>
+<div class="v-obsidian-surface tv-pad">
+  <div class="tv-sec">
+    <span class="tv-cap">Berkas proyek · berkas dan folder</span>
+    <ul class="tree" id="tv2" role="tree" aria-label="Berkas proyek">
+      <li class="tree-item is-open" role="treeitem" aria-level="1" aria-expanded="true" aria-selected="false" data-kind="folder">
+        <div class="tree-row" tabindex="-1"><button class="tree-toggle" type="button" tabindex="-1" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><span class="tree-label">src</span></div>
+        <ul class="tree-children" role="group">
+          <li class="tree-item is-selected" role="treeitem" aria-level="2" aria-selected="true" data-kind="file">
+            <div class="tree-row" tabindex="0"><span class="tree-ext" aria-hidden="true">JS</span><span class="tree-label">board.js</span><span class="tree-meta" aria-hidden="true">2,1 KB</span></div>
+          </li>
+          <li class="tree-item" role="treeitem" aria-level="2" aria-selected="false" data-kind="file">
+            <div class="tree-row" tabindex="-1"><span class="tree-ext" aria-hidden="true">CSS</span><span class="tree-label">token.css</span><span class="tree-meta" aria-hidden="true">4,8 KB</span></div>
+          </li>
+          <li class="tree-item" role="treeitem" aria-level="2" aria-selected="false" data-kind="file">
+            <div class="tree-row" tabindex="-1"><span class="tree-ext" aria-hidden="true">SVG</span><span class="tree-label">ikon.svg</span><span class="tree-meta" aria-hidden="true">1,1 KB</span></div>
+          </li>
+        </ul>
+      </li>
+      <li class="tree-item" role="treeitem" aria-level="1" aria-expanded="false" aria-selected="false" data-kind="folder">
+        <div class="tree-row" tabindex="-1"><button class="tree-toggle" type="button" tabindex="-1" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><span class="tree-label">docs</span></div>
+        <ul class="tree-children" role="group" hidden>
+          <li class="tree-item" role="treeitem" aria-level="2" aria-selected="false" data-kind="file">
+            <div class="tree-row" tabindex="-1"><span class="tree-ext" aria-hidden="true">MD</span><span class="tree-label">panduan.md</span><span class="tree-meta" aria-hidden="true">0,9 KB</span></div>
+          </li>
+        </ul>
+      </li>
+      <li class="tree-item" role="treeitem" aria-level="1" aria-selected="false" data-kind="file">
+        <div class="tree-row" tabindex="-1"><span class="tree-ext" aria-hidden="true">MD</span><span class="tree-label">README.md</span><span class="tree-meta" aria-hidden="true">1,2 KB</span></div>
+      </li>
+      <li class="tree-item is-disabled" role="treeitem" aria-level="1" aria-selected="false" aria-disabled="true" data-kind="file">
+        <div class="tree-row" tabindex="-1"><span class="tree-ext" aria-hidden="true">ENV</span><span class="tree-label">rahasia.env</span><span class="tree-meta">Terkunci</span></div>
+      </li>
+    </ul>
+    <p class="tv-status" id="tv2Status" role="status"><span class="ml"><span class="ml-cur">Dipilih: board.js</span></span></p>
+  </div>
+  <p class="tv-note">Berkas membawa ubin ekstensi ala Attachment dan ukuran di ujung baris; halaman membawa spasi kosong supaya semua label mulai di kolom yang sama. Berkas yang terkunci tidak bisa dipilih dan dilewati keyboard.</p>
+</div>
+<div class="v-obsidian-surface tv-pad">
+  <div class="tv-sec">
+    <span class="tv-cap">Rapat · varian rapat</span>
+    <ul class="tree tree-compact" id="tv3" role="tree" aria-label="Rapat">
+      <li class="tree-item is-open" role="treeitem" aria-level="1" aria-expanded="true" aria-selected="false" data-kind="folder">
+        <div class="tree-row" tabindex="-1"><button class="tree-toggle" type="button" tabindex="-1" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><span class="tree-label">Sprint 14</span></div>
+        <ul class="tree-children" role="group">
+          <li class="tree-item is-selected" role="treeitem" aria-level="2" aria-selected="true" data-kind="page">
+            <div class="tree-row" tabindex="0"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Rencana</span></div>
+          </li>
+          <li class="tree-item" role="treeitem" aria-level="2" aria-selected="false" data-kind="page">
+            <div class="tree-row" tabindex="-1"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Retrospektif</span></div>
+          </li>
+          <li class="tree-item" role="treeitem" aria-level="2" aria-selected="false" data-kind="page">
+            <div class="tree-row" tabindex="-1"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Demo</span></div>
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <p class="tv-status" id="tv3Status" role="status"><span class="ml"><span class="ml-cur">Dipilih: Rencana</span></span></p>
+  </div>
+  <p class="tv-note">Varian rapat: baris 28px untuk panel sempit atau side sheet. Rel panduan tetap di bawah tengah chev induknya.</p>
+</div>
+</div>
+  </div>
+</section>
+
 </main>
 <script src="components/bundle.js"></script>
 <script>
@@ -3355,6 +4777,56 @@ document.getElementById('dec').innerHTML=I('minus'); document.getElementById('in
 var n=3, badge=document.getElementById('badge'), r=O.Roller(document.getElementById('r--badge')); r.set(n); badge._on=true;
 var set=function(v){ n=Math.max(0,Math.min(999,v)); r.set(n); O.pop(badge); O.toggleShown(badge,n>0); };
 document.getElementById('dec').onclick=function(){set(n-1)}; document.getElementById('inc').onclick=function(){set(n+1)}; document.getElementById('inc10').onclick=function(){set(n+10)};
+})();
+})();
+</script>
+<script>
+(function(){
+/* ---- Banner ---- */
+(function(){
+  var O = window.Obsidian || null;
+
+  function setStatus(id, text){
+    var host = document.getElementById(id);
+    if (!host) return;
+    var inner = host.querySelector('.ml');
+    if (O && O.morph && inner) O.morph(inner, text, true);
+    else host.textContent = text;
+  }
+
+  /* Panel 1: dismiss and restore, action morphs the status. */
+  var info = document.getElementById('bnInfo');
+  document.getElementById('bnClose').addEventListener('click', function(){
+    if (O && O.toggleShown) O.toggleShown(info, false);
+    else info.hidden = true;
+    setStatus('bnStatus1', 'Status: Pengumuman ditutup');
+  });
+  document.getElementById('bnRestore').addEventListener('click', function(){
+    if (O && O.toggleShown) O.toggleShown(info, true);
+    else info.hidden = false;
+    setStatus('bnStatus1', 'Status: Pengumuman tampil');
+  });
+  document.getElementById('bnAction').addEventListener('click', function(){
+    setStatus('bnStatus1', 'Status: Aksi terakhir: Lihat jadwal');
+  });
+
+  /* Panel 2: cycle the four tones, role follows the tone. */
+  var tones = [
+    {cls: 'banner-warning', label: 'Nada peringatan', role: 'status'},
+    {cls: 'banner-success', label: 'Nada berhasil', role: 'status'},
+    {cls: 'banner-error', label: 'Nada galat', role: 'alert'},
+    {cls: 'banner-info', label: 'Nada info', role: 'status'}
+  ];
+  var idx = 0;
+  var toneBar = document.getElementById('bnTone');
+  document.getElementById('bnCycle').addEventListener('click', function(){
+    idx = (idx + 1) % tones.length;
+    var t = tones[idx];
+    toneBar.classList.remove('banner-info', 'banner-success', 'banner-warning', 'banner-error');
+    toneBar.classList.add(t.cls);
+    toneBar.setAttribute('role', t.role);
+    setStatus('bnStatus2', 'Status: ' + t.label);
+  });
 })();
 })();
 </script>
@@ -3705,6 +5177,170 @@ sync();
 </script>
 <script>
 (function(){
+/* ---- CodeBlock ---- */
+(function(){
+  var O = window.Obsidian || null;
+  var btn = document.getElementById('cbCopy');
+  var status = document.getElementById('cbStatus');
+  var timer = null;
+
+  function setStatus(text){
+    if (O && O.morph && status.querySelector('.ml-cur')) O.morph(status, text, true);
+    else status.textContent = text;
+  }
+
+  btn.addEventListener('click', function(){
+    var lines = document.querySelectorAll('#cbSource .code-line');
+    var value = Array.prototype.map.call(lines, function(l){ return l.textContent; }).join('\n');
+    var settled = false;
+    function done(){
+      if (settled) return;
+      settled = true;
+      btn.textContent = 'Disalin';
+      setStatus('Status: Kode migrasi-017.sql disalin · ' + lines.length + ' baris');
+      clearTimeout(timer);
+      timer = setTimeout(function(){ btn.textContent = 'Salin'; }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(done, done);
+      setTimeout(done, 500);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = value;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+      done();
+    }
+  });
+})();
+})();
+</script>
+<script>
+(function(){
+/* ---- ColorPicker ---- */
+(function(){
+  var O = window.Obsidian || null;
+  var TONES = [
+    {id: 'dev', name: 'Dev', token: 'var(--label-dev)'},
+    {id: 'desain', name: 'Desain', token: 'var(--label-desain)'},
+    {id: 'riset', name: 'Riset', token: 'var(--label-riset)'},
+    {id: 'konten', name: 'Konten', token: 'var(--label-konten)'},
+    {id: 'docs', name: 'Docs', token: 'var(--label-docs)'},
+    {id: 'none', name: 'Tanpa warna', token: null}
+  ];
+
+  function init(rootId, opts){
+    var root = document.getElementById(rootId);
+    var btn = document.getElementById(rootId + 'Btn');
+    var pop = document.getElementById(rootId + 'Pop');
+    var status = document.getElementById(rootId + 'Status');
+    var grid = pop.querySelector('.color-grid');
+    var foot = pop.querySelector('.color-status');
+    var dot = btn.querySelector('.color-dot');
+    var value = opts.value || null;
+
+    TONES.forEach(function(t){
+      var b = O ? O.el('button', 'color-opt', '') : document.createElement('button');
+      b.className = 'color-opt';
+      b.type = 'button';
+      b.dataset.tone = t.id;
+      b.setAttribute('role', 'option');
+      b.setAttribute('aria-label', t.name);
+      var sw = document.createElement('span');
+      sw.className = 'color-sw';
+      if (t.token) sw.style.setProperty('--tone', t.token);
+      if (t.id === 'none' && O && O.icon) sw.innerHTML = O.icon('minus');
+      else if (t.id === 'none') sw.textContent = '–';
+      var nm = document.createElement('span');
+      nm.className = 'color-name';
+      nm.textContent = t.name;
+      b.appendChild(sw);
+      b.appendChild(nm);
+      grid.appendChild(b);
+    });
+
+    function toneOf(id){
+      for (var i = 0; i < TONES.length; i++) if (TONES[i].id === id) return TONES[i];
+      return null;
+    }
+    function setBtn(){
+      var t = toneOf(value);
+      btn.classList.toggle('is-empty', !t);
+      dot.style.setProperty('--tone', t && t.token ? t.token : '');
+      var label = t ? t.name : 'Pilih warna';
+      if (O && O.morph) O.morph(btn.querySelector('.ml'), label);
+      else btn.querySelector('.ml-cur').textContent = label;
+      if (status) status.innerHTML = t ? 'Dipilih: <b>' + t.name + '</b>' : 'Belum ada warna dipilih.';
+      if (foot) foot.textContent = t ? 'Warna: ' + t.name : 'Tanpa warna';
+    }
+    function mark(){
+      grid.querySelectorAll('.color-opt').forEach(function(b){
+        var on = (value === null && b.dataset.tone === 'none') || b.dataset.tone === value;
+        b.classList.toggle('is-selected', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    }
+    function focusOpt(id){
+      var b = grid.querySelector('[data-tone="' + id + '"]');
+      if (b) b.focus();
+    }
+    function confirm(){
+      root.classList.remove('is-err');
+      setBtn();
+      mark();
+      btn.setAttribute('aria-expanded', 'false');
+      btn.focus();
+    }
+    function pick(id){
+      value = id === 'none' ? null : id;
+      confirm();
+    }
+
+    pop.addEventListener('click', function(e){
+      var opt = e.target.closest('.color-opt'), act = e.target.closest('[data-act]');
+      if (opt) pick(opt.dataset.tone);
+      else if (act){
+        value = null;
+        setBtn();
+        mark();
+      }
+    });
+    pop.addEventListener('keydown', function(e){
+      var opt = e.target.closest('.color-opt');
+      if (!opt) return;
+      var idx = TONES.findIndex(function(t){ return t.id === opt.dataset.tone; });
+      var handled = true, next = idx;
+      if (e.key === 'ArrowRight') next = Math.min(TONES.length - 1, idx + 1);
+      else if (e.key === 'ArrowLeft') next = Math.max(0, idx - 1);
+      else if (e.key === 'ArrowDown') next = Math.min(TONES.length - 1, idx + 3);
+      else if (e.key === 'ArrowUp') next = Math.max(0, idx - 3);
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = TONES.length - 1;
+      else if (e.key === 'Enter' || e.key === ' '){ pick(opt.dataset.tone); }
+      else if (e.key === 'Escape'){ btn.focus(); }
+      else handled = false;
+      if (!handled) return;
+      e.preventDefault();
+      if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Escape') focusOpt(TONES[next].id);
+    });
+    btn.addEventListener('click', function(){
+      btn.setAttribute('aria-expanded', 'true');
+      focusOpt(value || TONES[0].id);
+    });
+
+    setBtn();
+    mark();
+  }
+
+  init('cp1', {value: 'desain'});
+  init('cp2', {value: null});
+})();
+})();
+</script>
+<script>
+(function(){
 /* ---- CommandPalette ---- */
 (function(){
   var palette = document.getElementById('palette');
@@ -3850,6 +5486,75 @@ document.getElementById('cf').addEventListener('submit',function(e){ e.preventDe
 </script>
 <script>
 (function(){
+/* ---- ConfirmDialog ---- */
+(function(){
+  var O = window.Obsidian || null;
+
+  function setStatus(id, text){
+    var host = document.getElementById(id);
+    if (!host) return;
+    var inner = host.querySelector('.ml');
+    if (O && O.morph && inner) O.morph(inner, text, true);
+    else host.textContent = text;
+  }
+
+  function wire(n, opts){
+    var wrap = document.getElementById('cfWrap' + n);
+    var dlg = document.getElementById('cfDlg' + n);
+    var openBtn = document.getElementById('cfOpen' + n);
+    var cancelBtn = document.getElementById('cfCancel' + n);
+    var okBtn = document.getElementById('cfOk' + n);
+    var back = document.getElementById('cfBack' + n);
+    var input = opts.input ? document.getElementById(opts.input) : null;
+
+    function focusables(){
+      var els = dlg.querySelectorAll('button:not([disabled]), input');
+      return Array.prototype.slice.call(els);
+    }
+    function open(){
+      wrap.hidden = false;
+      if (O && O.appear) O.appear(dlg);
+      (input || cancelBtn).focus();
+      setStatus('cfStatus' + n, opts.openStatus);
+    }
+    function close(status){
+      wrap.hidden = true;
+      setStatus('cfStatus' + n, status);
+      openBtn.focus();
+    }
+    openBtn.addEventListener('click', open);
+    cancelBtn.addEventListener('click', function(){ close(opts.cancelStatus); });
+    back.addEventListener('click', function(){ close(opts.cancelStatus); });
+    okBtn.addEventListener('click', function(){
+      if (okBtn.disabled) return;
+      close(opts.okStatus);
+    });
+    dlg.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') { close(opts.cancelStatus); return; }
+      if (e.key !== 'Tab') return;
+      var els = focusables();
+      if (!els.length) return;
+      var first = els[0], last = els[els.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    if (input) {
+      input.addEventListener('input', function(){
+        var match = input.value.trim() === opts.expect;
+        okBtn.disabled = !match;
+        setStatus('cfStatus' + n, match ? 'Status: Nama sama, hapus aktif' : opts.openStatus);
+      });
+    }
+  }
+
+  wire(1, { openStatus: 'Status: Dialog tampil', cancelStatus: 'Status: Dibatalkan, kartu tetap di Done', okStatus: 'Status: Kartu dihapus' });
+  wire(2, { openStatus: 'Status: Dialog tampil', cancelStatus: 'Status: Dibatalkan, sprint tetap aktif', okStatus: 'Status: Sprint 14 diarsipkan' });
+  wire(3, { input: 'cfInput3', expect: 'Kasir Pro', openStatus: 'Status: Menunggu nama yang sama persis', cancelStatus: 'Status: Dibatalkan, workspace tetap ada', okStatus: 'Status: Workspace dihapus' });
+})();
+})();
+</script>
+<script>
+(function(){
 /* ---- DatePicker ---- */
 (function(){ var O=window.Obsidian, I=O.icon;
 var MONTHS=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
@@ -3870,6 +5575,192 @@ var setVal=function(d){ value=d; db.classList.toggle('is-empty',!d); O.morph(db.
 cal.addEventListener('click',function(e){ var n=e.target.closest('[data-nav]'), day=e.target.closest('.cal-day'), a=e.target.closest('[data-act]');
   if(n){ view.setMonth(view.getMonth()+(+n.dataset.nav)); render(+n.dataset.nav); }
   else if(day){ setVal(day._d); } else if(a){ setVal(a.dataset.act==='today'?today:null); } });
+})();
+})();
+</script>
+<script>
+(function(){
+/* ---- DateRangePicker ---- */
+(function(){
+  var O = window.Obsidian || null;
+  var MONTHS = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  var today = new Date(); today.setHours(0,0,0,0);
+  var atMidnight = function(d){ var c = new Date(d); c.setHours(0,0,0,0); return c; };
+  var key = function(d){ return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+  var short = function(d){ return d.toLocaleDateString('id-ID', {day: 'numeric', month: 'short'}); };
+  var long = function(d){ return d.toLocaleDateString('id-ID', {day: 'numeric', month: 'short', year: 'numeric'}); };
+  var fmtRange = function(s, e){
+    if (!s) return 'Pilih rentang';
+    if (!e) return long(s);
+    if (+s === +e) return long(s);
+    if (s.getMonth() === e.getMonth() && s.getFullYear() === e.getFullYear()) return s.getDate() + '–' + long(e);
+    if (s.getFullYear() === e.getFullYear()) return short(s) + '–' + long(e);
+    return long(s) + '–' + long(e);
+  };
+  var dayCount = function(s, e){ return Math.round((e - s) / 86400000) + 1; };
+
+  function init(rootId, opts){
+    var root = document.getElementById(rootId);
+    var btn = document.getElementById(rootId + 'Btn');
+    var pop = document.getElementById(rootId + 'Pop');
+    var status = document.getElementById(rootId + 'Status');
+    var title = pop.querySelector('.range-title .ml');
+    var count = pop.querySelector('.range-count');
+    var bodies = pop.querySelectorAll('.range-body');
+    var view = new Date(opts.view.getFullYear(), opts.view.getMonth(), 1);
+    var sel = opts.value ? {start: atMidnight(opts.value.start), end: atMidnight(opts.value.end)} : {start: null, end: null};
+    var navs = pop.querySelectorAll('.range-nav');
+    if (O && O.icon){ navs[0].innerHTML = O.icon('chev', 'flip'); navs[1].innerHTML = O.icon('chev'); }
+    if (O && O.icon && !btn.querySelector('.ic')){ btn.insertAdjacentHTML('afterbegin', O.icon('cal')); }
+
+    function titleText(){
+      var m1 = view, m2 = new Date(view.getFullYear(), view.getMonth() + 1, 1);
+      if (m1.getFullYear() === m2.getFullYear()) return MONTHS[m1.getMonth()] + ' – ' + MONTHS[m2.getMonth()] + ' ' + m1.getFullYear();
+      return MONTHS[m1.getMonth()] + ' ' + m1.getFullYear() + ' – ' + MONTHS[m2.getMonth()] + ' ' + m2.getFullYear();
+    }
+    function render(dir){
+      var months = [view, new Date(view.getFullYear(), view.getMonth() + 1, 1)];
+      var hadOld = !!bodies[0].querySelector('.range-grid');
+      if (O && O.morph) O.morph(title, titleText(), hadOld);
+      else title.querySelector('.ml-cur').textContent = titleText();
+      months.forEach(function(m, mi){
+        var first = new Date(m.getFullYear(), m.getMonth(), 1);
+        var start = new Date(first); start.setDate(1 - ((first.getDay() + 6) % 7));
+        var g = O ? O.el('div', 'range-grid') : document.createElement('div');
+        g.className = 'range-grid';
+        for (var i = 0; i < 42; i++){
+          var d = new Date(start); d.setDate(start.getDate() + i);
+          var b = O ? O.el('button', 'range-day no-swell', String(d.getDate())) : document.createElement('button');
+          b.className = 'range-day no-swell' + (d.getMonth() !== m.getMonth() ? ' is-out' : '') + (+d === +today ? ' is-today' : '');
+          b.type = 'button'; b._d = d; b.dataset.date = key(d);
+          b.setAttribute('aria-label', long(d));
+          g.appendChild(b);
+        }
+        var body = bodies[mi];
+        var old = body.querySelector('.range-grid');
+        if (old){
+          old.classList.add('range-old'); old.inert = true;
+          if (O && O.vanish) O.vanish(old, {kind: 'dl', dir: -dir * 14});
+          body.appendChild(g);
+          if (O && O.appear) O.appear(g, {kind: 'dl', glow: false});
+        } else body.appendChild(g);
+      });
+      mark();
+    }
+    function mark(){
+      pop.querySelectorAll('.range-day').forEach(function(b){
+        var d = b._d, on = false, cls = '';
+        var s = sel.start, e = sel.end;
+        if (s && e && +d > +s && +d < +e){ on = true; cls = 'is-in-range'; }
+        b.classList.toggle('is-in-range', on);
+        b.classList.toggle('is-start', !!s && +d === +s);
+        b.classList.toggle('is-end', !!e && +d === +e);
+        var state = '';
+        if (s && +d === +s) state = ', awal rentang';
+        else if (e && +d === +e) state = ', akhir rentang';
+        else if (on) state = ', dalam rentang';
+        b.setAttribute('aria-label', long(d) + state);
+      });
+    }
+    function preview(to){
+      pop.querySelectorAll('.range-day.is-preview').forEach(function(b){ b.classList.remove('is-preview'); });
+      if (!sel.start || sel.end || !to) return;
+      var lo = to < sel.start ? to : sel.start, hi = to < sel.start ? sel.start : to;
+      pop.querySelectorAll('.range-day').forEach(function(b){
+        if (+b._d > +lo && +b._d < +hi) b.classList.add('is-preview');
+      });
+    }
+    function setBtn(){
+      btn.classList.toggle('is-empty', !sel.start);
+      var label = fmtRange(sel.start, sel.end);
+      if (O && O.morph) O.morph(btn.querySelector('.ml'), label);
+      else btn.querySelector('.ml-cur').textContent = label;
+      if (status) status.innerHTML = sel.start
+        ? 'Dipilih: <b>' + label + (sel.end ? ' · ' + dayCount(sel.start, sel.end) + ' hari' : '') + '</b>'
+        : 'Belum ada rentang dipilih.';
+      if (count) count.textContent = !sel.start ? '—' : (!sel.end ? 'Pilih tanggal akhir.' : dayCount(sel.start, sel.end) + ' hari');
+    }
+    function confirm(){
+      root.classList.remove('is-err');
+      setBtn();
+      btn.setAttribute('aria-expanded', 'false');
+      btn.focus();
+    }
+    function pick(d){
+      d = atMidnight(d);
+      if (sel.start && sel.end){ sel = {start: d, end: null}; }
+      else if (!sel.start){ sel.start = d; }
+      else if (+d === +sel.start){ sel.start = null; }
+      else if (d < sel.start){ sel.start = d; }
+      else { sel.end = d; }
+      preview(null);
+      mark();
+      if (sel.start && sel.end) confirm();
+      else setBtn();
+    }
+    function focusDay(d){
+      var b = pop.querySelector('[data-date="' + key(atMidnight(d)) + '"]');
+      if (b) b.focus();
+    }
+
+    pop.addEventListener('click', function(e){
+      var n = e.target.closest('[data-nav]'), day = e.target.closest('.range-day'),
+          preset = e.target.closest('[data-preset]'), act = e.target.closest('[data-act]');
+      if (n){ view.setMonth(view.getMonth() + (+n.dataset.nav)); render(+n.dataset.nav); }
+      else if (day){ pick(day._d); }
+      else if (preset){
+        var s, en;
+        if (preset.dataset.preset === 'week'){
+          s = new Date(today); s.setDate(today.getDate() - ((today.getDay() + 6) % 7));
+          en = new Date(s); en.setDate(s.getDate() + 6);
+        } else {
+          s = new Date(today.getFullYear(), today.getMonth(), 1);
+          en = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+        }
+        sel = {start: s, end: en};
+        mark();
+        confirm();
+      }
+      else if (act){
+        sel = {start: null, end: null};
+        preview(null);
+        mark();
+        setBtn();
+      }
+    });
+    pop.addEventListener('mouseover', function(e){
+      var day = e.target.closest('.range-day');
+      preview(day ? day._d : null);
+    });
+    pop.addEventListener('mouseleave', function(){ preview(null); });
+    pop.addEventListener('keydown', function(e){
+      var day = e.target.closest('.range-day');
+      if (!day) return;
+      var d = day._d, handled = true;
+      if (e.key === 'ArrowRight') d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+      else if (e.key === 'ArrowLeft') d = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1);
+      else if (e.key === 'ArrowDown') d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 7);
+      else if (e.key === 'ArrowUp') d = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 7);
+      else if (e.key === 'Home') d = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7));
+      else if (e.key === 'End') d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + (6 - ((d.getDay() + 6) % 7)));
+      else if (e.key === 'Enter' || e.key === ' '){ pick(d); }
+      else if (e.key === 'Escape'){ btn.focus(); }
+      else handled = false;
+      if (!handled) return;
+      e.preventDefault();
+      if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Escape') focusDay(d);
+    });
+    btn.addEventListener('click', function(){
+      btn.setAttribute('aria-expanded', 'true');
+      focusDay(sel.start || today);
+    });
+
+    render(0);
+    setBtn();
+  }
+
+  init('rp1', {view: new Date(2026, 10, 1), value: {start: new Date(2026, 10, 2), end: new Date(2026, 10, 13)}});
+  init('rp2', {view: new Date(2026, 10, 1), value: null});
 })();
 })();
 </script>
@@ -3924,6 +5815,368 @@ cal.addEventListener('click',function(e){ var n=e.target.closest('[data-nav]'), 
       else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
     }
   });
+})();
+})();
+</script>
+<script>
+(function(){
+/* ---- Dropzone ---- */
+(function(){
+  var O = window.Obsidian || null;
+  var MAX_BYTES = 10 * 1024 * 1024;
+  var ACCEPT = ['pdf', 'png', 'jpg', 'jpeg'];
+  var SVG = {
+    arrow: '<svg class="ic ic-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    trash: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg>',
+    x: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+  };
+  function icon(name){
+    if (O && O.icon) return O.icon(name);
+    return SVG[name] || '';
+  }
+  function extOf(name){
+    var i = name.lastIndexOf('.');
+    return i >= 0 ? name.slice(i + 1).toLowerCase() : '';
+  }
+  function fmtSize(bytes){
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(1).replace('.', ',') + ' MB';
+  }
+  function shortDate(d){
+    var months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+    return d.getDate() + ' ' + months[d.getMonth()];
+  }
+
+  function init(rootId, opts){
+    var zone = document.getElementById(rootId);
+    var input = document.getElementById(rootId + 'Input');
+    var pick = document.getElementById(rootId + 'Pick');
+    var list = document.getElementById(rootId + 'List');
+    var status = document.getElementById(rootId + 'Status');
+    var err = document.getElementById(rootId + 'Err');
+    var note = document.getElementById(rootId + 'Note');
+    var files = (opts.files || []).slice();
+    var locked = zone.classList.contains('is-disabled');
+    var dragDepth = 0;
+
+    function totalBytes(){
+      return files.reduce(function(s, f){ return s + f.size; }, 0);
+    }
+    function renderStatus(rejected, acceptedNow){
+      if (!status) return;
+      if (rejected){
+        status.textContent = acceptedNow + ' diterima · ' + rejected + ' ditolak';
+      } else if (!files.length){
+        status.textContent = 'Belum ada file';
+      } else {
+        status.textContent = files.length + ' file · ' + fmtSize(totalBytes());
+      }
+      if (note){
+        note.innerHTML = files.length
+          ? 'Lampiran: <b>' + files.map(function(f){ return f.name; }).join(', ') + '</b>'
+          : 'Belum ada file.';
+      }
+    }
+    function showErr(msg){
+      zone.classList.add('is-err');
+      if (err){ err.hidden = false; err.textContent = msg; }
+    }
+    function clearErr(){
+      zone.classList.remove('is-err');
+      if (err){ err.hidden = true; err.textContent = ''; }
+    }
+    function finishRow(li, file){
+      li.classList.remove('is-uploading');
+      var body = li.querySelector('.attach-body');
+      body.innerHTML = '';
+      var name = document.createElement('a');
+      name.className = 'attach-name';
+      name.href = '#';
+      name.setAttribute('data-name', file.name);
+      name.textContent = file.name;
+      var meta = document.createElement('span');
+      meta.className = 'attach-meta';
+      meta.textContent = fmtSize(file.size) + ' · ' + shortDate(new Date()) + ' · Kamu';
+      body.appendChild(name);
+      body.appendChild(meta);
+      var actions = li.querySelector('.attach-actions');
+      actions.innerHTML = '';
+      var dl = document.createElement('button');
+      dl.className = 'attach-btn'; dl.type = 'button';
+      dl.setAttribute('aria-label', 'Unduh ' + file.name);
+      dl.innerHTML = icon('arrow');
+      actions.appendChild(dl);
+      var rm = document.createElement('button');
+      rm.className = 'attach-btn is-danger'; rm.type = 'button';
+      rm.setAttribute('aria-label', 'Hapus ' + file.name);
+      rm.innerHTML = icon('trash');
+      rm.addEventListener('click', function(){ removeFile(file, li); });
+      actions.appendChild(rm);
+    }
+    function removeFile(file, li){
+      files = files.filter(function(f){ return f !== file; });
+      if (O && O.vanish){
+        O.vanish(li, {kind: 'dl'}).then(function(){ li.remove(); renderStatus(0); });
+      } else {
+        li.remove(); renderStatus(0);
+      }
+    }
+    function addUploadingRow(file){
+      var li = document.createElement('li');
+      li.className = 'attach is-uploading';
+      li.setAttribute('role', 'listitem');
+      var tile = document.createElement('span');
+      tile.className = 'attach-ic';
+      tile.setAttribute('aria-hidden', 'true');
+      tile.textContent = extOf(file.name).toUpperCase().slice(0, 4) || 'FILE';
+      var body = document.createElement('div');
+      body.className = 'attach-body';
+      var name = document.createElement('span');
+      name.className = 'attach-name';
+      name.textContent = file.name;
+      var meta = document.createElement('span');
+      meta.className = 'attach-meta';
+      meta.textContent = 'Mengunggah · 0%';
+      var bar = document.createElement('span');
+      bar.className = 'progress';
+      bar.setAttribute('role', 'progressbar');
+      bar.setAttribute('aria-valuemin', '0');
+      bar.setAttribute('aria-valuemax', '100');
+      bar.setAttribute('aria-valuenow', '0');
+      bar.setAttribute('aria-label', 'Mengunggah ' + file.name);
+      var fill = document.createElement('span');
+      fill.className = 'progress-fill';
+      bar.appendChild(fill);
+      body.appendChild(name); body.appendChild(meta); body.appendChild(bar);
+      var actions = document.createElement('div');
+      actions.className = 'attach-actions';
+      var cancel = document.createElement('button');
+      cancel.className = 'attach-btn'; cancel.type = 'button';
+      cancel.setAttribute('aria-label', 'Batalkan unggahan ' + file.name);
+      cancel.innerHTML = icon('x');
+      cancel.addEventListener('click', function(){ removeFile(file, li); });
+      actions.appendChild(cancel);
+      li.appendChild(tile); li.appendChild(body); li.appendChild(actions);
+      list.appendChild(li);
+      if (O && O.appear) O.appear(li, {kind: 'dl', glow: false});
+      var pct = 0;
+      var t = setInterval(function(){
+        pct = Math.min(100, pct + 20);
+        meta.textContent = 'Mengunggah · ' + pct + '%';
+        bar.setAttribute('aria-valuenow', String(pct));
+        fill.style.width = pct + '%';
+        if (pct >= 100){
+          clearInterval(t);
+          finishRow(li, file);
+        }
+      }, 120);
+    }
+    function receive(incoming){
+      if (locked) return;
+      var accepted = 0, rejected = 0, firstMsg = '';
+      Array.prototype.forEach.call(incoming, function(f){
+        var ext = extOf(f.name);
+        if (ACCEPT.indexOf(ext) < 0){
+          rejected++;
+          if (!firstMsg) firstMsg = f.name + ' bukan jenis yang diterima.';
+        } else if (f.size > MAX_BYTES){
+          rejected++;
+          if (!firstMsg) firstMsg = f.name + ' terlalu besar (maks 10 MB).';
+        } else {
+          accepted++;
+          var rec = {name: f.name, size: f.size};
+          files.push(rec);
+          addUploadingRow(rec);
+        }
+      });
+      if (rejected){
+        showErr(firstMsg);
+        renderStatus(rejected, accepted);
+      } else if (accepted){
+        clearErr();
+        renderStatus(0);
+      }
+    }
+
+    function openPicker(){
+      if (locked) return;
+      input.click();
+    }
+    zone.addEventListener('click', function(e){
+      if (e.target.closest('.drop-pick')) return;
+      openPicker();
+    });
+    if (pick) pick.addEventListener('click', function(e){
+      e.stopPropagation();
+      openPicker();
+    });
+    zone.addEventListener('keydown', function(e){
+      if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('.drop-pick')){
+        e.preventDefault();
+        openPicker();
+      }
+    });
+    input.addEventListener('change', function(){
+      receive(input.files);
+      input.value = '';
+    });
+    zone.addEventListener('dragenter', function(e){
+      if (locked) return;
+      e.preventDefault();
+      dragDepth++;
+      zone.classList.add('is-over');
+    });
+    zone.addEventListener('dragover', function(e){
+      if (locked) return;
+      e.preventDefault();
+    });
+    zone.addEventListener('dragleave', function(){
+      if (locked) return;
+      dragDepth = Math.max(0, dragDepth - 1);
+      if (!dragDepth) zone.classList.remove('is-over');
+    });
+    zone.addEventListener('drop', function(e){
+      if (locked) return;
+      e.preventDefault();
+      dragDepth = 0;
+      zone.classList.remove('is-over');
+      receive(e.dataTransfer.files);
+    });
+
+    list.addEventListener('click', function(e){
+      var rm = e.target.closest('[data-act="rm"]');
+      if (!rm) return;
+      var li = rm.closest('.attach');
+      var file = null;
+      files.forEach(function(f){ if (f.name === rm.getAttribute('data-name')) file = f; });
+      if (file) removeFile(file, li);
+    });
+    if (!locked) renderStatus(0);
+  }
+
+  init('dz1', {files: [
+    {name: 'Ringkasan riset pengguna.pdf', size: 2516582},
+    {name: 'Mockup papan.png', size: 655360}
+  ]});
+  init('dz2', {files: []});
+  init('dz3', {files: []});
+  init('dz4', {files: []});
+  init('dz5', {files: []});
+})();
+})();
+</script>
+<script>
+(function(){
+/* ---- EditableText ---- */
+(function(){
+  var O = window.Obsidian || null;
+
+  function init(rootId, opts){
+    var root = document.getElementById(rootId);
+    var text = document.getElementById(rootId + 'Text');
+    var input = document.getElementById(rootId + 'Input');
+    var status = document.getElementById(rootId + 'Status');
+    var locked = root.classList.contains('is-disabled');
+    var emptyText = opts.emptyText || 'Belum diatur';
+    var statusLabel = opts.statusLabel || 'Judul';
+    var value = opts.value || '';
+    var editing = false;
+    var closing = false;
+
+    function cur(){
+      var el = text.querySelector('.ml-cur');
+      return el ? el.textContent : text.textContent;
+    }
+    function renderStatus(){
+      if (!status) return;
+      if (!value){
+        status.textContent = emptyText;
+      } else {
+        status.innerHTML = '';
+        status.appendChild(document.createTextNode(statusLabel + ': '));
+        var b = document.createElement('b');
+        b.textContent = value;
+        status.appendChild(b);
+      }
+    }
+    function setText(next){
+      var ml = text.querySelector('.ml');
+      var el = text.querySelector('.ml-cur');
+      if (O && O.morph && ml){
+        O.morph(ml, next);
+      } else if (el){
+        el.textContent = next;
+      } else {
+        text.textContent = next;
+      }
+    }
+    function open(){
+      if (locked || editing) return;
+      editing = true;
+      var w = Math.max(120, text.offsetWidth + 2);
+      var max = root.parentElement ? root.parentElement.clientWidth : w;
+      input.style.width = Math.min(w, max) + 'px';
+      input.value = value;
+      text.hidden = true;
+      input.hidden = false;
+      if (O && O.appear) O.appear(input, {kind: 'dl', glow: false});
+      input.focus();
+      input.select();
+    }
+    function close(commit, refocus){
+      if (!editing || closing) return;
+      closing = true;
+      var next = input.value.trim();
+      if (commit && next && next !== value){
+        value = next;
+        setText(value);
+        text.classList.remove('is-empty');
+      } else if (commit && !next && value){
+        /* Empty commit reverts: the field can never be left blank. */
+        input.value = value;
+      } else if (!value){
+        setText(emptyText);
+        text.classList.add('is-empty');
+      }
+      renderStatus();
+      input.hidden = true;
+      text.hidden = false;
+      editing = false;
+      closing = false;
+      if (refocus) text.focus();
+    }
+    text.addEventListener('click', function(){
+      if (!locked) open();
+    });
+    text.addEventListener('keydown', function(e){
+      if (locked) return;
+      if (e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        open();
+      }
+    });
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){
+        e.preventDefault();
+        close(true, true);
+      } else if (e.key === 'Escape'){
+        e.preventDefault();
+        input.value = value;
+        close(false, true);
+      }
+    });
+    input.addEventListener('blur', function(){
+      close(true, false);
+    });
+    if (!locked) renderStatus();
+  }
+
+  init('et1', {value: 'Migrasi database ke PostgreSQL 17', statusLabel: 'Judul'});
+  init('et2', {value: 'Integrasi gateway pembayaran QRIS', statusLabel: 'Judul'});
+  init('et3', {value: 'In Progress', statusLabel: 'Kolom'});
+  init('et4', {value: '', statusLabel: 'Judul'});
+  init('et5', {value: 'Sprint 14', statusLabel: 'Nama'});
 })();
 })();
 </script>
@@ -4072,6 +6325,207 @@ w.addEventListener('click',function(e){ var b=e.target.closest('.btn-move'); if(
 </script>
 <script>
 (function(){
+/* ---- MemberPicker ---- */
+(function(){
+  var O = window.Obsidian || null;
+  var MEMBERS = [
+    {id: 'aulia', name: 'Aulia', role: 'Desain', initials: 'AU', hue: 42},
+    {id: 'bagas', name: 'Bagas', role: 'Backend', initials: 'BA', hue: 212},
+    {id: 'citra', name: 'Citra', role: 'PM', initials: 'CI', hue: 330, disabled: 'Cuti'},
+    {id: 'dimas', name: 'Dimas', role: 'Frontend', initials: 'DI', hue: 150},
+    {id: 'kamu', name: 'Kamu', role: 'QA', initials: 'KA', hue: 48}
+  ];
+
+  function icon(name){
+    return (O && O.icon) ? O.icon(name) : '';
+  }
+
+  function init(rootId, opts){
+    var root = document.getElementById(rootId);
+    var btn = document.getElementById(rootId + 'Btn');
+    var pop = document.getElementById(rootId + 'Pop');
+    var status = document.getElementById(rootId + 'Status');
+    var list = pop.querySelector('.member-list');
+    var empty = pop.querySelector('.member-empty');
+    var search = pop.querySelector('.member-search .inp');
+    var foot = pop.querySelector('.member-status');
+    var ava = btn.querySelector('.avatar');
+    var value = opts.value || null;
+
+    root.querySelectorAll('[data-ic]').forEach(function(el){
+      el.innerHTML = icon(el.dataset.ic);
+    });
+
+    MEMBERS.forEach(function(m){
+      var b = document.createElement('button');
+      b.className = 'menu-item member-opt';
+      b.type = 'button';
+      b.dataset.member = m.id;
+      b.setAttribute('role', 'option');
+      if (m.disabled){
+        b.classList.add('is-disabled');
+        b.setAttribute('aria-disabled', 'true');
+      }
+      var av = document.createElement('span');
+      av.className = 'avatar';
+      av.style.setProperty('--h', m.hue);
+      av.textContent = m.initials;
+      av.setAttribute('aria-hidden', 'true');
+      var tx = document.createElement('span');
+      tx.className = 'member-text';
+      var nm = document.createElement('span');
+      nm.className = 'member-name';
+      nm.textContent = m.name;
+      var rl = document.createElement('span');
+      rl.className = 'member-role';
+      rl.textContent = m.role;
+      tx.appendChild(nm);
+      tx.appendChild(rl);
+      b.appendChild(av);
+      b.appendChild(tx);
+      if (m.disabled){
+        var note = document.createElement('span');
+        note.className = 'menu-n';
+        note.textContent = m.disabled;
+        b.appendChild(note);
+      }
+      var ck = document.createElement('span');
+      ck.className = 'check-ic';
+      ck.innerHTML = icon('check');
+      ck.setAttribute('aria-hidden', 'true');
+      b.appendChild(ck);
+      list.appendChild(b);
+    });
+
+    function memberOf(id){
+      for (var i = 0; i < MEMBERS.length; i++) if (MEMBERS[i].id === id) return MEMBERS[i];
+      return null;
+    }
+    function visibleOpts(){
+      return Array.prototype.filter.call(list.querySelectorAll('.member-opt'), function(b){
+        return !b.hidden;
+      });
+    }
+    function setBtn(){
+      var m = memberOf(value);
+      btn.classList.toggle('is-empty', !m);
+      if (m){
+        ava.style.setProperty('--h', m.hue);
+        ava.textContent = m.initials;
+      } else {
+        ava.style.removeProperty('--h');
+        ava.textContent = '';
+        ava.innerHTML = icon('user');
+      }
+      var label = m ? m.name : 'Pilih anggota';
+      if (O && O.morph) O.morph(btn.querySelector('.ml'), label);
+      else btn.querySelector('.ml-cur').textContent = label;
+      if (status) status.innerHTML = m ? 'Dipilih: <b>' + m.name + '</b> · ' + m.role : 'Belum ada anggota dipilih.';
+      if (foot) foot.textContent = m ? 'Anggota: ' + m.name : 'Belum dipilih';
+    }
+    function mark(){
+      list.querySelectorAll('.member-opt').forEach(function(b){
+        var on = b.dataset.member === value;
+        b.classList.toggle('is-selected', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    }
+    function filter(){
+      var q = (search.value || '').trim().toLowerCase();
+      var shown = 0;
+      list.querySelectorAll('.member-opt').forEach(function(b){
+        var m = memberOf(b.dataset.member);
+        var hit = !q || m.name.toLowerCase().indexOf(q) >= 0 || m.role.toLowerCase().indexOf(q) >= 0;
+        b.hidden = !hit;
+        if (hit) shown++;
+      });
+      empty.hidden = shown > 0;
+    }
+    function focusOpt(b){
+      if (b) b.focus();
+    }
+    function firstVisible(){ return visibleOpts()[0] || null; }
+    function lastVisible(){ var v = visibleOpts(); return v[v.length - 1] || null; }
+    function stepOpt(cur, dir){
+      var v = visibleOpts().filter(function(b){ return !b.classList.contains('is-disabled'); });
+      if (!v.length) return null;
+      var i = v.indexOf(cur);
+      if (i < 0) return dir > 0 ? v[0] : v[v.length - 1];
+      return v[Math.min(v.length - 1, Math.max(0, i + dir))];
+    }
+    function confirm(){
+      root.classList.remove('is-err');
+      search.value = '';
+      filter();
+      setBtn();
+      mark();
+      btn.setAttribute('aria-expanded', 'false');
+      btn.focus();
+    }
+    function pick(id){
+      var m = memberOf(id);
+      if (!m || m.disabled) return;
+      value = id;
+      confirm();
+    }
+
+    search.addEventListener('input', filter);
+    search.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowDown'){ e.preventDefault(); focusOpt(firstVisible()); }
+      else if (e.key === 'Escape'){ e.preventDefault(); btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+    });
+    list.addEventListener('click', function(e){
+      var opt = e.target.closest('.member-opt');
+      if (opt) pick(opt.dataset.member);
+    });
+    list.addEventListener('keydown', function(e){
+      var opt = e.target.closest('.member-opt');
+      if (!opt) return;
+      var handled = true;
+      if (e.key === 'ArrowDown') focusOpt(stepOpt(opt, 1));
+      else if (e.key === 'ArrowUp') focusOpt(stepOpt(opt, -1));
+      else if (e.key === 'Home') focusOpt(firstVisible());
+      else if (e.key === 'End') focusOpt(lastVisible());
+      else if (e.key === 'Enter' || e.key === ' '){ pick(opt.dataset.member); }
+      else if (e.key === 'Escape'){ btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+      else handled = false;
+      if (handled) e.preventDefault();
+    });
+    pop.addEventListener('click', function(e){
+      var act = e.target.closest('[data-act]');
+      if (act && act.dataset.act === 'clear'){
+        value = null;
+        search.value = '';
+        filter();
+        setBtn();
+        mark();
+      }
+    });
+    btn.addEventListener('click', function(){
+      btn.setAttribute('aria-expanded', 'true');
+      search.focus();
+      search.select();
+    });
+
+    filter();
+    setBtn();
+    mark();
+  }
+
+  init('mp1', {value: 'aulia'});
+  init('mp2', {value: null});
+  // mp3 (error) and mp4 (disabled) are static: fill their empty avatar slots.
+  document.querySelectorAll('#mp3Btn .avatar, #mp4Btn .avatar').forEach(function(av){
+    if (!av.textContent.trim()) av.innerHTML = icon('user');
+  });
+  document.querySelectorAll('#mp1Btn .chev, #mp2Btn .chev, #mp3Btn .chev, #mp4Btn .chev').forEach(function(el){
+    el.innerHTML = icon('chev');
+  });
+})();
+})();
+</script>
+<script>
+(function(){
 /* ---- Menu ---- */
 (function(){ var O=window.Obsidian, I=O.icon;
 var C=[['backlog','Backlog',3],['doing','In Progress',3],['done','Done',3]];
@@ -4147,6 +6601,145 @@ document.getElementById('go--morphinglabel').onclick=function(){ i=(i+1)%L.lengt
 var btn=document.getElementById('demo-close'),
     notice=document.getElementById('demo-notice');
 btn.onclick=function(){ notice.hidden = true; };
+})();
+})();
+</script>
+<script>
+(function(){
+/* ---- NotificationList ---- */
+(function(){
+  var O = window.Obsidian || null;
+
+  function setText(host, next){
+    var ml = host.querySelector('.ml');
+    var cur = host.querySelector('.ml-cur');
+    if (O && O.morph && ml) O.morph(ml, next);
+    else if (cur) cur.textContent = next;
+    else host.textContent = next;
+  }
+
+  function init(rootId){
+    var root = document.getElementById(rootId);
+    var list = root.querySelector('.notif-list');
+    var badge = root.querySelector('.badge');
+    var readAll = root.querySelector('.notif-read-all');
+    var status = root.querySelector('.notif-status');
+    if (!list) return { root: root };
+    var unread = list.querySelectorAll('.notif-item.is-unread').length;
+
+    function renderHead(){
+      var label = unread === 0 ? 'Semua sudah dibaca' : (unread === 1 ? '1 belum dibaca' : unread + ' belum dibaca');
+      setText(status, label);
+      if (badge){
+        setText(badge, String(unread));
+        if (O && O.pop) O.pop(badge);
+        if (O && O.toggleShown) O.toggleShown(badge, unread > 0);
+        else badge.hidden = unread === 0;
+      }
+      if (readAll){
+        if (O && O.toggleShown) O.toggleShown(readAll, unread > 0);
+        else readAll.hidden = unread === 0;
+      }
+    }
+    function markRead(item, stagger){
+      if (!item.classList.contains('is-unread')) return;
+      var done = function(){
+        item.classList.remove('is-unread');
+        var row = item.querySelector('.notif-row');
+        var label = row.getAttribute('aria-label') || '';
+        row.setAttribute('aria-label', label.replace(', belum dibaca', ', sudah dibaca'));
+        unread = Math.max(0, unread - 1);
+        renderHead();
+      };
+      var dot = item.querySelector('.notif-dot');
+      if (stagger) setTimeout(function(){
+        if (dot && O && O.vanish) O.vanish(dot, {kind: 'dl'});
+        setTimeout(done, 60);
+      }, stagger);
+      else {
+        if (dot && O && O.vanish) O.vanish(dot, {kind: 'dl'});
+        setTimeout(done, 60);
+      }
+    }
+    list.addEventListener('click', function(e){
+      var row = e.target.closest('.notif-row');
+      if (!row) return;
+      var item = row.closest('.notif-item');
+      markRead(item, 0);
+    });
+    if (readAll) readAll.addEventListener('click', function(){
+      var items = list.querySelectorAll('.notif-item.is-unread');
+      items.forEach(function(item, i){ markRead(item, i * 43); });
+    });
+    return {
+      root: root, list: list,
+      getUnread: function(){ return unread; },
+      prepend: function(html, label){
+        var li = document.createElement('li');
+        li.className = 'notif-item is-unread';
+        li.innerHTML = html;
+        li.querySelector('.notif-row').setAttribute('aria-label', label);
+        list.insertBefore(li, list.firstChild);
+        if (O && O.appear) O.appear(li, {kind: 'hb', glow: true});
+        unread += 1;
+        renderHead();
+        return li;
+      }
+    };
+  }
+
+  var p1 = init('nt1');
+  init('nt2');
+  document.getElementById('nt1Sim').addEventListener('click', function(){
+    p1.prepend(
+      '<button type="button" class="notif-row">' +
+      '<span class="notif-marker"><span class="avatar" style="--h:150" title="Dimas" aria-hidden="true">DI</span></span>' +
+      '<span class="notif-text"><strong>Dimas</strong> menyebut kamu di <span class="notif-object">Audit aksesibilitas papan</span></span>' +
+      '<span class="notif-side"><time class="notif-time" datetime="2026-12-05T09:40">Baru saja</time><span class="notif-dot" aria-hidden="true"></span></span>' +
+      '</button>',
+      'Dimas menyebut kamu di Audit aksesibilitas papan, Baru saja, belum dibaca');
+    this.disabled = true;
+    this.textContent = 'Notifikasi ditambahkan';
+  });
+})();
+})();
+</script>
+<script>
+(function(){
+/* ---- PageHead ---- */
+(function(){
+  var O = window.Obsidian || null;
+
+  document.querySelectorAll('[data-icon]').forEach(function (el) {
+    if (O && O.icon) el.innerHTML = O.icon(el.getAttribute('data-icon'));
+  });
+
+  function statusFor(head){
+    var id = head.id === 'phFull' ? 'phStatus1' : head.id === 'phCompact' ? 'phStatus2' : head.id === 'phPlain' ? 'phStatus3' : 'phStatus4';
+    return document.getElementById(id);
+  }
+  function setStatus(head, text){
+    var st = statusFor(head);
+    if (!st) return;
+    var host = st.querySelector('.ml');
+    if (O && O.morph && host) O.morph(host, text, true);
+    else st.textContent = text;
+  }
+
+  document.querySelectorAll('.ph').forEach(function (head) {
+    head.addEventListener('click', function (e) {
+      var back = e.target.closest('.ph-back');
+      if (back) {
+        e.preventDefault();
+        setStatus(head, 'Kembali ke ' + back.textContent.trim().replace(/^Kembali ke\s+/, ''));
+        return;
+      }
+      var btn = e.target.closest('.v-obsidian-btn');
+      if (btn) {
+        setStatus(head, 'Aksi terakhir: ' + btn.textContent.trim());
+      }
+    });
+  });
 })();
 })();
 </script>
@@ -4266,6 +6859,44 @@ btn.onclick=function(){
 </script>
 <script>
 (function(){
+/* ---- PropertyList ---- */
+(function(){
+  var O = window.Obsidian || null;
+  var btn = document.getElementById('plCopy');
+  var status = document.getElementById('plStatus');
+  var timer = null;
+
+  function setStatus(text){
+    var inner = status.querySelector('.ml') || status;
+    if (O && O.morph && status.querySelector('.ml-cur')) O.morph(status, text, true);
+    else status.textContent = text;
+  }
+
+  btn.addEventListener('click', function(){
+    var value = document.getElementById('plId').textContent.trim();
+    function done(){
+      btn.textContent = 'Disalin';
+      setStatus('Status: ID kartu disalin · ' + value);
+      clearTimeout(timer);
+      timer = setTimeout(function(){ btn.textContent = 'Salin'; }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(done, done);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = value;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+      done();
+    }
+  });
+})();
+})();
+</script>
+<script>
+(function(){
 /* ---- RadioGroup ---- */
 (function(){
   var vis = document.getElementById('visGroup');
@@ -4292,6 +6923,179 @@ btn.onclick=function(){
       err.hidden = true;
     }
   });
+})();
+})();
+</script>
+<script>
+(function(){
+/* ---- Reaction ---- */
+(function(){
+  var O = window.Obsidian || null;
+  var KINDS = {
+    suka:   { id: 'suka',   icon: 'heart', label: 'Suka',   verb: 'menyukai' },
+    setuju: { id: 'setuju', icon: 'check', label: 'Setuju', verb: 'menyetujui' }
+  };
+  var KIND_ORDER = ['suka', 'setuju'];
+
+  function namesText(names){
+    if (names.length === 0) return '';
+    if (names.length === 1) return names[0];
+    if (names.length === 2) return names[0] + ' dan ' + names[1];
+    return names[0] + ', ' + names[1] + ', dan ' + (names.length - 2) + ' lainnya';
+  }
+  function statusText(state){
+    var parts = KIND_ORDER.filter(function (k) { return state[k] && state[k].count > 0; })
+      .map(function (k) { return state[k].count + ' ' + KINDS[k].label.toLowerCase(); });
+    return parts.length ? parts.join(' · ') : 'Belum ada reaksi';
+  }
+  function pillLabel(kind, r){
+    var names = namesText(r.names);
+    var tail = r.mine ? 'kamu sudah ' + KINDS[kind].verb : 'kamu belum ' + KINDS[kind].verb;
+    return KINDS[kind].label + ', ' + r.count + ' reaksi' + (names ? ', ' + names : '') + ', ' + tail;
+  }
+
+  function init(rootId, statusId, initial, disabled){
+    var root = document.getElementById(rootId);
+    var status = document.getElementById(statusId);
+    var state = {};
+    KIND_ORDER.forEach(function (k) {
+      if (initial[k]) state[k] = { count: initial[k].count, mine: !!initial[k].mine, names: initial[k].names.slice() };
+    });
+    var rollers = {};
+    var addBtn = null;
+    var openMenu = null;
+
+    function setStatus(next){
+      var ml = status.querySelector('.ml');
+      var cur = status.querySelector('.ml-cur');
+      if (O && O.morph && ml) O.morph(ml, next);
+      else if (cur) cur.textContent = next;
+      else status.textContent = next;
+    }
+    function renderStatus(){ setStatus(statusText(state)); }
+
+    function buildPill(kind){
+      var r = state[kind];
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'react' + (r.mine ? ' is-mine' : '');
+      b.setAttribute('data-kind', kind);
+      b.setAttribute('aria-pressed', r.mine ? 'true' : 'false');
+      b.setAttribute('aria-label', pillLabel(kind, r));
+      b.disabled = !!disabled;
+      b.innerHTML = (O ? O.icon(KINDS[kind].icon) : '') + '<span class="react-count roller font-mono-tech"></span>';
+      var host = b.querySelector('.react-count');
+      rollers[kind] = O ? O.Roller(host) : null;
+      if (rollers[kind]) rollers[kind].set(r.count);
+      else host.textContent = String(r.count);
+      b.addEventListener('click', function () { toggle(kind, b); });
+      return b;
+    }
+    function toggle(kind, btn){
+      if (disabled) return;
+      var r = state[kind];
+      r.mine = !r.mine;
+      r.count += r.mine ? 1 : -1;
+      if (r.mine) r.names.unshift('Kamu');
+      else r.names = r.names.filter(function (n) { return n !== 'Kamu'; });
+      if (r.count <= 0) {
+        delete state[kind];
+        delete rollers[kind];
+        var done = function () { if (btn.parentNode) btn.parentNode.removeChild(btn); renderStatus(); };
+        if (O && O.vanish) { O.vanish(btn, { kind: 'dl' }); setTimeout(done, 160); }
+        else done();
+        return;
+      }
+      btn.classList.toggle('is-mine', r.mine);
+      btn.setAttribute('aria-pressed', r.mine ? 'true' : 'false');
+      btn.setAttribute('aria-label', pillLabel(kind, r));
+      if (rollers[kind]) rollers[kind].set(r.count);
+      if (O && O.pop) O.pop(btn.querySelector('.ic'), 0, 1.4);
+      renderStatus();
+    }
+    function closeMenu(refocus){
+      if (!openMenu) return;
+      var m = openMenu;
+      openMenu = null;
+      if (m.parentNode) m.parentNode.removeChild(m);
+      if (addBtn) addBtn.setAttribute('aria-expanded', 'false');
+      if (refocus && addBtn) addBtn.focus();
+    }
+    function openAddMenu(){
+      if (disabled || openMenu) return;
+      var menu = document.createElement('div');
+      menu.className = 'menu v-obsidian-surface react-menu';
+      menu.setAttribute('role', 'menu');
+      menu.setAttribute('aria-label', 'Tambah reaksi');
+      KIND_ORDER.forEach(function (k) {
+        var mine = !!(state[k] && state[k].mine);
+        var item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'menu-item' + (mine ? ' is-mine' : '');
+        item.setAttribute('role', 'menuitem');
+        item.setAttribute('aria-label', KINDS[k].label + (mine ? ', sudah reaksimu' : ''));
+        item.innerHTML = (O ? O.icon(KINDS[k].icon) : '') + '<span>' + KINDS[k].label + '</span>' + (mine ? (O ? O.icon('check') : '') : '');
+        item.addEventListener('click', function (e) {
+          e.preventDefault();
+          closeMenu(true);
+          if (!state[k]) {
+            state[k] = { count: 1, mine: true, names: ['Kamu'] };
+            var pill = buildPill(k);
+            root.insertBefore(pill, addBtn);
+            if (O && O.appear) O.appear(pill, { kind: 'hb', glow: true });
+            renderStatus();
+          } else {
+            toggle(k, root.querySelector('.react[data-kind="' + k + '"]'));
+          }
+        });
+        menu.appendChild(item);
+      });
+      document.body.appendChild(menu);
+      if (O && O.popover) O.popover(menu, addBtn);
+      openMenu = menu;
+      addBtn.setAttribute('aria-expanded', 'true');
+      var first = menu.querySelector('.menu-item');
+      if (first) first.focus();
+    }
+
+    KIND_ORDER.forEach(function (k) {
+      if (state[k]) {
+        var pill = buildPill(k);
+        root.appendChild(pill);
+      }
+    });
+    addBtn = document.createElement('button');
+    addBtn.type = 'button';
+    addBtn.className = 'react-add';
+    addBtn.setAttribute('aria-haspopup', 'menu');
+    addBtn.setAttribute('aria-expanded', 'false');
+    addBtn.setAttribute('aria-label', 'Tambah reaksi');
+    addBtn.disabled = !!disabled;
+    addBtn.innerHTML = (O ? O.icon('plus') : '') + '<span>Tambah reaksi</span>';
+    addBtn.addEventListener('click', function () {
+      if (openMenu) closeMenu(false); else openAddMenu();
+    });
+    root.appendChild(addBtn);
+    renderStatus();
+
+    document.addEventListener('pointerdown', function (e) {
+      if (openMenu && !root.contains(e.target) && !openMenu.contains(e.target)) closeMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && openMenu) { e.preventDefault(); closeMenu(true); }
+    });
+    return { root: root, state: state };
+  }
+
+  init('rx1', 'rx1Status', {
+    suka:   { count: 3, mine: true,  names: ['Kamu', 'Aulia', 'Bagas'] },
+    setuju: { count: 2, mine: false, names: ['Dimas', 'Citra'] }
+  }, false);
+  init('rx2', 'rx2Status', {}, false);
+  init('rx3', 'rx3Status', {
+    suka:   { count: 2, mine: false, names: ['Aulia', 'Bagas'] },
+    setuju: { count: 1, mine: false, names: ['Citra'] }
+  }, true);
 })();
 })();
 </script>
@@ -4497,6 +7301,59 @@ O.segmented(document.getElementById('seg--segmentedcontrol'));
 </script>
 <script>
 (function(){
+/* ---- Sidebar ---- */
+(function(){
+  var O = window.Obsidian || null;
+
+  document.querySelectorAll('[data-icon]').forEach(function (el) {
+    if (O && O.icon) el.innerHTML = O.icon(el.getAttribute('data-icon'));
+  });
+
+  function statusFor(sidebar){
+    var id = sidebar.id === 'sbFull' ? 'sbStatus1' : sidebar.id === 'sbMini' ? 'sbStatus2' : 'sbStatus3';
+    return document.getElementById(id);
+  }
+  function activeLabel(sidebar){
+    var a = sidebar.querySelector('.side-item.is-active .side-label');
+    return a ? a.textContent : 'Papan';
+  }
+  function renderStatus(sidebar){
+    var st = statusFor(sidebar);
+    if (!st) return;
+    var collapsed = sidebar.classList.contains('is-collapsed');
+    st.textContent = (collapsed ? 'Diciutkan · ' : '') + 'Aktif: ' + activeLabel(sidebar);
+  }
+
+  document.querySelectorAll('.sidebar').forEach(function (sidebar) {
+    sidebar.addEventListener('click', function (e) {
+      var item = e.target.closest('.side-item');
+      if (item && !item.classList.contains('is-disabled')) {
+        e.preventDefault();
+        sidebar.querySelectorAll('.side-item.is-active').forEach(function (a) {
+          a.classList.remove('is-active');
+          a.removeAttribute('aria-current');
+        });
+        item.classList.add('is-active');
+        item.setAttribute('aria-current', 'page');
+        renderStatus(sidebar);
+        return;
+      }
+      var toggle = e.target.closest('.side-collapse');
+      if (toggle) {
+        var collapsed = sidebar.classList.toggle('is-collapsed');
+        toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        toggle.setAttribute('aria-label', collapsed ? 'Bentangkan navigasi' : 'Ciutkan navigasi');
+        var label = toggle.querySelector('.side-collapse-label');
+        if (label) label.textContent = collapsed ? 'Bentangkan' : 'Ciutkan';
+        renderStatus(sidebar);
+      }
+    });
+  });
+})();
+})();
+</script>
+<script>
+(function(){
 /* ---- Skeleton ---- */
 (function(){
 var btn=document.getElementById('demo-btn--skeleton'), skel=document.getElementById('demo-skel'), real=document.getElementById('demo-real'), box=btn.parentElement;
@@ -4582,6 +7439,40 @@ btn.onclick=function(){
   }
   wire('btnSave', 'Simpan perubahan', 'Menyimpan', true);
   wire('btnSync', 'Sinkronkan', 'Menyinkronkan', false);
+})();
+})();
+</script>
+<script>
+(function(){
+/* ---- StatusBar ---- */
+(function(){
+  var O = window.Obsidian || null;
+  var states = [
+    {cls: 'sb-saved', text: 'Tersimpan · 20:58'},
+    {cls: 'sb-saving', text: 'Menyimpan'},
+    {cls: 'sb-error', text: 'Sinkronisasi gagal'},
+    {cls: 'sb-offline', text: 'Luring · perubahan tersimpan di perangkat'}
+  ];
+  var idx = 0;
+  var bar = document.getElementById('sbFull--statusbar');
+  var sync = bar.querySelector('.sb-sync');
+  var syncText = bar.querySelector('.sb-sync-text');
+  var status = document.getElementById('sbStatus1--statusbar');
+
+  function setStatus(text){
+    var host = status.querySelector('.ml');
+    if (O && O.morph && host) O.morph(host, text, true);
+    else status.textContent = text;
+  }
+
+  document.getElementById('sbCycle--statusbar').addEventListener('click', function(){
+    idx = (idx + 1) % states.length;
+    var st = states[idx];
+    sync.classList.remove('sb-saved', 'sb-saving', 'sb-error', 'sb-offline');
+    sync.classList.add(st.cls);
+    syncText.textContent = st.text;
+    setStatus('Status: ' + st.text);
+  });
 })();
 })();
 </script>
@@ -4920,6 +7811,116 @@ document.getElementById('tags').innerHTML=['Dev','Desain','Riset','Konten','Docs
 </script>
 <script>
 (function(){
+/* ---- TagInput ---- */
+(function(){
+  var O = window.Obsidian || null;
+  var MAX = 8;
+  var TONES = ['tone-dev', 'tone-desain', 'tone-riset', 'tone-konten', 'tone-docs'];
+  var KNOWN = {dev: 'tone-dev', desain: 'tone-desain', riset: 'tone-riset', konten: 'tone-konten', docs: 'tone-docs'};
+
+  function icon(name){
+    return (O && O.icon) ? O.icon(name) : '';
+  }
+  function toneFor(word){
+    var key = word.toLowerCase();
+    if (KNOWN[key]) return KNOWN[key];
+    var sum = 0;
+    for (var i = 0; i < key.length; i++) sum += key.charCodeAt(i);
+    return TONES[sum % TONES.length];
+  }
+
+  function init(rootId, opts){
+    var root = document.getElementById(rootId);
+    var box = document.getElementById(rootId + 'Box');
+    var tagsEl = document.getElementById(rootId + 'Tags');
+    var type = document.getElementById(rootId + 'Type');
+    var hint = document.getElementById(rootId + 'Hint');
+    var count = document.getElementById(rootId + 'Count');
+    var status = document.getElementById(rootId + 'Status');
+    var tags = (opts.tags || []).slice();
+    var locked = root.classList.contains('is-disabled');
+    var hintBase = hint ? hint.textContent : '';
+    var hintTimer = null;
+
+    function sayHint(text){
+      if (!hint) return;
+      hint.textContent = text;
+      if (hintTimer) clearTimeout(hintTimer);
+      hintTimer = setTimeout(function(){ hint.textContent = tags.length >= MAX ? 'Maksimal 8 label.' : hintBase; }, 1600);
+    }
+    function render(newWord){
+      tagsEl.innerHTML = '';
+      tags.forEach(function(word){
+        var chip = document.createElement('span');
+        chip.className = 'tag ' + toneFor(word);
+        chip.setAttribute('role', 'listitem');
+        if (word === newWord) chip.classList.add('is-new');
+        chip.appendChild(document.createTextNode(word));
+        var x = document.createElement('button');
+        x.className = 'tag-x';
+        x.type = 'button';
+        x.setAttribute('aria-label', 'Hapus label ' + word);
+        x.innerHTML = icon('x');
+        x.querySelector('.ic, svg') && x.querySelector('.ic, svg').setAttribute('aria-hidden', 'true');
+        x.addEventListener('click', function(e){
+          e.stopPropagation();
+          remove(word);
+          type.focus();
+        });
+        chip.appendChild(x);
+        tagsEl.appendChild(chip);
+      });
+      if (count) count.textContent = tags.length ? tags.length + ' label' : 'Belum ada label';
+      if (status) status.innerHTML = tags.length ? 'Label: <b>' + tags.join(', ') + '</b>' : 'Belum ada label.';
+      type.disabled = locked || tags.length >= MAX;
+      if (hint && !hintTimer) hint.textContent = tags.length >= MAX ? 'Maksimal 8 label.' : hintBase;
+    }
+    function add(word){
+      word = (word || '').trim();
+      if (!word) return;
+      var dup = tags.some(function(t){ return t.toLowerCase() === word.toLowerCase(); });
+      if (dup){ sayHint(word + ' sudah ada.'); return; }
+      if (tags.length >= MAX){ sayHint('Maksimal 8 label.'); return; }
+      tags.push(word);
+      root.classList.remove('is-err');
+      var err = root.querySelector('.field-err');
+      if (err) err.remove();
+      type.value = '';
+      render(word);
+    }
+    function remove(word){
+      tags = tags.filter(function(t){ return t !== word; });
+      render(null);
+    }
+
+    box.addEventListener('click', function(e){
+      if (!e.target.closest('.tag-x')) type.focus();
+    });
+    type.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ','){
+        e.preventDefault();
+        add(type.value);
+      } else if (e.key === 'Backspace' && !type.value && tags.length){
+        e.preventDefault();
+        remove(tags[tags.length - 1]);
+        type.focus();
+      } else if (e.key === 'Escape'){
+        type.value = '';
+      }
+    });
+
+    render(null);
+  }
+
+  init('ti1', {tags: ['Desain', 'Riset', 'Docs']});
+  init('ti2', {tags: []});
+  init('ti3', {tags: []});
+  init('ti4', {tags: ['Desain', 'Riset']});
+})();
+})();
+</script>
+<script>
+(function(){
 /* ---- TimePicker ---- */
 (function(){
   var O = window.Obsidian || null;
@@ -5082,6 +8083,134 @@ document.getElementById('c--toast').onclick=function(){O.toast('Kartu ditambahka
 /* ---- TopBar ---- */
 (function(){ var O=window.Obsidian, I=O.icon;
 document.getElementById('add--topbar').innerHTML=I('plus')+'<span>Kartu baru</span>'; O.segmented(document.getElementById('seg--topbar'));
+})();
+})();
+</script>
+<script>
+(function(){
+/* ---- TreeView ---- */
+(function(){
+  var O = window.Obsidian || null;
+
+  function init(treeId, statusId){
+    var tree = document.getElementById(treeId);
+    var status = document.getElementById(statusId);
+    var typeTimer = null, typeBuf = '';
+
+    function rows(){
+      return Array.prototype.slice.call(tree.querySelectorAll('.tree-row'));
+    }
+    function itemOf(row){ return row.closest('.tree-item'); }
+    function kidsOf(item){ return item.querySelector(':scope > .tree-children'); }
+    function isLeaf(item){ return !kidsOf(item); }
+    function visibleRows(){
+      return rows().filter(function(r){ return !r.closest('.tree-children[hidden]'); });
+    }
+    function navRows(){
+      return visibleRows().filter(function(r){
+        var it = itemOf(r);
+        return !it.classList.contains('is-disabled') || !isLeaf(it);
+      });
+    }
+    function focusRow(row){
+      rows().forEach(function(r){ r.tabIndex = -1; });
+      row.tabIndex = 0;
+      row.focus();
+    }
+    function labelOf(row){
+      return row.querySelector('.tree-label').textContent;
+    }
+    function select(row, focus){
+      var item = itemOf(row);
+      if (item.classList.contains('is-disabled')) return;
+      rows().forEach(function(r){
+        var it = itemOf(r);
+        it.classList.remove('is-selected');
+        it.setAttribute('aria-selected', 'false');
+        r.tabIndex = -1;
+      });
+      item.classList.add('is-selected');
+      item.setAttribute('aria-selected', 'true');
+      row.tabIndex = 0;
+      if (focus) row.focus();
+      if (status){
+        var ml = status.querySelector('.ml');
+        if (O && O.morph && ml) O.morph(ml, 'Dipilih: ' + labelOf(row));
+        else status.querySelector('.ml-cur').textContent = 'Dipilih: ' + labelOf(row);
+      }
+    }
+    function setOpen(item, open){
+      var kids = kidsOf(item);
+      if (!kids) return;
+      item.classList.toggle('is-open', open);
+      item.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (O && O.toggleShown) O.toggleShown(kids, open);
+      else kids.hidden = !open;
+      if (!open){
+        var active = document.activeElement;
+        if (active && active.closest && active.closest('.tree-row') && kids.contains(active.closest('.tree-row'))){
+          focusRow(item.querySelector(':scope > .tree-row'));
+        }
+      }
+    }
+
+    tree.addEventListener('click', function(e){
+      var tog = e.target.closest('.tree-toggle');
+      if (tog){
+        var it = tog.closest('.tree-item');
+        setOpen(it, !it.classList.contains('is-open'));
+        return;
+      }
+      var row = e.target.closest('.tree-row');
+      if (row) select(row, false);
+    });
+    tree.addEventListener('keydown', function(e){
+      var row = e.target.closest('.tree-row');
+      if (!row) return;
+      var nav = navRows();
+      var idx = nav.indexOf(row);
+      if (idx < 0) return;
+      var item = itemOf(row);
+      var handled = true;
+      if (e.key === 'ArrowDown'){ var n = nav[idx + 1]; if (n) focusRow(n); }
+      else if (e.key === 'ArrowUp'){ var p = nav[idx - 1]; if (p) focusRow(p); }
+      else if (e.key === 'ArrowRight'){
+        if (!isLeaf(item) && !item.classList.contains('is-open')) setOpen(item, true);
+        else if (!isLeaf(item)){
+          var first = nav.filter(function(r){ return item.contains(r) && r !== row; })[0];
+          if (first) focusRow(first);
+        }
+      }
+      else if (e.key === 'ArrowLeft'){
+        if (!isLeaf(item) && item.classList.contains('is-open')) setOpen(item, false);
+        else {
+          var parent = item.parentElement.closest('.tree-item');
+          if (parent) focusRow(parent.querySelector(':scope > .tree-row'));
+        }
+      }
+      else if (e.key === 'Home'){ focusRow(nav[0]); }
+      else if (e.key === 'End'){ focusRow(nav[nav.length - 1]); }
+      else if (e.key === 'Enter' || e.key === ' '){ select(row, true); }
+      else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey){
+        typeBuf += e.key.toLowerCase();
+        clearTimeout(typeTimer);
+        typeTimer = setTimeout(function(){ typeBuf = ''; }, 800);
+        var after = nav.slice(idx + 1).concat(nav.slice(0, idx + 1));
+        var hit = null;
+        after.some(function(r){
+          if (labelOf(r).toLowerCase().indexOf(typeBuf) === 0){ hit = r; return true; }
+          return false;
+        });
+        if (hit) focusRow(hit);
+      }
+      else handled = false;
+      if (handled) e.preventDefault();
+    });
+  }
+
+  init('tv1', 'tv1Status');
+  init('tv2', 'tv2Status');
+  init('tv3', 'tv3Status');
 })();
 })();
 </script>

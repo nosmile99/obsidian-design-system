@@ -6,6 +6,40 @@ tokens.json, tokens.css, components/, assets/) is Ryuki's Claude
 artifact export, imported 2026-11-02; entries below record what
 changed after import, not the import's own contents.
 
+## Docs catch-up - 2026-12-22 (no version bump)
+
+Integration pass, not a new component: the head stays [1.49.0].
+The public docs site (`index.html`, mirrored byte for byte in
+`kitchen-sink.html`) still showed v1.27.0 and had no demo for 17
+components. It now shows v1.49.0 and demos every component:
+DateRangePicker, ColorPicker, TreeView, MemberPicker, TagInput,
+Dropzone, EditableText, and NotificationList (v1.26.0-v1.33.0),
+Reaction, Divider, Sidebar, PageHead, StatusBar, Banner,
+ConfirmDialog, PropertyList, and CodeBlock (v1.34.0-v1.42.0).
+Sidebar had no demo section before, only the docs navigation
+word; Sparkline from today's iteration already had one.
+
+- Each demo folds the component's own `preview.html` markup and
+  script into a demo-first section, alphabetical with the rest,
+  with preview-only scaffolding CSS scoped under its `#ks-`
+  section id. Component styles come from the bundle, so bundle
+  fixes are not reverted. Demos only, no Reference blocks.
+- Sidebar entries sit in their groups with corrected counts
+  (Fondasi 9, Formulir 16, Navigasi 11, Papan & Data 11,
+  Tampilan & Gerak 9, Umpan Balik 12; 68 components plus
+  Introduction). The right rail's Umpan Balik anchor moved from
+  Drawer to Banner, the group's new first entry, matching how
+  the scrollspy derives rail targets.
+- One fold fix: Sidebar and StatusBar previews both used the
+  `sbFull`/`sbStatus*` ids, so StatusBar's ids carry a
+  `--statusbar` suffix in the docs. No preview file changed.
+- Verified in headless Chromium over the local page: 69
+  sections, all 17 new demos render with content, sidebar
+  search finds each new component, zero JavaScript exceptions,
+  no horizontal overflow at 390px mobile width. The only
+  resource errors were the pre-existing favicon 404 and the
+  Google Fonts import failing through the local proxy.
+
 ## [1.49.0] - 2026-12-22
 
 Forty-ninth daily iteration after adoption. Added one
