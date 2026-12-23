@@ -6,6 +6,92 @@ tokens.json, tokens.css, components/, assets/) is Ryuki's Claude
 artifact export, imported 2026-11-02; entries below record what
 changed after import, not the import's own contents.
 
+## [1.50.0] - 2026-12-23
+
+Fiftieth daily iteration after adoption. Added one
+component: Priority (`components/Priority/`, README.md +
+preview.html), folded into the bundle and the docs site in
+the same run.
+
+- How much a card matters, as four rising bars and a word
+  (`.prio` read-only, `.prio-pick` picker; levels 0 Belum
+  diatur, 1 Rendah, 2 Sedang, 3 Tinggi, 4 Mendesak, the
+  whole scale, no level 5 and no custom names). The lit-bar
+  count is the level, four 3px bars at heights 5, 8, 11,
+  14px on a shared floor, unlit bars in `line-chip` so the
+  ceiling stays visible; the tone is heat, not a hue per
+  level, Rendah `faint`, Sedang `muted`, Tinggi `accent`,
+  Mendesak `status-blocked`, gold earned at Tinggi and red
+  spent only where it means act now. `.prio-word` (12px/600
+  in the tone) rides whenever there is room; bars alone are
+  allowed only in a card meta row, with `role="img"`, an
+  aria-label, and a title carrying the words, and Mendesak
+  is never bars alone in any row, the one level that must
+  interrupt also says its name. Belum diatur shows four
+  unlit bars and the words in `faint` at 400, the missing
+  value voice, never a gap that reads as Rendah. The picker
+  is five `.prio-opt` pills (`fill`, `line-strong`,
+  `radius-full`), Belum diatur first so clearing is a
+  choice, not a hidden gesture; the selected option is the
+  quiet-control selection, amber outline on `amber-fill`
+  with a `gold-pale` word, never the gold gradient, which
+  would swallow the tone bars the option exists to show.
+  `Obsidian.priority(root, cfg)` renders either form from
+  `cfg.level` or `data-level` and returns `{ level, name,
+  set }`; an invalid level falls back to 0 and `set()`
+  refuses one and keeps the old. The picker is a real
+  radiogroup, one tab stop, arrows move and select, Home
+  and End jump to the ends; a user change pops the highest
+  lit bar once, morphs the status ("Prioritas diubah ke
+  Tinggi", "Prioritas dihapus"), and reports `onChange`,
+  while `set()` updates without the status morph. A
+  disabled picker dims to 45%, takes no focus, and refuses
+  clicks and keys, while `set()` still works: disabled
+  binds the user, not the data.
+- Rationale: StatusPill owns the column, Tag owns the
+  label, and the due date owns the deadline, but nothing
+  owned urgency, so every board built on this system would
+  encode it as a red label on one card, exclamation marks
+  in a title on the next, and nothing on the rest. Priority
+  names the pattern with the system's own materials, the
+  tone system, the quiet-control selection, the missing
+  value voice, and one new rule, Mendesak always says its
+  name; it changes no other component's contract.
+- Bundle integration done in the same run, not pending:
+  the `.prio` rules folded into `components/bundle.css`
+  before the tones section, `Obsidian.priority` added to
+  `components/bundle.js` and typed in `index.d.ts`, and a
+  live demo section added to the docs site
+  (`kitchen-sink.html`, copied byte-identical to
+  `index.html`; sidebar entry under Papan & Data, group
+  count 11 to 12, version shown v1.50.0, search finds it).
+  No token changes, no system-wide rule changed, so
+  README.md is untouched.
+- Verified in a real browser: a smoke page (tokens.css +
+  bundle.css + bundle.js, driven by a Playwright script)
+  passes 43/43 checks across the smoke page, the preview
+  with its demo buttons, and the docs site. Rendah renders
+  one lit bar with title and aria-label and no word;
+  Mendesak forces its word, lights four bars in
+  `status-blocked`, and drops the title; Tinggi's bars are
+  `accent`; an invalid `data-level` falls back to Belum
+  diatur and `set()` refuses 5 and 2.5 while keeping the
+  old level; the picker builds five radios with Belum
+  diatur first and empty, the checked option alone
+  tabbable; click selects Mendesak with the status morphed
+  and `onChange` fired; ArrowRight wraps from Mendesak to
+  none with "Prioritas dihapus", End and Home jump with
+  focus following; `set()` leaves the status alone; the
+  disabled picker carries `aria-disabled`, no tab stops,
+  refuses clicks, and still accepts `set()`; the preview's
+  five rows read Rendah to Belum diatur, its meta row is
+  bars alone, and both demo buttons land; the docs
+  section, sidebar link, group count, version, search,
+  picker, and status all check out with no page errors
+  and no horizontal overflow at 390px. (The Google Fonts
+  import cannot load in the sandbox; the failed font fetch
+  is environmental and excluded from the error check.)
+
 ## Docs catch-up - 2026-12-22 (no version bump)
 
 Integration pass, not a new component: the head stays [1.49.0].

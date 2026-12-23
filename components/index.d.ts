@@ -151,6 +151,14 @@ export interface SparklineHandle {
   delta(): { dir: 'up' | 'down' | 'flat'; text: string; spoken: string } | null;
   scrub(index: number): boolean;
 }
+/** Priority wiring: level 0-4 from cfg or data-level; .prio renders bars plus word, .prio-pick is a five-option radiogroup. */
+export interface PriorityConfig {
+  level?: number; word?: boolean; label?: string; disabled?: boolean;
+  status?: HTMLElement; onChange?(level: number, name: string): void;
+}
+export interface PriorityHandle {
+  level(): number; name(): string; set(level: number): boolean;
+}
 export interface ObsidianRuntime {
   motion(): MotionPreset;
   appear(el: Element, o?: AppearOptions): Promise<void>;
@@ -237,6 +245,8 @@ export interface ObsidianRuntime {
   codeblock(root: HTMLElement, cfg?: CodeBlockConfig): CodeBlockHandle;
   /** Sparkline wiring on a `.spark` figure; hover and arrows scrub one point. */
   sparkline(root: HTMLElement, cfg?: SparklineConfig): SparklineHandle;
+  /** Priority wiring on a `.prio` span or `.prio-pick` radiogroup; Mendesak always shows its word. */
+  priority(root: HTMLElement, cfg?: PriorityConfig): PriorityHandle;
   /** Place a `.menu` under (or above) an anchor and animate it in. */
   popover(menu: HTMLElement, anchor: Element, o?: { gap?: number; minWidth?: number; layer?: HTMLElement }): HTMLElement;
   /** `<svg class="ic"><use href="#i-NAME"/></svg>` markup. */

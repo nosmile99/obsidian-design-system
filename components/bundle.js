@@ -3496,6 +3496,145 @@
     };
   }
 
+  /* priority: urgency as four rising bars and a word. Levels 0 to 4
+     (Belum diatur, Rendah, Sedang, Tinggi, Mendesak); the lit-bar
+     count is the level and the tone is heat, faint to muted to
+     accent to status-blocked. On .prio the hook draws the bars and
+     keeps role="img" plus the aria-label in sync, adding the word
+     when cfg.word is set and always at Mendesak. On .prio-pick it
+     builds or wires five radio options, Belum diatur first, one
+     tab stop, arrows move and select; a user change pops the
+     highest lit bar, morphs the status, and reports onChange,
+     while set() updates without the status morph. A disabled
+     picker refuses the user, never set(). */
+  function priority(root, cfg) {
+    cfg = cfg || {};
+    var NAMES = ['Belum diatur', 'Rendah', 'Sedang', 'Tinggi', 'Mendesak'];
+    var status = statusEl(root, cfg);
+    var isPick = root.classList.contains('prio-pick');
+    var disabled = !!cfg.disabled || root.classList.contains('is-disabled') ||
+      root.getAttribute('aria-disabled') === 'true';
+    function valid(n) {
+      return typeof n === 'number' && isFinite(n) && Math.floor(n) === n && n >= 0 && n <= 4;
+    }
+    var fromAttr = parseInt(root.getAttribute('data-level'), 10);
+    var level = valid(cfg.level) ? cfg.level : (valid(fromAttr) ? fromAttr : 0);
+    function bars(n) {
+      var s = '<span class="prio-bars" aria-hidden="true">';
+      for (var i = 1; i <= 4; i++) {
+        s += '<span class="prio-bar' + (i <= n ? ' is-on' : '') + '"></span>';
+      }
+      return s + '</span>';
+    }
+    function word(n) { return '<span class="prio-word">' + NAMES[n] + '</span>'; }
+    function levelClass(el, n) {
+      for (var i = 0; i <= 4; i++) el.classList.remove('prio-' + i);
+      el.classList.add('prio-' + n);
+    }
+    var opts = [];
+    function renderRead() {
+      var showWord = !!cfg.word || level === 4;
+      root.innerHTML = bars(level) + (showWord ? word(level) : '');
+      levelClass(root, level);
+      root.setAttribute('role', 'img');
+      root.setAttribute('aria-label', 'Prioritas: ' + NAMES[level]);
+      if (showWord) root.removeAttribute('title');
+      else root.setAttribute('title', 'Prioritas: ' + NAMES[level]);
+    }
+    function renderPick() {
+      opts.forEach(function (opt, i) {
+        var on = i === level;
+        opt.classList.toggle('is-selected', on);
+        opt.setAttribute('aria-checked', String(on));
+        opt.tabIndex = disabled ? -1 : (on ? 0 : -1);
+      });
+      root.setAttribute('data-level', String(level));
+    }
+    function apply(n, fromUser) {
+      level = n;
+      if (isPick) {
+        renderPick();
+        if (fromUser && n > 0) {
+          var lit = opts[n].querySelectorAll('.prio-bar.is-on');
+          if (lit.length) pop(lit[lit.length - 1], 0, 1.34);
+        }
+      } else {
+        renderRead();
+      }
+      if (fromUser) {
+        statusSay(status, n === 0 ? 'Status: Prioritas dihapus'
+          : 'Status: Prioritas diubah ke ' + NAMES[n]);
+      }
+      if (cfg.onChange) cfg.onChange(level, NAMES[level]);
+    }
+    if (isPick) {
+      root.setAttribute('role', 'radiogroup');
+      if (!root.getAttribute('aria-label')) {
+        root.setAttribute('aria-label', cfg.label || 'Prioritas');
+      }
+      var existing = root.querySelectorAll('.prio-opt');
+      if (existing.length) {
+        opts = Array.prototype.slice.call(existing);
+      } else {
+        for (var n = 0; n <= 4; n++) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'prio-opt';
+          b.setAttribute('data-level', String(n));
+          root.appendChild(b);
+          opts.push(b);
+        }
+      }
+      opts.forEach(function (opt, i) {
+        var n = parseInt(opt.getAttribute('data-level'), 10);
+        if (!valid(n)) n = i;
+        opt.setAttribute('data-level', String(n));
+        opt.setAttribute('role', 'radio');
+        levelClass(opt, n);
+        if (!opt.querySelector('.prio-bars')) opt.innerHTML = bars(n) + word(n);
+        opt.addEventListener('click', function () {
+          if (disabled || n === level) return;
+          apply(n, true);
+        });
+      });
+      /* opts are indexed by level from here on */
+      opts.sort(function (a, b) {
+        return parseInt(a.getAttribute('data-level'), 10) -
+          parseInt(b.getAttribute('data-level'), 10);
+      });
+      if (disabled) {
+        root.classList.add('is-disabled');
+        root.setAttribute('aria-disabled', 'true');
+      }
+      root.addEventListener('keydown', function (e) {
+        if (disabled) return;
+        var idx = opts.indexOf(document.activeElement);
+        if (idx === -1) return;
+        var next = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (idx + 1) % 5;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (idx + 4) % 5;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = 4;
+        if (next === null) return;
+        e.preventDefault();
+        opts[next].focus();
+        if (next !== level) apply(next, true);
+      });
+      renderPick();
+    } else {
+      renderRead();
+    }
+    return {
+      level: function () { return level; },
+      name: function () { return NAMES[level]; },
+      set: function (n) {
+        if (!valid(n)) return false;
+        apply(n, false);
+        return true;
+      }
+    };
+  }
+
   window.Obsidian = Object.assign(window.Obsidian || {}, {
     motion: motion, appear: appear, vanish: vanish, toggleShown: toggleShown, pop: pop, morph: morph,
     snap: snap, play: play, Roller: Roller, grow: grow, toast: toast, segmented: segmented, popover: popover,
@@ -3509,6 +3648,6 @@
     taginput: taginput, dropzone: dropzone, editabletext: editabletext, notificationlist: notificationlist,
     reaction: reaction, sidebar: sidebar, pagehead: pagehead, statusbar: statusbar,
     banner: banner, confirmdialog: confirmdialog, propertylist: propertylist, codeblock: codeblock,
-    sparkline: sparkline
+    sparkline: sparkline, priority: priority
   });
 })();

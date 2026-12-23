@@ -1,0 +1,118 @@
+<!-- @dsCard group="Papan & Data" height=1100 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Priority</title>
+<style>
+  .pr-pad{padding:20px}
+  .pr-pad + .pr-pad{margin-top:16px}
+  .pr-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .pr-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  .pr-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:12px 0 0}
+  .pr-rows{display:grid;gap:10px;margin-top:16px;max-width:420px}
+  .pr-row{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--fill,#ffffff0a);
+    border:1px solid var(--line,#ffffff14);border-radius:var(--radius-12,12px)}
+  .pr-row-title{font:600 14px/1.35 var(--font-body);color:var(--text,#f4f4f6)}
+  .pr-row .prio{margin-left:auto}
+  .pr-meta{display:flex;align-items:center;gap:8px;margin-top:16px;
+    font:400 11.5px/1.45 var(--font-body);color:var(--faint,#8d909e)}
+  .pr-pick-wrap{margin-top:16px}
+  .pr-demo{display:flex;gap:8px;align-items:center;margin:16px 0 0;flex-wrap:wrap}
+  .prio{display:inline-flex;align-items:center;gap:6px;--tone:var(--faint,#8d909e)}
+  .prio-1{--tone:var(--faint,#8d909e)}
+  .prio-2{--tone:var(--muted,#9a9dab)}
+  .prio-3{--tone:var(--accent,#e5c158)}
+  .prio-4{--tone:var(--status-blocked,#ff8282)}
+  .prio-bars{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
+  .prio-bar{width:3px;border-radius:1px;background:var(--line-chip,#ffffff1f);
+    transition:background var(--t,161ms) var(--v-ease,ease)}
+  .prio-bar:nth-child(1){height:5px}
+  .prio-bar:nth-child(2){height:8px}
+  .prio-bar:nth-child(3){height:11px}
+  .prio-bar:nth-child(4){height:14px}
+  .prio-bar.is-on{background:var(--tone)}
+  .prio-word{font:600 12px/1.45 var(--font-body);color:var(--tone)}
+  .prio-0 .prio-word{font-weight:400}
+  .prio-pick{display:inline-flex;gap:6px;flex-wrap:wrap}
+  .prio-opt{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;
+    border:1px solid var(--line-strong,#ffffff1a);border-radius:var(--radius-full,999px);
+    background:var(--fill,#ffffff0a);color:var(--text-dim,#c7c9d3);
+    font:600 12px/1.45 var(--font-body);cursor:pointer;
+    transition:background var(--t,161ms) var(--v-ease,ease),color var(--t,161ms) var(--v-ease,ease),
+      border-color var(--t,161ms) var(--v-ease,ease)}
+  .prio-opt:hover{background:var(--fill-hover,#ffffff1a);color:var(--text,#f4f4f6)}
+  .prio-opt.is-selected{border-color:var(--amber-line,#fbbf244d);
+    background:var(--amber-fill,#fbbf2426);color:var(--gold-pale,#fde68a)}
+  .prio-opt .prio-word{color:inherit}
+  .prio-opt:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .prio-pick.is-disabled{opacity:.45}
+  .prio-pick.is-disabled .prio-opt{cursor:not-allowed}
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface pr-pad">
+  <span class="pr-cap">Di baris kartu · kata ikut, Mendesak tidak pernah sendirian</span>
+  <div class="pr-rows">
+    <div class="pr-row"><span class="pr-row-title">Perbarui ikon kosong</span><span class="prio" data-level="1"></span></div>
+    <div class="pr-row"><span class="pr-row-title">Rapikan filter papan</span><span class="prio" data-level="2"></span></div>
+    <div class="pr-row"><span class="pr-row-title">Migrasi database ke PostgreSQL 17</span><span class="prio" data-level="3"></span></div>
+    <div class="pr-row"><span class="pr-row-title">Gateway QRIS menolak pembayaran</span><span class="prio" data-level="4"></span></div>
+    <div class="pr-row"><span class="pr-row-title">Kartu dari impor lama</span><span class="prio" data-level="0"></span></div>
+  </div>
+  <div class="pr-meta"><span>12 Nov</span><span>·</span><span>1/4</span><span>·</span><span class="prio" id="prMetaOnly" data-level="2"></span><span>meta kartu boleh bar saja</span></div>
+  <p class="pr-note">Jumlah bar yang menyala adalah levelnya, warna hanya panasnya: abu, emas di Tinggi, merah hanya di Mendesak. Di meta kartu bar boleh sendirian, tapi Mendesak selalu menyebut namanya.</p>
+</div>
+<div class="v-obsidian-surface pr-pad">
+  <span class="pr-cap">Picker · di modal dan daftar properti</span>
+  <div class="pr-pick-wrap"><span class="prio-pick" id="prPick" data-level="2"></span></div>
+  <div class="pr-demo">
+    <button type="button" class="btn-2 btn-sm" id="prEscalate">Naikkan ke Mendesak</button>
+  </div>
+  <p class="pr-status" role="status"><span class="ml" id="prPickStatus"><span class="ml-cur">Status: Prioritas Sedang</span></span></p>
+  <p class="pr-note">Satu tab stop, tombol panah berpindah sekaligus memilih. Pilihan terpilih bergaris amber, bukan emas penuh, supaya bar nadanya tetap terbaca. Belum diatur adalah pilihan pertama, bukan gestur tersembunyi.</p>
+</div>
+<div class="v-obsidian-surface pr-pad">
+  <span class="pr-cap">Nonaktif · data tetap bisa bergerak</span>
+  <div class="pr-pick-wrap"><span class="prio-pick is-disabled" id="prPickOff" data-level="3"></span></div>
+  <div class="pr-demo">
+    <button type="button" class="btn-2 btn-sm" id="prSetOff">Turunkan dari sistem</button>
+  </div>
+  <p class="pr-status" role="status"><span class="ml" id="prOffStatus"><span class="ml-cur">Status: Picker nonaktif, prioritas Tinggi</span></span></p>
+  <p class="pr-note">Picker nonaktif menolak klik dan tombol, tapi set dari kode tetap jalan. Nonaktif mengikat pengguna, bukan datanya.</p>
+</div>
+</div>
+
+<script>
+(function(){
+  var O = window.Obsidian || null;
+  if (!O || !O.priority) return;
+
+  Array.prototype.forEach.call(document.querySelectorAll('.pr-row .prio'), function(el){
+    O.priority(el, { word: true });
+  });
+  O.priority(document.getElementById('prMetaOnly'));
+
+  var pick = O.priority(document.getElementById('prPick'), {
+    status: document.getElementById('prPickStatus')
+  });
+  document.getElementById('prEscalate').addEventListener('click', function(){
+    pick.set(4);
+    var host = document.querySelector('#prPickStatus .ml');
+    if (O.morph && host) O.morph(host, 'Status: Prioritas diubah ke Mendesak', true);
+  });
+
+  var off = O.priority(document.getElementById('prPickOff'), {
+    status: document.getElementById('prOffStatus')
+  });
+  var lowered = false;
+  document.getElementById('prSetOff').addEventListener('click', function(){
+    lowered = !lowered;
+    off.set(lowered ? 1 : 3);
+    this.textContent = lowered ? 'Naikkan dari sistem' : 'Turunkan dari sistem';
+    var host = document.querySelector('#prOffStatus .ml');
+    if (O.morph && host) O.morph(host, 'Status: Picker nonaktif, prioritas ' + off.name(), true);
+  });
+})();
+</script>
+</body>
+</html>

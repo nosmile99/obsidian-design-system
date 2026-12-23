@@ -1220,6 +1220,15 @@
 #ks-tooltip .tp-pad{padding:20px}
 #ks-tooltip .tp-cap{color:var(--muted);margin-top:12px}
 #ks-tooltip .tp-pad + .tp-pad{margin-top:16px}
+#ks-priority .pr-pad{padding:20px}
+#ks-priority .pr-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+#ks-priority .pr-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+#ks-priority .pr-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:12px 0 0}
+#ks-priority .pr-rows{display:grid;gap:10px;margin-top:16px;max-width:420px}
+#ks-priority .pr-row{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--fill,#ffffff0a);border:1px solid var(--line,#ffffff14);border-radius:var(--radius-12,12px)}
+#ks-priority .pr-row-title{font:600 14px/1.35 var(--font-body);color:var(--text,#f4f4f6)}
+#ks-priority .pr-row .prio{margin-left:auto}
+#ks-priority .pr-pick-wrap{margin-top:16px}
 #ks-sparkline .spk-pad{padding:20px}
 #ks-sparkline .spk-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
 #ks-sparkline .spk-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
@@ -1306,7 +1315,7 @@
       </div>
     </div>
     <div class="docs-group" data-group="Papan &amp; Data">
-      <button class="docs-group-head" type="button" aria-expanded="true"><svg class="ic docs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="docs-group-name">Papan &amp; Data</span><span class="badge ks-count" data-total="11">11</span></button>
+      <button class="docs-group-head" type="button" aria-expanded="true"><svg class="ic docs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="docs-group-name">Papan &amp; Data</span><span class="badge ks-count" data-total="12">12</span></button>
       <div class="docs-group-links">
         <a class="drawer-row docs-link" href="#ks-boardcolumn" data-nav>BoardColumn</a>
         <a class="drawer-row docs-link" href="#ks-calendar" data-nav>Calendar</a>
@@ -1314,6 +1323,7 @@
         <a class="drawer-row docs-link" href="#ks-codeblock" data-nav>CodeBlock</a>
         <a class="drawer-row docs-link" href="#ks-kanbancard" data-nav>KanbanCard</a>
         <a class="drawer-row docs-link" href="#ks-metric" data-nav>Metric</a>
+        <a class="drawer-row docs-link" href="#ks-priority" data-nav>Priority</a>
         <a class="drawer-row docs-link" href="#ks-propertylist" data-nav>PropertyList</a>
         <a class="drawer-row docs-link" href="#ks-sparkline" data-nav>Sparkline</a>
         <a class="drawer-row docs-link" href="#ks-statuspill" data-nav>StatusPill</a>
@@ -1354,7 +1364,7 @@
     </div>
     <p class="docs-no-results" id="docsNoResults" hidden>Nothing matches that search.</p>
   </nav>
-  <div class="docs-side-foot">Obsidian v1.49.0 &middot; Dark, gold-lit, built from tokens.</div>
+  <div class="docs-side-foot">Obsidian v1.50.0 &middot; Dark, gold-lit, built from tokens.</div>
 </aside>
 <button class="v-obsidian-btn docs-reopen" type="button" id="docsReopen">Components</button>
 <nav class="docs-rail" aria-label="On this page">
@@ -1369,7 +1379,7 @@
 </nav>
 <main class="ks-main">
 <section class="ks-section ks-intro" id="ks-introduction" data-component="Introduction">
-  <p class="ks-eyebrow">Obsidian &middot; v1.49.0</p>
+  <p class="ks-eyebrow">Obsidian &middot; v1.50.0</p>
   <h1 class="page-title">Obsidian</h1>
   <p class="ks-lead">Obsidian is a dark, gold-lit workspace UI, a kanban board for a product team, built from two presets: <strong>Dark Luxe</strong>, the look, polished obsidian slabs with gold light, and <strong>Honey Bubble</strong>, the motion, slow, viscous, slightly overshooting, everything sharpening out of blur.</p>
   <h3>Principles</h3>
@@ -3214,6 +3224,31 @@
     <ul class="page-list"></ul>
   </nav>
   <p class="type-body pg-cap">Tiga halaman, halaman 1 aktif. Tombol sebelumnya dinonaktifkan; semua nomor muat, jadi tidak ada titik-titik.</p>
+</div>
+</div>
+  </div>
+</section>
+
+<section class="ks-section" id="ks-priority" data-component="Priority">
+  <h2 class="ks-heading"><a class="ks-anchor" href="#ks-priority">#</a> Priority</h2>
+  <div class="ks-demo">
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface pr-pad">
+  <span class="pr-cap">Empat level plus belum diatur</span>
+  <div class="pr-rows">
+    <div class="pr-row"><span class="pr-row-title">Perbarui ikon kosong</span><span class="prio" data-level="1"></span></div>
+    <div class="pr-row"><span class="pr-row-title">Rapikan filter papan</span><span class="prio" data-level="2"></span></div>
+    <div class="pr-row"><span class="pr-row-title">Migrasi database ke PostgreSQL 17</span><span class="prio" data-level="3"></span></div>
+    <div class="pr-row"><span class="pr-row-title">Gateway QRIS menolak pembayaran</span><span class="prio" data-level="4"></span></div>
+    <div class="pr-row"><span class="pr-row-title">Kartu dari impor lama</span><span class="prio" data-level="0"></span></div>
+  </div>
+  <p class="pr-note">Jumlah bar yang menyala adalah levelnya. Emas baru muncul di Tinggi, merah hanya di Mendesak, dan Mendesak tidak pernah tampil sebagai bar saja.</p>
+</div>
+<div class="v-obsidian-surface pr-pad">
+  <span class="pr-cap">Picker · satu tab stop, panah memilih</span>
+  <div class="pr-pick-wrap"><span class="prio-pick" id="ksPrio" data-level="2"></span></div>
+  <p class="pr-status" role="status"><span class="ml" id="ksPrioStatus"><span class="ml-cur">Status: Prioritas Sedang</span></span></p>
+  <p class="pr-note">Pilihan terpilih bergaris amber, bukan emas penuh, supaya bar nadanya tetap terbaca. Belum diatur adalah pilihan pertama.</p>
 </div>
 </div>
   </div>
@@ -8269,6 +8304,11 @@ document.getElementById('add--topbar').innerHTML=I('plus')+'<span>Kartu baru</sp
     if (up) O.sparkline(up, { label: 'Kartu selesai', unit: 'kartu' });
     var down = document.getElementById('ksSparkDown');
     if (down) O.sparkline(down, { label: 'Kartu blocked', unit: 'kartu', goodWhen: 'down' });
+  });
+  safe('priority', function () {
+    each('#ks-priority .pr-row .prio', function (el) { O.priority(el, { word: true }); });
+    var pick = document.getElementById('ksPrio');
+    if (pick) O.priority(pick, { status: document.getElementById('ksPrioStatus') });
   });
   safe('breadcrumb', function () { each('#ks-breadcrumb .crumbs', function (el) { O.breadcrumb(el); }); });
   safe('kbd', function () { O.kbd(); });

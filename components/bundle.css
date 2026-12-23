@@ -1658,6 +1658,37 @@ a.attach-name:hover{text-decoration:underline}
 .spark-read{margin-left:auto;font:400 11.5px/1.45 var(--font-mono);color:var(--muted,#9a9dab)}
 .spark:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px;border-radius:var(--radius-8,8px)}
 
+/* ---- v1.50.0 Priority ---- */
+.prio{display:inline-flex;align-items:center;gap:6px;--tone:var(--faint,#8d909e)}
+.prio-1{--tone:var(--faint,#8d909e)}
+.prio-2{--tone:var(--muted,#9a9dab)}
+.prio-3{--tone:var(--accent,#e5c158)}
+.prio-4{--tone:var(--status-blocked,#ff8282)}
+.prio-bars{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
+.prio-bar{width:3px;border-radius:1px;background:var(--line-chip,#ffffff1f);
+  transition:background var(--t) var(--v-ease)}
+.prio-bar:nth-child(1){height:5px}
+.prio-bar:nth-child(2){height:8px}
+.prio-bar:nth-child(3){height:11px}
+.prio-bar:nth-child(4){height:14px}
+.prio-bar.is-on{background:var(--tone)}
+.prio-word{font:600 12px/1.45 var(--font-body);color:var(--tone)}
+.prio-0 .prio-word{font-weight:400}
+.prio-pick{display:inline-flex;gap:6px;flex-wrap:wrap}
+.prio-opt{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;
+  border:1px solid var(--line-strong,#ffffff1a);border-radius:var(--radius-full,999px);
+  background:var(--fill,#ffffff0a);color:var(--text-dim,#c7c9d3);
+  font:600 12px/1.45 var(--font-body);cursor:pointer;
+  transition:background var(--t) var(--v-ease),color var(--t) var(--v-ease),
+    border-color var(--t) var(--v-ease)}
+.prio-opt:hover{background:var(--fill-hover,#ffffff1a);color:var(--text,#f4f4f6)}
+.prio-opt.is-selected{border-color:var(--amber-line,#fbbf244d);
+  background:var(--amber-fill,#fbbf2426);color:var(--gold-pale,#fde68a)}
+.prio-opt .prio-word{color:inherit}
+.prio-opt:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+.prio-pick.is-disabled{opacity:.45}
+.prio-pick.is-disabled .prio-opt{cursor:not-allowed}
+
 /* tones: set --tone on any .tag, .pill, .status-btn, .dot (kept last so they win over the defaults) */
 .tone-backlog{--tone:var(--status-backlog)} .tone-doing{--tone:var(--status-doing)}
 .tone-blocked{--tone:var(--status-blocked)} .tone-done{--tone:var(--status-done)}
