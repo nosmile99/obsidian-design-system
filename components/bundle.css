@@ -1689,6 +1689,19 @@ a.attach-name:hover{text-decoration:underline}
 .prio-pick.is-disabled{opacity:.45}
 .prio-pick.is-disabled .prio-opt{cursor:not-allowed}
 
+/* ---- v1.51.0 Deadline ---- */
+.due{display:inline-flex;align-items:center;gap:5px;--tone:var(--muted,#9a9dab);color:var(--tone);
+  font:600 12px/1.45 var(--font-body);transition:color var(--t) var(--v-ease)}
+.due .ic{width:13px;height:13px}
+.due-none{--tone:var(--faint,#8d909e);font-weight:400}
+.due-overdue{--tone:var(--status-blocked,#ff8282)}
+.due-today{--tone:var(--accent,#e5c158)}
+.due-tomorrow{--tone:var(--text-soft,#d5d7df)}
+.due-later{font-weight:400}
+.due-done{--tone:var(--faint,#8d909e);font-weight:400}
+.due-pill{padding:3px 9px;border:1px solid color-mix(in srgb,var(--tone) 32%,transparent);
+  background:color-mix(in srgb,var(--tone) 12%,transparent);border-radius:var(--radius-full,999px)}
+
 /* tones: set --tone on any .tag, .pill, .status-btn, .dot (kept last so they win over the defaults) */
 .tone-backlog{--tone:var(--status-backlog)} .tone-doing{--tone:var(--status-doing)}
 .tone-blocked{--tone:var(--status-blocked)} .tone-done{--tone:var(--status-done)}

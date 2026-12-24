@@ -3635,6 +3635,111 @@
     };
   }
 
+  /* deadline: when a card is due, said as the distance from today.
+     Seven states computed from the date, never set by hand: none,
+     overdue, today, tomorrow, soon (2 to 6 days), later (7 or
+     more, the date itself), and done, which mutes even an overdue
+     date behind the check icon. The tone is heat: muted, then
+     text-soft tomorrow, accent on the day, status-blocked only
+     once it has passed. set() refuses a date that is not a real
+     calendar day and keeps the old one; null clears on purpose. */
+  function deadline(root, cfg) {
+    cfg = cfg || {};
+    var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    var MONTH = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli',
+      'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    var STATES = ['none', 'overdue', 'today', 'tomorrow', 'soon', 'later', 'done'];
+    function parse(v) {
+      if (v === null || v === undefined || v === '') return null;
+      var y, m, d;
+      if (v instanceof Date) {
+        if (isNaN(v.getTime())) return undefined;
+        y = v.getFullYear(); m = v.getMonth(); d = v.getDate();
+      } else if (typeof v === 'string') {
+        var hit = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+        if (!hit) return undefined;
+        y = +hit[1]; m = +hit[2] - 1; d = +hit[3];
+        var probe = new Date(Date.UTC(y, m, d));
+        if (probe.getUTCFullYear() !== y || probe.getUTCMonth() !== m ||
+            probe.getUTCDate() !== d) return undefined;
+      } else {
+        return undefined;
+      }
+      return { y: y, m: m, d: d, utc: Date.UTC(y, m, d) };
+    }
+    function isoOf(p) {
+      function pad(n) { return (n < 10 ? '0' : '') + n; }
+      return p.y + '-' + pad(p.m + 1) + '-' + pad(p.d);
+    }
+    var today = parse(cfg.today);
+    if (!today) today = parse(new Date());
+    var parsed = parse(cfg.date !== undefined ? cfg.date : root.getAttribute('data-date'));
+    var date = parsed === undefined ? null : parsed;
+    var done = cfg.done !== undefined ? !!cfg.done
+      : root.getAttribute('data-done') === 'true';
+    var full = cfg.full !== undefined ? !!cfg.full
+      : root.classList.contains('due-full');
+    var state = 'none', days = null, label = 'Belum diatur';
+    function short(p) {
+      return p.d + ' ' + MON[p.m] + (p.y !== today.y ? ' ' + p.y : '');
+    }
+    function long(p) { return p.d + ' ' + MONTH[p.m] + ' ' + p.y; }
+    function render() {
+      days = date ? Math.round((date.utc - today.utc) / 86400000) : null;
+      if (!date) state = 'none';
+      else if (done) state = 'done';
+      else if (days < 0) state = 'overdue';
+      else if (days === 0) state = 'today';
+      else if (days === 1) state = 'tomorrow';
+      else if (days <= 6) state = 'soon';
+      else state = 'later';
+      var rel = null;
+      if (state === 'overdue') rel = 'Lewat ' + (-days) + ' hari';
+      else if (state === 'today') rel = 'Hari ini';
+      else if (state === 'tomorrow') rel = 'Besok';
+      else if (state === 'soon') rel = days + ' hari lagi';
+      if (state === 'none') label = 'Belum diatur';
+      else if (full && state === 'done') label = 'Selesai · ' + long(date);
+      else if (full && rel) label = rel + ' · ' + long(date);
+      else if (full) label = long(date);
+      else label = rel || short(date);
+      STATES.forEach(function (s) { root.classList.remove('due-' + s); });
+      root.classList.add('due-' + state);
+      root.classList.toggle('due-full', full);
+      root.setAttribute('data-state', state);
+      if (date) root.setAttribute('data-date', isoOf(date));
+      else root.removeAttribute('data-date');
+      var spoken;
+      if (state === 'none') spoken = 'Tenggat belum diatur';
+      else if (state === 'done') spoken = 'Tenggat ' + long(date) + ', kartu selesai';
+      else if (rel) spoken = 'Tenggat ' + rel.toLowerCase() + ', ' + long(date);
+      else spoken = 'Tenggat ' + long(date);
+      root.setAttribute('aria-label', spoken);
+      if (!full && rel) root.setAttribute('title', long(date));
+      else root.removeAttribute('title');
+      var text = date
+        ? '<time class="due-text" datetime="' + isoOf(date) + '">' + label + '</time>'
+        : '<span class="due-text">' + label + '</span>';
+      root.innerHTML = icon(state === 'done' ? 'check' : 'cal') + text;
+    }
+    render();
+    return {
+      state: function () { return state; },
+      days: function () { return days; },
+      label: function () { return label; },
+      set: function (next, opts) {
+        var p = parse(next);
+        if (p === undefined) return false;
+        date = p;
+        if (opts && opts.done !== undefined) done = !!opts.done;
+        if (opts && opts.full !== undefined) full = !!opts.full;
+        render();
+        if (cfg.onChange) cfg.onChange(state, days);
+        return true;
+      }
+    };
+  }
+
   window.Obsidian = Object.assign(window.Obsidian || {}, {
     motion: motion, appear: appear, vanish: vanish, toggleShown: toggleShown, pop: pop, morph: morph,
     snap: snap, play: play, Roller: Roller, grow: grow, toast: toast, segmented: segmented, popover: popover,
@@ -3648,6 +3753,6 @@
     taginput: taginput, dropzone: dropzone, editabletext: editabletext, notificationlist: notificationlist,
     reaction: reaction, sidebar: sidebar, pagehead: pagehead, statusbar: statusbar,
     banner: banner, confirmdialog: confirmdialog, propertylist: propertylist, codeblock: codeblock,
-    sparkline: sparkline, priority: priority
+    sparkline: sparkline, priority: priority, deadline: deadline
   });
 })();

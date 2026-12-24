@@ -6,6 +6,94 @@ tokens.json, tokens.css, components/, assets/) is Ryuki's Claude
 artifact export, imported 2026-11-02; entries below record what
 changed after import, not the import's own contents.
 
+## [1.51.0] - 2026-12-24
+
+Fifty-first daily iteration after adoption. Added one
+component: Deadline (`components/Deadline/`, README.md +
+preview.html), folded into the bundle and the docs site in
+the same run.
+
+- When a card is due, said as the distance from today
+  (`.due`, with `.due-full` for the property list and
+  `.due-pill` where the state must hold its shape). Seven
+  states computed from the date, never set by hand: none,
+  overdue, today, tomorrow, soon (2 to 6 days), later (7
+  or more), and done. Inside a week the distance is the
+  fact ("Lewat 2 hari", "Hari ini", "Besok", "3 hari
+  lagi"); past a week the date is ("12 Nov", the year
+  added when it is not this year), and overdue always
+  counts days, the date itself riding in `title`. The
+  tone is heat, the Priority scale applied to time: later
+  and soon `muted` (400 and 600, the words carrying the
+  difference), tomorrow `text-soft`, today `accent`,
+  overdue `status-blocked`; gold is earned on the day
+  itself and red is spent only once it has passed.
+  Belum diatur shows the calendar icon and the words in
+  `faint` at 400, the missing value voice. Done mutes
+  everything: a finished card shows its date in `faint`
+  behind the `check` icon however late it finished,
+  because a red date in the Done column is a debt nobody
+  can pay. The full form adds the long date ("Besok ·
+  25 Desember 2026", done "Selesai · 20 Desember 2026");
+  the pill is the tag tint rule, 12% fill and 32% border
+  in the tone. `Obsidian.deadline(root, cfg)` takes the
+  date from `cfg.date` or `data-date` (ISO or `Date`,
+  `null` for none, a non-date like "2026-02-30" falling
+  back to none at install), `cfg.today` injectable for
+  tests, whole calendar days so time of day never moves
+  a boundary; `set()` refuses an invalid date and keeps
+  the old one, clears on `null`, takes `done` and `full`
+  changes, and reports `onChange(state, days)`. The
+  label renders inside a real `<time datetime>` and the
+  aria-label carries the full sentence ("Tenggat lewat
+  2 hari, 22 Desember 2026"), so the state is never color
+  alone. It never re-renders itself at midnight; the
+  consumer re-calls `set()` when the day rolls.
+- Rationale: DatePicker owns choosing the day and
+  Calendar owns the month, but nothing owned the distance
+  from today, so every board built on this system would
+  show a bare "12 Nov" for a card due yesterday, paint
+  tomorrow red on the next board, and leave finished
+  cards shouting in the Done column. Deadline names that
+  pattern with the system's own materials, the heat scale
+  Priority established, the missing value voice, and the
+  tag tint; it changes no other component's contract.
+- Bundle integration done in the same run, not pending:
+  the `.due` rules folded into `components/bundle.css`
+  before the tones section, `Obsidian.deadline` added to
+  `components/bundle.js` and typed in `index.d.ts`, and a
+  live demo section added to the docs site
+  (`kitchen-sink.html`, copied byte-identical to
+  `index.html`; sidebar entry under Papan & Data, group
+  count 12 to 13, version shown v1.51.0, search finds
+  it). No token changes, no system-wide rule changed, so
+  README.md is untouched.
+- Verified in a real browser: a smoke page (tokens.css +
+  bundle.css + bundle.js, driven by a Playwright script
+  against a fixed today) passes 34/34 checks across the
+  smoke page, the preview with its demo buttons, and the
+  docs site. Overdue reads "Lewat 2 hari" in
+  `status-blocked` with the long date in aria-label and
+  title and the ISO day in `datetime`; today is `accent`,
+  tomorrow `text-soft`, soon names its days in `muted`,
+  later shows the short date with the year only across a
+  year boundary; none says Belum diatur with no `time`
+  element; a done overdue card is `faint` behind the
+  check icon; the full form appends the long date and
+  drops the title; the pill carries its tint and border;
+  an impossible initial date falls back to none,
+  `data-date` is read, `set()` refuses "2026-13-01" and
+  keeps the old label, a valid `set()` fires `onChange`
+  with state and days, `set(null)` clears, and a `Date`
+  object lands on Hari ini; the preview's seven rows read
+  overdue to done and both demo buttons land; the docs
+  section, sidebar link, group count, version, search,
+  rows, and demo all check out with no page errors and
+  no horizontal overflow at 390px. (The Google Fonts
+  import cannot load in the sandbox; the failed font
+  fetch is environmental and excluded from the error
+  check.)
+
 ## [1.50.0] - 2026-12-23
 
 Fiftieth daily iteration after adoption. Added one

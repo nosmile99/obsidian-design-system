@@ -1229,6 +1229,17 @@
 #ks-priority .pr-row-title{font:600 14px/1.35 var(--font-body);color:var(--text,#f4f4f6)}
 #ks-priority .pr-row .prio{margin-left:auto}
 #ks-priority .pr-pick-wrap{margin-top:16px}
+#ks-deadline .dd-pad{padding:20px}
+#ks-deadline .dd-pad + .dd-pad{margin-top:16px}
+#ks-deadline .dd-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+#ks-deadline .dd-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+#ks-deadline .dd-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:12px 0 0}
+#ks-deadline .dd-rows{display:grid;gap:10px;margin-top:16px;max-width:420px}
+#ks-deadline .dd-row{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--fill,#ffffff0a);border:1px solid var(--line,#ffffff14);border-radius:var(--radius-12,12px)}
+#ks-deadline .dd-row-title{font:600 14px/1.35 var(--font-body);color:var(--text,#f4f4f6)}
+#ks-deadline .dd-row .due{margin-left:auto}
+#ks-deadline .dd-pills{display:flex;gap:8px;align-items:center;margin-top:16px;flex-wrap:wrap}
+#ks-deadline .dd-demo{display:flex;gap:8px;align-items:center;margin:16px 0 0;flex-wrap:wrap}
 #ks-sparkline .spk-pad{padding:20px}
 #ks-sparkline .spk-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
 #ks-sparkline .spk-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
@@ -1315,12 +1326,13 @@
       </div>
     </div>
     <div class="docs-group" data-group="Papan &amp; Data">
-      <button class="docs-group-head" type="button" aria-expanded="true"><svg class="ic docs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="docs-group-name">Papan &amp; Data</span><span class="badge ks-count" data-total="12">12</span></button>
+      <button class="docs-group-head" type="button" aria-expanded="true"><svg class="ic docs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="docs-group-name">Papan &amp; Data</span><span class="badge ks-count" data-total="13">13</span></button>
       <div class="docs-group-links">
         <a class="drawer-row docs-link" href="#ks-boardcolumn" data-nav>BoardColumn</a>
         <a class="drawer-row docs-link" href="#ks-calendar" data-nav>Calendar</a>
         <a class="drawer-row docs-link" href="#ks-chip" data-nav>Chip</a>
         <a class="drawer-row docs-link" href="#ks-codeblock" data-nav>CodeBlock</a>
+        <a class="drawer-row docs-link" href="#ks-deadline" data-nav>Deadline</a>
         <a class="drawer-row docs-link" href="#ks-kanbancard" data-nav>KanbanCard</a>
         <a class="drawer-row docs-link" href="#ks-metric" data-nav>Metric</a>
         <a class="drawer-row docs-link" href="#ks-priority" data-nav>Priority</a>
@@ -1364,7 +1376,7 @@
     </div>
     <p class="docs-no-results" id="docsNoResults" hidden>Nothing matches that search.</p>
   </nav>
-  <div class="docs-side-foot">Obsidian v1.50.0 &middot; Dark, gold-lit, built from tokens.</div>
+  <div class="docs-side-foot">Obsidian v1.51.0 &middot; Dark, gold-lit, built from tokens.</div>
 </aside>
 <button class="v-obsidian-btn docs-reopen" type="button" id="docsReopen">Components</button>
 <nav class="docs-rail" aria-label="On this page">
@@ -1379,7 +1391,7 @@
 </nav>
 <main class="ks-main">
 <section class="ks-section ks-intro" id="ks-introduction" data-component="Introduction">
-  <p class="ks-eyebrow">Obsidian &middot; v1.50.0</p>
+  <p class="ks-eyebrow">Obsidian &middot; v1.51.0</p>
   <h1 class="page-title">Obsidian</h1>
   <p class="ks-lead">Obsidian is a dark, gold-lit workspace UI, a kanban board for a product team, built from two presets: <strong>Dark Luxe</strong>, the look, polished obsidian slabs with gold light, and <strong>Honey Bubble</strong>, the motion, slow, viscous, slightly overshooting, everything sharpening out of blur.</p>
   <h3>Principles</h3>
@@ -2343,6 +2355,41 @@
     </div>
   </div>
   <p class="rp-note">Galat memakai pola Input: garis merah di pemicu dan pesan di bawah, dalam bungkus tinggi tetap supaya formulir tidak melompat. Yang nonaktif tidak pernah membuka panel.</p>
+</div>
+</div>
+  </div>
+</section>
+
+<section class="ks-section" id="ks-deadline" data-component="Deadline">
+  <h2 class="ks-heading"><a class="ks-anchor" href="#ks-deadline">#</a> Deadline</h2>
+  <div class="ks-demo">
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface dd-pad">
+  <span class="dd-cap">Di baris kartu · jarak dari hari ini yang bicara</span>
+  <div class="dd-rows">
+    <div class="dd-row"><span class="dd-row-title">Gateway QRIS menolak pembayaran</span><span class="due" data-offset="-2"></span></div>
+    <div class="dd-row"><span class="dd-row-title">Rilis halaman harga</span><span class="due" data-offset="0"></span></div>
+    <div class="dd-row"><span class="dd-row-title">Review desain onboarding</span><span class="due" data-offset="1"></span></div>
+    <div class="dd-row"><span class="dd-row-title">Migrasi database ke PostgreSQL 17</span><span class="due" data-offset="4"></span></div>
+    <div class="dd-row"><span class="dd-row-title">Audit akses tim</span><span class="due" data-offset="12"></span></div>
+    <div class="dd-row"><span class="dd-row-title">Kartu dari impor lama</span><span class="due"></span></div>
+    <div class="dd-row"><span class="dd-row-title">Perbarui ikon kosong</span><span class="due" data-offset="-5" data-done="true"></span></div>
+  </div>
+  <p class="dd-note">Di dalam seminggu jaraknya yang jadi fakta, lewat seminggu tanggalnya. Emas hanya di hari ini, merah baru setelah harinya lewat, dan kartu selesai tidak pernah merah lagi.</p>
+</div>
+<div class="v-obsidian-surface dd-pad">
+  <span class="dd-cap">Bentuk penuh dan pill · di modal dan daftar properti</span>
+  <div class="dd-pills">
+    <span class="due due-full" data-offset="1"></span>
+    <span class="due due-pill" data-offset="-2"></span>
+    <span class="due due-pill" data-offset="0"></span>
+    <span class="due due-pill" data-offset="12"></span>
+  </div>
+  <div class="dd-demo">
+    <button type="button" class="btn-2 btn-sm" id="ksDdShift">Lewatkan tenggat demo</button>
+    <span class="due" id="ksDdDemo" data-offset="1"></span>
+  </div>
+  <p class="dd-status" role="status"><span class="ml" id="ksDdStatus"><span class="ml-cur">Status: Tenggat besok</span></span></p>
 </div>
 </div>
   </div>
@@ -8309,6 +8356,32 @@ document.getElementById('add--topbar').innerHTML=I('plus')+'<span>Kartu baru</sp
     each('#ks-priority .pr-row .prio', function (el) { O.priority(el, { word: true }); });
     var pick = document.getElementById('ksPrio');
     if (pick) O.priority(pick, { status: document.getElementById('ksPrioStatus') });
+  });
+  safe('deadline', function () {
+    function iso(offset) {
+      var d = new Date();
+      d.setDate(d.getDate() + offset);
+      function p(n) { return (n < 10 ? '0' : '') + n; }
+      return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+    }
+    each('#ks-deadline .due[data-offset]', function (el) {
+      if (el.id === 'ksDdDemo') return;
+      O.deadline(el, { date: iso(parseInt(el.getAttribute('data-offset'), 10)) });
+    });
+    each('#ks-deadline .due:not([data-offset])', function (el) { O.deadline(el, {}); });
+    var demoEl = document.getElementById('ksDdDemo');
+    var btn = document.getElementById('ksDdShift');
+    if (demoEl && btn) {
+      var demo = O.deadline(demoEl, { date: iso(1) });
+      var late = false;
+      btn.addEventListener('click', function () {
+        late = !late;
+        demo.set(iso(late ? -1 : 1));
+        btn.textContent = late ? 'Kembalikan ke besok' : 'Lewatkan tenggat demo';
+        var host = document.querySelector('#ksDdStatus .ml');
+        if (O.morph && host) O.morph(host, 'Status: Tenggat ' + demo.label().toLowerCase(), true);
+      });
+    }
   });
   safe('breadcrumb', function () { each('#ks-breadcrumb .crumbs', function (el) { O.breadcrumb(el); }); });
   safe('kbd', function () { O.kbd(); });

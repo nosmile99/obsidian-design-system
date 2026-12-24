@@ -159,6 +159,15 @@ export interface PriorityConfig {
 export interface PriorityHandle {
   level(): number; name(): string; set(level: number): boolean;
 }
+/** Deadline wiring: ISO date from cfg or data-date; state (none, overdue, today, tomorrow, soon, later, done) is computed from the distance to cfg.today. */
+export interface DeadlineConfig {
+  date?: string | Date | null; today?: string | Date; done?: boolean; full?: boolean;
+  onChange?(state: string, days: number | null): void;
+}
+export interface DeadlineHandle {
+  state(): string; days(): number | null; label(): string;
+  set(date: string | Date | null, opts?: { done?: boolean; full?: boolean }): boolean;
+}
 export interface ObsidianRuntime {
   motion(): MotionPreset;
   appear(el: Element, o?: AppearOptions): Promise<void>;
@@ -247,6 +256,8 @@ export interface ObsidianRuntime {
   sparkline(root: HTMLElement, cfg?: SparklineConfig): SparklineHandle;
   /** Priority wiring on a `.prio` span or `.prio-pick` radiogroup; Mendesak always shows its word. */
   priority(root: HTMLElement, cfg?: PriorityConfig): PriorityHandle;
+  /** Deadline wiring on a `.due` span; renders the distance state and keeps aria-label in sync. */
+  deadline(root: HTMLElement, cfg?: DeadlineConfig): DeadlineHandle;
   /** Place a `.menu` under (or above) an anchor and animate it in. */
   popover(menu: HTMLElement, anchor: Element, o?: { gap?: number; minWidth?: number; layer?: HTMLElement }): HTMLElement;
   /** `<svg class="ic"><use href="#i-NAME"/></svg>` markup. */

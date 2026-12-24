@@ -1,0 +1,111 @@
+<!-- @dsCard group="Papan & Data" height=1100 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Deadline</title>
+<style>
+  .dd-pad{padding:20px}
+  .dd-pad + .dd-pad{margin-top:16px}
+  .dd-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .dd-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  .dd-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:12px 0 0}
+  .dd-rows{display:grid;gap:10px;margin-top:16px;max-width:420px}
+  .dd-row{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--fill,#ffffff0a);
+    border:1px solid var(--line,#ffffff14);border-radius:var(--radius-12,12px)}
+  .dd-row-title{font:600 14px/1.35 var(--font-body);color:var(--text,#f4f4f6)}
+  .dd-row .due{margin-left:auto}
+  .dd-pills{display:flex;gap:8px;align-items:center;margin-top:16px;flex-wrap:wrap}
+  .dd-demo{display:flex;gap:8px;align-items:center;margin:16px 0 0;flex-wrap:wrap}
+  .due{display:inline-flex;align-items:center;gap:5px;--tone:var(--muted,#9a9dab);color:var(--tone);
+    font:600 12px/1.45 var(--font-body);transition:color var(--t,161ms) var(--v-ease,ease)}
+  .due .ic{width:13px;height:13px}
+  .due-none{--tone:var(--faint,#8d909e);font-weight:400}
+  .due-overdue{--tone:var(--status-blocked,#ff8282)}
+  .due-today{--tone:var(--accent,#e5c158)}
+  .due-tomorrow{--tone:var(--text-soft,#d5d7df)}
+  .due-later{font-weight:400}
+  .due-done{--tone:var(--faint,#8d909e);font-weight:400}
+  .due-pill{padding:3px 9px;border:1px solid color-mix(in srgb,var(--tone) 32%,transparent);
+    background:color-mix(in srgb,var(--tone) 12%,transparent);border-radius:var(--radius-full,999px)}
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface dd-pad">
+  <span class="dd-cap">Di baris kartu · jarak dari hari ini yang bicara</span>
+  <div class="dd-rows">
+    <div class="dd-row"><span class="dd-row-title">Gateway QRIS menolak pembayaran</span><span class="due" data-offset="-2"></span></div>
+    <div class="dd-row"><span class="dd-row-title">Rilis halaman harga</span><span class="due" data-offset="0"></span></div>
+    <div class="dd-row"><span class="dd-row-title">Review desain onboarding</span><span class="due" data-offset="1"></span></div>
+    <div class="dd-row"><span class="dd-row-title">Migrasi database ke PostgreSQL 17</span><span class="due" data-offset="4"></span></div>
+    <div class="dd-row"><span class="dd-row-title">Audit akses tim</span><span class="due" data-offset="12"></span></div>
+    <div class="dd-row"><span class="dd-row-title">Kartu dari impor lama</span><span class="due"></span></div>
+    <div class="dd-row"><span class="dd-row-title">Perbarui ikon kosong</span><span class="due" data-offset="-5" data-done="true"></span></div>
+  </div>
+  <p class="dd-note">Di dalam seminggu jaraknya yang jadi fakta, lewat seminggu tanggalnya. Emas hanya di hari ini, merah baru setelah harinya lewat, dan kartu selesai tidak pernah merah lagi.</p>
+</div>
+<div class="v-obsidian-surface dd-pad">
+  <span class="dd-cap">Bentuk penuh dan pill · di modal dan daftar properti</span>
+  <div class="dd-pills">
+    <span class="due due-full" data-offset="1"></span>
+    <span class="due due-pill" data-offset="-2"></span>
+    <span class="due due-pill" data-offset="0"></span>
+    <span class="due due-pill" data-offset="12"></span>
+  </div>
+  <p class="dd-note">Bentuk penuh menambah tanggal panjangnya. Pill menahan bentuk state-nya, tapi tidak di setiap kartu.</p>
+</div>
+<div class="v-obsidian-surface dd-pad">
+  <span class="dd-cap">Bergerak · set dari kode</span>
+  <div class="dd-rows">
+    <div class="dd-row"><span class="dd-row-title">Kirim laporan sprint</span><span class="due" id="ddDemo" data-offset="1"></span></div>
+  </div>
+  <div class="dd-demo">
+    <button type="button" class="btn-2 btn-sm" id="ddShift">Lewatkan tenggat</button>
+    <button type="button" class="btn-2 btn-sm" id="ddDone">Tandai selesai</button>
+  </div>
+  <p class="dd-status" role="status"><span class="ml" id="ddStatus"><span class="ml-cur">Status: Tenggat besok</span></span></p>
+  <p class="dd-note">Tanggal yang tidak nyata ditolak dan tenggat lama tetap berdiri. Mengosongkan tenggat adalah pilihan, bukan kecelakaan ketik.</p>
+</div>
+</div>
+
+<script>
+(function(){
+  var O = window.Obsidian || null;
+  if (!O || !O.deadline) return;
+
+  function iso(offset) {
+    var d = new Date();
+    d.setDate(d.getDate() + offset);
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.due[data-offset]'), function(el){
+    if (el.id === 'ddDemo') return;
+    O.deadline(el, { date: iso(parseInt(el.getAttribute('data-offset'), 10)) });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.due:not([data-offset])'), function(el){
+    O.deadline(el, {});
+  });
+
+  var demo = O.deadline(document.getElementById('ddDemo'), { date: iso(1) });
+  var late = false, done = false;
+  function say(text) {
+    var host = document.querySelector('#ddStatus .ml');
+    if (O.morph && host) O.morph(host, text, true);
+  }
+  document.getElementById('ddShift').addEventListener('click', function(){
+    late = !late;
+    demo.set(iso(late ? -1 : 1));
+    this.textContent = late ? 'Kembalikan ke besok' : 'Lewatkan tenggat';
+    say('Status: Tenggat ' + demo.label().toLowerCase());
+  });
+  document.getElementById('ddDone').addEventListener('click', function(){
+    done = !done;
+    demo.set(iso(late ? -1 : 1), { done: done });
+    this.textContent = done ? 'Buka lagi' : 'Tandai selesai';
+    say(done ? 'Status: Kartu selesai, tenggat diam' : 'Status: Tenggat ' + demo.label().toLowerCase());
+  });
+})();
+</script>
+</body>
+</html>
