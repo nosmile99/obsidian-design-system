@@ -6,6 +6,93 @@ tokens.json, tokens.css, components/, assets/) is Ryuki's Claude
 artifact export, imported 2026-11-02; entries below record what
 changed after import, not the import's own contents.
 
+## [1.52.0] - 2026-12-25
+
+Fifty-second daily iteration after adoption. Added one
+component: Estimate (`components/Estimate/`, README.md +
+preview.html), folded into the bundle and the docs site in
+the same run.
+
+- How big a card is, in points (`.est` read-only, `.est-pick`
+  picker; the scale is none, then 1, 2, 3, 5, 8, 13, and it
+  stops there). There is no 4, no 21, and no hours: the gaps
+  widen on purpose because a big card is harder to size than
+  a small one, and a card that wants more than 13 gets split
+  into cards that fit, never estimated harder. Bands name the
+  size in words, 1 and 2 Kecil, 3 and 5 Sedang, 8 Besar, 13
+  Sangat besar, so the full label is "5 poin · Sedang" and 13
+  adds the only instruction the component gives, "pecah
+  kartu". The number sits in a mono pill (`fill`, `line-chip`,
+  `radius-full`) beside the words at 12px/600 in `muted`; at
+  8 and 13 the pill takes the quiet amber outline, never red,
+  because effort is size, not urgency, and red stays spent on
+  Mendesak and overdue. Belum diatur is a dashed pill and the
+  words in `faint` at 400, the missing value voice, never a
+  zero that would read as free. `cfg.compact` drops the words
+  for a card meta row, the full label riding in `title` and
+  `aria-label`. The picker is seven `.est-opt` pills, Belum
+  diatur first so clearing is a choice, the selected option
+  the quiet-control amber selection, each option announced
+  with its band. `Obsidian.estimate(root, cfg)` takes the
+  value from `cfg.points` or `data-points` and returns
+  `{ points, band, label, set }`; anything off the scale (4,
+  21, 0, 2.5, "5") falls back to none at install and `set()`
+  refuses it and keeps the old value, while `set(null)`
+  clears on purpose. The picker is a real radiogroup, one
+  tab stop, arrows move and select, Home and End jump to the
+  ends; a user change pops the pill once, morphs the status
+  ("Estimasi diubah ke 5 poin", "Estimasi dihapus"), and
+  reports `onChange(points, band)`, while `set()` updates
+  without the status morph. A disabled picker dims to 45%,
+  takes no focus, and refuses clicks and keys, while `set()`
+  still works: disabled binds the user, not the data.
+  Summing a column is the consumer's arithmetic, with none
+  counted as unestimated, never as zero.
+- Rationale: Priority owns urgency, Deadline owns when, and
+  Checklist owns the parts, but nothing owned size, so every
+  board built on this system would write "besar" in one
+  title, "2 hari" on the next card, and nothing on the rest,
+  and the first team to sum a sprint would invent its own
+  scale. Estimate names that pattern with the system's own
+  materials, the quiet-control selection, the missing value
+  voice, and one new rule, 13 says pecah kartu; it changes
+  no other component's contract.
+- Bundle integration done in the same run, not pending:
+  the `.est` rules folded into `components/bundle.css`
+  before the tones section, `Obsidian.estimate` added to
+  `components/bundle.js` and typed in `index.d.ts`, and a
+  live demo section added to the docs site
+  (`kitchen-sink.html`, copied byte-identical to
+  `index.html`; sidebar entry under Papan & Data, group
+  count 13 to 14, version shown v1.52.0, search finds
+  it). No token changes, no system-wide rule changed, so
+  README.md is untouched.
+- Verified in a real browser: a smoke page (tokens.css +
+  bundle.css + bundle.js, driven by a Playwright script)
+  passes 37/37 checks across the smoke page and the docs
+  site, and the preview with its demo buttons passes 7/7
+  with the bundle injected the way the preview harness
+  loads it. Five points read "5 poin · Sedang" with the
+  words in aria-label; 13 carries the amber pill and the
+  pecah kartu label; none says Belum diatur with no points;
+  an off-scale `data-points` of 4 falls back to none and
+  `set()` refuses 4, 21, and "5" while keeping the old
+  value, accepts 2 as Kecil, and clears on `null`; the
+  compact pill drops its words and keeps the title; the
+  picker builds seven radios with Belum diatur first and
+  the band in each aria-label, click selects 8 with the
+  status morphed and `onChange` fired, ArrowRight reaches
+  13 and wraps to none with "Estimasi dihapus", End and
+  Home jump with focus following; the disabled picker
+  carries no tab stops, refuses clicks, and still accepts
+  `set()`; the preview's rows read 1 to Belum diatur and
+  both demo buttons land; the docs section, sidebar link,
+  group count, version, search, picker, and demo all check
+  out with no page errors and no horizontal overflow at
+  390px. (The Google Fonts import cannot load in the
+  sandbox; the failed font fetch is environmental and
+  excluded from the error check.)
+
 ## [1.51.0] - 2026-12-24
 
 Fifty-first daily iteration after adoption. Added one

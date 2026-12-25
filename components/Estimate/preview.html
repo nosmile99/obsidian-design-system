@@ -1,0 +1,113 @@
+<!-- @dsCard group="Papan & Data" height=1100 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Estimate</title>
+<style>
+  .es-pad{padding:20px}
+  .es-pad + .es-pad{margin-top:16px}
+  .es-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .es-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  .es-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:12px 0 0}
+  .es-rows{display:grid;gap:10px;margin-top:16px;max-width:460px}
+  .es-row{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--fill,#ffffff0a);
+    border:1px solid var(--line,#ffffff14);border-radius:var(--radius-12,12px)}
+  .es-row-title{font:600 14px/1.35 var(--font-body);color:var(--text,#f4f4f6)}
+  .es-row .est{margin-left:auto}
+  .es-meta{display:flex;align-items:center;gap:8px;margin-top:16px;
+    font:400 11.5px/1.45 var(--font-body);color:var(--faint,#8d909e)}
+  .es-pick-wrap{margin-top:16px}
+  .es-demo{display:flex;gap:8px;align-items:center;margin:16px 0 0;flex-wrap:wrap}
+  .est{display:inline-flex;align-items:center;gap:6px}
+  .est-num{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+    padding:0 6px;border:1px solid var(--line-chip,#ffffff1f);border-radius:var(--radius-full,999px);
+    background:var(--fill,#ffffff0a);color:var(--text-soft,#d5d7df);
+    font:600 11.5px/1 var(--font-mono)}
+  .est-word{font:600 12px/1.45 var(--font-body);color:var(--muted,#9a9dab)}
+  .est-large .est-num{border-color:var(--amber-line,#fbbf244d);
+    background:var(--amber-fill,#fbbf2426);color:var(--gold-pale,#fde68a)}
+  .est-none .est-num{border-style:dashed;background:transparent;color:var(--faint,#8d909e)}
+  .est-none .est-word{font-weight:400;color:var(--faint,#8d909e)}
+  .est-pick{display:inline-flex;gap:6px;flex-wrap:wrap}
+  .est-opt{display:inline-flex;align-items:center;justify-content:center;min-width:34px;padding:5px 10px;
+    border:1px solid var(--line-strong,#ffffff1a);border-radius:var(--radius-full,999px);
+    background:var(--fill,#ffffff0a);color:var(--text-dim,#c7c9d3);
+    font:600 12px/1.45 var(--font-mono);cursor:pointer;
+    transition:background var(--t,161ms) var(--v-ease,ease),color var(--t,161ms) var(--v-ease,ease),
+      border-color var(--t,161ms) var(--v-ease,ease)}
+  .est-opt.est-opt-none{font-family:var(--font-body)}
+  .est-opt:hover{background:var(--fill-hover,#ffffff1a);color:var(--text,#f4f4f6)}
+  .est-opt.is-selected{border-color:var(--amber-line,#fbbf244d);
+    background:var(--amber-fill,#fbbf2426);color:var(--gold-pale,#fde68a)}
+  .est-opt:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .est-pick.is-disabled{opacity:.45}
+  .est-pick.is-disabled .est-opt{cursor:not-allowed}
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface es-pad">
+  <span class="es-cap">Di baris kartu · angka dan band-nya</span>
+  <div class="es-rows">
+    <div class="es-row"><span class="es-row-title">Perbarui ikon kosong</span><span class="est" data-points="1"></span></div>
+    <div class="es-row"><span class="es-row-title">Rapikan filter papan</span><span class="est" data-points="3"></span></div>
+    <div class="es-row"><span class="es-row-title">Migrasi database ke PostgreSQL 17</span><span class="est" data-points="8"></span></div>
+    <div class="es-row"><span class="es-row-title">Tulis ulang gateway pembayaran</span><span class="est" data-points="13"></span></div>
+    <div class="es-row"><span class="es-row-title">Kartu dari impor lama</span><span class="est"></span></div>
+  </div>
+  <div class="es-meta"><span>12 Nov</span><span>·</span><span>1/4</span><span>·</span><span class="est" id="esMetaOnly" data-points="5"></span><span>meta kartu boleh pill saja</span></div>
+  <p class="es-note">Skalanya 1, 2, 3, 5, 8, 13 dan berhenti di situ. Delapan dan tiga belas bergaris amber, tidak pernah merah, karena besar bukan mendesak. Kartu yang minta lebih dari 13 dipecah, bukan diestimasi lebih keras.</p>
+</div>
+<div class="v-obsidian-surface es-pad">
+  <span class="es-cap">Picker · di modal dan daftar properti</span>
+  <div class="es-pick-wrap"><span class="est-pick" id="esPick" data-points="3"></span></div>
+  <div class="es-demo">
+    <button type="button" class="btn-2 btn-sm" id="esGrow">Naikkan ke 13</button>
+  </div>
+  <p class="es-status" role="status"><span class="ml" id="esPickStatus"><span class="ml-cur">Status: Estimasi 3 poin</span></span></p>
+  <p class="es-note">Satu tab stop, tombol panah berpindah sekaligus memilih. Belum diatur adalah pilihan pertama, bukan gestur tersembunyi, dan tidak ada pilihan 4 atau 21.</p>
+</div>
+<div class="v-obsidian-surface es-pad">
+  <span class="es-cap">Nonaktif · data tetap bisa bergerak</span>
+  <div class="es-pick-wrap"><span class="est-pick is-disabled" id="esPickOff" data-points="8"></span></div>
+  <div class="es-demo">
+    <button type="button" class="btn-2 btn-sm" id="esSetOff">Turunkan dari sistem</button>
+  </div>
+  <p class="es-status" role="status"><span class="ml" id="esOffStatus"><span class="ml-cur">Status: Picker nonaktif, estimasi 8 poin</span></span></p>
+  <p class="es-note">Picker nonaktif menolak klik dan tombol, tapi set dari kode tetap jalan. Nonaktif mengikat pengguna, bukan datanya.</p>
+</div>
+</div>
+
+<script>
+(function(){
+  var O = window.Obsidian || null;
+  if (!O || !O.estimate) return;
+
+  Array.prototype.forEach.call(document.querySelectorAll('.es-row .est'), function(el){
+    O.estimate(el, {});
+  });
+  O.estimate(document.getElementById('esMetaOnly'), { compact: true });
+
+  var pick = O.estimate(document.getElementById('esPick'), {
+    status: document.getElementById('esPickStatus')
+  });
+  document.getElementById('esGrow').addEventListener('click', function(){
+    pick.set(13);
+    var host = document.getElementById('esPickStatus');
+    if (O.morph && host) O.morph(host, 'Status: Estimasi diubah ke 13 poin', true);
+  });
+
+  var off = O.estimate(document.getElementById('esPickOff'), {
+    status: document.getElementById('esOffStatus')
+  });
+  var lowered = false;
+  document.getElementById('esSetOff').addEventListener('click', function(){
+    lowered = !lowered;
+    off.set(lowered ? 2 : 8);
+    this.textContent = lowered ? 'Naikkan dari sistem' : 'Turunkan dari sistem';
+    var host = document.getElementById('esOffStatus');
+    if (O.morph && host) O.morph(host, 'Status: Picker nonaktif, estimasi ' + off.points() + ' poin', true);
+  });
+})();
+</script>
+</body>
+</html>

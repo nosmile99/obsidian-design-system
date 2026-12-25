@@ -3740,6 +3740,138 @@
     };
   }
 
+  /* estimate: how big a card is, in points. The scale is the
+     Fibonacci steps 1, 2, 3, 5, 8, 13 plus none; there is no 4,
+     no 21, and no hours, because the gaps are the point and a
+     card past 13 gets split, not estimated harder. Bands name
+     the size in words (Kecil, Sedang, Besar, Sangat besar);
+     8 and 13 take the amber outline, never red, because effort
+     is size, not urgency. On .est the hook renders the number
+     pill plus the words, or the pill alone when cfg.compact;
+     on .est-pick it builds a seven-option radiogroup, Belum
+     diatur first, one tab stop, arrows move and select. A user
+     change pops the pill, morphs the status, and reports
+     onChange; set() updates without the status morph and
+     refuses any value off the scale. A disabled picker refuses
+     the user, never set(). */
+  function estimate(root, cfg) {
+    cfg = cfg || {};
+    var POINTS = [null, 1, 2, 3, 5, 8, 13];
+    var status = statusEl(root, cfg);
+    var isPick = root.classList.contains('est-pick');
+    var disabled = !!cfg.disabled || root.classList.contains('is-disabled') ||
+      root.getAttribute('aria-disabled') === 'true';
+    function valid(p) {
+      return p === null || POINTS.indexOf(p) > 0;
+    }
+    function band(p) {
+      if (p === null) return 'Belum diatur';
+      if (p <= 2) return 'Kecil';
+      if (p <= 5) return 'Sedang';
+      if (p === 8) return 'Besar';
+      return 'Sangat besar';
+    }
+    function label(p) {
+      if (p === null) return 'Belum diatur';
+      return p + ' poin · ' + band(p) + (p === 13 ? ' · pecah kartu' : '');
+    }
+    var initial = cfg.points !== undefined ? cfg.points
+      : (root.getAttribute('data-points') === null ? null
+        : parseInt(root.getAttribute('data-points'), 10));
+    var points = valid(initial) ? initial : null;
+    var opts = [];
+    function renderRead() {
+      var compact = !!cfg.compact;
+      root.classList.toggle('est-none', points === null);
+      root.classList.toggle('est-large', points !== null && points >= 8);
+      root.innerHTML = '<span class="est-num" aria-hidden="true">' +
+        (points === null ? '–' : points) + '</span>' +
+        (compact ? '' : '<span class="est-word">' + label(points) + '</span>');
+      if (points === null) root.removeAttribute('data-points');
+      else root.setAttribute('data-points', String(points));
+      root.setAttribute('role', 'img');
+      root.setAttribute('aria-label', 'Estimasi: ' + label(points));
+      if (compact) root.setAttribute('title', 'Estimasi: ' + label(points));
+      else root.removeAttribute('title');
+    }
+    function renderPick() {
+      opts.forEach(function (opt, i) {
+        var on = POINTS[i] === points;
+        opt.classList.toggle('is-selected', on);
+        opt.setAttribute('aria-checked', String(on));
+        opt.tabIndex = disabled ? -1 : (on ? 0 : -1);
+      });
+      if (points === null) root.removeAttribute('data-points');
+      else root.setAttribute('data-points', String(points));
+    }
+    function apply(p, fromUser) {
+      points = p;
+      if (isPick) {
+        renderPick();
+        if (fromUser) pop(opts[POINTS.indexOf(p)], 0, 1.34);
+      } else {
+        renderRead();
+      }
+      if (fromUser) {
+        statusSay(status, p === null ? 'Status: Estimasi dihapus'
+          : 'Status: Estimasi diubah ke ' + p + ' poin');
+      }
+      if (cfg.onChange) cfg.onChange(points, band(points));
+    }
+    if (isPick) {
+      root.setAttribute('role', 'radiogroup');
+      if (!root.getAttribute('aria-label')) {
+        root.setAttribute('aria-label', cfg.label || 'Estimasi');
+      }
+      POINTS.forEach(function (p) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'est-opt' + (p === null ? ' est-opt-none' : '');
+        b.setAttribute('role', 'radio');
+        b.setAttribute('aria-label', p === null ? 'Belum diatur'
+          : 'Estimasi ' + label(p));
+        b.textContent = p === null ? 'Belum diatur' : String(p);
+        b.addEventListener('click', function () {
+          if (disabled || p === points) return;
+          apply(p, true);
+        });
+        root.appendChild(b);
+        opts.push(b);
+      });
+      if (disabled) {
+        root.classList.add('is-disabled');
+        root.setAttribute('aria-disabled', 'true');
+      }
+      root.addEventListener('keydown', function (e) {
+        if (disabled) return;
+        var idx = opts.indexOf(document.activeElement);
+        if (idx === -1) return;
+        var next = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (idx + 1) % 7;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (idx + 6) % 7;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = 6;
+        if (next === null) return;
+        e.preventDefault();
+        opts[next].focus();
+        if (POINTS[next] !== points) apply(POINTS[next], true);
+      });
+      renderPick();
+    } else {
+      renderRead();
+    }
+    return {
+      points: function () { return points; },
+      band: function () { return band(points); },
+      label: function () { return label(points); },
+      set: function (p) {
+        if (!valid(p)) return false;
+        apply(p, false);
+        return true;
+      }
+    };
+  }
+
   window.Obsidian = Object.assign(window.Obsidian || {}, {
     motion: motion, appear: appear, vanish: vanish, toggleShown: toggleShown, pop: pop, morph: morph,
     snap: snap, play: play, Roller: Roller, grow: grow, toast: toast, segmented: segmented, popover: popover,
@@ -3753,6 +3885,6 @@
     taginput: taginput, dropzone: dropzone, editabletext: editabletext, notificationlist: notificationlist,
     reaction: reaction, sidebar: sidebar, pagehead: pagehead, statusbar: statusbar,
     banner: banner, confirmdialog: confirmdialog, propertylist: propertylist, codeblock: codeblock,
-    sparkline: sparkline, priority: priority, deadline: deadline
+    sparkline: sparkline, priority: priority, deadline: deadline, estimate: estimate
   });
 })();

@@ -168,6 +168,15 @@ export interface DeadlineHandle {
   state(): string; days(): number | null; label(): string;
   set(date: string | Date | null, opts?: { done?: boolean; full?: boolean }): boolean;
 }
+/** Estimate wiring: points on the 1, 2, 3, 5, 8, 13 scale or null, from cfg or data-points; .est renders pill plus words, .est-pick is a seven-option radiogroup. */
+export interface EstimateConfig {
+  points?: number | null; compact?: boolean; label?: string; disabled?: boolean;
+  status?: HTMLElement; onChange?(points: number | null, band: string): void;
+}
+export interface EstimateHandle {
+  points(): number | null; band(): string; label(): string;
+  set(points: number | null): boolean;
+}
 export interface ObsidianRuntime {
   motion(): MotionPreset;
   appear(el: Element, o?: AppearOptions): Promise<void>;
@@ -258,6 +267,8 @@ export interface ObsidianRuntime {
   priority(root: HTMLElement, cfg?: PriorityConfig): PriorityHandle;
   /** Deadline wiring on a `.due` span; renders the distance state and keeps aria-label in sync. */
   deadline(root: HTMLElement, cfg?: DeadlineConfig): DeadlineHandle;
+  /** Estimate wiring on a `.est` span or `.est-pick` radiogroup; 13 says pecah kartu. */
+  estimate(root: HTMLElement, cfg?: EstimateConfig): EstimateHandle;
   /** Place a `.menu` under (or above) an anchor and animate it in. */
   popover(menu: HTMLElement, anchor: Element, o?: { gap?: number; minWidth?: number; layer?: HTMLElement }): HTMLElement;
   /** `<svg class="ic"><use href="#i-NAME"/></svg>` markup. */

@@ -1240,6 +1240,18 @@
 #ks-deadline .dd-row .due{margin-left:auto}
 #ks-deadline .dd-pills{display:flex;gap:8px;align-items:center;margin-top:16px;flex-wrap:wrap}
 #ks-deadline .dd-demo{display:flex;gap:8px;align-items:center;margin:16px 0 0;flex-wrap:wrap}
+#ks-estimate .es-pad{padding:20px}
+#ks-estimate .es-pad + .es-pad{margin-top:16px}
+#ks-estimate .es-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+#ks-estimate .es-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+#ks-estimate .es-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:12px 0 0}
+#ks-estimate .es-rows{display:grid;gap:10px;margin-top:16px;max-width:460px}
+#ks-estimate .es-row{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--fill,#ffffff0a);border:1px solid var(--line,#ffffff14);border-radius:var(--radius-12,12px)}
+#ks-estimate .es-row-title{font:600 14px/1.35 var(--font-body);color:var(--text,#f4f4f6)}
+#ks-estimate .es-row .est{margin-left:auto}
+#ks-estimate .es-meta{display:flex;align-items:center;gap:8px;margin-top:16px;font:400 11.5px/1.45 var(--font-body);color:var(--faint,#8d909e)}
+#ks-estimate .es-pick-wrap{margin-top:16px}
+#ks-estimate .es-demo{display:flex;gap:8px;align-items:center;margin:16px 0 0;flex-wrap:wrap}
 #ks-sparkline .spk-pad{padding:20px}
 #ks-sparkline .spk-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
 #ks-sparkline .spk-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
@@ -1326,13 +1338,14 @@
       </div>
     </div>
     <div class="docs-group" data-group="Papan &amp; Data">
-      <button class="docs-group-head" type="button" aria-expanded="true"><svg class="ic docs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="docs-group-name">Papan &amp; Data</span><span class="badge ks-count" data-total="13">13</span></button>
+      <button class="docs-group-head" type="button" aria-expanded="true"><svg class="ic docs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="docs-group-name">Papan &amp; Data</span><span class="badge ks-count" data-total="14">14</span></button>
       <div class="docs-group-links">
         <a class="drawer-row docs-link" href="#ks-boardcolumn" data-nav>BoardColumn</a>
         <a class="drawer-row docs-link" href="#ks-calendar" data-nav>Calendar</a>
         <a class="drawer-row docs-link" href="#ks-chip" data-nav>Chip</a>
         <a class="drawer-row docs-link" href="#ks-codeblock" data-nav>CodeBlock</a>
         <a class="drawer-row docs-link" href="#ks-deadline" data-nav>Deadline</a>
+        <a class="drawer-row docs-link" href="#ks-estimate" data-nav>Estimate</a>
         <a class="drawer-row docs-link" href="#ks-kanbancard" data-nav>KanbanCard</a>
         <a class="drawer-row docs-link" href="#ks-metric" data-nav>Metric</a>
         <a class="drawer-row docs-link" href="#ks-priority" data-nav>Priority</a>
@@ -1376,7 +1389,7 @@
     </div>
     <p class="docs-no-results" id="docsNoResults" hidden>Nothing matches that search.</p>
   </nav>
-  <div class="docs-side-foot">Obsidian v1.51.0 &middot; Dark, gold-lit, built from tokens.</div>
+  <div class="docs-side-foot">Obsidian v1.52.0 &middot; Dark, gold-lit, built from tokens.</div>
 </aside>
 <button class="v-obsidian-btn docs-reopen" type="button" id="docsReopen">Components</button>
 <nav class="docs-rail" aria-label="On this page">
@@ -1391,7 +1404,7 @@
 </nav>
 <main class="ks-main">
 <section class="ks-section ks-intro" id="ks-introduction" data-component="Introduction">
-  <p class="ks-eyebrow">Obsidian &middot; v1.51.0</p>
+  <p class="ks-eyebrow">Obsidian &middot; v1.52.0</p>
   <h1 class="page-title">Obsidian</h1>
   <p class="ks-lead">Obsidian is a dark, gold-lit workspace UI, a kanban board for a product team, built from two presets: <strong>Dark Luxe</strong>, the look, polished obsidian slabs with gold light, and <strong>Honey Bubble</strong>, the motion, slow, viscous, slightly overshooting, everything sharpening out of blur.</p>
   <h3>Principles</h3>
@@ -2733,6 +2746,35 @@
     <span class="edit-status" id="et5Status" role="status">Terkunci · butuh paket tim</span>
   </div>
   <p class="et-note">Nilai kosong menunjukkan "Belum diatur" dan tetap bisa diisi; yang nonaktif tidak pernah membuka kolom edit.</p>
+</div>
+</div>
+  </div>
+</section>
+
+<section class="ks-section" id="ks-estimate" data-component="Estimate">
+  <h2 class="ks-heading"><a class="ks-anchor" href="#ks-estimate">#</a> Estimate</h2>
+  <div class="ks-demo">
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface es-pad">
+  <span class="es-cap">Di baris kartu · angka dan band-nya</span>
+  <div class="es-rows">
+    <div class="es-row"><span class="es-row-title">Perbarui ikon kosong</span><span class="est" data-points="1"></span></div>
+    <div class="es-row"><span class="es-row-title">Rapikan filter papan</span><span class="est" data-points="3"></span></div>
+    <div class="es-row"><span class="es-row-title">Migrasi database ke PostgreSQL 17</span><span class="est" data-points="8"></span></div>
+    <div class="es-row"><span class="es-row-title">Tulis ulang gateway pembayaran</span><span class="est" data-points="13"></span></div>
+    <div class="es-row"><span class="es-row-title">Kartu dari impor lama</span><span class="est"></span></div>
+  </div>
+  <div class="es-meta"><span>12 Nov</span><span>·</span><span>1/4</span><span>·</span><span class="est" id="ksEsMeta" data-points="5"></span><span>meta kartu boleh pill saja</span></div>
+  <p class="es-note">Skalanya 1, 2, 3, 5, 8, 13 dan berhenti di situ. Delapan dan tiga belas bergaris amber, tidak pernah merah, karena besar bukan mendesak. Kartu yang minta lebih dari 13 dipecah, bukan diestimasi lebih keras.</p>
+</div>
+<div class="v-obsidian-surface es-pad">
+  <span class="es-cap">Picker · di modal dan daftar properti</span>
+  <div class="es-pick-wrap"><span class="est-pick" id="ksEsPick" data-points="3"></span></div>
+  <div class="es-demo">
+    <button type="button" class="btn-2 btn-sm" id="ksEsGrow">Naikkan ke 13</button>
+  </div>
+  <p class="es-status" role="status"><span class="ml" id="ksEsStatus"><span class="ml-cur">Status: Estimasi 3 poin</span></span></p>
+  <p class="es-note">Satu tab stop, tombol panah berpindah sekaligus memilih. Belum diatur adalah pilihan pertama, bukan gestur tersembunyi, dan tidak ada pilihan 4 atau 21.</p>
 </div>
 </div>
   </div>
@@ -8382,6 +8424,19 @@ document.getElementById('add--topbar').innerHTML=I('plus')+'<span>Kartu baru</sp
         if (O.morph && host) O.morph(host, 'Status: Tenggat ' + demo.label().toLowerCase(), true);
       });
     }
+  });
+  safe('estimate', function () {
+    each('#ks-estimate .es-row .est', function (el) { O.estimate(el, {}); });
+    var meta = document.getElementById('ksEsMeta');
+    if (meta) O.estimate(meta, { compact: true });
+    var pick = document.getElementById('ksEsPick');
+    var handle = pick ? O.estimate(pick, { status: document.getElementById('ksEsStatus') }) : null;
+    var btn = document.getElementById('ksEsGrow');
+    if (btn && handle) btn.addEventListener('click', function () {
+      handle.set(13);
+      var host = document.getElementById('ksEsStatus');
+      if (O.morph && host) O.morph(host, 'Status: Estimasi diubah ke 13 poin', true);
+    });
   });
   safe('breadcrumb', function () { each('#ks-breadcrumb .crumbs', function (el) { O.breadcrumb(el); }); });
   safe('kbd', function () { O.kbd(); });

@@ -1702,6 +1702,32 @@ a.attach-name:hover{text-decoration:underline}
 .due-pill{padding:3px 9px;border:1px solid color-mix(in srgb,var(--tone) 32%,transparent);
   background:color-mix(in srgb,var(--tone) 12%,transparent);border-radius:var(--radius-full,999px)}
 
+/* ---- v1.52.0 Estimate ---- */
+.est{display:inline-flex;align-items:center;gap:6px}
+.est-num{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+  padding:0 6px;border:1px solid var(--line-chip,#ffffff1f);border-radius:var(--radius-full,999px);
+  background:var(--fill,#ffffff0a);color:var(--text-soft,#d5d7df);
+  font:600 11.5px/1 var(--font-mono)}
+.est-word{font:600 12px/1.45 var(--font-body);color:var(--muted,#9a9dab)}
+.est-large .est-num{border-color:var(--amber-line,#fbbf244d);
+  background:var(--amber-fill,#fbbf2426);color:var(--gold-pale,#fde68a)}
+.est-none .est-num{border-style:dashed;background:transparent;color:var(--faint,#8d909e)}
+.est-none .est-word{font-weight:400;color:var(--faint,#8d909e)}
+.est-pick{display:inline-flex;gap:6px;flex-wrap:wrap}
+.est-opt{display:inline-flex;align-items:center;justify-content:center;min-width:34px;padding:5px 10px;
+  border:1px solid var(--line-strong,#ffffff1a);border-radius:var(--radius-full,999px);
+  background:var(--fill,#ffffff0a);color:var(--text-dim,#c7c9d3);
+  font:600 12px/1.45 var(--font-mono);cursor:pointer;
+  transition:background var(--t,161ms) var(--v-ease,ease),color var(--t,161ms) var(--v-ease,ease),
+    border-color var(--t,161ms) var(--v-ease,ease)}
+.est-opt.est-opt-none{font-family:var(--font-body)}
+.est-opt:hover{background:var(--fill-hover,#ffffff1a);color:var(--text,#f4f4f6)}
+.est-opt.is-selected{border-color:var(--amber-line,#fbbf244d);
+  background:var(--amber-fill,#fbbf2426);color:var(--gold-pale,#fde68a)}
+.est-opt:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+.est-pick.is-disabled{opacity:.45}
+.est-pick.is-disabled .est-opt{cursor:not-allowed}
+
 /* tones: set --tone on any .tag, .pill, .status-btn, .dot (kept last so they win over the defaults) */
 .tone-backlog{--tone:var(--status-backlog)} .tone-doing{--tone:var(--status-doing)}
 .tone-blocked{--tone:var(--status-blocked)} .tone-done{--tone:var(--status-done)}
