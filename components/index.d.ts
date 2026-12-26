@@ -177,6 +177,15 @@ export interface EstimateHandle {
   points(): number | null; band(): string; label(): string;
   set(points: number | null): boolean;
 }
+/** WipLimit wiring: count against a limit (1-99) or null for none, from cfg or data-count/data-limit; slots plus mono count, five computed states. */
+export interface WipLimitConfig {
+  count?: number; limit?: number | null; name?: string; compact?: boolean;
+  status?: HTMLElement; onChange?(state: string, count: number, limit: number | null): void;
+}
+export interface WipLimitHandle {
+  count(): number; limit(): number | null; state(): string; label(): string;
+  set(next: { count?: number; limit?: number | null }): boolean;
+}
 export interface ObsidianRuntime {
   motion(): MotionPreset;
   appear(el: Element, o?: AppearOptions): Promise<void>;
@@ -269,6 +278,8 @@ export interface ObsidianRuntime {
   deadline(root: HTMLElement, cfg?: DeadlineConfig): DeadlineHandle;
   /** Estimate wiring on a `.est` span or `.est-pick` radiogroup; 13 says pecah kartu. */
   estimate(root: HTMLElement, cfg?: EstimateConfig): EstimateHandle;
+  /** WipLimit wiring on a `.wip` span; a signal, never a lock, crossings morph the status. */
+  wiplimit(root: HTMLElement, cfg?: WipLimitConfig): WipLimitHandle;
   /** Place a `.menu` under (or above) an anchor and animate it in. */
   popover(menu: HTMLElement, anchor: Element, o?: { gap?: number; minWidth?: number; layer?: HTMLElement }): HTMLElement;
   /** `<svg class="ic"><use href="#i-NAME"/></svg>` markup. */

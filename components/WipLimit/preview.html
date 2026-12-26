@@ -1,0 +1,84 @@
+<!-- @dsCard group="Papan & Data" height=1100 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>WipLimit</title>
+<style>
+  .wl-pad{padding:20px}
+  .wl-pad + .wl-pad{margin-top:16px}
+  .wl-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .wl-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  .wl-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:12px 0 0}
+  .wl-rows{display:grid;gap:10px;margin-top:16px;max-width:460px}
+  .wl-row{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--fill,#ffffff0a);
+    border:1px solid var(--line,#ffffff14);border-radius:var(--radius-12,12px)}
+  .wl-dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .wl-row-title{font:600 14px/1.35 var(--font-body);color:var(--text,#f4f4f6)}
+  .wl-row .wip{margin-left:auto}
+  .wl-demo{display:flex;gap:8px;align-items:center;margin:16px 0 0;flex-wrap:wrap}
+  .wl-demo .wip{margin-right:8px}
+  .wip{display:inline-flex;align-items:center;gap:7px;--tone:var(--muted,#9a9dab)}
+  .wip-near{--tone:var(--gold-pale,#fde68a)}
+  .wip-full{--tone:var(--accent,#e5c158)}
+  .wip-over{--tone:var(--status-blocked,#ff8282)}
+  .wip-none{--tone:var(--faint,#8d909e)}
+  .wip-slots{display:inline-flex;align-items:center;gap:3px}
+  .wip-slot{width:5px;height:12px;border-radius:2px;border:1px solid var(--line-chip,#ffffff1f);
+    background:var(--fill,#ffffff0a);
+    transition:background var(--t,161ms) var(--v-ease,ease),border-color var(--t,161ms) var(--v-ease,ease)}
+  .wip-slot.is-on{background:var(--tone);border-color:transparent}
+  .wip-over .wip-slot.is-on{background:var(--accent,#e5c158)}
+  .wip-slot.is-over{background:var(--status-blocked,#ff8282);border-color:transparent}
+  .wip-slot.is-over-first{margin-left:4px}
+  .wip-num{font:600 11.5px/1.45 var(--font-mono);color:var(--tone)}
+  .wip-word{font:600 12px/1.45 var(--font-body);color:var(--tone)}
+  .wip-none .wip-word{font-weight:400}
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface wl-pad">
+  <span class="wl-cap">Di kepala kolom · tempat, bukan persen</span>
+  <div class="wl-rows">
+    <div class="wl-row"><span class="wl-dot" style="background:var(--status-backlog,#a1a8bb)"></span><span class="wl-row-title">Backlog</span><span class="wip" data-count="2" data-limit="6" data-name="Backlog"></span></div>
+    <div class="wl-row"><span class="wl-dot" style="background:var(--status-doing,#72abff)"></span><span class="wl-row-title">In Progress</span><span class="wip" data-count="4" data-limit="5" data-name="In Progress"></span></div>
+    <div class="wl-row"><span class="wl-dot" style="background:var(--accent,#e5c158)"></span><span class="wl-row-title">Review</span><span class="wip" data-count="5" data-limit="5" data-name="Review"></span></div>
+    <div class="wl-row"><span class="wl-dot" style="background:var(--status-blocked,#ff8282)"></span><span class="wl-row-title">Blocked</span><span class="wip" data-count="7" data-limit="5" data-name="Blocked"></span></div>
+    <div class="wl-row"><span class="wl-dot" style="background:var(--status-done,#34d399)"></span><span class="wl-row-title">Done</span><span class="wip" data-count="9" data-name="Done"></span></div>
+    <div class="wl-row"><span class="wl-dot" style="background:var(--faint,#8d909e)"></span><span class="wl-row-title">Arsip</span><span class="wip" data-count="14" data-limit="20" data-name="Arsip"></span></div>
+  </div>
+  <p class="wl-note">Satu slot untuk satu tempat. Emas diraih saat kolom penuh, merah hanya setelah batas lewat, dan slot merah adalah kelebihannya, bukan seluruh kolom. Tanpa batas adalah pilihan, bukan nol, dan batas di atas 12 cukup dikatakan angkanya.</p>
+</div>
+<div class="v-obsidian-surface wl-pad">
+  <span class="wl-cap">Kartu masuk dan keluar · batas adalah sinyal</span>
+  <div class="wl-demo">
+    <span class="wip" id="wlDemo" data-count="4" data-limit="5" data-name="In Progress"></span>
+    <button type="button" class="btn-2 btn-sm" id="wlAdd">Tambah kartu</button>
+    <button type="button" class="btn-2 btn-sm" id="wlRemove">Kurangi kartu</button>
+  </div>
+  <p class="wl-status" role="status"><span class="ml" id="wlDemoStatus"><span class="ml-cur">Status: In Progress, satu tempat tersisa</span></span></p>
+  <p class="wl-note">Lewat batas tetap bisa ditambah. Indikator melaporkan penuh dan lewat, tidak pernah menolak kartu, karena papan yang tidak bisa menerima kartu mendesak lebih buruk daripada papan yang lewat batasnya.</p>
+</div>
+</div>
+
+<script>
+(function(){
+  var O = window.Obsidian || null;
+  if (!O || !O.wiplimit) return;
+
+  Array.prototype.forEach.call(document.querySelectorAll('.wl-row .wip'), function(el){
+    O.wiplimit(el, {});
+  });
+
+  var demo = O.wiplimit(document.getElementById('wlDemo'), {
+    status: document.getElementById('wlDemoStatus')
+  });
+  document.getElementById('wlAdd').addEventListener('click', function(){
+    demo.set({ count: demo.count() + 1 });
+  });
+  document.getElementById('wlRemove').addEventListener('click', function(){
+    demo.set({ count: Math.max(0, demo.count() - 1) });
+  });
+})();
+</script>
+</body>
+</html>

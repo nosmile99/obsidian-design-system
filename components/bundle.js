@@ -3872,6 +3872,119 @@
     };
   }
 
+  /* wiplimit: how full a column is allowed to get. One slot per
+     place, filled solid, empty outlined, beside the mono count
+     over limit; slots only while the larger of the two stays at
+     12 or under. Five computed states (none, under, near, full,
+     over) on the heat scale: muted, gold-pale, accent, blocked
+     red spent only past the ceiling, the excess slots appended
+     in red after a gap while the places inside keep their gold.
+     The limit is a signal, never a lock: set() reports full and
+     over, pops and morphs the status on a crossing either way,
+     and refuses an invalid count or limit whole. */
+  function wiplimit(root, cfg) {
+    cfg = cfg || {};
+    var status = statusEl(root, cfg);
+    var name = cfg.name || root.getAttribute('data-name') || null;
+    function validCount(c) { return Number.isInteger(c) && c >= 0; }
+    function validLimit(l) { return l === null || (Number.isInteger(l) && l >= 1 && l <= 99); }
+    function fromData(attr) {
+      var v = root.getAttribute(attr);
+      return v === null ? undefined : parseInt(v, 10);
+    }
+    var count = cfg.count !== undefined ? cfg.count : fromData('data-count');
+    var limit = cfg.limit !== undefined ? cfg.limit : fromData('data-limit');
+    if (!validCount(count)) count = 0;
+    if (limit === undefined || !validLimit(limit)) limit = null;
+    function state() {
+      if (limit === null) return 'none';
+      if (count > limit) return 'over';
+      if (count === limit) return 'full';
+      if (count === limit - 1) return 'near';
+      return 'under';
+    }
+    function word() {
+      var st = state();
+      if (st === 'none') return 'Tanpa batas';
+      if (st === 'near') return 'Satu tempat tersisa';
+      if (st === 'full') return 'Penuh';
+      if (st === 'over') return 'Lewat ' + (count - limit);
+      return '';
+    }
+    function label() {
+      var st = state();
+      if (st === 'none') return count + ' kartu, tanpa batas';
+      var base = count + ' dari ' + limit + ' kartu';
+      if (st === 'near') return 'Satu tempat tersisa, ' + base;
+      if (st === 'full') return 'Penuh, ' + base;
+      if (st === 'over') return 'Lewat batas, ' + base;
+      return base;
+    }
+    function render() {
+      var st = state();
+      root.className = root.className.replace(/\s*wip-(none|under|near|full|over)/g, '');
+      if (!/(^|\s)wip(\s|$)/.test(root.className)) root.className += ' wip';
+      root.classList.add('wip-' + st);
+      var html = '';
+      if (limit !== null && Math.max(count, limit) <= 12) {
+        html += '<span class="wip-slots" aria-hidden="true">';
+        for (var i = 0; i < Math.max(count, limit); i++) {
+          var cls = 'wip-slot';
+          if (i >= limit) cls += ' is-over' + (i === limit ? ' is-over-first' : '');
+          else if (i < count) cls += ' is-on';
+          html += '<span class="' + cls + '"></span>';
+        }
+        html += '</span>';
+      }
+      html += '<span class="wip-num" aria-hidden="true">' +
+        (limit === null ? count : count + '/' + limit) + '</span>';
+      if (!cfg.compact && word()) {
+        html += '<span class="wip-word" aria-hidden="true">' + word() + '</span>';
+      }
+      root.innerHTML = html;
+      root.setAttribute('data-count', String(count));
+      if (limit === null) root.removeAttribute('data-limit');
+      else root.setAttribute('data-limit', String(limit));
+      root.setAttribute('role', 'img');
+      var aria = 'Batas WIP' + (name ? ' ' + name : '') + ': ' + label();
+      root.setAttribute('aria-label', aria);
+      if (cfg.compact) root.setAttribute('title', aria);
+      else root.removeAttribute('title');
+    }
+    render();
+    return {
+      count: function () { return count; },
+      limit: function () { return limit; },
+      state: state,
+      label: label,
+      set: function (next) {
+        next = next || {};
+        var c = next.count !== undefined ? next.count : count;
+        var l = next.limit !== undefined ? next.limit : limit;
+        if (!validCount(c) || !validLimit(l)) return false;
+        if (c === count && l === limit) return true;
+        var prev = state();
+        count = c; limit = l;
+        render();
+        var st = state();
+        var who = name || 'Kolom';
+        if (st !== prev && (st === 'full' || st === 'over')) {
+          var slots = root.querySelector('.wip-slots');
+          if (slots) pop(slots, 0, 1.34);
+          statusSay(status, 'Status: ' + who +
+            (st === 'full' ? ' penuh, ' : ' lewat batas, ') +
+            count + ' dari ' + limit + ' kartu');
+        } else if (st !== prev && (prev === 'full' || prev === 'over')) {
+          statusSay(status, 'Status: ' + who + ' di bawah batas' +
+            (limit === null ? ', tanpa batas' :
+              ', ' + count + ' dari ' + limit + ' kartu'));
+        }
+        if (cfg.onChange) cfg.onChange(st, count, limit);
+        return true;
+      }
+    };
+  }
+
   window.Obsidian = Object.assign(window.Obsidian || {}, {
     motion: motion, appear: appear, vanish: vanish, toggleShown: toggleShown, pop: pop, morph: morph,
     snap: snap, play: play, Roller: Roller, grow: grow, toast: toast, segmented: segmented, popover: popover,
@@ -3885,6 +3998,7 @@
     taginput: taginput, dropzone: dropzone, editabletext: editabletext, notificationlist: notificationlist,
     reaction: reaction, sidebar: sidebar, pagehead: pagehead, statusbar: statusbar,
     banner: banner, confirmdialog: confirmdialog, propertylist: propertylist, codeblock: codeblock,
-    sparkline: sparkline, priority: priority, deadline: deadline, estimate: estimate
+    sparkline: sparkline, priority: priority, deadline: deadline, estimate: estimate,
+    wiplimit: wiplimit
   });
 })();

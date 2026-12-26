@@ -6,6 +6,103 @@ tokens.json, tokens.css, components/, assets/) is Ryuki's Claude
 artifact export, imported 2026-11-02; entries below record what
 changed after import, not the import's own contents.
 
+## [1.53.0] - 2026-12-26
+
+Fifty-third daily iteration after adoption. Added one
+component: WipLimit (`components/WipLimit/`, README.md +
+preview.html), folded into the bundle and the docs site in
+the same run.
+
+- How full a column is allowed to get (`.wip`, one slot
+  per place beside the mono count over limit, "3/5").
+  Five states computed from count and limit, never set by
+  hand: none, under, near (exactly one place left), full,
+  and over. Filled slots are solid, empty slots a
+  `line-chip` outline on `fill`, and slots draw only
+  while the larger of count and limit stays at 12 or
+  under, past that the number and the word carry it
+  alone, because a limit that big is a count, not a
+  limit. The tone is the heat scale Priority and Deadline
+  established: under `muted`, near `gold-pale`, full
+  `accent`, over `status-blocked`, gold earned when the
+  column fills and red spent only past the ceiling. The
+  excess slots append after a small gap in the blocked
+  red while the places inside keep their gold, so the
+  eye sees which cards are the excess, not a column
+  painted red whole. The word rides whenever there is
+  something to say, near "Satu tempat tersisa", full
+  "Penuh", over "Lewat 2" with the excess counted; under
+  with room shows no word, and none says "Tanpa batas"
+  in `faint` at 400 with the bare count and no slots,
+  the missing value voice, never a zero that would read
+  as closed. `cfg.compact` drops the word for the column
+  head, the full label in `title` and `aria-label`. The
+  limit is a signal, never a lock: it reports full and
+  over and never refuses a card, disables adding, or
+  bounces a drop. `Obsidian.wiplimit(root, cfg)` takes
+  count and limit from cfg or `data-count`/`data-limit`
+  (count an integer from 0, limit 1 to 99 or `null`),
+  falls back to 0 and none on invalid initial values,
+  and returns `{ count, limit, state, label, set }`;
+  `set({ count, limit })` takes either field alone,
+  refuses an invalid value whole and keeps the old pair,
+  and clears the limit on `null`. Crossing into full or
+  over pops the slots once and morphs the status
+  ("Status: In Progress penuh, 5 dari 5 kartu", "Status:
+  In Progress lewat batas, 7 dari 5 kartu"), crossing
+  back under morphs the recovery, moves that change no
+  state stay silent, and `onChange(state, count, limit)`
+  fires on every accepted change. The aria-label carries
+  the state in words ("Batas WIP Blocked: Lewat batas, 7
+  dari 5 kartu"), so full and over are never color or
+  slot shape alone.
+- Rationale: BoardColumn owns the lane and its count,
+  Priority owns urgency, and Estimate owns size, but
+  nothing owned the ceiling, so every board built on
+  this system would show a bare count on one column,
+  paste a red badge on the next, and leave the column
+  that quietly holds everything saying nothing. WipLimit
+  names that pattern with the system's own materials,
+  the heat scale, the missing value voice, and one new
+  rule, a limit is a signal and never a lock; it changes
+  no other component's contract.
+- Bundle integration done in the same run, not pending:
+  the `.wip` rules folded into `components/bundle.css`
+  before the tones section, `Obsidian.wiplimit` added to
+  `components/bundle.js` and typed in `index.d.ts`, and
+  a live demo section added to the docs site
+  (`kitchen-sink.html`, copied byte-identical to
+  `index.html`; sidebar entry under Papan & Data, group
+  count 14 to 15, version shown v1.53.0, search finds
+  it). No token changes, no system-wide rule changed, so
+  README.md is untouched.
+- Verified in a real browser: a smoke page (tokens.css +
+  bundle.css + bundle.js, driven by a Playwright script)
+  passes 31/31 checks across the smoke page, the preview
+  with its demo buttons, and the docs site. Under reads
+  2/6 with six slots, two lit, no word, and the full
+  aria-label; near says "Satu tempat tersisa"; full
+  lights five slots in `accent` behind "Penuh"; over
+  appends two red excess slots after the gap behind
+  "Lewat 2"; none shows the bare count and "Tanpa batas"
+  with no slots and no `data-limit`; a 14/20 limit drops
+  the slots and keeps the number; compact drops the word
+  and carries the label in `title`; invalid initial
+  values fall back to 0 and none, `set()` refuses -1,
+  2.5, 0, and 100 while keeping the pair, a same-value
+  `set()` stays silent, crossings into full and over and
+  back under fire `onChange` in order with the status
+  morphed to the recovery, and `limit: null` clears; the
+  preview's six rows read Backlog to Arsip, Tambah kartu
+  crosses to full then over without refusal, Kurangi
+  kartu returns under with the status morphed; the docs
+  section, sidebar link, group count, version, search,
+  rows, and demo all check out with no page errors and
+  no horizontal overflow at 390px. (The Google Fonts
+  import cannot load in the sandbox; the failed font
+  fetch is environmental and excluded from the error
+  check.)
+
 ## [1.52.0] - 2026-12-25
 
 Fifty-second daily iteration after adoption. Added one

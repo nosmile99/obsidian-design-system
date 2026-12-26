@@ -1267,6 +1267,18 @@
 #ks-treeview .tv-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
 #ks-treeview .tv-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:2px 0 0}
 #ks-treeview .tv-status b{color:var(--text,#f4f4f6);font-weight:600}
+#ks-wiplimit .wl-pad{padding:20px}
+#ks-wiplimit .wl-pad + .wl-pad{margin-top:16px}
+#ks-wiplimit .wl-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+#ks-wiplimit .wl-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+#ks-wiplimit .wl-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:12px 0 0}
+#ks-wiplimit .wl-rows{display:grid;gap:10px;margin-top:16px;max-width:460px}
+#ks-wiplimit .wl-row{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--fill,#ffffff0a);border:1px solid var(--line,#ffffff14);border-radius:var(--radius-12,12px)}
+#ks-wiplimit .wl-dot{width:8px;height:8px;border-radius:50%;flex:none}
+#ks-wiplimit .wl-row-title{font:600 14px/1.35 var(--font-body);color:var(--text,#f4f4f6)}
+#ks-wiplimit .wl-row .wip{margin-left:auto}
+#ks-wiplimit .wl-demo{display:flex;gap:8px;align-items:center;margin:16px 0 0;flex-wrap:wrap}
+#ks-wiplimit .wl-demo .wip{margin-right:8px}
 </style>
 </head>
 <body>
@@ -1338,7 +1350,7 @@
       </div>
     </div>
     <div class="docs-group" data-group="Papan &amp; Data">
-      <button class="docs-group-head" type="button" aria-expanded="true"><svg class="ic docs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="docs-group-name">Papan &amp; Data</span><span class="badge ks-count" data-total="14">14</span></button>
+      <button class="docs-group-head" type="button" aria-expanded="true"><svg class="ic docs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="docs-group-name">Papan &amp; Data</span><span class="badge ks-count" data-total="15">15</span></button>
       <div class="docs-group-links">
         <a class="drawer-row docs-link" href="#ks-boardcolumn" data-nav>BoardColumn</a>
         <a class="drawer-row docs-link" href="#ks-calendar" data-nav>Calendar</a>
@@ -1354,6 +1366,7 @@
         <a class="drawer-row docs-link" href="#ks-statuspill" data-nav>StatusPill</a>
         <a class="drawer-row docs-link" href="#ks-table" data-nav>Table</a>
         <a class="drawer-row docs-link" href="#ks-tablerow" data-nav>TableRow</a>
+        <a class="drawer-row docs-link" href="#ks-wiplimit" data-nav>WipLimit</a>
       </div>
     </div>
     <div class="docs-group" data-group="Tampilan &amp; Gerak">
@@ -1389,7 +1402,7 @@
     </div>
     <p class="docs-no-results" id="docsNoResults" hidden>Nothing matches that search.</p>
   </nav>
-  <div class="docs-side-foot">Obsidian v1.52.0 &middot; Dark, gold-lit, built from tokens.</div>
+  <div class="docs-side-foot">Obsidian v1.53.0 &middot; Dark, gold-lit, built from tokens.</div>
 </aside>
 <button class="v-obsidian-btn docs-reopen" type="button" id="docsReopen">Components</button>
 <nav class="docs-rail" aria-label="On this page">
@@ -1404,7 +1417,7 @@
 </nav>
 <main class="ks-main">
 <section class="ks-section ks-intro" id="ks-introduction" data-component="Introduction">
-  <p class="ks-eyebrow">Obsidian &middot; v1.52.0</p>
+  <p class="ks-eyebrow">Obsidian &middot; v1.53.0</p>
   <h1 class="page-title">Obsidian</h1>
   <p class="ks-lead">Obsidian is a dark, gold-lit workspace UI, a kanban board for a product team, built from two presets: <strong>Dark Luxe</strong>, the look, polished obsidian slabs with gold light, and <strong>Honey Bubble</strong>, the motion, slow, viscous, slightly overshooting, everything sharpening out of blur.</p>
   <h3>Principles</h3>
@@ -4626,6 +4639,37 @@
 </div>
   </div>
 </section>
+
+<section class="ks-section" id="ks-wiplimit" data-component="WipLimit">
+  <h2 class="ks-heading"><a class="ks-anchor" href="#ks-wiplimit">#</a> WipLimit</h2>
+  <div class="ks-demo">
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface wl-pad">
+  <span class="wl-cap">Di kepala kolom · tempat, bukan persen</span>
+  <div class="wl-rows">
+    <div class="wl-row"><span class="wl-dot" style="background:var(--status-backlog,#a1a8bb)"></span><span class="wl-row-title">Backlog</span><span class="wip" data-count="2" data-limit="6" data-name="Backlog"></span></div>
+    <div class="wl-row"><span class="wl-dot" style="background:var(--status-doing,#72abff)"></span><span class="wl-row-title">In Progress</span><span class="wip" data-count="4" data-limit="5" data-name="In Progress"></span></div>
+    <div class="wl-row"><span class="wl-dot" style="background:var(--accent,#e5c158)"></span><span class="wl-row-title">Review</span><span class="wip" data-count="5" data-limit="5" data-name="Review"></span></div>
+    <div class="wl-row"><span class="wl-dot" style="background:var(--status-blocked,#ff8282)"></span><span class="wl-row-title">Blocked</span><span class="wip" data-count="7" data-limit="5" data-name="Blocked"></span></div>
+    <div class="wl-row"><span class="wl-dot" style="background:var(--status-done,#34d399)"></span><span class="wl-row-title">Done</span><span class="wip" data-count="9" data-name="Done"></span></div>
+    <div class="wl-row"><span class="wl-dot" style="background:var(--faint,#8d909e)"></span><span class="wl-row-title">Arsip</span><span class="wip" data-count="14" data-limit="20" data-name="Arsip"></span></div>
+  </div>
+  <p class="wl-note">Satu slot untuk satu tempat. Emas diraih saat kolom penuh, merah hanya setelah batas lewat, dan slot merah adalah kelebihannya, bukan seluruh kolom. Tanpa batas adalah pilihan, bukan nol, dan batas di atas 12 cukup dikatakan angkanya.</p>
+</div>
+<div class="v-obsidian-surface wl-pad">
+  <span class="wl-cap">Kartu masuk dan keluar · batas adalah sinyal</span>
+  <div class="wl-demo">
+    <span class="wip" id="ksWlDemo" data-count="4" data-limit="5" data-name="In Progress"></span>
+    <button type="button" class="btn-2 btn-sm" id="ksWlAdd">Tambah kartu</button>
+    <button type="button" class="btn-2 btn-sm" id="ksWlRemove">Kurangi kartu</button>
+  </div>
+  <p class="wl-status" role="status"><span class="ml" id="ksWlStatus"><span class="ml-cur">Status: In Progress, satu tempat tersisa</span></span></p>
+  <p class="wl-note">Lewat batas tetap bisa ditambah. Indikator melaporkan penuh dan lewat, tidak pernah menolak kartu, karena papan yang tidak bisa menerima kartu mendesak lebih buruk daripada papan yang lewat batasnya.</p>
+</div>
+</div>
+  </div>
+</section>
+
 
 </main>
 <script src="components/bundle.js"></script>
@@ -8437,6 +8481,15 @@ document.getElementById('add--topbar').innerHTML=I('plus')+'<span>Kartu baru</sp
       var host = document.getElementById('ksEsStatus');
       if (O.morph && host) O.morph(host, 'Status: Estimasi diubah ke 13 poin', true);
     });
+  });
+  safe('wiplimit', function () {
+    each('#ks-wiplimit .wl-row .wip', function (el) { O.wiplimit(el, {}); });
+    var demoEl = document.getElementById('ksWlDemo');
+    var demo = demoEl ? O.wiplimit(demoEl, { status: document.getElementById('ksWlStatus') }) : null;
+    var add = document.getElementById('ksWlAdd');
+    var rem = document.getElementById('ksWlRemove');
+    if (add && demo) add.addEventListener('click', function () { demo.set({ count: demo.count() + 1 }); });
+    if (rem && demo) rem.addEventListener('click', function () { demo.set({ count: Math.max(0, demo.count() - 1) }); });
   });
   safe('breadcrumb', function () { each('#ks-breadcrumb .crumbs', function (el) { O.breadcrumb(el); }); });
   safe('kbd', function () { O.kbd(); });

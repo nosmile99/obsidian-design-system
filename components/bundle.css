@@ -1728,6 +1728,24 @@ a.attach-name:hover{text-decoration:underline}
 .est-pick.is-disabled{opacity:.45}
 .est-pick.is-disabled .est-opt{cursor:not-allowed}
 
+/* ---- v1.53.0 WipLimit ---- */
+.wip{display:inline-flex;align-items:center;gap:7px;--tone:var(--muted,#9a9dab)}
+.wip-near{--tone:var(--gold-pale,#fde68a)}
+.wip-full{--tone:var(--accent,#e5c158)}
+.wip-over{--tone:var(--status-blocked,#ff8282)}
+.wip-none{--tone:var(--faint,#8d909e)}
+.wip-slots{display:inline-flex;align-items:center;gap:3px}
+.wip-slot{width:5px;height:12px;border-radius:2px;border:1px solid var(--line-chip,#ffffff1f);
+  background:var(--fill,#ffffff0a);
+  transition:background var(--t,161ms) var(--v-ease,ease),border-color var(--t,161ms) var(--v-ease,ease)}
+.wip-slot.is-on{background:var(--tone);border-color:transparent}
+.wip-over .wip-slot.is-on{background:var(--accent,#e5c158)}
+.wip-slot.is-over{background:var(--status-blocked,#ff8282);border-color:transparent}
+.wip-slot.is-over-first{margin-left:4px}
+.wip-num{font:600 11.5px/1.45 var(--font-mono);color:var(--tone)}
+.wip-word{font:600 12px/1.45 var(--font-body);color:var(--tone)}
+.wip-none .wip-word{font-weight:400}
+
 /* tones: set --tone on any .tag, .pill, .status-btn, .dot (kept last so they win over the defaults) */
 .tone-backlog{--tone:var(--status-backlog)} .tone-doing{--tone:var(--status-doing)}
 .tone-blocked{--tone:var(--status-blocked)} .tone-done{--tone:var(--status-done)}
