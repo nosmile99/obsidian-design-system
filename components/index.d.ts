@@ -186,6 +186,20 @@ export interface WipLimitHandle {
   count(): number; limit(): number | null; state(): string; label(): string;
   set(next: { count?: number; limit?: number | null }): boolean;
 }
+/** BlockedBy wiring: blockers as {id, title, done}; self, duplicate, and untitled entries dropped; three computed states (none, waiting, clear). */
+export interface Blocker { id: string | number; title: string; done?: boolean }
+export interface BlockedByConfig {
+  blockers?: Blocker[]; selfId?: string | number; compact?: boolean;
+  status?: HTMLElement;
+  onOpen?(blocker: { id: string; title: string; done: boolean }): void;
+  onChange?(state: string, waiting: number, total: number): void;
+}
+export interface BlockedByHandle {
+  state(): string; waiting(): number; total(): number; label(): string;
+  blockers(): { id: string; title: string; done: boolean }[];
+  set(list: Blocker[]): boolean;
+  resolve(id: string | number, done?: boolean): boolean;
+}
 export interface ObsidianRuntime {
   motion(): MotionPreset;
   appear(el: Element, o?: AppearOptions): Promise<void>;
@@ -280,6 +294,8 @@ export interface ObsidianRuntime {
   estimate(root: HTMLElement, cfg?: EstimateConfig): EstimateHandle;
   /** WipLimit wiring on a `.wip` span; a signal, never a lock, crossings morph the status. */
   wiplimit(root: HTMLElement, cfg?: WipLimitConfig): WipLimitHandle;
+  /** BlockedBy wiring on a `.dep` root; a blocker is a card, not a status, crossings morph the status. */
+  blockedby(root: HTMLElement, cfg?: BlockedByConfig): BlockedByHandle;
   /** Place a `.menu` under (or above) an anchor and animate it in. */
   popover(menu: HTMLElement, anchor: Element, o?: { gap?: number; minWidth?: number; layer?: HTMLElement }): HTMLElement;
   /** `<svg class="ic"><use href="#i-NAME"/></svg>` markup. */

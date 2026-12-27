@@ -6,6 +6,102 @@ tokens.json, tokens.css, components/, assets/) is Ryuki's Claude
 artifact export, imported 2026-11-02; entries below record what
 changed after import, not the import's own contents.
 
+## [1.54.0] - 2026-12-27
+
+Fifty-fourth daily iteration after adoption. Added one
+component: BlockedBy (`components/BlockedBy/`, README.md +
+preview.html), folded into the bundle and the docs site in
+the same run.
+
+- Which other cards this card is waiting on (`.dep`, head
+  word plus mono fraction, one named row per penahan).
+  Three states computed from the blocker list, never set
+  by hand: none, waiting, and clear. A blocker is a card,
+  not a status: every penahan is named by title with its
+  own state beside it, "Selesai" or "Belum", and done
+  blockers stay in the list struck through in `faint`
+  until the consumer clears them, because the history of
+  what held the card is part of why it starts when it
+  starts. Waiting is `gold-pale`, attention without
+  alarm, since waiting on another card is normal work and
+  red stays spent on breach, overdue, and Mendesak;
+  clear is `status-done` and says "Bisa jalan", the one
+  moment the component earns green. The head counts in
+  words and figures together, "Menunggu 2 kartu" beside
+  "1/3 selesai", and the list caps at five rows with a
+  "+N kartu lagi" remainder, because a detail panel is
+  not a dependency graph. The two forms split the missing
+  value: the full form names none, "Tidak ada penahan"
+  in `faint` at 400 with a hollow dot, so the absence
+  reads as checked, while `cfg.compact` on the card face
+  renders dot plus word for waiting and clear and
+  nothing at all for none, hidden, because most cards
+  wait on nothing and the face stays clean. A card cannot
+  wait on itself: a blocker matching `cfg.selfId` is
+  dropped, as are duplicate ids after the first and
+  entries without an id or a title, so a dirty list
+  renders the clean subset; longer cycles are the
+  product's graph to police. `Obsidian.blockedby(root,
+  cfg)` takes blockers as `{ id, title, done }` and
+  returns `{ state, waiting, total, label, blockers,
+  set, resolve }`; `set(list)` refuses a non-array whole
+  and keeps the old list, `resolve(id, done)` flips one
+  blocker and returns false for an unknown id. Crossing
+  waiting to clear pops the head and morphs the status
+  ("Status: Semua penahan selesai, kartu bisa jalan"),
+  crossing back morphs it again ("Status: Menunggu 2
+  kartu lagi"), moves that change no state stay silent,
+  and `onChange(state, waiting, total)` fires on every
+  accepted change. With `cfg.onOpen` each row is a button
+  that reports its blocker; without it the rows are plain
+  list items. The component reports the wait and never
+  refuses a move.
+- Rationale: Priority owns urgency, Deadline owns time,
+  Estimate owns size, and WipLimit owns the column
+  ceiling, but nothing owned the relation between cards,
+  so a blocked card would wear a bare Blocked pill and
+  send the team asking around for what it waits on.
+  BlockedBy names that pattern with the system's own
+  materials, the missing value voice split by form, and
+  one new rule, a blocker is a card, not a status; it
+  changes no other component's contract.
+- Bundle integration done in the same run, not pending:
+  the `.dep` rules folded into `components/bundle.css`
+  before the tones section, `Obsidian.blockedby` added
+  to `components/bundle.js` and typed in `index.d.ts`,
+  and a live demo section added to the docs site
+  (`kitchen-sink.html`, copied byte-identical to
+  `index.html`; sidebar entry under Papan & Data, group
+  count 15 to 16, version shown v1.54.0, search finds
+  it). No token changes, no system-wide rule changed, so
+  README.md is untouched.
+- Verified in a real browser: a smoke page (tokens.css +
+  bundle.css + bundle.js, driven by a Playwright script)
+  passes 34/34 checks across the smoke page, the preview
+  with its demo buttons, and the docs site. A dirty list
+  with a self reference, a duplicate id, an empty id,
+  and a blank title renders the clean three; waiting
+  reads "Menunggu 2 kartu" beside "1/3 selesai" with the
+  full aria-label and `role="group"`; a title carrying
+  markup renders as text, never as elements; row click
+  reports the blocker through `onOpen`; resolving an
+  unknown id returns false, resolving a done blocker is a
+  silent no-op, resolving one of two stays waiting with
+  the status untouched, resolving the last crosses to
+  clear, `set()` refuses a non-array whole, reopening a
+  blocker crosses back to waiting with the status morphed
+  to the recovery, and seven blockers cap at five rows
+  behind "+2 kartu lagi", with `onChange` firing in
+  order; compact clear says "Bisa jalan" with its label,
+  compact none hides empty, and full none names "Tidak
+  ada penahan"; the preview's four faces read waiting,
+  clear, waiting one, and hidden, its demo resolves to
+  clear and reopens to waiting with both announcements,
+  and there is no horizontal overflow at 390px; the docs
+  section, sidebar link, group count, version, search,
+  faces, detail rows, and demo all check out with no
+  page errors.
+
 ## [1.53.0] - 2026-12-26
 
 Fifty-third daily iteration after adoption. Added one

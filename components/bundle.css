@@ -1746,6 +1746,36 @@ a.attach-name:hover{text-decoration:underline}
 .wip-word{font:600 12px/1.45 var(--font-body);color:var(--tone)}
 .wip-none .wip-word{font-weight:400}
 
+/* ---- v1.54.0 BlockedBy ---- */
+.dep{display:block;--tone:var(--muted,#9a9dab)}
+.dep-waiting{--tone:var(--gold-pale,#fde68a)}
+.dep-clear{--tone:var(--status-done,#34d399)}
+.dep-none{--tone:var(--faint,#8d909e)}
+.dep-head{display:inline-flex;align-items:center;gap:7px}
+.dep-dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--tone)}
+.dep-none .dep-dot{background:transparent;border:1px solid var(--line-chip,#ffffff1f)}
+.dep-word{font:600 12.5px/1.45 var(--font-body);color:var(--tone)}
+.dep-none .dep-word{font-weight:400}
+.dep-frac{font:600 11.5px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+.dep-list{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.dep-row{display:flex;align-items:center;gap:9px;width:100%;text-align:left;box-sizing:border-box;
+  padding:8px 11px;background:var(--fill,#ffffff0a);border:1px solid var(--line,#ffffff14);
+  border-radius:var(--radius-10,10px);font:inherit;color:inherit}
+button.dep-row{cursor:pointer;
+  transition:background var(--t,161ms) var(--v-ease,ease),border-color var(--t,161ms) var(--v-ease,ease)}
+button.dep-row:hover{background:var(--fill-hover,#ffffff1a);border-color:var(--item-hover-line,#e5c15866)}
+button.dep-row:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+.dep-row-dot{width:8px;height:8px;border-radius:50%;flex:none;border:1px solid var(--line-chip,#ffffff1f)}
+.dep-row.is-done .dep-row-dot{background:var(--status-done,#34d399);border-color:transparent}
+.dep-row-title{font:600 13px/1.4 var(--font-body);color:var(--text-soft,#d5d7df);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dep-row.is-done .dep-row-title{color:var(--faint,#8d909e);text-decoration:line-through}
+.dep-row-state{margin-left:auto;flex:none;font:600 11px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+.dep-row.is-done .dep-row-state{color:var(--status-done,#34d399)}
+.dep-more{font:400 12px/1.45 var(--font-body);color:var(--faint,#8d909e);padding:2px 11px}
+.dep.is-compact{display:inline-flex;align-items:center;gap:6px}
+.dep.is-compact .dep-word{font-size:11.5px}
+
 /* tones: set --tone on any .tag, .pill, .status-btn, .dot (kept last so they win over the defaults) */
 .tone-backlog{--tone:var(--status-backlog)} .tone-doing{--tone:var(--status-doing)}
 .tone-blocked{--tone:var(--status-blocked)} .tone-done{--tone:var(--status-done)}

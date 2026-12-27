@@ -3985,6 +3985,149 @@
     };
   }
 
+  /* blockedby: which other cards this card is waiting on. A blocker
+     is a card, not a status: every penahan is named, done ones stay
+     struck through until the consumer clears them. Three computed
+     states (none, waiting, clear); waiting is gold-pale, attention
+     without alarm, clear earns status-done and says bisa jalan.
+     Compact renders nothing for none so the card face stays clean;
+     the full form names the absence. Self, duplicate, and untitled
+     entries are dropped; crossings morph the status either way. */
+  function blockedby(root, cfg) {
+    cfg = cfg || {};
+    var status = statusEl(root, cfg);
+    var selfId = cfg.selfId !== undefined && cfg.selfId !== null ? String(cfg.selfId) : null;
+    function clean(list) {
+      if (!Array.isArray(list)) return null;
+      var seen = {}, out = [];
+      list.forEach(function (b) {
+        if (!b || b.id === undefined || b.id === null) return;
+        var id = String(b.id);
+        var title = typeof b.title === 'string' ? b.title.trim() : '';
+        if (!id || !title || seen[id] || id === selfId) return;
+        seen[id] = true;
+        out.push({ id: id, title: title, done: !!b.done });
+      });
+      return out;
+    }
+    var blockers = clean(cfg.blockers) || [];
+    function waiting() { return blockers.filter(function (b) { return !b.done; }).length; }
+    function state() {
+      if (!blockers.length) return 'none';
+      return waiting() ? 'waiting' : 'clear';
+    }
+    function word() {
+      var st = state();
+      if (st === 'none') return 'Tidak ada penahan';
+      if (st === 'clear') return 'Bisa jalan';
+      return 'Menunggu ' + waiting() + ' kartu';
+    }
+    function label() {
+      var st = state();
+      if (st === 'none') return 'Tidak ada penahan';
+      if (st === 'clear') return 'Bisa jalan, ' + blockers.length + ' penahan selesai';
+      return 'Menunggu ' + waiting() + ' dari ' + blockers.length + ' kartu';
+    }
+    function render() {
+      var st = state();
+      root.className = root.className.replace(/\s*dep-(none|waiting|clear)/g, '');
+      if (!/(^|\s)dep(\s|$)/.test(root.className)) root.className += ' dep';
+      root.classList.toggle('is-compact', !!cfg.compact);
+      root.classList.add('dep-' + st);
+      if (cfg.compact) {
+        root.setAttribute('role', 'img');
+        if (st === 'none') {
+          root.innerHTML = '';
+          root.removeAttribute('aria-label');
+          root.hidden = true;
+          return;
+        }
+        root.hidden = false;
+        root.innerHTML = '<span class="dep-dot" aria-hidden="true"></span>' +
+          '<span class="dep-word" aria-hidden="true">' + word() + '</span>';
+        root.setAttribute('aria-label', 'Ketergantungan: ' + label());
+        return;
+      }
+      root.hidden = false;
+      root.setAttribute('role', 'group');
+      root.setAttribute('aria-label', 'Ketergantungan: ' + label());
+      var html = '<span class="dep-head"><span class="dep-dot" aria-hidden="true"></span>' +
+        '<span class="dep-word">' + word() + '</span>';
+      if (blockers.length) {
+        html += '<span class="dep-frac" aria-hidden="true">' +
+          (blockers.length - waiting()) + '/' + blockers.length + ' selesai</span>';
+      }
+      html += '</span>';
+      if (blockers.length) {
+        html += '<ul class="dep-list">';
+        blockers.slice(0, 5).forEach(function (b) {
+          var inner = '<span class="dep-row-dot" aria-hidden="true"></span>' +
+            '<span class="dep-row-title">' + esc(b.title) + '</span>' +
+            '<span class="dep-row-state">' + (b.done ? 'Selesai' : 'Belum') + '</span>';
+          html += '<li>' + (cfg.onOpen
+            ? '<button type="button" class="dep-row' + (b.done ? ' is-done' : '') +
+              '" data-dep-id="' + esc(b.id) + '">' + inner + '</button>'
+            : '<span class="dep-row' + (b.done ? ' is-done' : '') + '">' + inner + '</span>') + '</li>';
+        });
+        if (blockers.length > 5) {
+          html += '<li class="dep-more">+' + (blockers.length - 5) + ' kartu lagi</li>';
+        }
+        html += '</ul>';
+      }
+      root.innerHTML = html;
+    }
+    function announce(prev) {
+      var st = state();
+      if (st === prev) return;
+      if (st === 'clear') {
+        pop(root.querySelector('.dep-head') || root, 0, 1.34);
+        statusSay(status, 'Status: Semua penahan selesai, kartu bisa jalan');
+      } else if (st === 'waiting' && prev === 'clear') {
+        statusSay(status, 'Status: Menunggu ' + waiting() + ' kartu lagi');
+      }
+    }
+    root.addEventListener('click', function (e) {
+      if (!cfg.onOpen || !e.target.closest) return;
+      var row = e.target.closest('[data-dep-id]');
+      if (!row || !root.contains(row)) return;
+      var id = row.getAttribute('data-dep-id');
+      var hit = blockers.filter(function (b) { return b.id === id; })[0];
+      if (hit) cfg.onOpen({ id: hit.id, title: hit.title, done: hit.done });
+    });
+    render();
+    return {
+      state: state,
+      waiting: waiting,
+      total: function () { return blockers.length; },
+      label: label,
+      blockers: function () {
+        return blockers.map(function (b) { return { id: b.id, title: b.title, done: b.done }; });
+      },
+      set: function (list) {
+        var next = clean(list);
+        if (next === null) return false;
+        var prev = state();
+        blockers = next;
+        render();
+        announce(prev);
+        if (cfg.onChange) cfg.onChange(state(), waiting(), blockers.length);
+        return true;
+      },
+      resolve: function (id, done) {
+        var hit = blockers.filter(function (b) { return b.id === String(id); })[0];
+        if (!hit) return false;
+        var want = done === undefined ? true : !!done;
+        if (hit.done === want) return true;
+        var prev = state();
+        hit.done = want;
+        render();
+        announce(prev);
+        if (cfg.onChange) cfg.onChange(state(), waiting(), blockers.length);
+        return true;
+      }
+    };
+  }
+
   window.Obsidian = Object.assign(window.Obsidian || {}, {
     motion: motion, appear: appear, vanish: vanish, toggleShown: toggleShown, pop: pop, morph: morph,
     snap: snap, play: play, Roller: Roller, grow: grow, toast: toast, segmented: segmented, popover: popover,
@@ -3999,6 +4142,6 @@
     reaction: reaction, sidebar: sidebar, pagehead: pagehead, statusbar: statusbar,
     banner: banner, confirmdialog: confirmdialog, propertylist: propertylist, codeblock: codeblock,
     sparkline: sparkline, priority: priority, deadline: deadline, estimate: estimate,
-    wiplimit: wiplimit
+    wiplimit: wiplimit, blockedby: blockedby
   });
 })();

@@ -1279,6 +1279,17 @@
 #ks-wiplimit .wl-row .wip{margin-left:auto}
 #ks-wiplimit .wl-demo{display:flex;gap:8px;align-items:center;margin:16px 0 0;flex-wrap:wrap}
 #ks-wiplimit .wl-demo .wip{margin-right:8px}
+#ks-blockedby .bb-pad{padding:20px}
+#ks-blockedby .bb-pad + .bb-pad{margin-top:16px}
+#ks-blockedby .bb-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+#ks-blockedby .bb-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+#ks-blockedby .bb-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:12px 0 0}
+#ks-blockedby .bb-rows{display:grid;gap:10px;margin-top:16px;max-width:460px}
+#ks-blockedby .bb-row{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--fill,#ffffff0a);border:1px solid var(--line,#ffffff14);border-radius:var(--radius-12,12px)}
+#ks-blockedby .bb-row-title{font:600 14px/1.35 var(--font-body);color:var(--text,#f4f4f6)}
+#ks-blockedby .bb-row .dep{margin-left:auto}
+#ks-blockedby .bb-detail{margin-top:16px;max-width:460px}
+#ks-blockedby .bb-demo{display:flex;gap:8px;align-items:center;margin:16px 0 0;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -1350,8 +1361,9 @@
       </div>
     </div>
     <div class="docs-group" data-group="Papan &amp; Data">
-      <button class="docs-group-head" type="button" aria-expanded="true"><svg class="ic docs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="docs-group-name">Papan &amp; Data</span><span class="badge ks-count" data-total="15">15</span></button>
+      <button class="docs-group-head" type="button" aria-expanded="true"><svg class="ic docs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="docs-group-name">Papan &amp; Data</span><span class="badge ks-count" data-total="16">16</span></button>
       <div class="docs-group-links">
+        <a class="drawer-row docs-link" href="#ks-blockedby" data-nav>BlockedBy</a>
         <a class="drawer-row docs-link" href="#ks-boardcolumn" data-nav>BoardColumn</a>
         <a class="drawer-row docs-link" href="#ks-calendar" data-nav>Calendar</a>
         <a class="drawer-row docs-link" href="#ks-chip" data-nav>Chip</a>
@@ -1402,7 +1414,7 @@
     </div>
     <p class="docs-no-results" id="docsNoResults" hidden>Nothing matches that search.</p>
   </nav>
-  <div class="docs-side-foot">Obsidian v1.53.0 &middot; Dark, gold-lit, built from tokens.</div>
+  <div class="docs-side-foot">Obsidian v1.54.0 &middot; Dark, gold-lit, built from tokens.</div>
 </aside>
 <button class="v-obsidian-btn docs-reopen" type="button" id="docsReopen">Components</button>
 <nav class="docs-rail" aria-label="On this page">
@@ -1417,7 +1429,7 @@
 </nav>
 <main class="ks-main">
 <section class="ks-section ks-intro" id="ks-introduction" data-component="Introduction">
-  <p class="ks-eyebrow">Obsidian &middot; v1.53.0</p>
+  <p class="ks-eyebrow">Obsidian &middot; v1.54.0</p>
   <h1 class="page-title">Obsidian</h1>
   <p class="ks-lead">Obsidian is a dark, gold-lit workspace UI, a kanban board for a product team, built from two presets: <strong>Dark Luxe</strong>, the look, polished obsidian slabs with gold light, and <strong>Honey Bubble</strong>, the motion, slow, viscous, slightly overshooting, everything sharpening out of blur.</p>
   <h3>Principles</h3>
@@ -1729,6 +1741,41 @@
   <p class="bn-note">Galat yang belum selesai tidak bisa ditutup: perbaikan tinggal di Notice, strip hanya melaporkan.</p>
 </div>
 </div>
+  </div>
+</section>
+
+<section class="ks-section" id="ks-blockedby" data-component="BlockedBy">
+  <h2 class="ks-heading"><a class="ks-anchor" href="#ks-blockedby">#</a> BlockedBy</h2>
+  <div class="ks-demo">
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface bb-pad">
+  <span class="bb-cap">Di muka kartu · penahan disebut namanya</span>
+  <div class="bb-rows">
+    <div class="bb-row"><span class="bb-row-title">Rilis checkout QRIS</span><span class="dep" id="ksBbFace1"></span></div>
+    <div class="bb-row"><span class="bb-row-title">Halaman promo Ramadan</span><span class="dep" id="ksBbFace2"></span></div>
+    <div class="bb-row"><span class="bb-row-title">Migrasi database ke PostgreSQL 17</span><span class="dep" id="ksBbFace3"></span></div>
+    <div class="bb-row"><span class="bb-row-title">Perbaiki kontras badge</span><span class="dep" id="ksBbFace4"></span></div>
+  </div>
+  <p class="bb-note">Menunggu berwarna emas pucat, perhatian tanpa alarm, karena menunggu kartu lain adalah kerja normal. Bisa jalan hijau sekali, lalu daftar dibersihkan konsumen. Kartu tanpa penahan tidak menampilkan apa pun di muka kartu.</p>
+</div>
+<div class="v-obsidian-surface bb-pad">
+  <span class="bb-cap">Di detail kartu · klik penahan untuk membukanya</span>
+  <div class="bb-detail"><div class="dep" id="ksBbDetail"></div></div>
+  <p class="bb-status" role="status"><span class="ml" id="ksBbDetailStatus"><span class="ml-cur">Klik nama penahan untuk membuka kartunya.</span></span></p>
+  <p class="bb-note">Penahan yang selesai tetap di daftar, dicoret, sampai konsumen membersihkannya. Riwayat yang menahan kartu adalah bagian dari alasan kartu mulai kapan ia mulai.</p>
+</div>
+<div class="v-obsidian-surface bb-pad">
+  <span class="bb-cap">Penahan selesai satu per satu</span>
+  <div class="bb-detail"><div class="dep" id="ksBbDemo"></div></div>
+  <div class="bb-demo">
+    <button type="button" class="btn-2 btn-sm" id="ksBbResolve">Selesaikan satu penahan</button>
+    <button type="button" class="btn-2 btn-sm" id="ksBbReopen">Kembalikan penahan</button>
+  </div>
+  <p class="bb-status" role="status"><span class="ml" id="ksBbDemoStatus"><span class="ml-cur">Status: Menunggu 2 kartu</span></span></p>
+  <p class="bb-note">Hanya perlintasan keadaan yang bicara. Penahan terakhir selesai, status mengumumkan kartu bisa jalan; penahan dibuka lagi, pengumuman yang sama jujurnya ke arah sebaliknya.</p>
+</div>
+</div>
+
   </div>
 </section>
 
@@ -8490,6 +8537,47 @@ document.getElementById('add--topbar').innerHTML=I('plus')+'<span>Kartu baru</sp
     var rem = document.getElementById('ksWlRemove');
     if (add && demo) add.addEventListener('click', function () { demo.set({ count: demo.count() + 1 }); });
     if (rem && demo) rem.addEventListener('click', function () { demo.set({ count: Math.max(0, demo.count() - 1) }); });
+  });
+  safe('blockedby', function () {
+
+  O.blockedby(document.getElementById('ksBbFace1'), { compact: true, selfId: 'qris', blockers: [
+    { id: 'api-bayar', title: 'API pembayaran v2', done: false },
+    { id: 'review-keamanan', title: 'Review keamanan checkout', done: false },
+    { id: 'copy-qris', title: 'Copy halaman QRIS', done: true }
+  ]});
+  O.blockedby(document.getElementById('ksBbFace2'), { compact: true, selfId: 'promo', blockers: [
+    { id: 'banner', title: 'Banner Ramadan', done: true },
+    { id: 'harga', title: 'Daftar harga promo', done: true }
+  ]});
+  O.blockedby(document.getElementById('ksBbFace3'), { compact: true, selfId: 'migrasi', blockers: [
+    { id: 'backup', title: 'Backup dan uji restore', done: true },
+    { id: 'cutover', title: 'Aturan cutover database', done: true },
+    { id: 'jendela', title: 'Jendela maintenance disetujui', done: false }
+  ]});
+  O.blockedby(document.getElementById('ksBbFace4'), { compact: true, selfId: 'kontras', blockers: [] });
+
+  var detailStatus = document.getElementById('ksBbDetailStatus');
+  O.blockedby(document.getElementById('ksBbDetail'), { selfId: 'qris', blockers: [
+    { id: 'api-bayar', title: 'API pembayaran v2', done: false },
+    { id: 'review-keamanan', title: 'Review keamanan checkout', done: false },
+    { id: 'copy-qris', title: 'Copy halaman QRIS', done: true }
+  ], onOpen: function(b){
+    if (O.morph) O.morph(detailStatus, 'Membuka kartu: ' + b.title + '.', true);
+  }});
+
+  var demo = O.blockedby(document.getElementById('ksBbDemo'), {
+    selfId: 'rilis', status: document.getElementById('ksBbDemoStatus'), blockers: [
+      { id: 'api-bayar', title: 'API pembayaran v2', done: false },
+      { id: 'review-keamanan', title: 'Review keamanan checkout', done: false }
+    ]});
+  document.getElementById('ksBbResolve').addEventListener('click', function(){
+    var open = demo.blockers().filter(function(b){ return !b.done; })[0];
+    if (open) demo.resolve(open.id);
+  });
+  document.getElementById('ksBbReopen').addEventListener('click', function(){
+    var done = demo.blockers().filter(function(b){ return b.done; }).pop();
+    if (done) demo.resolve(done.id, false);
+  });
   });
   safe('breadcrumb', function () { each('#ks-breadcrumb .crumbs', function (el) { O.breadcrumb(el); }); });
   safe('kbd', function () { O.kbd(); });

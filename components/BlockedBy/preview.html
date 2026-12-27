@@ -1,0 +1,124 @@
+<!-- @dsCard group="Papan & Data" height=1100 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>BlockedBy</title>
+<style>
+  .bb-pad{padding:20px}
+  .bb-pad + .bb-pad{margin-top:16px}
+  .bb-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .bb-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  .bb-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:12px 0 0}
+  .bb-rows{display:grid;gap:10px;margin-top:16px;max-width:460px}
+  .bb-row{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--fill,#ffffff0a);
+    border:1px solid var(--line,#ffffff14);border-radius:var(--radius-12,12px)}
+  .bb-row-title{font:600 14px/1.35 var(--font-body);color:var(--text,#f4f4f6)}
+  .bb-row .dep{margin-left:auto}
+  .bb-detail{margin-top:16px;max-width:460px}
+  .bb-demo{display:flex;gap:8px;align-items:center;margin:16px 0 0;flex-wrap:wrap}
+  .dep{display:block;--tone:var(--muted,#9a9dab)}
+  .dep-waiting{--tone:var(--gold-pale,#fde68a)}
+  .dep-clear{--tone:var(--status-done,#34d399)}
+  .dep-none{--tone:var(--faint,#8d909e)}
+  .dep-head{display:inline-flex;align-items:center;gap:7px}
+  .dep-dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--tone)}
+  .dep-none .dep-dot{background:transparent;border:1px solid var(--line-chip,#ffffff1f)}
+  .dep-word{font:600 12.5px/1.45 var(--font-body);color:var(--tone)}
+  .dep-none .dep-word{font-weight:400}
+  .dep-frac{font:600 11.5px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .dep-list{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+  .dep-row{display:flex;align-items:center;gap:9px;width:100%;text-align:left;box-sizing:border-box;
+    padding:8px 11px;background:var(--fill,#ffffff0a);border:1px solid var(--line,#ffffff14);
+    border-radius:var(--radius-10,10px);font:inherit;color:inherit}
+  button.dep-row{cursor:pointer;
+    transition:background var(--t,161ms) var(--v-ease,ease),border-color var(--t,161ms) var(--v-ease,ease)}
+  button.dep-row:hover{background:var(--fill-hover,#ffffff1a);border-color:var(--item-hover-line,#e5c15866)}
+  button.dep-row:focus-visible{outline:2px solid var(--accent,#e5c158);outline-offset:2px}
+  .dep-row-dot{width:8px;height:8px;border-radius:50%;flex:none;border:1px solid var(--line-chip,#ffffff1f)}
+  .dep-row.is-done .dep-row-dot{background:var(--status-done,#34d399);border-color:transparent}
+  .dep-row-title{font:600 13px/1.4 var(--font-body);color:var(--text-soft,#d5d7df);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dep-row.is-done .dep-row-title{color:var(--faint,#8d909e);text-decoration:line-through}
+  .dep-row-state{margin-left:auto;flex:none;font:600 11px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .dep-row.is-done .dep-row-state{color:var(--status-done,#34d399)}
+  .dep-more{font:400 12px/1.45 var(--font-body);color:var(--faint,#8d909e);padding:2px 11px}
+  .dep.is-compact{display:inline-flex;align-items:center;gap:6px}
+  .dep.is-compact .dep-word{font-size:11.5px}
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface bb-pad">
+  <span class="bb-cap">Di muka kartu · penahan disebut namanya</span>
+  <div class="bb-rows">
+    <div class="bb-row"><span class="bb-row-title">Rilis checkout QRIS</span><span class="dep" id="bbFace1"></span></div>
+    <div class="bb-row"><span class="bb-row-title">Halaman promo Ramadan</span><span class="dep" id="bbFace2"></span></div>
+    <div class="bb-row"><span class="bb-row-title">Migrasi database ke PostgreSQL 17</span><span class="dep" id="bbFace3"></span></div>
+    <div class="bb-row"><span class="bb-row-title">Perbaiki kontras badge</span><span class="dep" id="bbFace4"></span></div>
+  </div>
+  <p class="bb-note">Menunggu berwarna emas pucat, perhatian tanpa alarm, karena menunggu kartu lain adalah kerja normal. Bisa jalan hijau sekali, lalu daftar dibersihkan konsumen. Kartu tanpa penahan tidak menampilkan apa pun di muka kartu.</p>
+</div>
+<div class="v-obsidian-surface bb-pad">
+  <span class="bb-cap">Di detail kartu · klik penahan untuk membukanya</span>
+  <div class="bb-detail"><div class="dep" id="bbDetail"></div></div>
+  <p class="bb-status" role="status"><span class="ml" id="bbDetailStatus"><span class="ml-cur">Klik nama penahan untuk membuka kartunya.</span></span></p>
+  <p class="bb-note">Penahan yang selesai tetap di daftar, dicoret, sampai konsumen membersihkannya. Riwayat yang menahan kartu adalah bagian dari alasan kartu mulai kapan ia mulai.</p>
+</div>
+<div class="v-obsidian-surface bb-pad">
+  <span class="bb-cap">Penahan selesai satu per satu</span>
+  <div class="bb-detail"><div class="dep" id="bbDemo"></div></div>
+  <div class="bb-demo">
+    <button type="button" class="btn-2 btn-sm" id="bbResolve">Selesaikan satu penahan</button>
+    <button type="button" class="btn-2 btn-sm" id="bbReopen">Kembalikan penahan</button>
+  </div>
+  <p class="bb-status" role="status"><span class="ml" id="bbDemoStatus"><span class="ml-cur">Status: Menunggu 2 kartu</span></span></p>
+  <p class="bb-note">Hanya perlintasan keadaan yang bicara. Penahan terakhir selesai, status mengumumkan kartu bisa jalan; penahan dibuka lagi, pengumuman yang sama jujurnya ke arah sebaliknya.</p>
+</div>
+</div>
+
+<script>
+(function(){
+  var O = window.Obsidian || null;
+  if (!O || !O.blockedby) return;
+
+  O.blockedby(document.getElementById('bbFace1'), { compact: true, selfId: 'qris', blockers: [
+    { id: 'api-bayar', title: 'API pembayaran v2', done: false },
+    { id: 'review-keamanan', title: 'Review keamanan checkout', done: false },
+    { id: 'copy-qris', title: 'Copy halaman QRIS', done: true }
+  ]});
+  O.blockedby(document.getElementById('bbFace2'), { compact: true, selfId: 'promo', blockers: [
+    { id: 'banner', title: 'Banner Ramadan', done: true },
+    { id: 'harga', title: 'Daftar harga promo', done: true }
+  ]});
+  O.blockedby(document.getElementById('bbFace3'), { compact: true, selfId: 'migrasi', blockers: [
+    { id: 'backup', title: 'Backup dan uji restore', done: true },
+    { id: 'cutover', title: 'Aturan cutover database', done: true },
+    { id: 'jendela', title: 'Jendela maintenance disetujui', done: false }
+  ]});
+  O.blockedby(document.getElementById('bbFace4'), { compact: true, selfId: 'kontras', blockers: [] });
+
+  var detailStatus = document.getElementById('bbDetailStatus');
+  O.blockedby(document.getElementById('bbDetail'), { selfId: 'qris', blockers: [
+    { id: 'api-bayar', title: 'API pembayaran v2', done: false },
+    { id: 'review-keamanan', title: 'Review keamanan checkout', done: false },
+    { id: 'copy-qris', title: 'Copy halaman QRIS', done: true }
+  ], onOpen: function(b){
+    if (O.morph) O.morph(detailStatus, 'Membuka kartu: ' + b.title + '.', true);
+  }});
+
+  var demo = O.blockedby(document.getElementById('bbDemo'), {
+    selfId: 'rilis', status: document.getElementById('bbDemoStatus'), blockers: [
+      { id: 'api-bayar', title: 'API pembayaran v2', done: false },
+      { id: 'review-keamanan', title: 'Review keamanan checkout', done: false }
+    ]});
+  document.getElementById('bbResolve').addEventListener('click', function(){
+    var open = demo.blockers().filter(function(b){ return !b.done; })[0];
+    if (open) demo.resolve(open.id);
+  });
+  document.getElementById('bbReopen').addEventListener('click', function(){
+    var done = demo.blockers().filter(function(b){ return b.done; }).pop();
+    if (done) demo.resolve(done.id, false);
+  });
+})();
+</script>
+</body>
+</html>
