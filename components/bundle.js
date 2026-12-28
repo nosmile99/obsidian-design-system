@@ -4128,6 +4128,131 @@
     };
   }
 
+  /* cardage: how long a card has sat in its column. Age is time
+     in this column, never since creation, so a move resets it.
+     Seven computed states (none, fresh, recent, aging, stale,
+     stuck, done) on the heat scale: muted, gold-pale at three
+     days, accent at a week, status-blocked only past a sprint.
+     Compact speaks only from aging up and hides the quiet
+     states; the full form names every state, none included.
+     A future entry day reads fresh, never negative; crossings
+     into stale or stuck and the move back morph the status. */
+  function cardage(root, cfg) {
+    cfg = cfg || {};
+    var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    var MONTH = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli',
+      'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    var STATES = ['none', 'fresh', 'recent', 'aging', 'stale', 'stuck', 'done'];
+    var status = statusEl(root, cfg);
+    function parse(v) {
+      if (v === null || v === undefined || v === '') return null;
+      var y, m, d;
+      if (v instanceof Date) {
+        if (isNaN(v.getTime())) return undefined;
+        y = v.getFullYear(); m = v.getMonth(); d = v.getDate();
+      } else if (typeof v === 'string') {
+        var hit = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+        if (!hit) return undefined;
+        y = +hit[1]; m = +hit[2] - 1; d = +hit[3];
+        var probe = new Date(Date.UTC(y, m, d));
+        if (probe.getUTCFullYear() !== y || probe.getUTCMonth() !== m ||
+            probe.getUTCDate() !== d) return undefined;
+      } else {
+        return undefined;
+      }
+      return { y: y, m: m, d: d, utc: Date.UTC(y, m, d) };
+    }
+    function isoOf(p) {
+      function pad(n) { return (n < 10 ? '0' : '') + n; }
+      return p.y + '-' + pad(p.m + 1) + '-' + pad(p.d);
+    }
+    var today = parse(cfg.today);
+    if (!today) today = parse(new Date());
+    var parsed = parse(cfg.since !== undefined ? cfg.since : root.getAttribute('data-since'));
+    var since = parsed === undefined ? null : parsed;
+    var column = typeof cfg.column === 'string' && cfg.column.trim() ? cfg.column.trim()
+      : (root.getAttribute('data-column') || '');
+    var done = cfg.done !== undefined ? !!cfg.done
+      : root.getAttribute('data-done') === 'true';
+    var state = 'none', days = null, label = 'Belum tercatat';
+    function place() { return column || 'kolom ini'; }
+    function long(p) { return p.d + ' ' + MONTH[p.m] + ' ' + p.y; }
+    function render() {
+      days = since ? Math.max(0, Math.round((today.utc - since.utc) / 86400000)) : null;
+      if (!since) state = 'none';
+      else if (done) state = 'done';
+      else if (days === 0) state = 'fresh';
+      else if (days <= 2) state = 'recent';
+      else if (days <= 6) state = 'aging';
+      else if (days <= 13) state = 'stale';
+      else state = 'stuck';
+      if (state === 'none') label = 'Belum tercatat';
+      else if (state === 'fresh') label = 'Baru masuk ' + place();
+      else label = days + ' hari di ' + place();
+      STATES.forEach(function (s) { root.classList.remove('age-' + s); });
+      if (!/(^|\s)age(\s|$)/.test(root.className)) root.className += ' age';
+      root.classList.toggle('is-compact', !!cfg.compact);
+      root.classList.add('age-' + state);
+      root.setAttribute('data-state', state);
+      if (since) root.setAttribute('data-since', isoOf(since));
+      else root.removeAttribute('data-since');
+      var spoken = state === 'none' ? 'Umur kartu belum tercatat'
+        : 'Umur kartu: ' + label + ', sejak ' + long(since) +
+          (state === 'done' ? ', kartu selesai' : '');
+      var quiet = state === 'none' || state === 'fresh' ||
+        state === 'recent' || state === 'done';
+      if (cfg.compact && quiet) {
+        root.innerHTML = '';
+        root.removeAttribute('role');
+        root.removeAttribute('aria-label');
+        root.removeAttribute('title');
+        root.hidden = true;
+        return;
+      }
+      root.hidden = false;
+      root.setAttribute('role', 'img');
+      root.setAttribute('aria-label', spoken);
+      if (cfg.compact) {
+        root.setAttribute('title', spoken);
+        root.innerHTML = '<span class="age-dot" aria-hidden="true"></span>' +
+          '<span class="age-word" aria-hidden="true">' + days + ' hari</span>';
+        return;
+      }
+      root.removeAttribute('title');
+      var html = '<span class="age-dot" aria-hidden="true"></span>' +
+        '<span class="age-word" aria-hidden="true">' + esc(label) + '</span>';
+      if (since) {
+        html += '<time class="age-since" aria-hidden="true" datetime="' + isoOf(since) +
+          '">sejak ' + since.d + ' ' + MON[since.m] +
+          (since.y !== today.y ? ' ' + since.y : '') + '</time>';
+      }
+      root.innerHTML = html;
+    }
+    render();
+    return {
+      state: function () { return state; },
+      days: function () { return days; },
+      label: function () { return label; },
+      set: function (next, opts) {
+        var p = parse(next);
+        if (p === undefined) return false;
+        var prev = state;
+        since = p;
+        if (opts && opts.done !== undefined) done = !!opts.done;
+        if (opts && typeof opts.column === 'string') column = opts.column.trim();
+        render();
+        if (state !== prev && (state === 'stale' || state === 'stuck')) {
+          pop(root, 0, 1.34);
+          statusSay(status, 'Status: Sudah ' + days + ' hari di ' + place());
+        } else if (state === 'fresh' && (prev === 'stale' || prev === 'stuck')) {
+          statusSay(status, 'Status: Kartu bergerak lagi');
+        }
+        if (cfg.onChange) cfg.onChange(state, days);
+        return true;
+      }
+    };
+  }
+
   window.Obsidian = Object.assign(window.Obsidian || {}, {
     motion: motion, appear: appear, vanish: vanish, toggleShown: toggleShown, pop: pop, morph: morph,
     snap: snap, play: play, Roller: Roller, grow: grow, toast: toast, segmented: segmented, popover: popover,
@@ -4142,6 +4267,6 @@
     reaction: reaction, sidebar: sidebar, pagehead: pagehead, statusbar: statusbar,
     banner: banner, confirmdialog: confirmdialog, propertylist: propertylist, codeblock: codeblock,
     sparkline: sparkline, priority: priority, deadline: deadline, estimate: estimate,
-    wiplimit: wiplimit, blockedby: blockedby
+    wiplimit: wiplimit, blockedby: blockedby, cardage: cardage
   });
 })();

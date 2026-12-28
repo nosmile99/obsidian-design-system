@@ -200,6 +200,16 @@ export interface BlockedByHandle {
   set(list: Blocker[]): boolean;
   resolve(id: string | number, done?: boolean): boolean;
 }
+/** CardAge wiring: entry day (ISO, Date, or null) plus column name; seven computed states, compact speaks only from aging up. */
+export interface CardAgeConfig {
+  since?: string | Date | null; today?: string | Date; column?: string;
+  done?: boolean; compact?: boolean; status?: HTMLElement;
+  onChange?(state: string, days: number | null): void;
+}
+export interface CardAgeHandle {
+  state(): string; days(): number | null; label(): string;
+  set(next: string | Date | null, opts?: { done?: boolean; column?: string }): boolean;
+}
 export interface ObsidianRuntime {
   motion(): MotionPreset;
   appear(el: Element, o?: AppearOptions): Promise<void>;
@@ -296,6 +306,8 @@ export interface ObsidianRuntime {
   wiplimit(root: HTMLElement, cfg?: WipLimitConfig): WipLimitHandle;
   /** BlockedBy wiring on a `.dep` root; a blocker is a card, not a status, crossings morph the status. */
   blockedby(root: HTMLElement, cfg?: BlockedByConfig): BlockedByHandle;
+  /** CardAge wiring on an `.age` root; age is time in the column, crossings morph the status. */
+  cardage(root: HTMLElement, cfg?: CardAgeConfig): CardAgeHandle;
   /** Place a `.menu` under (or above) an anchor and animate it in. */
   popover(menu: HTMLElement, anchor: Element, o?: { gap?: number; minWidth?: number; layer?: HTMLElement }): HTMLElement;
   /** `<svg class="ic"><use href="#i-NAME"/></svg>` markup. */

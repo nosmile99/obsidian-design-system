@@ -1290,6 +1290,17 @@
 #ks-blockedby .bb-row .dep{margin-left:auto}
 #ks-blockedby .bb-detail{margin-top:16px;max-width:460px}
 #ks-blockedby .bb-demo{display:flex;gap:8px;align-items:center;margin:16px 0 0;flex-wrap:wrap}
+#ks-cardage .ca-pad{padding:20px}
+#ks-cardage .ca-pad + .ca-pad{margin-top:16px}
+#ks-cardage .ca-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+#ks-cardage .ca-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+#ks-cardage .ca-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:12px 0 0}
+#ks-cardage .ca-rows{display:grid;gap:10px;margin-top:16px;max-width:460px}
+#ks-cardage .ca-row{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--fill,#ffffff0a);border:1px solid var(--line,#ffffff14);border-radius:var(--radius-12,12px)}
+#ks-cardage .ca-row-title{font:600 14px/1.35 var(--font-body);color:var(--text,#f4f4f6)}
+#ks-cardage .ca-row .age{margin-left:auto}
+#ks-cardage .ca-demo{display:flex;gap:8px;align-items:center;margin:16px 0 0;flex-wrap:wrap}
+#ks-cardage .ca-demo .age{margin-right:8px}
 </style>
 </head>
 <body>
@@ -1361,11 +1372,12 @@
       </div>
     </div>
     <div class="docs-group" data-group="Papan &amp; Data">
-      <button class="docs-group-head" type="button" aria-expanded="true"><svg class="ic docs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="docs-group-name">Papan &amp; Data</span><span class="badge ks-count" data-total="16">16</span></button>
+      <button class="docs-group-head" type="button" aria-expanded="true"><svg class="ic docs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="docs-group-name">Papan &amp; Data</span><span class="badge ks-count" data-total="17">17</span></button>
       <div class="docs-group-links">
         <a class="drawer-row docs-link" href="#ks-blockedby" data-nav>BlockedBy</a>
         <a class="drawer-row docs-link" href="#ks-boardcolumn" data-nav>BoardColumn</a>
         <a class="drawer-row docs-link" href="#ks-calendar" data-nav>Calendar</a>
+        <a class="drawer-row docs-link" href="#ks-cardage" data-nav>CardAge</a>
         <a class="drawer-row docs-link" href="#ks-chip" data-nav>Chip</a>
         <a class="drawer-row docs-link" href="#ks-codeblock" data-nav>CodeBlock</a>
         <a class="drawer-row docs-link" href="#ks-deadline" data-nav>Deadline</a>
@@ -1414,7 +1426,7 @@
     </div>
     <p class="docs-no-results" id="docsNoResults" hidden>Nothing matches that search.</p>
   </nav>
-  <div class="docs-side-foot">Obsidian v1.54.0 &middot; Dark, gold-lit, built from tokens.</div>
+  <div class="docs-side-foot">Obsidian v1.55.0 &middot; Dark, gold-lit, built from tokens.</div>
 </aside>
 <button class="v-obsidian-btn docs-reopen" type="button" id="docsReopen">Components</button>
 <nav class="docs-rail" aria-label="On this page">
@@ -1429,7 +1441,7 @@
 </nav>
 <main class="ks-main">
 <section class="ks-section ks-intro" id="ks-introduction" data-component="Introduction">
-  <p class="ks-eyebrow">Obsidian &middot; v1.54.0</p>
+  <p class="ks-eyebrow">Obsidian &middot; v1.55.0</p>
   <h1 class="page-title">Obsidian</h1>
   <p class="ks-lead">Obsidian is a dark, gold-lit workspace UI, a kanban board for a product team, built from two presets: <strong>Dark Luxe</strong>, the look, polished obsidian slabs with gold light, and <strong>Honey Bubble</strong>, the motion, slow, viscous, slightly overshooting, everything sharpening out of blur.</p>
   <h3>Principles</h3>
@@ -1889,6 +1901,48 @@
   <p class="cl-note">Varian ringkas untuk panel sempit: hanya titik nada dan hitungan, tanpa judul. Bulan yang sama, mengikuti navigasi di atas.</p>
 </div>
 </div>
+  </div>
+</section>
+
+<section class="ks-section" id="ks-cardage" data-component="CardAge">
+  <h2 class="ks-heading"><a class="ks-anchor" href="#ks-cardage">#</a> CardAge</h2>
+  <div class="ks-demo">
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface ca-pad">
+  <span class="ca-cap">Di muka kartu · hanya kartu yang kelamaan diam yang bicara</span>
+  <div class="ca-rows">
+    <div class="ca-row"><span class="ca-row-title">Rilis checkout QRIS</span><span class="age" id="ksCaFace1"></span></div>
+    <div class="ca-row"><span class="ca-row-title">Migrasi database ke PostgreSQL 17</span><span class="age" id="ksCaFace2"></span></div>
+    <div class="ca-row"><span class="ca-row-title">Halaman promo Ramadan</span><span class="age" id="ksCaFace3"></span></div>
+    <div class="ca-row"><span class="ca-row-title">Perbaiki kontras badge</span><span class="age" id="ksCaFace4"></span></div>
+  </div>
+  <p class="ca-note">Umur dihitung sejak kartu masuk kolomnya, bukan sejak dibuat, jadi kartu yang baru pindah selalu muda. Di muka kartu, umur baru tampil dari tiga hari; kartu muda tidak menampilkan apa pun.</p>
+</div>
+<div class="v-obsidian-surface ca-pad">
+  <span class="ca-cap">Di detail kartu · semua keadaan disebut namanya</span>
+  <div class="ca-rows">
+    <div class="ca-row"><span class="ca-row-title">Baru masuk</span><span class="age" id="ksCaFull1"></span></div>
+    <div class="ca-row"><span class="ca-row-title">Dua hari</span><span class="age" id="ksCaFull2"></span></div>
+    <div class="ca-row"><span class="ca-row-title">Lima hari</span><span class="age" id="ksCaFull3"></span></div>
+    <div class="ca-row"><span class="ca-row-title">Sembilan hari</span><span class="age" id="ksCaFull4"></span></div>
+    <div class="ca-row"><span class="ca-row-title">Delapan belas hari</span><span class="age" id="ksCaFull5"></span></div>
+    <div class="ca-row"><span class="ca-row-title">Sudah selesai</span><span class="age" id="ksCaFull6"></span></div>
+    <div class="ca-row"><span class="ca-row-title">Tanpa catatan</span><span class="age" id="ksCaFull7"></span></div>
+  </div>
+  <p class="ca-note">Seminggu diam berwarna emas, dua minggu merah, karena satu sprint sudah lewat di atas kartu itu. Kartu selesai selalu redup: umur di kolom Done adalah riwayat, bukan utang.</p>
+</div>
+<div class="v-obsidian-surface ca-pad">
+  <span class="ca-cap">Kartu diam, lalu bergerak lagi</span>
+  <div class="ca-demo">
+    <span class="age" id="ksCaDemo"></span>
+    <button type="button" class="btn-2 btn-sm" id="ksCaWait">Biarkan seminggu</button>
+    <button type="button" class="btn-2 btn-sm" id="ksCaMove">Pindah kolom</button>
+  </div>
+  <p class="ca-status" role="status"><span class="ml" id="ksCaDemoStatus"><span class="ml-cur">Status: Baru masuk In Progress</span></span></p>
+  <p class="ca-note">Hanya perlintasan ke seminggu dan dua minggu yang bicara, dan kepindahan yang mengulang umur dari awal. Komponen menghitung hari; tim yang memutuskan artinya.</p>
+</div>
+</div>
+
   </div>
 </section>
 
@@ -8578,6 +8632,34 @@ document.getElementById('add--topbar').innerHTML=I('plus')+'<span>Kartu baru</sp
     var done = demo.blockers().filter(function(b){ return b.done; }).pop();
     if (done) demo.resolve(done.id, false);
   });
+  });
+  safe('cardage', function () {
+    function ago(n) {
+      var d = new Date(); d.setDate(d.getDate() - n);
+      function pad(x) { return (x < 10 ? '0' : '') + x; }
+      return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    }
+    O.cardage(document.getElementById('ksCaFace1'), { compact: true, since: ago(5), column: 'In Progress' });
+    O.cardage(document.getElementById('ksCaFace2'), { compact: true, since: ago(18), column: 'In Progress' });
+    O.cardage(document.getElementById('ksCaFace3'), { compact: true, since: ago(0), column: 'Backlog' });
+    O.cardage(document.getElementById('ksCaFace4'), { compact: true, since: ago(1), column: 'In Progress' });
+    O.cardage(document.getElementById('ksCaFull1'), { since: ago(0), column: 'In Progress' });
+    O.cardage(document.getElementById('ksCaFull2'), { since: ago(2), column: 'In Progress' });
+    O.cardage(document.getElementById('ksCaFull3'), { since: ago(5), column: 'In Progress' });
+    O.cardage(document.getElementById('ksCaFull4'), { since: ago(9), column: 'Blocked' });
+    O.cardage(document.getElementById('ksCaFull5'), { since: ago(18), column: 'In Progress' });
+    O.cardage(document.getElementById('ksCaFull6'), { since: ago(21), column: 'Done', done: true });
+    O.cardage(document.getElementById('ksCaFull7'), { since: null, column: 'Backlog' });
+    var waited = 0;
+    var demo = O.cardage(document.getElementById('ksCaDemo'), {
+      since: ago(0), column: 'In Progress',
+      status: document.getElementById('ksCaDemoStatus') });
+    document.getElementById('ksCaWait').addEventListener('click', function () {
+      waited += 7; demo.set(ago(waited));
+    });
+    document.getElementById('ksCaMove').addEventListener('click', function () {
+      waited = 0; demo.set(ago(0));
+    });
   });
   safe('breadcrumb', function () { each('#ks-breadcrumb .crumbs', function (el) { O.breadcrumb(el); }); });
   safe('kbd', function () { O.kbd(); });

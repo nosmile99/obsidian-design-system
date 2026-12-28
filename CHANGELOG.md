@@ -6,6 +6,115 @@ tokens.json, tokens.css, components/, assets/) is Ryuki's Claude
 artifact export, imported 2026-11-02; entries below record what
 changed after import, not the import's own contents.
 
+## [1.55.0] - 2026-12-28
+
+Fifty-fifth daily iteration after adoption. Added one
+component: CardAge (`components/CardAge/`, README.md +
+preview.html), folded into the bundle and the docs site in
+the same run.
+
+- How long a card has been sitting in its column (`.age`,
+  dot plus words, the entry day in mono beside them).
+  Age is time in this column, never since creation, so
+  moving a card resets it: the board's question is how
+  long this has been here, and a card that travelled
+  three columns this week is moving however old it is.
+  Seven states computed from whole calendar days, never
+  set by hand: none, fresh (entered today), recent (1 to
+  2 days), aging (3 to 6), stale (7 to 13, a week without
+  moving), stuck (14 or more, a whole sprint), and done.
+  The tone is the heat scale Priority and Deadline
+  established, fresh and recent `muted`, aging
+  `gold-pale`, stale `accent`, stuck `status-blocked`,
+  gold earned after a week and red spent only once a
+  sprint has passed over the card. The words count the
+  days and name the column, "6 hari di In Progress",
+  fresh says "Baru masuk In Progress", and the full form
+  adds "sejak 22 Des" in mono so the count can be
+  checked; without a column name the words say "kolom
+  ini". The two forms split the quiet states: in the
+  detail every state is named and none says "Belum
+  tercatat" in `faint` at 400 with a hollow dot, the
+  missing value voice, while `cfg.compact` on the card
+  face renders dot plus the bare count, "6 hari", only
+  from aging up and nothing at all, hidden, for none,
+  fresh, recent, and done, because most cards are young
+  and the face only speaks when a card has sat too long.
+  Done mutes everything the way Deadline's done does, a
+  finished card showing its days in `faint` however long
+  it sat, age in the Done column being history, not
+  debt. A `since` day in the future reads as fresh,
+  never a negative age, clock skew being noise nobody
+  can act on; an impossible day like "2026-02-30" is no
+  record and falls back to none. `Obsidian.cardage(root,
+  cfg)` takes the entry day from `cfg.since` or
+  `data-since`, the column from `cfg.column` or
+  `data-column`, `cfg.today` injectable for tests, and
+  returns `{ state, days, label, set }`; `set(next,
+  opts)` refuses an invalid day whole and keeps the old
+  one, clears on `null`, takes `done` and `column`
+  changes, and reports `onChange(state, days)` on every
+  accepted change. Crossing into stale or stuck pops
+  the root and morphs the status ("Status: Sudah 14
+  hari di In Progress"), the move back to fresh morphs
+  the recovery ("Status: Kartu bergerak lagi"), and
+  moves that change no state stay silent. It never
+  re-renders itself at midnight, and it counts days
+  without blaming anyone: what a stale card triggers is
+  the product's rule.
+- Rationale: Deadline owns the future and BlockedBy owns
+  the relation between cards, but nothing owned the
+  past, so a card rotting in In Progress for two weeks
+  looked exactly like the card that arrived this
+  morning, and every board built on this system would
+  have invented its own staleness badge, its own
+  thresholds, and its own red. CardAge names that
+  pattern with the system's own materials, the heat
+  scale, the missing value voice split by form, and one
+  new rule, age is time in the column and a move resets
+  it; it changes no other component's contract.
+- Bundle integration done in the same run, not pending:
+  the `.age` rules folded into `components/bundle.css`
+  before the tones section, `Obsidian.cardage` added to
+  `components/bundle.js` and typed in `index.d.ts`, and
+  a live demo section added to the docs site
+  (`kitchen-sink.html`, copied byte-identical to
+  `index.html`; sidebar entry under Papan & Data, group
+  count 16 to 17, version shown v1.55.0, search finds
+  it). No token changes, no system-wide rule changed, so
+  README.md is untouched.
+- Verified in a real browser: a smoke page (tokens.css +
+  bundle.css + bundle.js, driven by a Playwright script
+  against a fixed today) passes 43/43 checks across the
+  smoke page, the preview with its demo buttons, and
+  the docs site. Fresh reads "Baru masuk In Progress"
+  with the long date in aria-label and the ISO day in
+  `datetime`; recent, aging in `gold-pale`, stale at
+  exactly 7, and stuck at exactly 14 land on their
+  boundaries; done is `faint` behind its sentence; none
+  says "Belum tercatat" with no `time` element; an
+  impossible initial day falls back to none, a future
+  entry day reads fresh at 0, a missing column name
+  says "kolom ini", and `data-since`/`data-column` are
+  read; compact recent, none, and done hide empty while
+  compact aging shows "5 hari" with the full sentence
+  in `title`; a column name carrying markup renders as
+  text, never as elements; `set()` refuses an invalid
+  day and keeps the old label, aging stays silent,
+  stale and stuck crossings and the move back to fresh
+  morph the status in turn, `set(null)` clears, the
+  done and column options land, and `onChange` fires
+  in order; the preview's four faces read aging, stuck,
+  hidden, hidden, its seven detail rows read fresh to
+  none, its demo waits into stale then stuck and moves
+  back to fresh with both announcements, and there is
+  no horizontal overflow at 390px; the docs section,
+  sidebar link, group count, version, search, faces,
+  rows, and demo all check out with no page errors.
+  (The Google Fonts import cannot load in the sandbox;
+  the failed font fetch is environmental and excluded
+  from the error check.)
+
 ## [1.54.0] - 2026-12-27
 
 Fifty-fourth daily iteration after adoption. Added one
