@@ -1,0 +1,111 @@
+<!-- @dsCard group="Papan & Data" height=1100 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Workload</title>
+<style>
+  .wk-pad{padding:20px}
+  .wk-pad + .wk-pad{margin-top:16px}
+  .wk-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .wk-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  .wk-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:12px 0 0}
+  .wk-rows{display:grid;gap:10px;margin-top:16px;max-width:460px}
+  .wk-row{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--fill,#ffffff0a);
+    border:1px solid var(--line,#ffffff14);border-radius:var(--radius-12,12px)}
+  .wk-row-title{font:600 14px/1.35 var(--font-body);color:var(--text,#f4f4f6)}
+  .wk-row .load{margin-left:auto}
+  .wk-full{margin-top:16px;max-width:460px;display:grid;gap:14px}
+  .wk-demo{margin-top:16px;max-width:460px}
+  .wk-demo-btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .load{display:block;--tone:var(--muted,#9a9dab)}
+  .load-balanced{--tone:var(--gold-pale,#fde68a)}
+  .load-full{--tone:var(--accent,#e5c158)}
+  .load-over{--tone:var(--status-blocked,#ff8282)}
+  .load-none{--tone:var(--faint,#8d909e)}
+  .load-head{display:flex;align-items:baseline;gap:8px}
+  .load-word{font:600 12.5px/1.45 var(--font-body);color:var(--tone)}
+  .load-none .load-word,.load-empty .load-word{font-weight:400}
+  .load-num{margin-left:auto;font:600 11.5px/1.45 var(--font-mono);color:var(--tone);white-space:nowrap}
+  .load-track{display:flex;height:6px;margin-top:7px;border-radius:var(--radius-full,999px);
+    background:var(--fill,#ffffff0a);border:1px solid var(--line,#ffffff14);overflow:hidden}
+  .load-none .load-track{background:transparent;border-style:dashed;border-color:var(--line-chip,#ffffff1f)}
+  .load-fill{height:100%;background:var(--tone);border-radius:var(--radius-full,999px);
+    transition:width var(--hb-dur,616ms) var(--hb-ease-soft,ease)}
+  .load-over .load-fill{background:var(--accent,#e5c158)}
+  .load-excess{height:100%;background:var(--status-blocked,#ff8282);
+    transition:width var(--hb-dur,616ms) var(--hb-ease-soft,ease)}
+  .load-rest{margin-top:6px;font:400 11.5px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .load.is-compact{display:inline-flex;align-items:center;gap:8px}
+  .load.is-compact .load-track{width:56px;margin-top:0;flex:none}
+  .load.is-compact .load-num{margin-left:0}
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface wk-pad">
+  <span class="wk-cap">Di daftar anggota · siapa memikul berapa</span>
+  <div class="wk-rows">
+    <div class="wk-row"><span class="wk-row-title">Nadia</span><span class="load" id="wkRow1"></span></div>
+    <div class="wk-row"><span class="wk-row-title">Bima</span><span class="load" id="wkRow2"></span></div>
+    <div class="wk-row"><span class="wk-row-title">Sari</span><span class="load" id="wkRow3"></span></div>
+    <div class="wk-row"><span class="wk-row-title">Raka</span><span class="load" id="wkRow4"></span></div>
+  </div>
+  <p class="wk-note">Beban adalah poin yang sudah terpasang terhadap kapasitas sprint. Bima lewat kapasitas: bagian emasnya penuh dan ekor merahnya adalah kelebihannya, bukan seluruh bar yang memerah.</p>
+</div>
+<div class="v-obsidian-surface wk-pad">
+  <span class="wk-cap">Di ringkasan sprint · semua keadaan disebut namanya</span>
+  <div class="wk-full">
+    <span class="load" id="wkFull1"></span>
+    <span class="load" id="wkFull2"></span>
+    <span class="load" id="wkFull3"></span>
+    <span class="load" id="wkFull4"></span>
+    <span class="load" id="wkFull5"></span>
+    <span class="load" id="wkFull6"></span>
+    <span class="load" id="wkFull7"></span>
+  </div>
+  <p class="wk-note">Penuh mulai di 85 persen, karena 15 persen terakhir adalah ruang napas, bukan ruang kosong. Tanpa kapasitas bukan nol: orangnya tetap dihitung bebannya, hanya belum diatur batasnya.</p>
+</div>
+<div class="v-obsidian-surface wk-pad">
+  <span class="wk-cap">Kartu ditambah, lalu dilepas lagi</span>
+  <div class="wk-demo">
+    <span class="load" id="wkDemo"></span>
+    <div class="wk-demo-btns">
+      <button type="button" class="btn-2 btn-sm" id="wkAdd">Tambah kartu 5 poin</button>
+      <button type="button" class="btn-2 btn-sm" id="wkRelease">Lepas kartu</button>
+    </div>
+  </div>
+  <p class="wk-status" role="status"><span class="ml" id="wkDemoStatus"><span class="ml-cur">Status: Beban Nadia seimbang, 13 dari 20 poin</span></span></p>
+  <p class="wk-note">Hanya perlintasan ke penuh dan lewat kapasitas yang bicara, dan jalan kembali ke bawahnya. Indikator melaporkan beban; tim yang memutuskan kartu berikutnya jatuh ke siapa.</p>
+</div>
+</div>
+
+<script>
+(function(){
+  var O = window.Obsidian || null;
+  if (!O || !O.workload) return;
+
+  O.workload(document.getElementById('wkRow1'), { compact: true, name: 'Nadia', used: 13, capacity: 20 });
+  O.workload(document.getElementById('wkRow2'), { compact: true, name: 'Bima', used: 26, capacity: 20 });
+  O.workload(document.getElementById('wkRow3'), { compact: true, name: 'Sari', used: 4, capacity: 16 });
+  O.workload(document.getElementById('wkRow4'), { compact: true, name: 'Raka', used: 8, capacity: null });
+
+  O.workload(document.getElementById('wkFull1'), { name: 'Sari', used: 0, capacity: 20 });
+  O.workload(document.getElementById('wkFull2'), { name: 'Sari', used: 6, capacity: 20 });
+  O.workload(document.getElementById('wkFull3'), { name: 'Nadia', used: 13, capacity: 20 });
+  O.workload(document.getElementById('wkFull4'), { name: 'Nadia', used: 18, capacity: 20 });
+  O.workload(document.getElementById('wkFull5'), { name: 'Bima', used: 26, capacity: 20 });
+  O.workload(document.getElementById('wkFull6'), { name: 'Raka', used: 8, capacity: null });
+  O.workload(document.getElementById('wkFull7'), { name: 'Raka', used: null, capacity: 20 });
+
+  var demo = O.workload(document.getElementById('wkDemo'), {
+    name: 'Nadia', used: 13, capacity: 20,
+    status: document.getElementById('wkDemoStatus') });
+  document.getElementById('wkAdd').addEventListener('click', function(){
+    demo.set({ used: demo.used() + 5 });
+  });
+  document.getElementById('wkRelease').addEventListener('click', function(){
+    demo.set({ used: 13 });
+  });
+})();
+</script>
+</body>
+</html>

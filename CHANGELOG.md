@@ -6,6 +6,106 @@ tokens.json, tokens.css, components/, assets/) is Ryuki's Claude
 artifact export, imported 2026-11-02; entries below record what
 changed after import, not the import's own contents.
 
+## [1.56.0] - 2026-12-29
+
+Fifty-sixth daily iteration after adoption. Added one
+component: Workload (`components/Workload/`, README.md +
+preview.html), folded into the bundle and the docs site in
+the same run.
+
+- How much of one person's capacity the sprint has already
+  spent (`.load`, word plus mono figures over a 6px track,
+  the rest underneath). Load is used against capacity in
+  the consumer's unit, estimate points by default ("13/20
+  poin"), hours or cards when `cfg.unit` says so, decimals
+  kept and shown with a comma. Six states computed from
+  the ratio, never set by hand: none, empty, light (under
+  half), balanced (half to under 85%), full (85% to
+  capacity), and over. The tone is the heat scale Priority
+  and Deadline established, empty and light `muted`,
+  balanced `gold-pale`, full `accent`, over
+  `status-blocked`, gold earned as the capacity fills and
+  red spent only past it. Full starts at 85% because the
+  last 15% is headroom, not room: one medium card lands
+  there, so 18 of 20 is "Hampir penuh" for planning even
+  though the bar is not, "Penuh" at exactly capacity, and
+  over counts the excess, "Lewat 6 poin". The full form
+  says the percent beside the figures and "Sisa 7 poin"
+  underneath, because the next assignment is decided by
+  what is left; the compact form for a member row is a
+  56px bar plus the bare figures, the word in `title` and
+  the aria-label. Over rescales the track to the used
+  total, the capacity portion keeping its gold and the
+  part past capacity a `status-blocked` segment, so 26 of
+  20 reads as a full bar plus a red tail, the reading
+  WipLimit's excess slots established, never a bar clamped
+  at 100% hiding the excess. None splits the two
+  absences: no capacity says "Kapasitas belum diatur" with
+  the load still counted, a choice never a zero that reads
+  as unavailable, and capacity without a recorded load
+  says "Beban belum tercatat" in `faint` at 400 behind a
+  dashed track. `Obsidian.workload(root, cfg)` takes the
+  values from cfg or `data-used`/`data-capacity`, the unit
+  and name likewise, and returns `{ state, used, capacity,
+  ratio, remaining, label, set }`; `set(next)` takes any
+  field alone, refuses an invalid value whole and keeps
+  the old set, clears on `null`, and reports
+  `onChange(state, used, capacity)` on every accepted
+  change. Crossing into full or over pops the track and
+  morphs the status ("Status: Beban Nadia hampir penuh, 18
+  dari 20 poin"), crossing back under morphs the recovery,
+  and moves that change no state stay silent. It never
+  sums the board and never blocks an assignment: what a
+  full person triggers is the product's rule.
+- Rationale: Estimate owns the size of one card and
+  WipLimit owns the ceiling of one column, but nothing
+  owned the person, so assignment ran on feel and one
+  member quietly carrying 26 points looked exactly like
+  the next carrying 4 in every member list. Workload names
+  that pattern with the system's own materials, the heat
+  scale, the excess segment, the missing value voice split
+  by which absence it is, and one new rule, full starts at
+  85% because headroom is not room; it changes no other
+  component's contract.
+- Bundle integration done in the same run, not pending:
+  the `.load` rules folded into `components/bundle.css`
+  before the tones section, `Obsidian.workload` added to
+  `components/bundle.js` and typed in `index.d.ts`, and
+  a live demo section added to the docs site
+  (`kitchen-sink.html`, copied byte-identical to
+  `index.html`; sidebar entry under Papan & Data, group
+  count 17 to 18, version shown v1.56.0, search finds
+  it). No token changes, no system-wide rule changed, so
+  README.md is untouched.
+- Verified in a real browser: a smoke page (tokens.css +
+  bundle.css + bundle.js, driven by a Playwright script)
+  passes 38/38 checks across the smoke page, the preview
+  with its demo buttons, and the docs site. Balanced reads
+  "Seimbang" with "13/20 poin · 65%", "Sisa 7 poin", and
+  the full sentence in aria-label; the boundaries land
+  empty at 0, light under half, balanced at exactly half
+  and at 84.5%, full at exactly 85% and "Penuh" at
+  capacity, over counting "Lewat 6 poin" with the gold
+  segment at 76.92% and the red excess at 23.08%; invalid
+  `set()` values are refused whole and keep the old pair,
+  a same-value set stays silent, crossings into over, back
+  under, and into none morph the status in turn, and
+  `onChange` fires in order; both none absences say their
+  own words, `data-used`/`data-capacity`/`data-unit` are
+  read with decimals shown as "7,5/10 jam · 75%", compact
+  over shows the bare figures with the word in `title`,
+  an invalid initial pair falls back to none, and markup
+  in name and unit renders as text, never as elements;
+  the preview's four member rows read balanced, over,
+  light, none, its seven full rows read empty to none,
+  its demo fills into full then over and releases back
+  with all three announcements, and there is no horizontal
+  overflow at 390px; the docs section, sidebar link, group
+  count, version, search, rows, and demo all check out
+  with no page errors. (The Google Fonts import cannot
+  load in the sandbox; the failed font fetch is
+  environmental and excluded from the error check.)
+
 ## [1.55.0] - 2026-12-28
 
 Fifty-fifth daily iteration after adoption. Added one

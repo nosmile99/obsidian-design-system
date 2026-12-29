@@ -1790,6 +1790,30 @@ button.dep-row:focus-visible{outline:2px solid var(--accent,#e5c158);outline-off
 .age.is-compact{gap:6px}
 .age.is-compact .age-word{font-size:11.5px}
 
+
+/* ---- v1.56.0 Workload ---- */
+.load{display:block;--tone:var(--muted,#9a9dab)}
+.load-balanced{--tone:var(--gold-pale,#fde68a)}
+.load-full{--tone:var(--accent,#e5c158)}
+.load-over{--tone:var(--status-blocked,#ff8282)}
+.load-none{--tone:var(--faint,#8d909e)}
+.load-head{display:flex;align-items:baseline;gap:8px}
+.load-word{font:600 12.5px/1.45 var(--font-body);color:var(--tone)}
+.load-none .load-word,.load-empty .load-word{font-weight:400}
+.load-num{margin-left:auto;font:600 11.5px/1.45 var(--font-mono);color:var(--tone);white-space:nowrap}
+.load-track{display:flex;height:6px;margin-top:7px;border-radius:var(--radius-full,999px);
+  background:var(--fill,#ffffff0a);border:1px solid var(--line,#ffffff14);overflow:hidden}
+.load-none .load-track{background:transparent;border-style:dashed;border-color:var(--line-chip,#ffffff1f)}
+.load-fill{height:100%;background:var(--tone);border-radius:var(--radius-full,999px);
+  transition:width var(--hb-dur,616ms) var(--hb-ease-soft,ease)}
+.load-over .load-fill{background:var(--accent,#e5c158)}
+.load-excess{height:100%;background:var(--status-blocked,#ff8282);
+  transition:width var(--hb-dur,616ms) var(--hb-ease-soft,ease)}
+.load-rest{margin-top:6px;font:400 11.5px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+.load.is-compact{display:inline-flex;align-items:center;gap:8px}
+.load.is-compact .load-track{width:56px;margin-top:0;flex:none}
+.load.is-compact .load-num{margin-left:0}
+
 /* tones: set --tone on any .tag, .pill, .status-btn, .dot (kept last so they win over the defaults) */
 .tone-backlog{--tone:var(--status-backlog)} .tone-doing{--tone:var(--status-doing)}
 .tone-blocked{--tone:var(--status-blocked)} .tone-done{--tone:var(--status-done)}

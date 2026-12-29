@@ -4253,6 +4253,191 @@
     };
   }
 
+
+  /* workload: how much of one person's capacity the sprint has
+     spent, used against capacity in one unit, poin by default.
+     Six computed states (none, empty, light, balanced, full from
+     85%, over) on the heat scale: muted, gold-pale, accent,
+     blocked red spent only past capacity. Over rescales the track
+     to the used total, capacity gold plus a red excess segment, so
+     the tail says how far past. None splits no capacity from no
+     recorded load. A signal, never a lock: crossings into full or
+     over and the way back morph the status; set() refuses an
+     invalid value whole. */
+  function workload(root, cfg) {
+    cfg = cfg || {};
+    var STATES = ['none', 'empty', 'light', 'balanced', 'full', 'over'];
+    var status = statusEl(root, cfg);
+    function validUsed(v) {
+      return v === null || (typeof v === 'number' && isFinite(v) && v >= 0 && v <= 1000000);
+    }
+    function validCapacity(v) {
+      return v === null || (typeof v === 'number' && isFinite(v) && v > 0 && v <= 1000000);
+    }
+    function fromData(attr) {
+      var v = root.getAttribute(attr);
+      if (v === null || v === '') return undefined;
+      var n = parseFloat(v);
+      return isNaN(n) ? undefined : n;
+    }
+    var used = cfg.used !== undefined ? cfg.used : fromData('data-used');
+    var capacity = cfg.capacity !== undefined ? cfg.capacity : fromData('data-capacity');
+    if (used === undefined || !validUsed(used)) used = null;
+    if (capacity === undefined || !validCapacity(capacity)) capacity = null;
+    var unit = typeof cfg.unit === 'string' && cfg.unit.trim() ? cfg.unit.trim()
+      : (root.getAttribute('data-unit') || 'poin');
+    var name = typeof cfg.name === 'string' && cfg.name.trim() ? cfg.name.trim()
+      : (root.getAttribute('data-name') || '');
+    function fmt(n) {
+      return String(Math.round(n * 100) / 100).replace('.', ',');
+    }
+    function ratio() {
+      return used === null || capacity === null ? null : used / capacity;
+    }
+    function state() {
+      var r = ratio();
+      if (r === null) return 'none';
+      if (used === 0) return 'empty';
+      if (r < 0.5) return 'light';
+      if (r < 0.85) return 'balanced';
+      if (r <= 1) return 'full';
+      return 'over';
+    }
+    function word() {
+      var st = state();
+      if (st === 'none') {
+        return capacity === null ? 'Kapasitas belum diatur' : 'Beban belum tercatat';
+      }
+      if (st === 'empty') return 'Belum ada beban';
+      if (st === 'light') return 'Ringan';
+      if (st === 'balanced') return 'Seimbang';
+      if (st === 'full') return used === capacity ? 'Penuh' : 'Hampir penuh';
+      return 'Lewat ' + fmt(used - capacity) + ' ' + unit;
+    }
+    function label() {
+      var st = state();
+      if (st === 'none') {
+        if (capacity === null) {
+          return used === null ? 'Kapasitas belum diatur'
+            : 'Kapasitas belum diatur, beban ' + fmt(used) + ' ' + unit;
+        }
+        return 'Beban belum tercatat, kapasitas ' + fmt(capacity) + ' ' + unit;
+      }
+      var base = fmt(used) + ' dari ' + fmt(capacity) + ' ' + unit;
+      if (st === 'empty') return 'Belum ada beban, kapasitas ' + fmt(capacity) + ' ' + unit;
+      if (st === 'over') return word() + ', ' + base;
+      if (used === capacity) return 'Penuh, ' + base;
+      return word() + ', ' + base + ', sisa ' + fmt(capacity - used) + ' ' + unit;
+    }
+    function rest() {
+      var st = state();
+      if (st === 'none') return '';
+      if (st === 'over') return 'Lewat ' + fmt(used - capacity) + ' ' + unit + ' dari kapasitas';
+      if (used === capacity) return 'Tidak ada sisa';
+      return 'Sisa ' + fmt(capacity - used) + ' ' + unit;
+    }
+    function num() {
+      if (capacity === null) {
+        return used === null ? 'Belum diatur' : fmt(used) + ' ' + unit;
+      }
+      if (used === null) return 'kapasitas ' + fmt(capacity) + ' ' + unit;
+      var base = fmt(used) + '/' + fmt(capacity);
+      return cfg.compact ? base
+        : base + ' ' + unit + ' · ' + Math.round(ratio() * 100) + '%';
+    }
+    function render() {
+      var st = state();
+      STATES.forEach(function (x) { root.classList.remove('load-' + x); });
+      if (!/(^|\s)load(\s|$)/.test(root.className)) root.className += ' load';
+      root.classList.toggle('is-compact', !!cfg.compact);
+      root.classList.add('load-' + st);
+      root.setAttribute('data-state', st);
+      if (used === null) root.removeAttribute('data-used');
+      else root.setAttribute('data-used', String(used));
+      if (capacity === null) root.removeAttribute('data-capacity');
+      else root.setAttribute('data-capacity', String(capacity));
+      root.setAttribute('data-unit', unit);
+      if (name) root.setAttribute('data-name', name);
+      else root.removeAttribute('data-name');
+      var fillPct = 0, excessPct = 0;
+      if (st === 'over') {
+        fillPct = capacity / used * 100;
+        excessPct = (used - capacity) / used * 100;
+      } else if (ratio() !== null) {
+        fillPct = ratio() * 100;
+      }
+      var track = '<span class="load-track" aria-hidden="true">' +
+        '<span class="load-fill" style="width:' + fillPct.toFixed(2) + '%"></span>' +
+        (excessPct ? '<span class="load-excess" style="width:' +
+          excessPct.toFixed(2) + '%"></span>' : '') + '</span>';
+      var spoken = 'Beban kerja' + (name ? ' ' + name : '') + ': ' + label();
+      root.setAttribute('role', 'img');
+      root.setAttribute('aria-label', spoken);
+      if (cfg.compact) {
+        root.setAttribute('title', spoken);
+        root.innerHTML = track +
+          '<span class="load-num" aria-hidden="true">' + esc(num()) + '</span>';
+        return;
+      }
+      root.removeAttribute('title');
+      var html = '<span class="load-head" aria-hidden="true">' +
+        '<span class="load-word">' + esc(word()) + '</span>' +
+        '<span class="load-num">' + esc(num()) + '</span></span>' + track;
+      if (rest()) {
+        html += '<span class="load-rest" aria-hidden="true">' + esc(rest()) + '</span>';
+      }
+      root.innerHTML = html;
+    }
+    render();
+    return {
+      state: state,
+      used: function () { return used; },
+      capacity: function () { return capacity; },
+      ratio: ratio,
+      remaining: function () {
+        return used === null || capacity === null ? null : capacity - used;
+      },
+      label: label,
+      set: function (next) {
+        if (!next || typeof next !== 'object') return false;
+        var u = next.used !== undefined ? next.used : used;
+        var c = next.capacity !== undefined ? next.capacity : capacity;
+        var un = unit, nm = name;
+        if (next.unit !== undefined) {
+          if (typeof next.unit !== 'string' || !next.unit.trim()) return false;
+          un = next.unit.trim();
+        }
+        if (next.name !== undefined) {
+          if (typeof next.name !== 'string') return false;
+          nm = next.name.trim();
+        }
+        if (!validUsed(u) || !validCapacity(c)) return false;
+        if (u === used && c === capacity && un === unit && nm === name) return true;
+        var prev = state();
+        used = u; capacity = c; unit = un; name = nm;
+        render();
+        var st = state();
+        var who = name ? 'Beban ' + name : 'Beban kerja';
+        if (st !== prev && (st === 'full' || st === 'over')) {
+          pop(root.querySelector('.load-track') || root, 0, 1.34);
+          statusSay(status, 'Status: ' + who +
+            (st === 'over' ? ' lewat kapasitas, '
+              : used === capacity ? ' penuh, ' : ' hampir penuh, ') +
+            fmt(used) + ' dari ' + fmt(capacity) + ' ' + unit);
+        } else if (st !== prev && (prev === 'full' || prev === 'over')) {
+          statusSay(status, st === 'none'
+            ? 'Status: ' + (capacity === null
+                ? 'Kapasitas' + (name ? ' ' + name : '') + ' belum diatur'
+                : who + ' belum tercatat')
+            : 'Status: ' + who + ' di bawah kapasitas, ' +
+              fmt(used) + ' dari ' + fmt(capacity) + ' ' + unit);
+        }
+        if (cfg.onChange) cfg.onChange(st, used, capacity);
+        return true;
+      }
+    };
+  }
+
   window.Obsidian = Object.assign(window.Obsidian || {}, {
     motion: motion, appear: appear, vanish: vanish, toggleShown: toggleShown, pop: pop, morph: morph,
     snap: snap, play: play, Roller: Roller, grow: grow, toast: toast, segmented: segmented, popover: popover,
@@ -4267,6 +4452,6 @@
     reaction: reaction, sidebar: sidebar, pagehead: pagehead, statusbar: statusbar,
     banner: banner, confirmdialog: confirmdialog, propertylist: propertylist, codeblock: codeblock,
     sparkline: sparkline, priority: priority, deadline: deadline, estimate: estimate,
-    wiplimit: wiplimit, blockedby: blockedby, cardage: cardage
+    wiplimit: wiplimit, blockedby: blockedby, cardage: cardage, workload: workload
   });
 })();
