@@ -1,0 +1,149 @@
+<!-- @dsCard group="Papan & Data" height=1180 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Approval</title>
+<style>
+  .ap-pad{padding:20px}
+  .ap-pad + .ap-pad{margin-top:16px}
+  .ap-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .ap-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  .ap-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:12px 0 0}
+  .ap-rows{display:grid;gap:10px;margin-top:16px;max-width:520px}
+  .ap-row{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--fill,#ffffff0a);
+    border:1px solid var(--line,#ffffff14);border-radius:var(--radius-12,12px)}
+  .ap-row-title{font:600 14px/1.35 var(--font-body);color:var(--text,#f4f4f6)}
+  .ap-row .appr{margin-left:auto}
+  .ap-full{margin-top:16px;max-width:520px;display:grid;gap:18px}
+  .ap-demo{margin-top:16px;max-width:520px}
+  .ap-demo-btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .appr{display:block;--tone:var(--muted,#9a9dab)}
+  .appr-pending{--tone:var(--gold-pale,#fde68a)}
+  .appr-approved{--tone:var(--status-done,#34d399)}
+  .appr-rejected{--tone:var(--status-blocked,#ff8282)}
+  .appr-changes{--tone:var(--accent,#e5c158)}
+  .appr-none{--tone:var(--faint,#8d909e)}
+  .appr-head{display:inline-flex;align-items:center;gap:7px}
+  .appr-dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--tone)}
+  .appr-none .appr-dot{background:transparent;border:1px solid var(--line-chip,#ffffff1f)}
+  .appr-word{font:600 12.5px/1.45 var(--font-body);color:var(--tone)}
+  .appr-none .appr-word{font-weight:400}
+  .appr-frac{font:600 11.5px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .appr-list{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+  .appr-row{display:flex;align-items:center;gap:9px;width:100%;text-align:left;box-sizing:border-box;
+    padding:8px 11px;background:var(--fill,#ffffff0a);border:1px solid var(--line,#ffffff14);
+    border-radius:var(--radius-10,10px);font:inherit;color:inherit}
+  .appr-row-dot{width:8px;height:8px;border-radius:50%;flex:none;border:1px solid var(--line-chip,#ffffff1f)}
+  .appr-row.is-approved .appr-row-dot{background:var(--status-done,#34d399);border-color:transparent}
+  .appr-row.is-rejected .appr-row-dot{background:var(--status-blocked,#ff8282);border-color:transparent}
+  .appr-row.is-changes .appr-row-dot{background:var(--accent,#e5c158);border-color:transparent}
+  .appr-row-name{font:600 13px/1.4 var(--font-body);color:var(--text-soft,#d5d7df);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .appr-row-state{margin-left:auto;flex:none;font:600 11px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .appr-row.is-approved .appr-row-state{color:var(--status-done,#34d399)}
+  .appr-row.is-rejected .appr-row-state{color:var(--status-blocked,#ff8282)}
+  .appr-row.is-changes .appr-row-state{color:var(--accent,#e5c158)}
+  .appr-rejected .appr-row.is-waiting{opacity:.55}
+  .appr-more{font:400 12px/1.45 var(--font-body);color:var(--faint,#8d909e);padding:2px 11px}
+  .appr.is-compact{display:inline-flex;align-items:center;gap:6px}
+  .appr.is-compact .appr-word{font-size:11.5px}
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface ap-pad">
+  <span class="ap-cap">Di muka kartu · keputusan siapa yang ditunggu</span>
+  <div class="ap-rows">
+    <div class="ap-row"><span class="ap-row-title">Integrasi gateway pembayaran QRIS</span><span class="appr" id="apFace1"></span></div>
+    <div class="ap-row"><span class="ap-row-title">Rilis Kasir Pro 2.1</span><span class="appr" id="apFace2"></span></div>
+    <div class="ap-row"><span class="ap-row-title">Ganti vendor SMS OTP</span><span class="appr" id="apFace3"></span></div>
+    <div class="ap-row"><span class="ap-row-title">Perbaiki kontras badge</span><span class="appr" id="apFace4"></span></div>
+  </div>
+  <p class="ap-note">Kartu yang tidak perlu persetujuan tidak menampilkan apa pun di mukanya. Yang menunggu menyebut keadaannya, bukan sekadar titik berwarna.</p>
+</div>
+<div class="v-obsidian-surface ap-pad">
+  <span class="ap-cap">Di panel detail · semua keadaan disebut namanya</span>
+  <div class="ap-full">
+    <span class="appr" id="apFull1"></span>
+    <span class="appr" id="apFull2"></span>
+    <span class="appr" id="apFull3"></span>
+    <span class="appr" id="apFull4"></span>
+    <span class="appr" id="apFull5"></span>
+  </div>
+  <p class="ap-note">Satu penolakan memutuskan seluruh kartu, dan baris yang masih menunggu berhenti ditunggu. Minta revisi mengembalikan kartu ke penulisnya, bukan mengakhiri pertanyaannya.</p>
+</div>
+<div class="v-obsidian-surface ap-pad">
+  <span class="ap-cap">Peninjau menjawab satu per satu</span>
+  <div class="ap-demo">
+    <span class="appr" id="apDemo"></span>
+    <div class="ap-demo-btns">
+      <button type="button" class="btn-2 btn-sm" id="apNadiaOk">Nadia menyetujui</button>
+      <button type="button" class="btn-2 btn-sm" id="apBimaOk">Bima menyetujui</button>
+      <button type="button" class="btn-2 btn-sm" id="apBimaNo">Bima menolak</button>
+      <button type="button" class="btn-2 btn-sm" id="apReset">Ulangi</button>
+    </div>
+  </div>
+  <p class="ap-status" role="status"><span class="ml" id="apDemoStatus"><span class="ml-cur">Status: Menunggu persetujuan, 1 dari 3 menyetujui</span></span></p>
+  <p class="ap-note">Hanya perlintasan ke putusan yang bicara, dan jalan kembali ke menunggu. Indikator melaporkan keputusan; tim yang memutuskan kartu bergerak ke mana setelahnya.</p>
+</div>
+</div>
+
+<script>
+(function(){
+  var O = window.Obsidian || null;
+  if (!O || !O.approval) return;
+
+  O.approval(document.getElementById('apFace1'), { compact: true, approvers: [
+    { id: 'sari', name: 'Sari', state: 'approved' },
+    { id: 'nadia', name: 'Nadia', state: 'waiting' },
+    { id: 'bima', name: 'Bima', state: 'waiting' } ] });
+  O.approval(document.getElementById('apFace2'), { compact: true, approvers: [
+    { id: 'nadia', name: 'Nadia', state: 'approved' },
+    { id: 'bima', name: 'Bima', state: 'approved' } ] });
+  O.approval(document.getElementById('apFace3'), { compact: true, approvers: [
+    { id: 'nadia', name: 'Nadia', state: 'rejected' },
+    { id: 'bima', name: 'Bima', state: 'waiting' } ] });
+  O.approval(document.getElementById('apFace4'), { compact: true, approvers: [] });
+
+  O.approval(document.getElementById('apFull1'), { approvers: [
+    { id: 'sari', name: 'Sari', state: 'approved' },
+    { id: 'nadia', name: 'Nadia', state: 'waiting' },
+    { id: 'bima', name: 'Bima', state: 'waiting' } ] });
+  O.approval(document.getElementById('apFull2'), { approvers: [
+    { id: 'sari', name: 'Sari', state: 'approved' },
+    { id: 'nadia', name: 'Nadia', state: 'approved' },
+    { id: 'bima', name: 'Bima', state: 'approved' } ] });
+  O.approval(document.getElementById('apFull3'), { approvers: [
+    { id: 'sari', name: 'Sari', state: 'approved' },
+    { id: 'nadia', name: 'Nadia', state: 'rejected' },
+    { id: 'bima', name: 'Bima', state: 'waiting' } ] });
+  O.approval(document.getElementById('apFull4'), { approvers: [
+    { id: 'sari', name: 'Sari', state: 'approved' },
+    { id: 'bima', name: 'Bima', state: 'changes' },
+    { id: 'nadia', name: 'Nadia', state: 'waiting' } ] });
+  O.approval(document.getElementById('apFull5'), { approvers: [] });
+
+  function seed(){
+    return [
+      { id: 'sari', name: 'Sari', state: 'approved' },
+      { id: 'nadia', name: 'Nadia', state: 'waiting' },
+      { id: 'bima', name: 'Bima', state: 'waiting' } ];
+  }
+  var demo = O.approval(document.getElementById('apDemo'), {
+    approvers: seed(),
+    status: document.getElementById('apDemoStatus') });
+  document.getElementById('apNadiaOk').addEventListener('click', function(){
+    demo.decide('nadia', 'approved');
+  });
+  document.getElementById('apBimaOk').addEventListener('click', function(){
+    demo.decide('bima', 'approved');
+  });
+  document.getElementById('apBimaNo').addEventListener('click', function(){
+    demo.decide('bima', 'rejected');
+  });
+  document.getElementById('apReset').addEventListener('click', function(){
+    demo.set(seed());
+  });
+})();
+</script>
+</body>
+</html>

@@ -1313,6 +1313,18 @@
 #ks-workload .wk-full{margin-top:16px;max-width:460px;display:grid;gap:14px}
 #ks-workload .wk-demo{margin-top:16px;max-width:460px}
 #ks-workload .wk-demo-btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+#ks-approval .ap-pad{padding:20px}
+#ks-approval .ap-pad + .ap-pad{margin-top:16px}
+#ks-approval .ap-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+#ks-approval .ap-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+#ks-approval .ap-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:12px 0 0}
+#ks-approval .ap-rows{display:grid;gap:10px;margin-top:16px;max-width:520px}
+#ks-approval .ap-row{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--fill,#ffffff0a);border:1px solid var(--line,#ffffff14);border-radius:var(--radius-12,12px)}
+#ks-approval .ap-row-title{font:600 14px/1.35 var(--font-body);color:var(--text,#f4f4f6)}
+#ks-approval .ap-row .appr{margin-left:auto}
+#ks-approval .ap-full{margin-top:16px;max-width:520px;display:grid;gap:18px}
+#ks-approval .ap-demo{margin-top:16px;max-width:520px}
+#ks-approval .ap-demo-btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -1384,8 +1396,9 @@
       </div>
     </div>
     <div class="docs-group" data-group="Papan &amp; Data">
-      <button class="docs-group-head" type="button" aria-expanded="true"><svg class="ic docs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="docs-group-name">Papan &amp; Data</span><span class="badge ks-count" data-total="18">18</span></button>
+      <button class="docs-group-head" type="button" aria-expanded="true"><svg class="ic docs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="docs-group-name">Papan &amp; Data</span><span class="badge ks-count" data-total="19">19</span></button>
       <div class="docs-group-links">
+        <a class="drawer-row docs-link" href="#ks-approval" data-nav>Approval</a>
         <a class="drawer-row docs-link" href="#ks-blockedby" data-nav>BlockedBy</a>
         <a class="drawer-row docs-link" href="#ks-boardcolumn" data-nav>BoardColumn</a>
         <a class="drawer-row docs-link" href="#ks-calendar" data-nav>Calendar</a>
@@ -1439,7 +1452,7 @@
     </div>
     <p class="docs-no-results" id="docsNoResults" hidden>Nothing matches that search.</p>
   </nav>
-  <div class="docs-side-foot">Obsidian v1.56.0 &middot; Dark, gold-lit, built from tokens.</div>
+  <div class="docs-side-foot">Obsidian v1.57.0 &middot; Dark, gold-lit, built from tokens.</div>
 </aside>
 <button class="v-obsidian-btn docs-reopen" type="button" id="docsReopen">Components</button>
 <nav class="docs-rail" aria-label="On this page">
@@ -1454,7 +1467,7 @@
 </nav>
 <main class="ks-main">
 <section class="ks-section ks-intro" id="ks-introduction" data-component="Introduction">
-  <p class="ks-eyebrow">Obsidian &middot; v1.56.0</p>
+  <p class="ks-eyebrow">Obsidian &middot; v1.57.0</p>
   <h1 class="page-title">Obsidian</h1>
   <p class="ks-lead">Obsidian is a dark, gold-lit workspace UI, a kanban board for a product team, built from two presets: <strong>Dark Luxe</strong>, the look, polished obsidian slabs with gold light, and <strong>Honey Bubble</strong>, the motion, slow, viscous, slightly overshooting, everything sharpening out of blur.</p>
   <h3>Principles</h3>
@@ -1568,6 +1581,49 @@
     <button class="af-btn" type="button" id="btnReset--activityfeed">Reset</button>
   </div>
   <p class="af-note" id="liveNote--activityfeed">Kejadian baru masuk di atas dengan animasi Honey Bubble. Klik nama kartu untuk membukanya.</p>
+</div>
+</div>
+  </div>
+</section>
+
+<section class="ks-section" id="ks-approval" data-component="Approval">
+  <h2 class="ks-heading"><a class="ks-anchor" href="#ks-approval">#</a> Approval</h2>
+  <div class="ks-demo">
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface ap-pad">
+  <span class="ap-cap">Di muka kartu · keputusan siapa yang ditunggu</span>
+  <div class="ap-rows">
+    <div class="ap-row"><span class="ap-row-title">Integrasi gateway pembayaran QRIS</span><span class="appr" id="ksApFace1"></span></div>
+    <div class="ap-row"><span class="ap-row-title">Rilis Kasir Pro 2.1</span><span class="appr" id="ksApFace2"></span></div>
+    <div class="ap-row"><span class="ap-row-title">Ganti vendor SMS OTP</span><span class="appr" id="ksApFace3"></span></div>
+    <div class="ap-row"><span class="ap-row-title">Perbaiki kontras badge</span><span class="appr" id="ksApFace4"></span></div>
+  </div>
+  <p class="ap-note">Kartu yang tidak perlu persetujuan tidak menampilkan apa pun di mukanya. Yang menunggu menyebut keadaannya, bukan sekadar titik berwarna.</p>
+</div>
+<div class="v-obsidian-surface ap-pad">
+  <span class="ap-cap">Di panel detail · semua keadaan disebut namanya</span>
+  <div class="ap-full">
+    <span class="appr" id="ksApFull1"></span>
+    <span class="appr" id="ksApFull2"></span>
+    <span class="appr" id="ksApFull3"></span>
+    <span class="appr" id="ksApFull4"></span>
+    <span class="appr" id="ksApFull5"></span>
+  </div>
+  <p class="ap-note">Satu penolakan memutuskan seluruh kartu, dan baris yang masih menunggu berhenti ditunggu. Minta revisi mengembalikan kartu ke penulisnya, bukan mengakhiri pertanyaannya.</p>
+</div>
+<div class="v-obsidian-surface ap-pad">
+  <span class="ap-cap">Peninjau menjawab satu per satu</span>
+  <div class="ap-demo">
+    <span class="appr" id="ksApDemo"></span>
+    <div class="ap-demo-btns">
+      <button type="button" class="btn-2 btn-sm" id="ksApNadiaOk">Nadia menyetujui</button>
+      <button type="button" class="btn-2 btn-sm" id="ksApBimaOk">Bima menyetujui</button>
+      <button type="button" class="btn-2 btn-sm" id="ksApBimaNo">Bima menolak</button>
+      <button type="button" class="btn-2 btn-sm" id="ksApReset">Ulangi</button>
+    </div>
+  </div>
+  <p class="ap-status" role="status"><span class="ml" id="ksApDemoStatus"><span class="ml-cur">Status: Menunggu persetujuan, 1 dari 3 menyetujui</span></span></p>
+  <p class="ap-note">Hanya perlintasan ke putusan yang bicara, dan jalan kembali ke menunggu. Indikator melaporkan keputusan; tim yang memutuskan kartu bergerak ke mana setelahnya.</p>
 </div>
 </div>
   </div>
@@ -8739,6 +8795,57 @@ document.getElementById('add--topbar').innerHTML=I('plus')+'<span>Kartu baru</sp
     });
     document.getElementById('ksWkRelease').addEventListener('click', function () {
       demo.set({ used: 13 });
+    });
+  });
+  safe('approval', function () {
+    O.approval(document.getElementById('ksApFace1'), { compact: true, approvers: [
+      { id: 'sari', name: 'Sari', state: 'approved' },
+      { id: 'nadia', name: 'Nadia', state: 'waiting' },
+      { id: 'bima', name: 'Bima', state: 'waiting' } ] });
+    O.approval(document.getElementById('ksApFace2'), { compact: true, approvers: [
+      { id: 'nadia', name: 'Nadia', state: 'approved' },
+      { id: 'bima', name: 'Bima', state: 'approved' } ] });
+    O.approval(document.getElementById('ksApFace3'), { compact: true, approvers: [
+      { id: 'nadia', name: 'Nadia', state: 'rejected' },
+      { id: 'bima', name: 'Bima', state: 'waiting' } ] });
+    O.approval(document.getElementById('ksApFace4'), { compact: true, approvers: [] });
+    O.approval(document.getElementById('ksApFull1'), { approvers: [
+      { id: 'sari', name: 'Sari', state: 'approved' },
+      { id: 'nadia', name: 'Nadia', state: 'waiting' },
+      { id: 'bima', name: 'Bima', state: 'waiting' } ] });
+    O.approval(document.getElementById('ksApFull2'), { approvers: [
+      { id: 'sari', name: 'Sari', state: 'approved' },
+      { id: 'nadia', name: 'Nadia', state: 'approved' },
+      { id: 'bima', name: 'Bima', state: 'approved' } ] });
+    O.approval(document.getElementById('ksApFull3'), { approvers: [
+      { id: 'sari', name: 'Sari', state: 'approved' },
+      { id: 'nadia', name: 'Nadia', state: 'rejected' },
+      { id: 'bima', name: 'Bima', state: 'waiting' } ] });
+    O.approval(document.getElementById('ksApFull4'), { approvers: [
+      { id: 'sari', name: 'Sari', state: 'approved' },
+      { id: 'bima', name: 'Bima', state: 'changes' },
+      { id: 'nadia', name: 'Nadia', state: 'waiting' } ] });
+    O.approval(document.getElementById('ksApFull5'), { approvers: [] });
+    function seed() {
+      return [
+        { id: 'sari', name: 'Sari', state: 'approved' },
+        { id: 'nadia', name: 'Nadia', state: 'waiting' },
+        { id: 'bima', name: 'Bima', state: 'waiting' } ];
+    }
+    var demo = O.approval(document.getElementById('ksApDemo'), {
+      approvers: seed(),
+      status: document.getElementById('ksApDemoStatus') });
+    document.getElementById('ksApNadiaOk').addEventListener('click', function () {
+      demo.decide('nadia', 'approved');
+    });
+    document.getElementById('ksApBimaOk').addEventListener('click', function () {
+      demo.decide('bima', 'approved');
+    });
+    document.getElementById('ksApBimaNo').addEventListener('click', function () {
+      demo.decide('bima', 'rejected');
+    });
+    document.getElementById('ksApReset').addEventListener('click', function () {
+      demo.set(seed());
     });
   });
   safe('breadcrumb', function () { each('#ks-breadcrumb .crumbs', function (el) { O.breadcrumb(el); }); });

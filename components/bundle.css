@@ -1814,6 +1814,38 @@ button.dep-row:focus-visible{outline:2px solid var(--accent,#e5c158);outline-off
 .load.is-compact .load-track{width:56px;margin-top:0;flex:none}
 .load.is-compact .load-num{margin-left:0}
 
+/* ---- v1.57.0 Approval ---- */
+.appr{display:block;--tone:var(--muted,#9a9dab)}
+.appr-pending{--tone:var(--gold-pale,#fde68a)}
+.appr-approved{--tone:var(--status-done,#34d399)}
+.appr-rejected{--tone:var(--status-blocked,#ff8282)}
+.appr-changes{--tone:var(--accent,#e5c158)}
+.appr-none{--tone:var(--faint,#8d909e)}
+.appr-head{display:inline-flex;align-items:center;gap:7px}
+.appr-dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--tone)}
+.appr-none .appr-dot{background:transparent;border:1px solid var(--line-chip,#ffffff1f)}
+.appr-word{font:600 12.5px/1.45 var(--font-body);color:var(--tone)}
+.appr-none .appr-word{font-weight:400}
+.appr-frac{font:600 11.5px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+.appr-list{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.appr-row{display:flex;align-items:center;gap:9px;width:100%;text-align:left;box-sizing:border-box;
+  padding:8px 11px;background:var(--fill,#ffffff0a);border:1px solid var(--line,#ffffff14);
+  border-radius:var(--radius-10,10px);font:inherit;color:inherit}
+.appr-row-dot{width:8px;height:8px;border-radius:50%;flex:none;border:1px solid var(--line-chip,#ffffff1f)}
+.appr-row.is-approved .appr-row-dot{background:var(--status-done,#34d399);border-color:transparent}
+.appr-row.is-rejected .appr-row-dot{background:var(--status-blocked,#ff8282);border-color:transparent}
+.appr-row.is-changes .appr-row-dot{background:var(--accent,#e5c158);border-color:transparent}
+.appr-row-name{font:600 13px/1.4 var(--font-body);color:var(--text-soft,#d5d7df);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.appr-row-state{margin-left:auto;flex:none;font:600 11px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+.appr-row.is-approved .appr-row-state{color:var(--status-done,#34d399)}
+.appr-row.is-rejected .appr-row-state{color:var(--status-blocked,#ff8282)}
+.appr-row.is-changes .appr-row-state{color:var(--accent,#e5c158)}
+.appr-rejected .appr-row.is-waiting{opacity:.55}
+.appr-more{font:400 12px/1.45 var(--font-body);color:var(--faint,#8d909e);padding:2px 11px}
+.appr.is-compact{display:inline-flex;align-items:center;gap:6px}
+.appr.is-compact .appr-word{font-size:11.5px}
+
 /* tones: set --tone on any .tag, .pill, .status-btn, .dot (kept last so they win over the defaults) */
 .tone-backlog{--tone:var(--status-backlog)} .tone-doing{--tone:var(--status-doing)}
 .tone-blocked{--tone:var(--status-blocked)} .tone-done{--tone:var(--status-done)}

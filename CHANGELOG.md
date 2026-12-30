@@ -6,6 +6,111 @@ tokens.json, tokens.css, components/, assets/) is Ryuki's Claude
 artifact export, imported 2026-11-02; entries below record what
 changed after import, not the import's own contents.
 
+## [1.57.0] - 2026-12-30
+
+Fifty-seventh daily iteration after adoption. Added one
+component: Approval (`components/Approval/`, README.md +
+preview.html), folded into the bundle and the docs site in
+the same run.
+
+- Whose decision this card is still waiting for (`.appr`,
+  head word plus mono fraction, one named row per
+  peninjau). Five states computed from the approver list,
+  never set by hand: none, pending, approved, rejected,
+  and changes. An approver is a person, not a checkbox:
+  every peninjau is named with their own state beside it,
+  "Menunggu", "Menyetujui", "Menolak", or "Minta revisi",
+  the head counts in words and figures together,
+  "Menunggu persetujuan" beside "1/3 menyetujui", and the
+  list caps at five rows with a "+N orang lagi" remainder,
+  because a detail panel is not an org chart. The
+  precedence is the rule: one rejection decides the whole
+  card even while others still wait, and their rows then
+  say "Tidak lagi ditunggu" so nobody chases a decision
+  already made; a request for changes outranks pending but
+  not rejection, revisi sending the card back to its
+  author while a rejection ends the question; approved is
+  every approver, never a majority, a quorum being the
+  product's rule to model by shortening the list. The tone
+  is the heat scale Priority and Deadline established,
+  pending `gold-pale`, changes `accent`, approved
+  `status-done`, rejected `status-blocked`, gold earned
+  when the card comes back to you and red spent only on
+  the final no, row dots carrying the same tones per
+  person. The two forms split the missing value: the full
+  form names none, "Tidak perlu persetujuan" in `faint`
+  at 400 with a hollow dot, while `cfg.compact` on the
+  card face renders dot plus word and nothing at all for
+  none, hidden, because most cards need no approval.
+  `Obsidian.approval(root, cfg)` takes approvers as
+  `{ id, name, state }`, drops duplicate ids and unnamed
+  entries, reads an unknown state as waiting, and returns
+  `{ state, approved, waiting, total, label, approvers,
+  set, decide }`; `set(list)` refuses a non-array whole,
+  `decide(id, state)` flips one approver and returns
+  false for an unknown id or state. Crossing into
+  approved, rejected, or changes pops the head and morphs
+  the status ("Status: Persetujuan lengkap, 3 dari 3
+  menyetujui", "Status: Ditolak oleh Nadia"), crossing
+  back to pending morphs the recovery, moves that change
+  no state stay silent, and `onChange(state, approved,
+  total)` fires on every accepted change. It reports the
+  decision and never moves the card or nags the waiting:
+  what a rejection triggers is the product's rule.
+- Rationale: BlockedBy owns the cards this one waits on
+  and StatusPill owns the column, but nothing owned the
+  people, so a card that could not move until Nadia and
+  Bima agreed wore a bare Blocked pill and sent the team
+  asking around for whose word was missing, while the
+  card nobody needed to approve looked exactly the same.
+  Approval names that pattern with the system's own
+  materials, the heat scale, the missing value voice
+  split by form, and one new rule, one rejection decides
+  and the waiting rows stop being waited on; it changes
+  no other component's contract.
+- Bundle integration done in the same run, not pending:
+  the `.appr` rules folded into `components/bundle.css`
+  before the tones section, `Obsidian.approval` added to
+  `components/bundle.js` and typed in `index.d.ts`, and
+  a live demo section added to the docs site
+  (`kitchen-sink.html`, copied byte-identical to
+  `index.html`; sidebar entry under Papan & Data, group
+  count 18 to 19, version shown v1.57.0, search finds
+  it). No token changes, no system-wide rule changed, so
+  README.md is untouched.
+- Verified in a real browser: a smoke page (tokens.css +
+  bundle.css + bundle.js, driven by a Playwright script)
+  passes 46/46 checks across the smoke page, the preview
+  with its demo buttons, and the docs site. Pending reads
+  "Menunggu persetujuan" beside "1/3 menyetujui" with
+  the waiting names in aria-label; approved, rejected,
+  and changes land on their words, rejected outranking
+  changes and its waiting row reading "Tidak lagi
+  ditunggu" while the changes waiting row still says
+  "Menunggu"; full none names the absence with no list,
+  compact none hides empty; a dirty list with a duplicate
+  id, an empty id, a blank name, and an unknown state
+  renders the clean two with the unknown read as waiting,
+  seven approvers cap at five rows behind "+2 orang
+  lagi", three waiting names join as "Nadia, Bima, dan
+  Raka", and markup in a name renders as text, never as
+  elements; `decide()` refuses an unknown id and an
+  invalid state, a same-state decide stays silent, one
+  more approval stays pending without speaking, crossings
+  into approved, rejected, back to pending, and changes
+  morph the status in turn with `onChange` firing in
+  order, `set()` refuses a non-array whole, clearing to
+  none announces and returning to pending stays silent;
+  the preview's four faces read pending, approved,
+  rejected, hidden, its five detail rows read pending to
+  none, its demo approves to complete, resets, and
+  rejects with both announcements, and there is no
+  horizontal overflow at 390px; the docs section, sidebar
+  link, group count, version, search, and demo all check
+  out with no page errors. (The Google Fonts import
+  cannot load in the sandbox; the failed font fetch is
+  environmental and excluded from the error check.)
+
 ## [1.56.0] - 2026-12-29
 
 Fifty-sixth daily iteration after adoption. Added one

@@ -221,6 +221,19 @@ export interface WorkloadHandle {
   ratio(): number | null; remaining(): number | null; label(): string;
   set(next: { used?: number | null; capacity?: number | null; unit?: string; name?: string }): boolean;
 }
+/** Approval wiring: approvers as {id, name, state}; duplicate and unnamed entries dropped, unknown state reads as waiting; five computed states (none, pending, approved, rejected, changes), one rejection decides. */
+export interface Approver { id: string | number; name: string; state?: 'waiting' | 'approved' | 'rejected' | 'changes' }
+export interface ApprovalConfig {
+  approvers?: Approver[]; compact?: boolean;
+  status?: HTMLElement;
+  onChange?(state: string, approved: number, total: number): void;
+}
+export interface ApprovalHandle {
+  state(): string; approved(): number; waiting(): number; total(): number; label(): string;
+  approvers(): { id: string; name: string; state: string }[];
+  set(list: Approver[]): boolean;
+  decide(id: string | number, state: 'waiting' | 'approved' | 'rejected' | 'changes'): boolean;
+}
 export interface ObsidianRuntime {
   motion(): MotionPreset;
   appear(el: Element, o?: AppearOptions): Promise<void>;
@@ -321,6 +334,8 @@ export interface ObsidianRuntime {
   cardage(root: HTMLElement, cfg?: CardAgeConfig): CardAgeHandle;
   /** Workload wiring on a `.load` root; a signal, never a lock, crossings morph the status. */
   workload(root: HTMLElement, cfg?: WorkloadConfig): WorkloadHandle;
+  /** Approval wiring on an `.appr` root; one rejection decides, verdict crossings morph the status. */
+  approval(root: HTMLElement, cfg?: ApprovalConfig): ApprovalHandle;
   /** Place a `.menu` under (or above) an anchor and animate it in. */
   popover(menu: HTMLElement, anchor: Element, o?: { gap?: number; minWidth?: number; layer?: HTMLElement }): HTMLElement;
   /** `<svg class="ic"><use href="#i-NAME"/></svg>` markup. */

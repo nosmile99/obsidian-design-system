@@ -4438,6 +4438,174 @@
     };
   }
 
+
+  /* approval: whose decision this card is still waiting for. An
+     approver is a person, not a checkbox: every peninjau is named
+     with their own state. Five computed states (none, pending,
+     approved, rejected, changes); one rejection decides the whole
+     card and waiting rows stop being waited on, a request for
+     changes outranks pending but not rejection, and approved is
+     every approver, never a majority. Compact renders nothing for
+     none so the card face stays clean; the full form names the
+     absence. Duplicate and unnamed entries are dropped, an unknown
+     state reads as waiting; crossings into a verdict and the way
+     back to pending morph the status. */
+  function approval(root, cfg) {
+    cfg = cfg || {};
+    var status = statusEl(root, cfg);
+    var ROW = { waiting: 'Menunggu', approved: 'Menyetujui',
+      rejected: 'Menolak', changes: 'Minta revisi' };
+    function clean(list) {
+      if (!Array.isArray(list)) return null;
+      var seen = {}, out = [];
+      list.forEach(function (a) {
+        if (!a || a.id === undefined || a.id === null) return;
+        var id = String(a.id);
+        var name = typeof a.name === 'string' ? a.name.trim() : '';
+        if (!id || !name || seen[id]) return;
+        seen[id] = true;
+        out.push({ id: id, name: name, state: ROW[a.state] ? a.state : 'waiting' });
+      });
+      return out;
+    }
+    var approvers = clean(cfg.approvers) || [];
+    function count(st) {
+      return approvers.filter(function (a) { return a.state === st; }).length;
+    }
+    function names(st) {
+      return approvers.filter(function (a) { return a.state === st; })
+        .map(function (a) { return a.name; });
+    }
+    function joinNames(list) {
+      if (list.length < 3) return list.join(' dan ');
+      return list.slice(0, -1).join(', ') + ', dan ' + list[list.length - 1];
+    }
+    function state() {
+      if (!approvers.length) return 'none';
+      if (count('rejected')) return 'rejected';
+      if (count('changes')) return 'changes';
+      if (count('approved') === approvers.length) return 'approved';
+      return 'pending';
+    }
+    function word() {
+      var st = state();
+      if (st === 'none') return 'Tidak perlu persetujuan';
+      if (st === 'approved') return 'Disetujui';
+      if (st === 'rejected') return 'Ditolak';
+      if (st === 'changes') return 'Perlu revisi';
+      return 'Menunggu persetujuan';
+    }
+    function label() {
+      var st = state();
+      if (st === 'none') return word();
+      if (st === 'rejected') return 'Ditolak oleh ' + joinNames(names('rejected'));
+      if (st === 'changes') return 'Perlu revisi, diminta oleh ' + joinNames(names('changes'));
+      if (st === 'approved') {
+        return 'Disetujui, ' + approvers.length + ' dari ' + approvers.length + ' menyetujui';
+      }
+      return 'Menunggu persetujuan, ' + count('approved') + ' dari ' +
+        approvers.length + ' menyetujui, menunggu ' + joinNames(names('waiting'));
+    }
+    function render() {
+      var st = state();
+      root.className = root.className.replace(/\s*appr-(none|pending|approved|rejected|changes)/g, '');
+      if (!/(^|\s)appr(\s|$)/.test(root.className)) root.className += ' appr';
+      root.classList.toggle('is-compact', !!cfg.compact);
+      root.classList.add('appr-' + st);
+      if (cfg.compact) {
+        root.setAttribute('role', 'img');
+        if (st === 'none') {
+          root.innerHTML = '';
+          root.removeAttribute('aria-label');
+          root.hidden = true;
+          return;
+        }
+        root.hidden = false;
+        root.innerHTML = '<span class="appr-dot" aria-hidden="true"></span>' +
+          '<span class="appr-word" aria-hidden="true">' + word() + '</span>';
+        root.setAttribute('aria-label', 'Persetujuan: ' + label());
+        return;
+      }
+      root.hidden = false;
+      root.setAttribute('role', 'group');
+      root.setAttribute('aria-label', 'Persetujuan: ' + label());
+      var html = '<span class="appr-head"><span class="appr-dot" aria-hidden="true"></span>' +
+        '<span class="appr-word">' + word() + '</span>';
+      if (approvers.length) {
+        html += '<span class="appr-frac" aria-hidden="true">' +
+          count('approved') + '/' + approvers.length + ' menyetujui</span>';
+      }
+      html += '</span>';
+      if (approvers.length) {
+        html += '<ul class="appr-list">';
+        approvers.slice(0, 5).forEach(function (a) {
+          var rowWord = st === 'rejected' && a.state === 'waiting'
+            ? 'Tidak lagi ditunggu' : ROW[a.state];
+          html += '<li><span class="appr-row is-' + a.state + '">' +
+            '<span class="appr-row-dot" aria-hidden="true"></span>' +
+            '<span class="appr-row-name">' + esc(a.name) + '</span>' +
+            '<span class="appr-row-state">' + rowWord + '</span></span></li>';
+        });
+        if (approvers.length > 5) {
+          html += '<li class="appr-more">+' + (approvers.length - 5) + ' orang lagi</li>';
+        }
+        html += '</ul>';
+      }
+      root.innerHTML = html;
+    }
+    function announce(prev) {
+      var st = state();
+      if (st === prev) return;
+      if (st === 'approved' || st === 'rejected' || st === 'changes') {
+        pop(root.querySelector('.appr-head') || root, 0, 1.34);
+        statusSay(status, st === 'approved'
+          ? 'Status: Persetujuan lengkap, ' + approvers.length + ' dari ' +
+            approvers.length + ' menyetujui'
+          : 'Status: ' + label());
+      } else if (st === 'pending' && prev !== 'none') {
+        statusSay(status, 'Status: Menunggu persetujuan lagi, ' +
+          count('approved') + ' dari ' + approvers.length + ' menyetujui');
+      } else if (st === 'none') {
+        statusSay(status, 'Status: Tidak perlu persetujuan lagi');
+      }
+    }
+    render();
+    return {
+      state: state,
+      approved: function () { return count('approved'); },
+      waiting: function () { return count('waiting'); },
+      total: function () { return approvers.length; },
+      label: label,
+      approvers: function () {
+        return approvers.map(function (a) {
+          return { id: a.id, name: a.name, state: a.state };
+        });
+      },
+      set: function (list) {
+        var next = clean(list);
+        if (next === null) return false;
+        var prev = state();
+        approvers = next;
+        render();
+        announce(prev);
+        if (cfg.onChange) cfg.onChange(state(), count('approved'), approvers.length);
+        return true;
+      },
+      decide: function (id, st) {
+        if (!ROW[st]) return false;
+        var hit = approvers.filter(function (a) { return a.id === String(id); })[0];
+        if (!hit) return false;
+        if (hit.state === st) return true;
+        var prev = state();
+        hit.state = st;
+        render();
+        announce(prev);
+        if (cfg.onChange) cfg.onChange(state(), count('approved'), approvers.length);
+        return true;
+      }
+    };
+  }
+
   window.Obsidian = Object.assign(window.Obsidian || {}, {
     motion: motion, appear: appear, vanish: vanish, toggleShown: toggleShown, pop: pop, morph: morph,
     snap: snap, play: play, Roller: Roller, grow: grow, toast: toast, segmented: segmented, popover: popover,
@@ -4452,6 +4620,7 @@
     reaction: reaction, sidebar: sidebar, pagehead: pagehead, statusbar: statusbar,
     banner: banner, confirmdialog: confirmdialog, propertylist: propertylist, codeblock: codeblock,
     sparkline: sparkline, priority: priority, deadline: deadline, estimate: estimate,
-    wiplimit: wiplimit, blockedby: blockedby, cardage: cardage, workload: workload
+    wiplimit: wiplimit, blockedby: blockedby, cardage: cardage, workload: workload,
+    approval: approval
   });
 })();
