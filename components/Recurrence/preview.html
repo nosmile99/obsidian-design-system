@@ -1,0 +1,112 @@
+<!-- @dsCard group="Papan & Data" height=1060 -->
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Recurrence</title>
+<style>
+  .rc-pad{padding:20px}
+  .rc-pad + .rc-pad{margin-top:16px}
+  .rc-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+  .rc-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+  .rc-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:12px 0 0}
+  .rc-status .ml{white-space:normal}
+  .rc-rows{display:grid;gap:10px;margin-top:16px;max-width:520px}
+  .rc-row{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--fill,#ffffff0a);
+    border:1px solid var(--line,#ffffff14);border-radius:var(--radius-12,12px)}
+  .rc-row-title{font:600 14px/1.35 var(--font-body);color:var(--text,#f4f4f6)}
+  .rc-row .recur{margin-left:auto}
+  .rc-full{margin-top:16px;max-width:520px;display:grid;gap:14px}
+  .rc-demo{margin-top:16px;max-width:520px}
+  .rc-demo-btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .recur{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;--tone:var(--muted,#9a9dab)}
+  .recur-ended,.recur-none{--tone:var(--faint,#8d909e)}
+  .recur-dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--tone)}
+  .recur-active .recur-dot{background:var(--accent,#e5c158)}
+  .recur-none .recur-dot{background:transparent;border:1px solid var(--line-chip,#ffffff1f)}
+  .recur-word{font:600 12.5px/1.45 var(--font-body);color:var(--tone)}
+  .recur-none .recur-word,.recur-ended .recur-word{font-weight:400}
+  .recur-next{font:400 11.5px/1.45 var(--font-mono);color:var(--faint,#8d909e)}
+  .recur.is-compact{gap:6px}
+  .recur.is-compact .recur-word{font-size:11.5px}
+</style>
+</head>
+<body>
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface rc-pad">
+  <span class="rc-cap">Di muka kartu · pola singkatnya</span>
+  <div class="rc-rows">
+    <div class="rc-row"><span class="rc-row-title">Laporan mingguan tim</span><span class="recur" id="rcFace1"></span></div>
+    <div class="rc-row"><span class="rc-row-title">Tagihan server</span><span class="recur" id="rcFace2"></span></div>
+    <div class="rc-row"><span class="rc-row-title">Standup harian</span><span class="recur" id="rcFace3"></span></div>
+    <div class="rc-row"><span class="rc-row-title">Perbaiki kontras badge</span><span class="recur" id="rcFace4"></span></div>
+  </div>
+  <p class="rc-note">Kartu yang terjadi sekali tidak menampilkan apa pun di mukanya. Yang berulang menyebut polanya, dan tanggal berikutnya ada di judul melayangnya.</p>
+</div>
+<div class="v-obsidian-surface rc-pad">
+  <span class="rc-cap">Di panel detail · pola dan berikutnya</span>
+  <div class="rc-full">
+    <span class="recur" id="rcFull1"></span>
+    <span class="recur" id="rcFull2"></span>
+    <span class="recur" id="rcFull3"></span>
+    <span class="recur" id="rcFull4"></span>
+    <span class="recur" id="rcFull5"></span>
+    <span class="recur" id="rcFull6"></span>
+  </div>
+  <p class="rc-note">Berikutnya selalu setelah hari ini, karena kejadian hari ini adalah kartu ini sendiri. Tanggal 31 menempel ke hari terakhir bulan pendek, tidak melompati Februari.</p>
+</div>
+<div class="v-obsidian-surface rc-pad">
+  <span class="rc-cap">Pola diganti</span>
+  <div class="rc-demo">
+    <span class="recur" id="rcDemo"></span>
+    <div class="rc-demo-btns">
+      <button type="button" class="btn-2 btn-sm" id="rcWeekly">Tiap Senin</button>
+      <button type="button" class="btn-2 btn-sm" id="rcMonthly">Tanggal 1 tiap bulan</button>
+      <button type="button" class="btn-2 btn-sm" id="rcClear">Hapus pengulangan</button>
+    </div>
+  </div>
+  <p class="rc-status" role="status"><span class="ml" id="rcDemoStatus"><span class="ml-cur">Status: Kartu berulang, setiap Senin, berikutnya Senin, 4 Januari 2027</span></span></p>
+  <p class="rc-note">Indikator melaporkan ritmenya. Membuat kartu berikutnya saat harinya tiba adalah aturan produk, bukan komponen ini.</p>
+</div>
+</div>
+
+<script>
+(function(){
+  var O = window.Obsidian || null;
+  if (!O || !O.recurrence) return;
+  var TODAY = '2027-01-02';
+
+  O.recurrence(document.getElementById('rcFace1'), { compact: true, today: TODAY,
+    rule: { freq: 'weekly', weekdays: [1], start: '2026-12-28' } });
+  O.recurrence(document.getElementById('rcFace2'), { compact: true, today: TODAY,
+    rule: { freq: 'monthly', monthDay: 1, start: '2026-12-01' } });
+  O.recurrence(document.getElementById('rcFace3'), { compact: true, today: TODAY,
+    rule: { freq: 'daily', start: TODAY } });
+  O.recurrence(document.getElementById('rcFace4'), { compact: true, today: TODAY, rule: null });
+
+  O.recurrence(document.getElementById('rcFull1'), { today: TODAY,
+    rule: { freq: 'daily', start: TODAY } });
+  O.recurrence(document.getElementById('rcFull2'), { today: TODAY,
+    rule: { freq: 'weekly', weekdays: [1, 3, 5], start: '2026-12-28' } });
+  O.recurrence(document.getElementById('rcFull3'), { today: TODAY,
+    rule: { freq: 'weekly', interval: 2, weekdays: [1, 4], start: '2026-12-21' } });
+  O.recurrence(document.getElementById('rcFull4'), { today: TODAY,
+    rule: { freq: 'monthly', monthDay: 31, start: '2026-12-31' } });
+  O.recurrence(document.getElementById('rcFull5'), { today: TODAY,
+    rule: { freq: 'weekly', weekdays: [1], start: '2026-11-02', ends: '2026-12-28' } });
+  O.recurrence(document.getElementById('rcFull6'), { today: TODAY, rule: null });
+
+  var demo = O.recurrence(document.getElementById('rcDemo'), { today: TODAY,
+    rule: { freq: 'weekly', weekdays: [1], start: '2026-12-28' },
+    status: document.getElementById('rcDemoStatus') });
+  document.getElementById('rcWeekly').addEventListener('click', function(){
+    demo.set({ freq: 'weekly', weekdays: [1], start: '2026-12-28' });
+  });
+  document.getElementById('rcMonthly').addEventListener('click', function(){
+    demo.set({ freq: 'monthly', monthDay: 1, start: '2026-12-01' });
+  });
+  document.getElementById('rcClear').addEventListener('click', function(){
+    demo.set(null);
+  });
+})();
+</script>
+</body>
+</html>

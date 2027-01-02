@@ -6,6 +6,121 @@ tokens.json, tokens.css, components/, assets/) is Ryuki's Claude
 artifact export, imported 2026-11-02; entries below record what
 changed after import, not the import's own contents.
 
+## [1.58.0] - 2027-01-02
+
+Fifty-eighth daily iteration after adoption. Added one
+component: Recurrence (`components/Recurrence/`, README.md +
+preview.html), folded into the bundle and the docs site in
+the same run.
+
+- How a card comes back (`.recur`, pattern in words plus the
+  next occurrence in mono). The pattern is never a code:
+  "Setiap hari", "Tiap 3 hari", "Setiap Senin, Rabu, dan
+  Jumat", "Setiap hari kerja", "Setiap akhir pekan", "Tiap
+  2 minggu pada Senin dan Kamis", "Tanggal 1 tiap bulan",
+  "Tanggal 15 tiap 3 bulan", weekdays read Monday first
+  whatever order they arrived in. Three states computed
+  from the rule, never set by hand: none, active, and
+  ended. The next occurrence is the first one after today,
+  today's instance being the card itself and Deadline
+  already owning it, and the full form names it beside the
+  pattern, "berikutnya 4 Jan" inside a real
+  `<time datetime>`, because a pattern without its next
+  date is a promise nobody can check. The `start` day
+  anchors the phase of every interval above one, so two
+  cards both "tiap 2 minggu" can honestly fall on opposite
+  weeks, and a monthly day past the month's end clamps to
+  its last day, tanggal 31 landing on 28 Februari, never
+  skipping the month and never spilling into March. A rule
+  whose next occurrence would fall past its `ends` day is
+  ended, the full form keeping the pattern in words,
+  "Setiap Senin, sudah berakhir", beside the day it ended,
+  a finished rhythm being history, not an absence. The
+  tone stays quiet, recurrence being rhythm, not heat: the
+  word in `muted`, one `accent` dot for active, gold as a
+  small light and nothing more, red never spent and green
+  never earned. The two forms split the missing value: the
+  full form names none, "Tidak berulang" in `faint` at 400
+  with a hollow dot, while `cfg.compact` on the card face
+  shortens the pattern, "Tiap Senin", "Tgl 1 tiap bulan",
+  renders nothing at all for none, hidden, and still shows
+  ended, "Berulang selesai", so nobody waits for a copy
+  that is not coming. `Obsidian.recurrence(root, cfg)`
+  takes a rule `{ freq, interval, start, ends, weekdays,
+  monthDay }`, interval 1 to 12, and returns `{ state,
+  pattern, next, label, rule, set }`; an invalid rule at
+  install falls back to none, `set()` refuses an invalid
+  rule whole and keeps the old one, clears on `null`, and
+  setting the rule already held is a silent no-op. A change
+  pops the root and morphs the status ("Status: Kartu
+  berulang, setiap Senin, berikutnya Senin, 4 Januari
+  2027", "Status: Pengulangan dihapus", "Status:
+  Pengulangan selesai, berakhir 28 Desember 2026"), and
+  `onChange(state, next)` fires with the next occurrence
+  as an ISO day or `null`. `cfg.today` is injectable for
+  tests and it never re-renders itself at midnight. It
+  reports the rhythm and never creates the next card,
+  moves a deadline, or copies assignees: what a recurrence
+  spawns is the product's rule.
+- Rationale: Deadline owns the one date this card is due,
+  Calendar owns the month, and CardAge owns how long it has
+  sat, but nothing owned the pattern behind the next copy,
+  so a weekly report wore a fresh hand-typed date every
+  Monday, a monthly bill due tanggal 31 silently skipped
+  February on one board and spilled into March on the
+  next, and a rhythm that had ended looked exactly like a
+  card that happened once. Recurrence names that pattern
+  with the system's own materials, the missing value voice
+  split by form, and two new rules, the next occurrence is
+  after today and a monthly day clamps instead of
+  skipping; it changes no other component's contract.
+- Bundle integration done in the same run, not pending:
+  the `.recur` rules folded into `components/bundle.css`
+  before the tones section, `Obsidian.recurrence` added to
+  `components/bundle.js` and typed in `index.d.ts`, and a
+  live demo section added to the docs site
+  (`kitchen-sink.html`, copied byte-identical to
+  `index.html`; sidebar entry under Papan & Data, group
+  count 19 to 20, version shown v1.58.0, search finds it).
+  No token changes, no system-wide rule changed, so
+  README.md is untouched.
+- Verified in a real browser: a smoke page (tokens.css +
+  bundle.css + bundle.js, driven by a Playwright script
+  against a fixed today, Saturday 2 January 2027) passes
+  37/37 checks across the smoke page, the preview with its
+  demo buttons, and the docs site. Weekly Monday reads
+  "Setiap Senin" with "berikutnya 4 Jan", the ISO day in
+  `datetime` and `data-next`, and the full sentence in
+  aria-label; a Saturday rule counts strictly after today
+  to 9 January; daily interval 3 and monthly interval 3
+  land on their anchors; two weekly interval-2 rules
+  anchored a week apart fall on opposite weeks, 4 and 11
+  January; tanggal 31 lands 31 January and clamps to 28
+  Februari; unsorted duplicate weekdays render Monday
+  first and deduped; hari kerja, akhir pekan, and all
+  seven days say their words; omitted weekdays and
+  monthDay default from the start day; ended keeps its
+  pattern beside "berakhir 28 Des 2026" with no next, and
+  compact ended still shows "Berulang selesai"; full none
+  names "Tidak berulang" while compact none hides empty;
+  compact shortens to "Tiap Senin" and "Tgl 1 tiap bulan"
+  with the sentence in `title`; eleven invalid rules fall
+  back to none at install; a future start is its own first
+  occurrence, an `ends` day on the next occurrence stays
+  active and one day earlier ends it; `set()` refuses an
+  invalid rule whole, a same-rule set stays silent with no
+  `onChange`, and changes to monthly, to none, and to
+  ended morph the status in turn with `onChange` firing in
+  order; the preview's four faces read weekly, monthly,
+  daily, hidden, its six detail rows read daily to none,
+  its demo switches to monthly, clears, and returns to
+  weekly with all three announcements, and there is no
+  horizontal overflow at 390px; the docs section, sidebar
+  link, group count, version, search, faces, and demo all
+  check out with no page errors. (The Google Fonts import
+  cannot load in the sandbox; the failed font fetch is
+  environmental and excluded from the error check.)
+
 ## [1.57.0] - 2026-12-30
 
 Fifty-seventh daily iteration after adoption. Added one

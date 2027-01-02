@@ -4606,6 +4606,229 @@
     };
   }
 
+  /* recurrence: how a card comes back. The pattern is said in
+     words, never as a code, with the next occurrence named
+     beside it. Three computed states (none, active, ended);
+     the next occurrence is the first one after today, today's
+     instance being the card itself. The start day anchors the
+     phase of every interval above one, and a monthly day past
+     the month's end clamps to its last day instead of skipping
+     the month. Compact shortens the pattern and hides none;
+     ended still shows so nobody waits for a copy that is not
+     coming. It reports the rhythm; spawning is the product's. */
+  function recurrence(root, cfg) {
+    cfg = cfg || {};
+    var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    var MONTH = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli',
+      'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    var DAY = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    var status = statusEl(root, cfg);
+    function parse(v) {
+      if (v === null || v === undefined || v === '') return null;
+      var y, m, d;
+      if (v instanceof Date) {
+        if (isNaN(v.getTime())) return undefined;
+        y = v.getFullYear(); m = v.getMonth(); d = v.getDate();
+      } else if (typeof v === 'string') {
+        var hit = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+        if (!hit) return undefined;
+        y = +hit[1]; m = +hit[2] - 1; d = +hit[3];
+        var probe = new Date(Date.UTC(y, m, d));
+        if (probe.getUTCFullYear() !== y || probe.getUTCMonth() !== m ||
+            probe.getUTCDate() !== d) return undefined;
+      } else {
+        return undefined;
+      }
+      return { y: y, m: m, d: d, utc: Date.UTC(y, m, d) };
+    }
+    function ofUtc(utc) {
+      var t = new Date(utc);
+      return { y: t.getUTCFullYear(), m: t.getUTCMonth(), d: t.getUTCDate(), utc: utc };
+    }
+    function isoOf(p) {
+      function pad(n) { return (n < 10 ? '0' : '') + n; }
+      return p.y + '-' + pad(p.m + 1) + '-' + pad(p.d);
+    }
+    function weekday(p) { return new Date(p.utc).getUTCDay(); }
+    var today = parse(cfg.today);
+    if (!today) today = parse(new Date());
+    function clean(rule) {
+      if (rule === null || rule === undefined) return null;
+      if (typeof rule !== 'object' || Array.isArray(rule)) return undefined;
+      if (['daily', 'weekly', 'monthly'].indexOf(rule.freq) < 0) return undefined;
+      var interval = rule.interval === undefined ? 1 : rule.interval;
+      if (!Number.isInteger(interval) || interval < 1 || interval > 12) return undefined;
+      var start = parse(rule.start);
+      if (start === undefined) return undefined;
+      if (!start) start = today;
+      var ends = parse(rule.ends);
+      if (ends === undefined) return undefined;
+      if (ends && ends.utc < start.utc) return undefined;
+      var out = { freq: rule.freq, interval: interval, start: start, ends: ends };
+      if (rule.freq === 'weekly') {
+        var days = rule.weekdays === undefined ? [weekday(start)] : rule.weekdays;
+        if (!Array.isArray(days) || !days.length) return undefined;
+        var seen = {}, uniq = [];
+        for (var i = 0; i < days.length; i++) {
+          if (!Number.isInteger(days[i]) || days[i] < 0 || days[i] > 6) return undefined;
+          if (!seen[days[i]]) { seen[days[i]] = true; uniq.push(days[i]); }
+        }
+        uniq.sort(function (a, b) { return ((a + 6) % 7) - ((b + 6) % 7); });
+        out.weekdays = uniq;
+      }
+      if (rule.freq === 'monthly') {
+        var monthDay = rule.monthDay === undefined ? start.d : rule.monthDay;
+        if (!Number.isInteger(monthDay) || monthDay < 1 || monthDay > 31) return undefined;
+        out.monthDay = monthDay;
+      }
+      return out;
+    }
+    var rule = clean(cfg.rule);
+    if (rule === undefined) rule = null;
+    function exported() {
+      if (!rule) return null;
+      var out = { freq: rule.freq, interval: rule.interval,
+        start: isoOf(rule.start), ends: rule.ends ? isoOf(rule.ends) : null };
+      if (rule.weekdays) out.weekdays = rule.weekdays.slice();
+      if (rule.monthDay) out.monthDay = rule.monthDay;
+      return out;
+    }
+    function matches(p) {
+      if (rule.freq === 'daily') {
+        return Math.round((p.utc - rule.start.utc) / 86400000) % rule.interval === 0;
+      }
+      if (rule.freq === 'weekly') {
+        if (rule.weekdays.indexOf(weekday(p)) < 0) return false;
+        function monday(q) { return q.utc - ((weekday(q) + 6) % 7) * 86400000; }
+        var weeks = Math.round((monday(p) - monday(rule.start)) / 604800000);
+        return weeks % rule.interval === 0;
+      }
+      var months = (p.y - rule.start.y) * 12 + (p.m - rule.start.m);
+      var last = new Date(Date.UTC(p.y, p.m + 1, 0)).getUTCDate();
+      return months % rule.interval === 0 && p.d === Math.min(rule.monthDay, last);
+    }
+    function nextDay() {
+      if (!rule) return null;
+      var from = Math.max(today.utc + 86400000, rule.start.utc);
+      for (var i = 0; i < 1500; i++) {
+        var p = ofUtc(from + i * 86400000);
+        if (rule.ends && p.utc > rule.ends.utc) return null;
+        if (matches(p)) return p;
+      }
+      return null;
+    }
+    function joinNames(list) {
+      if (list.length < 3) return list.join(' dan ');
+      return list.slice(0, -1).join(', ') + ', dan ' + list[list.length - 1];
+    }
+    function pattern() {
+      if (!rule) return 'Tidak berulang';
+      if (rule.freq === 'daily') {
+        return rule.interval === 1 ? 'Setiap hari' : 'Tiap ' + rule.interval + ' hari';
+      }
+      if (rule.freq === 'monthly') {
+        return 'Tanggal ' + rule.monthDay + ' tiap ' +
+          (rule.interval === 1 ? 'bulan' : rule.interval + ' bulan');
+      }
+      var names = rule.weekdays.map(function (d) { return DAY[d]; });
+      if (rule.interval > 1) {
+        return 'Tiap ' + rule.interval + ' minggu pada ' + joinNames(names);
+      }
+      var key = rule.weekdays.join(',');
+      if (key === '1,2,3,4,5,6,0') return 'Setiap hari';
+      if (key === '1,2,3,4,5') return 'Setiap hari kerja';
+      if (key === '6,0') return 'Setiap akhir pekan';
+      return 'Setiap ' + joinNames(names);
+    }
+    function compactPattern() {
+      if (rule && rule.freq === 'monthly') {
+        return 'Tgl ' + rule.monthDay + ' tiap ' +
+          (rule.interval === 1 ? 'bulan' : rule.interval + ' bulan');
+      }
+      return pattern().replace(/^Setiap /, 'Tiap ');
+    }
+    function long(p) { return p.d + ' ' + MONTH[p.m] + ' ' + p.y; }
+    function short(p) {
+      return p.d + ' ' + MON[p.m] + (p.y !== today.y ? ' ' + p.y : '');
+    }
+    var state = 'none', next = null, label = 'Tidak berulang';
+    function render() {
+      next = nextDay();
+      state = !rule ? 'none' : next ? 'active' : 'ended';
+      label = state === 'none' ? 'Tidak berulang'
+        : state === 'active'
+          ? pattern() + ', berikutnya ' + DAY[weekday(next)] + ', ' + long(next)
+          : pattern() + ', sudah berakhir ' + long(rule.ends);
+      ['none', 'active', 'ended'].forEach(function (s) {
+        root.classList.remove('recur-' + s);
+      });
+      if (!/(^|\s)recur(\s|$)/.test(root.className)) root.className += ' recur';
+      root.classList.toggle('is-compact', !!cfg.compact);
+      root.classList.add('recur-' + state);
+      root.setAttribute('data-state', state);
+      if (next) root.setAttribute('data-next', isoOf(next));
+      else root.removeAttribute('data-next');
+      if (cfg.compact && state === 'none') {
+        root.innerHTML = '';
+        root.removeAttribute('role');
+        root.removeAttribute('aria-label');
+        root.removeAttribute('title');
+        root.hidden = true;
+        return;
+      }
+      root.hidden = false;
+      root.setAttribute('role', 'img');
+      root.setAttribute('aria-label', 'Pengulangan: ' + label);
+      if (cfg.compact) {
+        root.setAttribute('title', 'Pengulangan: ' + label);
+        root.innerHTML = '<span class="recur-dot" aria-hidden="true"></span>' +
+          '<span class="recur-word" aria-hidden="true">' +
+          esc(state === 'ended' ? 'Berulang selesai' : compactPattern()) + '</span>';
+        return;
+      }
+      root.removeAttribute('title');
+      var word = state === 'active' ? pattern()
+        : state === 'ended' ? pattern() + ', sudah berakhir' : 'Tidak berulang';
+      var html = '<span class="recur-dot" aria-hidden="true"></span>' +
+        '<span class="recur-word" aria-hidden="true">' + esc(word) + '</span>';
+      if (state === 'active') {
+        html += '<time class="recur-next" aria-hidden="true" datetime="' + isoOf(next) +
+          '">berikutnya ' + short(next) + '</time>';
+      } else if (state === 'ended') {
+        html += '<time class="recur-next" aria-hidden="true" datetime="' +
+          isoOf(rule.ends) + '">berakhir ' + short(rule.ends) + '</time>';
+      }
+      root.innerHTML = html;
+    }
+    render();
+    return {
+      state: function () { return state; },
+      pattern: pattern,
+      next: function () { return next ? isoOf(next) : null; },
+      label: function () { return label; },
+      rule: exported,
+      set: function (nextRule) {
+        var cleaned = clean(nextRule);
+        if (cleaned === undefined) return false;
+        var before = JSON.stringify(exported());
+        var held = rule;
+        rule = cleaned;
+        if (JSON.stringify(exported()) === before) { rule = held; return true; }
+        render();
+        pop(root, 0, 1.34);
+        statusSay(status, state === 'active'
+          ? 'Status: Kartu berulang, ' +
+            pattern().charAt(0).toLowerCase() + pattern().slice(1) +
+            ', berikutnya ' + DAY[weekday(next)] + ', ' + long(next)
+          : state === 'ended'
+            ? 'Status: Pengulangan selesai, berakhir ' + long(rule.ends)
+            : 'Status: Pengulangan dihapus');
+        if (cfg.onChange) cfg.onChange(state, next ? isoOf(next) : null);
+        return true;
+      }
+    };
+  }
+
   window.Obsidian = Object.assign(window.Obsidian || {}, {
     motion: motion, appear: appear, vanish: vanish, toggleShown: toggleShown, pop: pop, morph: morph,
     snap: snap, play: play, Roller: Roller, grow: grow, toast: toast, segmented: segmented, popover: popover,
@@ -4621,6 +4844,6 @@
     banner: banner, confirmdialog: confirmdialog, propertylist: propertylist, codeblock: codeblock,
     sparkline: sparkline, priority: priority, deadline: deadline, estimate: estimate,
     wiplimit: wiplimit, blockedby: blockedby, cardage: cardage, workload: workload,
-    approval: approval
+    approval: approval, recurrence: recurrence
   });
 })();

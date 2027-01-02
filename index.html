@@ -1325,6 +1325,19 @@
 #ks-approval .ap-full{margin-top:16px;max-width:520px;display:grid;gap:18px}
 #ks-approval .ap-demo{margin-top:16px;max-width:520px}
 #ks-approval .ap-demo-btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+#ks-recurrence .rc-pad{padding:20px}
+#ks-recurrence .rc-pad + .rc-pad{margin-top:16px}
+#ks-recurrence .rc-cap{font:400 10.5px/1.45 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint,#8d909e)}
+#ks-recurrence .rc-note{color:var(--muted,#9a9dab);font:400 12.5px/1.45 var(--font-body);margin:12px 0 0}
+#ks-recurrence .rc-status{font:400 12px/1.45 var(--font-mono);color:var(--faint,#8d909e);margin:12px 0 0}
+#ks-recurrence .rc-status .ml{white-space:normal}
+#ks-recurrence .rc-rows{display:grid;gap:10px;margin-top:16px;max-width:520px}
+#ks-recurrence .rc-row{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--fill,#ffffff0a);border:1px solid var(--line,#ffffff14);border-radius:var(--radius-12,12px)}
+#ks-recurrence .rc-row-title{font:600 14px/1.35 var(--font-body);color:var(--text,#f4f4f6)}
+#ks-recurrence .rc-row .recur{margin-left:auto}
+#ks-recurrence .rc-full{margin-top:16px;max-width:520px;display:grid;gap:14px}
+#ks-recurrence .rc-demo{margin-top:16px;max-width:520px}
+#ks-recurrence .rc-demo-btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -1396,7 +1409,7 @@
       </div>
     </div>
     <div class="docs-group" data-group="Papan &amp; Data">
-      <button class="docs-group-head" type="button" aria-expanded="true"><svg class="ic docs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="docs-group-name">Papan &amp; Data</span><span class="badge ks-count" data-total="19">19</span></button>
+      <button class="docs-group-head" type="button" aria-expanded="true"><svg class="ic docs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="docs-group-name">Papan &amp; Data</span><span class="badge ks-count" data-total="20">20</span></button>
       <div class="docs-group-links">
         <a class="drawer-row docs-link" href="#ks-approval" data-nav>Approval</a>
         <a class="drawer-row docs-link" href="#ks-blockedby" data-nav>BlockedBy</a>
@@ -1411,6 +1424,7 @@
         <a class="drawer-row docs-link" href="#ks-metric" data-nav>Metric</a>
         <a class="drawer-row docs-link" href="#ks-priority" data-nav>Priority</a>
         <a class="drawer-row docs-link" href="#ks-propertylist" data-nav>PropertyList</a>
+        <a class="drawer-row docs-link" href="#ks-recurrence" data-nav>Recurrence</a>
         <a class="drawer-row docs-link" href="#ks-sparkline" data-nav>Sparkline</a>
         <a class="drawer-row docs-link" href="#ks-statuspill" data-nav>StatusPill</a>
         <a class="drawer-row docs-link" href="#ks-table" data-nav>Table</a>
@@ -1452,7 +1466,7 @@
     </div>
     <p class="docs-no-results" id="docsNoResults" hidden>Nothing matches that search.</p>
   </nav>
-  <div class="docs-side-foot">Obsidian v1.57.0 &middot; Dark, gold-lit, built from tokens.</div>
+  <div class="docs-side-foot">Obsidian v1.58.0 &middot; Dark, gold-lit, built from tokens.</div>
 </aside>
 <button class="v-obsidian-btn docs-reopen" type="button" id="docsReopen">Components</button>
 <nav class="docs-rail" aria-label="On this page">
@@ -1467,7 +1481,7 @@
 </nav>
 <main class="ks-main">
 <section class="ks-section ks-intro" id="ks-introduction" data-component="Introduction">
-  <p class="ks-eyebrow">Obsidian &middot; v1.57.0</p>
+  <p class="ks-eyebrow">Obsidian &middot; v1.58.0</p>
   <h1 class="page-title">Obsidian</h1>
   <p class="ks-lead">Obsidian is a dark, gold-lit workspace UI, a kanban board for a product team, built from two presets: <strong>Dark Luxe</strong>, the look, polished obsidian slabs with gold light, and <strong>Honey Bubble</strong>, the motion, slow, viscous, slightly overshooting, everything sharpening out of blur.</p>
   <h3>Principles</h3>
@@ -3825,6 +3839,49 @@
   <div class="reacts is-disabled" id="rx3"></div>
   <p class="react-status" id="rx3Status" role="status"></p>
   <p class="rx-note">Terkunci · butuh paket tim. Baris nonaktif tidak bisa diklik dan tidak membuka menu.</p>
+</div>
+</div>
+  </div>
+</section>
+
+<section class="ks-section" id="ks-recurrence" data-component="Recurrence">
+  <h2 class="ks-heading"><a class="ks-anchor" href="#ks-recurrence">#</a> Recurrence</h2>
+  <div class="ks-demo">
+<div class="ds-col" style="align-items:stretch">
+<div class="v-obsidian-surface rc-pad">
+  <span class="rc-cap">Di muka kartu · pola singkatnya</span>
+  <div class="rc-rows">
+    <div class="rc-row"><span class="rc-row-title">Laporan mingguan tim</span><span class="recur" id="ksRcFace1"></span></div>
+    <div class="rc-row"><span class="rc-row-title">Tagihan server</span><span class="recur" id="ksRcFace2"></span></div>
+    <div class="rc-row"><span class="rc-row-title">Standup harian</span><span class="recur" id="ksRcFace3"></span></div>
+    <div class="rc-row"><span class="rc-row-title">Perbaiki kontras badge</span><span class="recur" id="ksRcFace4"></span></div>
+  </div>
+  <p class="rc-note">Kartu yang terjadi sekali tidak menampilkan apa pun di mukanya. Yang berulang menyebut polanya, dan tanggal berikutnya ada di judul melayangnya.</p>
+</div>
+<div class="v-obsidian-surface rc-pad">
+  <span class="rc-cap">Di panel detail · pola dan berikutnya</span>
+  <div class="rc-full">
+    <span class="recur" id="ksRcFull1"></span>
+    <span class="recur" id="ksRcFull2"></span>
+    <span class="recur" id="ksRcFull3"></span>
+    <span class="recur" id="ksRcFull4"></span>
+    <span class="recur" id="ksRcFull5"></span>
+    <span class="recur" id="ksRcFull6"></span>
+  </div>
+  <p class="rc-note">Berikutnya selalu setelah hari ini, karena kejadian hari ini adalah kartu ini sendiri. Tanggal 31 menempel ke hari terakhir bulan pendek, tidak melompati Februari.</p>
+</div>
+<div class="v-obsidian-surface rc-pad">
+  <span class="rc-cap">Pola diganti</span>
+  <div class="rc-demo">
+    <span class="recur" id="ksRcDemo"></span>
+    <div class="rc-demo-btns">
+      <button type="button" class="btn-2 btn-sm" id="ksRcWeekly">Tiap Senin</button>
+      <button type="button" class="btn-2 btn-sm" id="ksRcMonthly">Tanggal 1 tiap bulan</button>
+      <button type="button" class="btn-2 btn-sm" id="ksRcClear">Hapus pengulangan</button>
+    </div>
+  </div>
+  <p class="rc-status" role="status"><span class="ml" id="ksRcDemoStatus"><span class="ml-cur">Status: Kartu berulang, setiap Senin, berikutnya Senin, 4 Januari 2027</span></span></p>
+  <p class="rc-note">Indikator melaporkan ritmenya. Membuat kartu berikutnya saat harinya tiba adalah aturan produk, bukan komponen ini.</p>
 </div>
 </div>
   </div>
@@ -8846,6 +8903,39 @@ document.getElementById('add--topbar').innerHTML=I('plus')+'<span>Kartu baru</sp
     });
     document.getElementById('ksApReset').addEventListener('click', function () {
       demo.set(seed());
+    });
+  });
+  safe('recurrence', function () {
+    var TODAY = '2027-01-02';
+    O.recurrence(document.getElementById('ksRcFace1'), { compact: true, today: TODAY,
+      rule: { freq: 'weekly', weekdays: [1], start: '2026-12-28' } });
+    O.recurrence(document.getElementById('ksRcFace2'), { compact: true, today: TODAY,
+      rule: { freq: 'monthly', monthDay: 1, start: '2026-12-01' } });
+    O.recurrence(document.getElementById('ksRcFace3'), { compact: true, today: TODAY,
+      rule: { freq: 'daily', start: TODAY } });
+    O.recurrence(document.getElementById('ksRcFace4'), { compact: true, today: TODAY, rule: null });
+    O.recurrence(document.getElementById('ksRcFull1'), { today: TODAY,
+      rule: { freq: 'daily', start: TODAY } });
+    O.recurrence(document.getElementById('ksRcFull2'), { today: TODAY,
+      rule: { freq: 'weekly', weekdays: [1, 3, 5], start: '2026-12-28' } });
+    O.recurrence(document.getElementById('ksRcFull3'), { today: TODAY,
+      rule: { freq: 'weekly', interval: 2, weekdays: [1, 4], start: '2026-12-21' } });
+    O.recurrence(document.getElementById('ksRcFull4'), { today: TODAY,
+      rule: { freq: 'monthly', monthDay: 31, start: '2026-12-31' } });
+    O.recurrence(document.getElementById('ksRcFull5'), { today: TODAY,
+      rule: { freq: 'weekly', weekdays: [1], start: '2026-11-02', ends: '2026-12-28' } });
+    O.recurrence(document.getElementById('ksRcFull6'), { today: TODAY, rule: null });
+    var demo = O.recurrence(document.getElementById('ksRcDemo'), { today: TODAY,
+      rule: { freq: 'weekly', weekdays: [1], start: '2026-12-28' },
+      status: document.getElementById('ksRcDemoStatus') });
+    document.getElementById('ksRcWeekly').addEventListener('click', function () {
+      demo.set({ freq: 'weekly', weekdays: [1], start: '2026-12-28' });
+    });
+    document.getElementById('ksRcMonthly').addEventListener('click', function () {
+      demo.set({ freq: 'monthly', monthDay: 1, start: '2026-12-01' });
+    });
+    document.getElementById('ksRcClear').addEventListener('click', function () {
+      demo.set(null);
     });
   });
   safe('breadcrumb', function () { each('#ks-breadcrumb .crumbs', function (el) { O.breadcrumb(el); }); });

@@ -234,6 +234,22 @@ export interface ApprovalHandle {
   set(list: Approver[]): boolean;
   decide(id: string | number, state: 'waiting' | 'approved' | 'rejected' | 'changes'): boolean;
 }
+/** Recurrence wiring: a rule {freq, interval, start, ends, weekdays, monthDay}; three computed states (none, active, ended), next occurrence strictly after today, monthly day clamped to the month's last day. */
+export interface RecurrenceRule {
+  freq: 'daily' | 'weekly' | 'monthly'; interval?: number;
+  start?: string | Date; ends?: string | Date | null;
+  weekdays?: number[]; monthDay?: number;
+}
+export interface RecurrenceConfig {
+  rule?: RecurrenceRule | null; today?: string | Date;
+  compact?: boolean; status?: HTMLElement;
+  onChange?(state: string, next: string | null): void;
+}
+export interface RecurrenceHandle {
+  state(): string; pattern(): string; next(): string | null;
+  label(): string; rule(): RecurrenceRule | null;
+  set(rule: RecurrenceRule | null): boolean;
+}
 export interface ObsidianRuntime {
   motion(): MotionPreset;
   appear(el: Element, o?: AppearOptions): Promise<void>;
@@ -336,6 +352,8 @@ export interface ObsidianRuntime {
   workload(root: HTMLElement, cfg?: WorkloadConfig): WorkloadHandle;
   /** Approval wiring on an `.appr` root; one rejection decides, verdict crossings morph the status. */
   approval(root: HTMLElement, cfg?: ApprovalConfig): ApprovalHandle;
+  /** Recurrence wiring on a `.recur` root; pattern in words, next occurrence named, rule changes morph the status. */
+  recurrence(root: HTMLElement, cfg?: RecurrenceConfig): RecurrenceHandle;
   /** Place a `.menu` under (or above) an anchor and animate it in. */
   popover(menu: HTMLElement, anchor: Element, o?: { gap?: number; minWidth?: number; layer?: HTMLElement }): HTMLElement;
   /** `<svg class="ic"><use href="#i-NAME"/></svg>` markup. */
